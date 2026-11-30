@@ -13,6 +13,7 @@ Use the Go version pinned in `go.mod`, Node.js, and the viewer lockfile. Build t
 ## Git and Dependencies
 
 - Start a topic branch from `main` and open a pull request. Give each commit one objective and use rebase and merge to preserve the individual commits on the linear main history. Include one version update per merged pull request. [Commit and version rules](releasing.md)
+- Wait for the self-hosted **Linux full suite** check on the pull request's current merge candidate before merging. Use a trusted repository branch for the validation run. [Pull request validation](testing.md#pull-request-validation)
 - After a pull request merges, verify the topic branch tip against the merged pull request's head. Delete the topic branch on the remote and locally.
 - Commits, pushes, merges, and rewrites of pushed history require explicit authorization. Use `--force-with-lease` with a verified old commit when authorized to rewrite.
 - Pin Go dependencies in `go.mod` and `go.sum`. Use the viewer lockfile for Node.js dependencies and pin CI actions to full commits.

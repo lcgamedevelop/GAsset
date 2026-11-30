@@ -18,6 +18,10 @@ For headless changes, open a temporary mounted workspace through the packaged en
 
 For documentation changes, check links, Mermaid and artboard sources, and the matching product entry points. Record observed platform, build, fixture, and raw output under ignored `build/`. Report native display and input checks separately from cross-built packages. Trigger CI explicitly when authorized.
 
+## Pull Request Validation
+
+**GAsset Pull Request Tests** runs on the team's Linux self-hosted runner for pull requests into `main` from repository branches. It checks the prospective merge, builds the viewer, tests the release contract, runs the consolidated Go suite, and runs MyGo vet. Update the PR and wait for the latest **Linux full suite** result after a failure or source change. Both release entries rerun the same checks before building the selected release revision. [Pull request workflow](../../.github/workflows/go-pr.yml) · [Shared test action](../../.github/actions/test-desktop/action.yml)
+
 ## Release Acceptance
 
 - Run `node --test src/build/release.test.mjs` to verify channel identity, target selection, manifest routing, and artifact checksums.

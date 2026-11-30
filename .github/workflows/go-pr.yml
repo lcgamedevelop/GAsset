@@ -1,0 +1,31 @@
+name: GAsset Pull Request Tests
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gasset-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  linux-tests:
+    name: Linux full suite
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: self-hosted
+    container: debian:trixie-slim
+    timeout-minutes: 30
+    steps:
+      - name: Install Git for checkout
+        shell: bash
+        run: |
+          export DEBIAN_FRONTEND=noninteractive
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/test-desktop
