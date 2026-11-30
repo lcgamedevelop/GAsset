@@ -28,7 +28,7 @@ Symbolic links appear as file rows. Hidden display can expose ignored links and 
 
 `hidden=true` shows dotfiles and ignored items with an `ignored` marker. Stats and processing still apply excludes. An excluded current path falls back to an accessible ancestor.
 
-**Settings → Resource Management → Ignore Rules** edits global defaults and the active workspace. Choose a mounted directory to add rules for its subtree. Exact exclusions accept workspace-relative paths, file and directory selections, and drops from the workspace sources. Saves use the displayed revision and schedule reconciliation. Rule changes affect the index and its folder totals while preserving source files.
+**Settings → Files and workspaces → Ignore rules** edits global defaults and the active workspace. Choose a mounted directory to add rules for its subtree. Exact exclusions accept workspace-relative paths, file and directory selections, and drops from the workspace sources. Saves use the displayed revision and schedule reconciliation. Rule changes affect the index and its folder totals while preserving source files.
 
 - `gasset.framework.resource.global_ignore_rules` reads platform defaults and global rules. `set_global_ignore_rules` takes the next decimal `revision`, the ordered `patterns`, and optional `use_gitignore`. Both require application administration. The setter also requires write access.
 - `gasset.framework.resource.policy` reads the granted workspace's `rules`, `ignored_patterns`, and `ignored_paths`. `set_policy` takes the next decimal `revision` and the replacement lists. The setter requires workspace write access. `path_ignored` checks a `root_id`, a relative `path`, and a `directory` flag.

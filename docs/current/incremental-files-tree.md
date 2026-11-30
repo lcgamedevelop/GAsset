@@ -1,6 +1,6 @@
 # Incremental Files Tree Updates
 
-Use **Files → Layout → Tree** in a mounted local workspace. The tree updates affected rows after filesystem changes within the watched scope. A move updates the source and destination folders. The current sort, search, extension filters, and hidden-file policy apply to each affected sibling list. A displayed folder's metadata updates with its committed catalog data. [Issue #49](https://github.com/lcgamedevelop/GAsset/issues/49)
+Use **Files → Layout → Tree** in a mounted local workspace. The tree updates affected rows after filesystem changes within the watched scope. A move updates the source and destination folders. The current sort, search, extension filters, and hidden-file policy apply to each affected sibling list. A displayed folder's metadata updates with its committed catalog data. [Workspaces and files](filesystem.md)
 
 ## Behavior
 

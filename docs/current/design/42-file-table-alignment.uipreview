@@ -1,9 +1,9 @@
 preview 1
-# Proposed Appearance setting and shared table alignment.
+# Browsing and display setting for shared file table alignment.
 
 screen alignment "Files Table Alignment" size=1128x430 at=0,0
   rect background rect=0,0,1128,430 fill=role:window
-  text settings.title rect=16,10,560,24 value="Settings  ›  Appearance" fontSize=14 color=role:text fontRole=medium
+  text settings.title rect=16,10,560,24 value="Files and workspaces / Browsing and display" fontSize=14 color=role:text fontRole=medium
   rect settings.card rect=16,41,530,125 fill=role:surface radius=6
   text settings.row-height rect=29,50,260,27 value="List row height" fontSize=13 color=role:text
   rect settings.row-height.track rect=318,62,156,4 fill=role:track radius=2

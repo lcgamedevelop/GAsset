@@ -13,7 +13,7 @@ Settings opens over the current workspace with six categories and eighteen pages
 | Performance and maintenance | **Cache and cleanup:** selected-workspace cache usage and application cleanup policy. **Resource tasks:** current background work and the existing Task Center entry. |
 | Plugins | **Installed plugins:** installation, enable/disable, removal, and bundled-package restoration on the selected host. **Unity projects:** local detection defaults, ignore defaults, and current-workspace project actions. |
 
-Language is part of General. File presentation belongs to Browsing and display. The previous three document-plugin settings pages are combined into Document history. Packages without independent parameters remain in Installed plugins without empty navigation leaves. There is no separate Preview settings page or Settings-specific quit control. Saved preference keys and values retain their existing format.
+General controls the application language. Browsing and display controls file presentation. Document history groups the three document providers and gives each its own settings. Installed plugins lists packages and their lifecycle actions.
 
 History, image-thumbnail, and Unity settings belong to this computer's plugins. They remain in the directory when a resource server is selected, with a local-only explanation in place of editable local values. Their parameters and resets are omitted from remote search and category restore. Missing plugins show an availability explanation. Local and remote package management retain separate state and authority. [Package boundaries](plugin-boundaries.md)
 

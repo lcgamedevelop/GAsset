@@ -9,12 +9,12 @@ screen wide-workspaces "Workspaces · Fixed Columns" size=1240x620 at=0,0
   text nav.title rect=12,55,204,24 value="Settings" fontSize=13 color=role:text
   rect nav.search rect=8,86,208,28 fill=role:surface radius=4
   text nav.search.placeholder rect=18,86,188,28 value="Search menus" fontSize=13 color=role:text_muted
-  text nav.resources rect=20,160,190,32 value="Resource management" fontSize=13 color=role:text
-  text nav.files rect=60,200,156,32 value="File browsing" fontSize=13 color=role:text_muted
+  text nav.resources rect=20,160,190,32 value="Files and workspaces" fontSize=13 color=role:text
+  text nav.files rect=60,200,156,32 value="Browsing and display" fontSize=13 color=role:text_muted
   text nav.ignore rect=60,232,156,32 value="Ignore rules" fontSize=13 color=role:text_muted
   rect nav.active rect=8,264,208,32 fill=role:selected radius=4
   text nav.workspaces rect=60,264,156,32 value="Workspaces" fontSize=13 color=role:text
-  text title rect=240,12,985,34 value="Resource management / Workspaces" fontSize=15 color=role:text
+  text title rect=240,12,985,34 value="Files and workspaces / Workspaces and folders" fontSize=15 color=role:text
   rect search.field rect=904,56,320,28 fill=role:surface radius=4
   text search.placeholder rect=916,56,300,28 value="Search settings" fontSize=13 color=role:text_muted
   rect heading.rule rect=240,94,984,1 fill=role:divider
@@ -53,8 +53,8 @@ screen compact-workspaces "Workspaces · Narrow Window and Large Text" size=800x
   rect nav.search rect=8,92,363,34 fill=role:surface radius=4
   text nav.search.placeholder rect=18,93,345,34 value="Search menus" fontSize=22 color=role:text_muted
   text nav.preferences rect=40,139,323,32 value="Preferences" fontSize=22 color=role:text_muted
-  text nav.resources rect=40,175,323,32 value="Resource management" fontSize=22 color=role:text
-  text nav.files rect=67,212,296,32 value="File browsing" fontSize=22 color=role:text_muted
+  text nav.resources rect=40,175,323,32 value="Files and workspaces" fontSize=22 color=role:text
+  text nav.files rect=67,212,296,32 value="Browsing and display" fontSize=22 color=role:text_muted
   text nav.ignore rect=67,248,296,32 value="Ignore rules" fontSize=22 color=role:text_muted
   rect nav.active rect=34,280,336,32 fill=role:selected radius=4
   text nav.workspaces rect=67,281,296,32 value="Workspaces" fontSize=22 color=role:text

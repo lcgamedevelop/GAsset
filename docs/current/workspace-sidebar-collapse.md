@@ -1,6 +1,6 @@
 # Workspace Sidebar
 
-Use the toggle in the Plugins header to switch between **Normal** and **Collapsed**. Both states use the same navigation rows and vertical layout. The active page fills the remaining workspace. Workspace switches keep the divider at the same position. [Resize issue #53](https://github.com/lcgamedevelop/GAsset/issues/53) · [Animation issue #55](https://github.com/lcgamedevelop/GAsset/issues/55) · [Workspace switching issue #66](https://github.com/lcgamedevelop/GAsset/issues/66)
+Use the toggle in the Plugins header to switch between **Normal** and **Collapsed**. Both states use the same navigation rows and vertical layout. The active page fills the remaining workspace. Workspace switches keep the divider at the same position. [Workspace layout](workspace-ui-style.md)
 
 ## Interaction
 

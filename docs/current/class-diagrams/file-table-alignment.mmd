@@ -2,8 +2,8 @@ classDiagram
   accTitle: Files Table Alignment
 
   class Desktop {
-    -appearanceSettings(context)
-    -updateSettings(value)
+    -fileBrowsingSettingsFields(context) settingField[]
+    -updateSettings(before, value)
     -applySettings(value)
     -localizedFileColumns(context, pane, width) TableColumn[]
     -results(context, pane, width)
@@ -25,11 +25,9 @@ classDiagram
     center
     end
   }
-  class DesktopSettingsStore {
-    <<functions>>
-    +DefaultDesktop()
-    +LoadDesktop(stateDir)
-    +SaveDesktop(ctx, stateDir, value)
+  class DesktopStore {
+    +Snapshot() DesktopPreferences
+    +Configure(context, patch) DesktopPreferences
   }
   class TableColumn {
     <<MyGo>>
@@ -51,7 +49,7 @@ classDiagram
   Desktop *-- settingsState : publishes accepted settings
   settingsState *-- DesktopPreferences : holds current preferences
   DesktopPreferences --> FileTableAlignment : validates the choice
-  Desktop --> DesktopSettingsStore : saves and restores
+  Desktop --> DesktopStore : updates the alignment field
   Desktop --> TableColumn : configures alignment and width
   Desktop --> OutlineState : renders and retains Tree state
   OutlineState --> OutlineView : supplies row through Prefix

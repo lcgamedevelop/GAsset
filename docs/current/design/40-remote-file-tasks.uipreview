@@ -4,7 +4,7 @@ preview 1
 screen transfer-settings "Server Host · Transfer settings" size=800x740 at=0,0
   rect window rect=0,0,800,740 fill=role:window
   rect surface rect=34,24,732,692 fill=role:surface radius=8
-  text host.title rect=62,46,600,38 value="Server Host" fontSize=24 fontRole=medium color=role:text
+  text host.title rect=62,46,600,38 value="Server settings" fontSize=24 fontRole=medium color=role:text
   text host.name rect=62,100,518,31 value="Resource Server" fontSize=16 fontRole=medium color=role:text
   rect host.refresh rect=620,98,117,32 fill=role:raised radius=4
   text host.refresh.label rect=620,98,117,32 value="Refresh status" fontSize=13 alignment=center color=role:text

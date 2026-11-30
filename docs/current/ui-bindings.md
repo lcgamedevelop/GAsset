@@ -33,7 +33,7 @@ Go Files uses the same pane navigation and layout actions from the toolbar and t
 
 The Go Files path keeps the current folder visible when the breadcrumb trail overflows. Scroll horizontally or use Shift+wheel to reach clickable ancestors. The mount button remains available at the start of the path control, while search, filter and the pane menu keep their space outside it.
 
-The Normal sidebar footer places Settings, Terminal, and the host switcher together from the left inset. The host button shows a computer icon for Local or a cloud icon for the active resource server. It uses the full host name for its tooltip and accessible label. The menu lists the local workspaces under a single **Local** entry and the remote workspaces under their respective servers. It uses the same icons and marks the current host and workspace. The host control updates when a remote workspace finishes opening. [Server artboards](design/14-servers.uipreview) · [Remote connections](building.md#go-headless-transfers)
+The Normal sidebar footer places Settings, Terminal, and the host switcher together from the left inset. The host button shows a computer icon for Local or a cloud icon for the active resource server. It uses the full host name for its tooltip and accessible label. The menu lists the local workspaces under a single **Local** entry and the remote workspaces under their respective servers. It uses the same icons and marks the current host and workspace. The host control updates when a remote workspace finishes opening. [Server artboards](design/14-servers.uipreview) · [Remote connections](building.md#headless-transfers)
 
 The footer shows origin and summary at narrow widths. Task Center sits beside Size when both fit.
 
@@ -75,7 +75,7 @@ Settings fills the window with navigation on the left and controls on the right.
 
 Repeated Settings rows share stable information, status, and action columns. Actions use centered labels and keep their reserved positions as availability changes. At narrow widths, comparable rows move actions to a second line together. The navigation, settings pages, results, and provider panels keep text within their bounds using wrapping or single-line truncation. [Aligned Settings rows](settings.md#aligned-settings-rows) · [Layout artboards](design/44-settings-row-columns.uipreview)
 
-The Go port searches the implemented pages, field names, and descriptions in English and Simplified Chinese. Locate expands the category and scrolls the highlighted field into view without reordering. Back to results restores the query. Browsing and display and the Files footer share application-wide row heights from 24 to 40 px and icon sizes from 100 to 220 px. Changes preview in every pane, and the settings writer persists the latest value. Reset requires confirmation.
+Settings searches page names, field labels, and descriptions in English and Simplified Chinese. Locate expands the category and scrolls the highlighted field into view. Back to results restores the query. Browsing and display and the Files footer share application-wide row heights from 24 to 40 px and icon sizes from 100 to 220 px. Changes preview in every pane, and the settings writer persists the latest value. Restoring a page or category requires confirmation.
 
 - **General.** Choose startup feature, window close action, file layout, file open action, path completion, and file information on hover.
 - **Appearance.** Change system following, theme, font size, number format, colors, and icon overrides.
