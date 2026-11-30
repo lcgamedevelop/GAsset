@@ -64,6 +64,8 @@ Use canvas 32 for current toolbar widths, canvas 35 for Files and Git page layou
 
 Edit `rect`, `text`, `icon`, and `image` layers and save to refresh. Use semantic `role:` colors and keep original media colors. Keep artboard and mind map changes with the desktop implementation. [Roles](ui-theme.md) · [UI contracts](ui-bindings.md) · [Feature mind map](../README.md#feature-mind-map)
 
+Align a text rectangle's vertical midpoint with its row, button, or icon. Give explicit multiline text enough height for the full block. The placement applies to the canvas, PNG export, and thumbnails. [Text geometry](plugins/ui-preview.md#text-and-layout)
+
 Choose a board and **Export → PNG** at its design size, up to 16384 pixels per side. MCP can read, validate, save, export layout, or write PNG with `gasset.ui.preview.export_image`. [Preview format and tools](plugins/ui-preview.md#mcp-tools-and-rendered-export)
 
 To open the repository with isolated app state, run this after building from its root. Use the matching artifact for other platforms.

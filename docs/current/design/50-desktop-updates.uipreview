@@ -17,27 +17,27 @@ screen available "Software Update Available" size=780x284 at=0,0
   text install.label rect=556,227,200,34 value="Install and restart" fontSize=13 alignment=center color=role:text
 
 screen progress "Download and Install" size=780x284 at=800,0
-  rect background rect=800,0,780,284 fill=role:window
-  text title rect=824,16,732,36 value="Application preferences / General" fontSize=16 fontRole=medium color=role:text
-  rect divider rect=824,61,732,1 fill=role:divider
-  text heading rect=824,78,732,28 value="Software updates" fontSize=14 fontRole=medium color=role:text
-  rect heading.divider rect=824,108,732,1 fill=role:divider
-  text version rect=824,113,392,30 value="Current version 0.0.1" fontSize=13 color=role:text_muted
-  text download rect=824,146,732,30 value="Downloading and installing update… · 24 MB / 48 MB" fontSize=13 color=role:text_muted
-  rect track rect=824,187,732,6 radius=3 fill=role:track
-  rect received rect=824,187,366,6 radius=3 fill=role:action
-  rect check rect=1406,227,150,34 radius=4 fill=role:raised
-  text check.label rect=1406,227,150,34 value="Check for updates" fontSize=13 alignment=center color=role:text_muted
+  rect background rect=0,0,780,284 fill=role:window
+  text title rect=24,16,732,36 value="Application preferences / General" fontSize=16 fontRole=medium color=role:text
+  rect divider rect=24,61,732,1 fill=role:divider
+  text heading rect=24,78,732,28 value="Software updates" fontSize=14 fontRole=medium color=role:text
+  rect heading.divider rect=24,108,732,1 fill=role:divider
+  text version rect=24,113,392,30 value="Current version 0.0.1" fontSize=13 color=role:text_muted
+  text download rect=24,146,732,30 value="Downloading and installing update… · 24 MB / 48 MB" fontSize=13 color=role:text_muted
+  rect track rect=24,187,732,6 radius=3 fill=role:track
+  rect received rect=24,187,366,6 radius=3 fill=role:action
+  rect check rect=606,227,150,34 radius=4 fill=role:raised
+  text check.label rect=606,227,150,34 value="Check for updates" fontSize=13 alignment=center color=role:text_muted
 
 screen retry "Update Check Failed" size=780x284 at=0,304
-  rect background rect=0,304,780,284 fill=role:window
-  text title rect=24,320,732,36 value="Application preferences / General" fontSize=16 fontRole=medium color=role:text
-  rect divider rect=24,365,732,1 fill=role:divider
-  text heading rect=24,382,732,28 value="Software updates" fontSize=14 fontRole=medium color=role:text
-  rect heading.divider rect=24,412,732,1 fill=role:divider
-  text version rect=24,417,392,30 value="Current version 0.0.1" fontSize=13 color=role:text_muted
-  text failed rect=24,450,732,30 value="The update could not complete." fontSize=13 color=role:text_muted
-  text error rect=24,488,732,28 value="The update server could not be reached." fontSize=13 color=role:text
-  rect retry rect=596,531,160,34 radius=4 fill=role:control_border
-  rect retry.surface rect=597,532,158,32 radius=3 fill=role:raised
-  text retry.label rect=596,531,160,34 value="Retry" fontSize=13 alignment=center color=role:text
+  rect background rect=0,0,780,284 fill=role:window
+  text title rect=24,16,732,36 value="Application preferences / General" fontSize=16 fontRole=medium color=role:text
+  rect divider rect=24,61,732,1 fill=role:divider
+  text heading rect=24,78,732,28 value="Software updates" fontSize=14 fontRole=medium color=role:text
+  rect heading.divider rect=24,108,732,1 fill=role:divider
+  text version rect=24,113,392,30 value="Current version 0.0.1" fontSize=13 color=role:text_muted
+  text failed rect=24,146,732,30 value="The update could not complete." fontSize=13 color=role:text_muted
+  text error rect=24,184,732,28 value="The update server could not be reached." fontSize=13 color=role:text
+  rect retry rect=596,227,160,34 radius=4 fill=role:control_border
+  rect retry.surface rect=597,228,158,32 radius=3 fill=role:raised
+  text retry.label rect=596,227,160,34 value="Retry" fontSize=13 alignment=center color=role:text

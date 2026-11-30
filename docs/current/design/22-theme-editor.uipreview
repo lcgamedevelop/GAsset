@@ -5,7 +5,7 @@ screen theme-editor "Palette Editor · Draft and Live Preview" size=1920x1080 at
   rect background rect=0,0,1920,1080 fill=role:window
   rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
   icon settings.back.icon rect=19,14,15,15 name=back color=role:text
-  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=role:text
+  text settings.back.text rect=39,10,80,23 value="Back to files" fontSize=13 color=role:text
   rect settings.sidebar-top rect=7,47,192,1 fill=role:divider
   text settings.pane-heading rect=8,55,120,24 value="Settings" fontSize=13 color=role:text fontRole=medium
   rect settings.search.outline rect=8,78,191,28 fill=role:control_border radius=4
@@ -269,7 +269,7 @@ screen theme-invalid "Palette Editor · Low Muted Text Contrast" size=1920x1080 
   rect background rect=0,0,1920,1080 fill=role:window
   rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
   icon settings.back.icon rect=19,14,15,15 name=back color=role:text
-  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=role:text
+  text settings.back.text rect=39,10,80,23 value="Back to files" fontSize=13 color=role:text
   rect settings.sidebar-top rect=7,47,192,1 fill=role:divider
   text settings.pane-heading rect=8,55,120,24 value="Settings" fontSize=13 color=role:text fontRole=medium
   rect settings.search.outline rect=8,78,191,28 fill=role:control_border radius=4
@@ -397,7 +397,7 @@ screen theme-invalid "Palette Editor · Low Muted Text Contrast" size=1920x1080 
   rect editor.role.text_muted.edge rect=811,472,54,24 fill=role:control_border radius=4
   rect editor.role.text_muted.swatch rect=812,473,52,22 fill=#A4A9B2 radius=3
   icon editor.role.invalid.icon rect=879,477,14,14 name=info color=role:text
-  text editor.role.invalid.label rect=900,474,185,20 value="Insufficient muted text contrast" fontSize=13 color=role:text
+  text editor.role.invalid.label rect=900,474,193,20 value="Insufficient muted text contrast" fontSize=13 color=role:text
   rect editor.role.text_muted.divider rect=218,506,876,1 fill=role:divider
   text editor.role.text_disabled.name rect=225,513,440,20 value="Disabled text" fontSize=13 color=role:text
   rect editor.role.text_disabled.value.outline rect=706,508,82,30 fill=role:control_border radius=4
@@ -535,7 +535,7 @@ screen theme-save-failure "Palette Editor · Save Failed and Retry" size=1920x10
   rect background rect=0,0,1920,1080 fill=role:window
   rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
   icon settings.back.icon rect=19,14,15,15 name=back color=role:text
-  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=role:text
+  text settings.back.text rect=39,10,80,23 value="Back to files" fontSize=13 color=role:text
   rect settings.sidebar-top rect=7,47,192,1 fill=role:divider
   text settings.pane-heading rect=8,55,120,24 value="Settings" fontSize=13 color=role:text fontRole=medium
   rect settings.search.outline rect=8,78,191,28 fill=role:control_border radius=4
@@ -797,7 +797,7 @@ screen theme-selected "Use Custom Palette" size=1920x1080 at=1984,1152
   rect background rect=0,0,1920,1080 fill=#F4F5F6
   rect theme.sidebar rect=0,0,202,1080 fill=#EFF0F1
   icon settings.back.icon rect=19,14,15,15 name=back color=#1F2125
-  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=#1F2125
+  text settings.back.text rect=39,10,80,23 value="Back to files" fontSize=13 color=#1F2125
   rect settings.sidebar-top rect=7,47,192,1 fill=#DBDDE1
   text settings.pane-heading rect=8,55,120,24 value="Settings" fontSize=13 color=#1F2125 fontRole=medium
   rect settings.search.outline rect=8,78,191,28 fill=#747B88 radius=4

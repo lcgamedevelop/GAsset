@@ -21,7 +21,7 @@ screen remote-git "Remote Git and MCP Terminal" size=1120x680 at=0,0
   text context.title rect=366,16,358,23 value="Studio / Assets / Asset Library" fontSize=13 color=role:text
   text context.branch rect=728,16,90,23 value="main" fontSize=12 color=role:text_muted
   rect tabs.changes rect=200,46,108,28 fill=role:selected radius=4
-  text tabs.changes.label rect=204,51,100,23 value="File changes" fontSize=13 color=role:text alignment=center
+  text tabs.changes.label rect=204,48.5,100,23 value="File changes" fontSize=13 color=role:text alignment=center
   text tabs.history rect=321,51,141,23 value="Commit history" fontSize=13 color=role:text
   rect projects.border rect=200,81,316,375 fill=role:divider radius=4
   rect projects.panel rect=201,82,314,373 fill=role:surface radius=3
@@ -35,13 +35,13 @@ screen remote-git "Remote Git and MCP Terminal" size=1120x680 at=0,0
   text project.name rect=209,147,167,23 value="docs/README.md" fontSize=13 color=role:text
   text project.state rect=377,147,68,23 value="Modified" fontSize=12 color=role:text_muted
   rect stage.button rect=450,142,58,24 fill=role:raised radius=4
-  text stage.label rect=454,146,50,21 value="Stage" fontSize=13 color=role:text alignment=center
+  text stage.label rect=454,143.5,50,21 value="Stage" fontSize=13 color=role:text alignment=center
   rect draft.rule rect=201,371,314,1 fill=role:divider
   rect draft.field rect=208,379,300,40 fill=role:raised radius=4
   text draft.placeholder rect=215,384,281,21 value="Commit message" fontSize=13 color=role:text_muted
   text draft.target rect=210,427,143,22 value="Commit to main" fontSize=12 color=role:text_muted
   rect draft.review rect=366,422,142,27 fill=role:raised radius=4
-  text draft.review.label rect=371,426,132,22 value="Review and commit" fontSize=13 color=role:text_muted alignment=center
+  text draft.review.label rect=371,424.5,132,22 value="Review and commit" fontSize=13 color=role:text_muted alignment=center
   rect diff.head rect=526,82,583,34 fill=role:raised
   text diff.title rect=536,90,503,23 value="docs/README.md" fontSize=13 color=role:text
   text diff.baseline rect=536,122,330,22 value="Index → Worktree" fontSize=12 color=role:text_muted
@@ -51,9 +51,9 @@ screen remote-git "Remote Git and MCP Terminal" size=1120x680 at=0,0
   text diff.new.label rect=824,162,275,22 value="12  + MCP architecture" fontSize=12 color=role:text
   rect terminal.bar rect=190,463,930,33 fill=role:raised
   rect terminal.tab rect=198,468,85,25 fill=role:selected radius=4
-  text terminal.tab.label rect=202,473,77,22 value="MCP 1" fontSize=13 color=role:text alignment=center
+  text terminal.tab.label rect=202,469.5,77,22 value="MCP 1" fontSize=13 color=role:text alignment=center
   rect terminal.add rect=1004,467,56,26 fill=role:surface radius=4
-  text terminal.add.label rect=1007,472,50,22 value="MCP" fontSize=12 color=role:text alignment=center
+  text terminal.add.label rect=1007,469,50,22 value="MCP" fontSize=12 color=role:text alignment=center
   text terminal.hide rect=1073,473,39,22 value="Hide" fontSize=12 color=role:text_muted
   rect terminal.body rect=190,496,930,184 fill=#181A1D
   text terminal.command rect=201,511,904,23 value="MCP> call gasset.git.status {\"repo_id\":\"assets\"}" fontSize=13 color=#A6D8F9
@@ -73,15 +73,15 @@ screen remote-plugins "Remote Git Uninstall" size=1120x680 at=1160,0
   icon manage.git.icon rect=219,69,16,16 name=CUI_ICON_GIT_BRANCH color=#EF9B87
   text manage.git.label rect=244,68,345,24 value="Git" fontSize=13 color=role:text
   rect manage.disable rect=887,61,94,28 fill=role:raised radius=4
-  text manage.disable.label rect=891,67,86,22 value="Disable" fontSize=13 color=role:text alignment=center
+  text manage.disable.label rect=891,64,86,22 value="Disable" fontSize=13 color=role:text alignment=center
   rect manage.remove rect=994,61,100,28 fill=role:raised radius=4
-  text manage.remove.label rect=998,67,92,22 value="Uninstall" fontSize=13 color=role:text alignment=center
+  text manage.remove.label rect=998,64,92,22 value="Uninstall" fontSize=13 color=role:text alignment=center
   rect manage.dim rect=0,0,1120,680 fill=#00000020
   rect confirm.border rect=350,252,420,158 fill=role:divider radius=5
   rect confirm.box rect=351,253,418,156 fill=role:raised radius=4
   text confirm.title rect=370,270,380,30 value="Uninstall Plugin" fontSize=16 color=role:text
   text confirm.name rect=370,313,380,25 value="Uninstall Git from Studio?" fontSize=13 color=role:text
   rect confirm.cancel rect=565,361,80,30 fill=role:surface radius=4
-  text confirm.cancel.label rect=569,367,72,23 value="Cancel" fontSize=13 color=role:text alignment=center
+  text confirm.cancel.label rect=569,364.5,72,23 value="Cancel" fontSize=13 color=role:text alignment=center
   rect confirm.action rect=657,361,93,30 fill=role:action radius=4
-  text confirm.action.label rect=661,367,85,23 value="Uninstall" fontSize=13 color=role:action_text alignment=center
+  text confirm.action.label rect=661,364.5,85,23 value="Uninstall" fontSize=13 color=role:action_text alignment=center

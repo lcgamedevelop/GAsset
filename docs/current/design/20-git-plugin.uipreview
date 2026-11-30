@@ -319,7 +319,7 @@ screen git-changes "Git · File Changes" size=1920x1080 at=1984,1144
   text changes.draft.placeholder rect=223,982,395,24 value="Commit message" fontSize=13 color=role:text_muted
   text changes.draft.target rect=214,1048,250,24 value="Commit to main" fontSize=12 color=role:text_muted
   rect changes.draft.review rect=481,1041,147,29 fill=role:raised radius=4
-  text changes.draft.review.label rect=486,1046,137,24 value="Review and commit" fontSize=13 color=role:text_muted alignment=center
+  text changes.draft.review.label rect=486,1043.5,137,24 value="Review and commit" fontSize=13 color=role:text_muted alignment=center
   icon diff.file.icon rect=661,105,15,15 name=file color=role:text
   text diff.file.path rect=684,100,1120,26 value="Settings/Interface.json" fontSize=13 color=role:text fontRole=medium
   rect diff.heading rect=643,134,1277,33 fill=role:hover

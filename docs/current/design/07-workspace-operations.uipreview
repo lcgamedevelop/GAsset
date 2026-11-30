@@ -116,9 +116,9 @@ screen workspace-edit "Edit workspace" size=1920x1080 at=0,0
   rect modal.footer-line rect=726,638,467,1 fill=role:divider
   rect modal.cancel.border rect=1059,650,47,28 fill=role:control_border radius=4
   rect modal.cancel.surface rect=1060,651,45,26 fill=role:raised radius=3
-  text modal.cancel.text rect=1059,655,47,23 value="Cancel" fontSize=13 color=role:text alignment=center
-  rect modal.submit.surface rect=1111,650,82,28 fill=role:action radius=4
-  text modal.submit.text rect=1111,655,82,23 value="Save and bind" fontSize=13 color=role:action_text alignment=center
+  text modal.cancel.text rect=1059,652.5,47,23 value="Cancel" fontSize=13 color=role:text alignment=center
+  rect modal.submit.surface rect=1111,650,88,28 fill=role:action radius=4
+  text modal.submit.text rect=1111,652.5,88,23 value="Save and bind" fontSize=13 color=role:action_text alignment=center
   text modal.active-name rect=798,452,382,24 value="GAsset" fontSize=13 color=role:text
   text modal.active-path rect=798,489,350,24 value="/projects/GAsset" fontSize=13 color=role:text
 

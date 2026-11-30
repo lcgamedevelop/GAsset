@@ -445,7 +445,7 @@ screen file-inspector-menu "File Info Actions" size=1920x1080 at=1984,1152
   text folder.details.size rect=1684,228,226,24 value="267.3 KB" fontSize=13 color=role:text
   text folder.details.date-label rect=1609,256,74,24 value="Modified" fontSize=13 color=role:text_muted
   text folder.details.date rect=1684,256,226,24 value="2026-11-19 13:18" fontSize=13 color=role:text
-  text folder.details.path rect=1609,312,301,24 value="/Projects/GAsset/docs/current/design/icons/preview.png" fontSize=12 color=role:text_muted
+  text folder.details.path rect=1609,299,301,40 value="/Projects/GAsset/docs/current/design/\nicons/preview.png" fontSize=12 color=role:text_muted
   rect folder.details.actions-line rect=1609,340,301,1 fill=role:divider
   text folder.details.action.0.label rect=1609,356,301,24 value="Open" fontSize=13 color=role:text alignment=center
   text folder.details.action.1.label rect=1609,388,301,24 value="Open folder" fontSize=13 color=role:text alignment=center

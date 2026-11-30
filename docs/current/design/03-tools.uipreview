@@ -569,17 +569,17 @@ screen map-open "Mind Maps · Viewer Content Before Returning to Search Results"
   rect map.spine0 rect=790.53,401.21,5.06,237.58 fill=#568F89
   rect map.arm00 rect=765.24,403.74,30.35,5.05 fill=#568F89
   rect map.node00 rect=542.65,370.88,222.59,70.77 fill=#E1F0ED radius=10.1
-  text map.text00 rect=542.65,380.99,222.59,58.13 value="Docks" fontSize=30.3 fontRole=medium color=#263C3A alignment=center
+  text map.text00 rect=542.65,377.2,222.59,58.13 value="Docks" fontSize=30.3 fontRole=medium color=#263C3A alignment=center
   rect map.arm01 rect=765.24,636.26,30.35,5.05 fill=#568F89
   rect map.node01 rect=542.65,603.41,222.59,70.77 fill=#E1F0ED radius=10.1
-  text map.text01 rect=542.65,613.52,222.59,58.13 value="Camp" fontSize=30.3 fontRole=medium color=#263C3A alignment=center
+  text map.text01 rect=542.65,609.73,222.59,58.13 value="Camp" fontSize=30.3 fontRole=medium color=#263C3A alignment=center
   rect map.main1 rect=1043.47,514.95,86.0,5.05 fill=#A07D9F
   rect map.spine1 rect=1129.47,401.21,5.06,237.58 fill=#A07D9F
   rect map.arm10 rect=1129.47,403.74,30.35,5.05 fill=#A07D9F
   rect map.node10 rect=1154.76,370.88,222.59,70.77 fill=#F2E8F0 radius=10.1
-  text map.text10 rect=1154.76,380.99,222.59,58.13 value="Exploration" fontSize=30.3 fontRole=medium color=#263C3A alignment=center
+  text map.text10 rect=1154.76,377.2,222.59,58.13 value="Exploration" fontSize=30.3 fontRole=medium color=#263C3A alignment=center
   rect map.arm11 rect=1129.47,636.26,30.35,5.05 fill=#A07D9F
   rect map.node11 rect=1154.76,603.41,222.59,70.77 fill=#F2E8F0 radius=10.1
-  text map.text11 rect=1154.76,613.52,222.59,58.13 value="Escape" fontSize=30.3 fontRole=medium color=#263C3A alignment=center
+  text map.text11 rect=1154.76,609.73,222.59,58.13 value="Escape" fontSize=30.3 fontRole=medium color=#263C3A alignment=center
   rect map.center rect=863.88,482.09,192.24,75.82 fill=#314842 radius=15.2
-  text map.label rect=863.88,497.25,192.24,58.13 value="Chapter One" fontSize=32.9 fontRole=medium color=#FFFFFF alignment=center
+  text map.label rect=863.88,490.935,192.24,58.13 value="Chapter One" fontSize=32.9 fontRole=medium color=#FFFFFF alignment=center

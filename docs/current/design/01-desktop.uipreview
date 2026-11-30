@@ -195,9 +195,9 @@ screen workspace-add "Add workspace" size=1920x1080 at=0,0
   rect modal.footer-line rect=726,638,467,1 fill=role:divider
   rect modal.cancel.border rect=1059,650,47,28 fill=role:control_border radius=4
   rect modal.cancel.surface rect=1060,651,45,26 fill=role:raised radius=3
-  text modal.cancel.text rect=1059,655,47,23 value="Cancel" fontSize=13 color=role:text alignment=center
-  rect modal.submit.surface rect=1111,650,82,28 fill=role:action radius=4
-  text modal.submit.text rect=1111,655,82,23 value="Save and bind" fontSize=13 color=role:action_text alignment=center
+  text modal.cancel.text rect=1059,652.5,47,23 value="Cancel" fontSize=13 color=role:text alignment=center
+  rect modal.submit.surface rect=1111,650,88,28 fill=role:action radius=4
+  text modal.submit.text rect=1111,652.5,88,23 value="Save and bind" fontSize=13 color=role:action_text alignment=center
 
 screen file-grid "Thumbnail Grid" size=1920x1080 at=1984,0
   rect background rect=0,0,1920,1080 fill=role:window
@@ -407,7 +407,7 @@ screen image-inspector "Image Info Panel" size=1920x1080 at=0,1152
   text folder.details.size rect=1684,228,226,24 value="267.3 KB" fontSize=13 color=role:text
   text folder.details.date-label rect=1609,256,74,24 value="Modified" fontSize=13 color=role:text_muted
   text folder.details.date rect=1684,256,226,24 value="2026-11-19 13:18" fontSize=13 color=role:text
-  text folder.details.path rect=1609,312,301,24 value="/Projects/GAsset/docs/current/design/icons/preview.png" fontSize=12 color=role:text_muted
+  text folder.details.path rect=1609,299,301,40 value="/Projects/GAsset/docs/current/design/\nicons/preview.png" fontSize=12 color=role:text_muted
   rect folder.details.actions-line rect=1609,340,301,1 fill=role:divider
   text folder.details.action.0.label rect=1609,356,301,24 value="Open" fontSize=13 color=role:text alignment=center
   text folder.details.action.1.label rect=1609,388,301,24 value="Open folder" fontSize=13 color=role:text alignment=center
