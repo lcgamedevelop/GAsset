@@ -1,0 +1,34 @@
+classDiagram
+    accTitle: Desktop and Headless Runtime
+    class Runtime {
+        +Session(ctx, id, changed)
+        +CloseWorkspace(id)
+        +Close()
+    }
+    class Desktop
+    class Headless
+    class Workspaces
+    class Session
+    class Catalog
+    class Files
+    class Host
+    class Server
+    class Service
+    class Renderer
+
+    Desktop --> Runtime : opens
+    Headless --> Runtime : opens
+    Desktop --> Server : local automation
+    Headless --> Server : scoped HTTP MCP
+    Runtime *-- Workspaces
+    Runtime o-- Session
+    Runtime *-- Files
+    Runtime *-- Host : providers
+    Runtime *-- Service : thumbnails
+    Runtime *-- Renderer
+    Session *-- Catalog
+    Files --> Session : validates
+    Server --> Session : grants
+    Server --> Files : dispatches
+    Service --> Host
+    Service --> Renderer

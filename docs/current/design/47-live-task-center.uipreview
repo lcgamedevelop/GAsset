@@ -1,0 +1,64 @@
+preview 1
+# Guide docs/current/task-center.md
+
+screen active "Task Center · Active Work" size=1060x400 at=0,0
+  rect window rect=0,0,1060,400 fill=role:window
+  rect dialog rect=50,60,960,280 fill=role:surface radius=8
+  text title rect=68,76,814,30 value="Task Center" fontSize=18 fontRole=medium color=role:text
+  rect close.button rect=918,76,74,30 fill=role:raised radius=4
+  text close.label rect=918,76,74,30 value="Close" fontSize=13 color=role:text alignment=center
+  rect table rect=68,118,924,202 fill=role:divider radius=4
+  rect body rect=69,119,922,200 fill=role:surface radius=3
+  rect header rect=69,119,922,34 fill=role:raised
+  text name rect=80,119,181,34 value="Task" fontSize=13 color=role:text
+  text target rect=272,119,220,34 value="Workspace or target" fontSize=13 color=role:text
+  text phase rect=501,119,142,34 value="Phase" fontSize=13 color=role:text
+  text progress rect=650,119,110,34 value="Progress" fontSize=13 color=role:text
+  text elapsed rect=770,119,90,34 value="Elapsed" fontSize=13 color=role:text
+  text actions rect=870,119,103,34 value="Actions" fontSize=13 color=role:text
+  text scan.name rect=80,154,181,40 value="Updating resource index" fontSize=13 color=role:text
+  text scan.target rect=272,154,220,40 value="Studio Assets" fontSize=13 color=role:text
+  text scan.phase rect=501,154,142,40 value="Indexing" fontSize=13 color=role:text
+  text scan.count rect=650,154,110,40 value="4 / 12" fontSize=13 color=role:text
+  text scan.time rect=770,154,90,40 value="00:03" fontSize=13 color=role:text
+  rect row.one rect=69,194,922,1 fill=role:divider
+  text prepare.name rect=80,195,181,40 value="Prepare extension filters" fontSize=13 color=role:text
+  text prepare.target rect=272,195,220,40 value="Studio Assets" fontSize=13 color=role:text
+  text prepare.phase rect=501,195,142,40 value="Preparing" fontSize=13 color=role:text
+  text prepare.progress rect=650,195,25,40 value="◌" fontSize=18 color=role:text
+  text prepare.time rect=770,195,90,40 value="00:02" fontSize=13 color=role:text
+  rect prepare.cancel rect=870,201,103,28 fill=role:raised radius=4
+  text prepare.cancel.label rect=870,201,103,28 value="Cancel task" fontSize=13 color=role:text alignment=center
+  rect row.two rect=69,235,922,1 fill=role:divider
+  text export.name rect=80,236,181,40 value="Export PNG" fontSize=13 color=role:text
+  text export.target rect=272,236,220,40 value="Studio Assets / Canvas.png" fontSize=13 color=role:text
+  text export.phase rect=501,236,142,40 value="Rendering" fontSize=13 color=role:text
+  text export.count rect=650,236,110,40 value="62%" fontSize=13 color=role:text
+  text export.time rect=770,236,90,40 value="00:07" fontSize=13 color=role:text
+  rect export.cancel rect=870,242,103,28 fill=role:raised radius=4
+  text export.cancel.label rect=870,242,103,28 value="Cancel task" fontSize=13 color=role:text alignment=center
+  rect row.three rect=69,276,922,1 fill=role:divider
+  text sync.name rect=80,277,181,40 value="Sync folders" fontSize=13 color=role:text
+  text sync.target rect=272,277,220,40 value="Resource Server / Scenes" fontSize=13 color=role:text
+  text sync.phase rect=501,277,142,40 value="Syncing" fontSize=13 color=role:text
+  text sync.count rect=650,277,110,40 value="39 / 85" fontSize=13 color=role:text
+  text sync.time rect=770,277,90,40 value="00:21" fontSize=13 color=role:text
+  rect sync.pause rect=870,283,69,28 fill=role:raised radius=4
+  text sync.pause.label rect=870,283,69,28 value="Pause" fontSize=13 color=role:text alignment=center
+
+screen empty "Task Center · Idle" size=1060x300 at=1110,0
+  rect window rect=0,0,1060,300 fill=role:window
+  rect dialog rect=50,60,960,180 fill=role:surface radius=8
+  text title rect=68,76,814,30 value="Task Center" fontSize=18 fontRole=medium color=role:text
+  rect close.button rect=918,76,74,30 fill=role:raised radius=4
+  text close.label rect=918,76,74,30 value="Close" fontSize=13 color=role:text alignment=center
+  rect table rect=68,118,924,106 fill=role:divider radius=4
+  rect body rect=69,119,922,104 fill=role:surface radius=3
+  rect header rect=69,119,922,34 fill=role:raised
+  text name rect=80,119,181,34 value="Task" fontSize=13 color=role:text
+  text target rect=272,119,220,34 value="Workspace or target" fontSize=13 color=role:text
+  text phase rect=501,119,142,34 value="Phase" fontSize=13 color=role:text
+  text progress rect=650,119,110,34 value="Progress" fontSize=13 color=role:text
+  text elapsed rect=770,119,90,34 value="Elapsed" fontSize=13 color=role:text
+  text actions rect=870,119,103,34 value="Actions" fontSize=13 color=role:text
+  text idle rect=69,154,922,69 value="No active tasks" fontSize=13 color=role:text_muted alignment=center

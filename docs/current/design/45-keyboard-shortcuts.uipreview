@@ -1,0 +1,78 @@
+preview 1
+# Guide docs/current/keyboard-shortcuts.md
+# Class diagram docs/current/class-diagrams/desktop-shortcuts.mmd
+
+screen shortcuts "Settings · Keyboard Shortcuts" size=1024x660 at=0,0
+  rect window rect=0,0,1024,660 fill=role:window
+  rect nav rect=0,0,224,660 fill=role:sidebar
+  text back rect=40,8,172,40 value="Back to files" fontSize=13 color=role:text
+  text settings rect=8,55,204,22 value="Settings" fontSize=13 color=role:text
+  rect search.menus rect=8,84,208,28 fill=role:surface radius=4
+  text search.menus.label rect=18,85,186,26 value="Search menus" fontSize=13 color=role:text_muted
+  text preferences rect=36,119,176,32 value="Preferences" fontSize=13 color=role:text
+  text general rect=62,151,152,32 value="General" fontSize=13 color=role:text
+  text appearance rect=62,215,152,32 value="Appearance" fontSize=13 color=role:text
+  rect current rect=34,279,182,32 fill=role:selected radius=4
+  text current.label rect=62,279,150,32 value="Keyboard shortcuts" fontSize=13 color=role:text
+  text title rect=240,12,520,32 value="Preferences / Keyboard shortcuts" fontSize=15 color=role:text
+  rect search.settings rect=688,55,320,28 fill=role:surface radius=4
+  text search.settings.label rect=700,56,288,26 value="Search settings" fontSize=13 color=role:text_muted
+  rect rule rect=240,96,766,1 fill=role:divider
+  text selection rect=244,106,748,28 value="Navigation and selection" fontSize=13 color=role:text
+  text move rect=244,142,390,34 value="Move the selection" fontSize=13 color=role:text
+  rect move.editor rect=686,145,300,28 fill=role:surface radius=4
+  text move.keys rect=686,145,300,28 value="↑ / ↓ / ← / →" fontSize=13 color=role:text alignment=center
+  rect move.rule rect=240,176,756,1 fill=role:divider
+  text range rect=244,178,390,34 value="Extend the selection" fontSize=13 color=role:text
+  rect range.editor rect=686,181,300,28 fill=role:surface radius=4
+  text range.keys rect=686,181,300,28 value="⇧↑ / ⇧↓ / ⇧← / ⇧→ / ⇧Home / ⇧End" fontSize=13 color=role:text alignment=center
+  rect range.rule rect=240,212,756,1 fill=role:divider
+  text all rect=244,214,390,34 value="Select all items" fontSize=13 color=role:text
+  rect all.editor rect=686,217,300,28 fill=role:surface radius=4
+  text all.keys rect=686,217,300,28 value="⌘A" fontSize=13 color=role:text alignment=center
+  rect all.rule rect=240,248,756,1 fill=role:divider
+  text actions rect=244,259,748,28 value="File actions" fontSize=13 color=role:text
+  text open rect=244,290,390,34 value="Open the selected item" fontSize=13 color=role:text
+  rect open.editor rect=686,293,300,28 fill=role:surface radius=4
+  text open.keys rect=686,293,300,28 value="⌘O / ⌘↓" fontSize=13 color=role:text alignment=center
+  rect open.rule rect=240,324,756,1 fill=role:divider
+  text preview rect=244,326,390,34 value="Quick Look" fontSize=13 color=role:text
+  rect preview.editor rect=686,329,300,28 fill=role:surface radius=4
+  text preview.keys rect=686,329,300,28 value="Space" fontSize=13 color=role:text alignment=center
+  rect preview.rule rect=240,360,756,1 fill=role:divider
+  text rename rect=244,362,390,34 value="Rename" fontSize=13 color=role:text
+  rect rename.restore rect=651,365,28,28 fill=role:surface radius=4
+  text rename.restore.icon rect=651,365,28,28 value="↶" fontSize=16 color=role:text alignment=center
+  rect rename.editor rect=686,365,300,28 fill=role:surface radius=4
+  text rename.keys rect=686,365,300,28 value="⇧F8" fontSize=13 color=role:text alignment=center
+
+screen context "Files · Item Context Menu" size=560x300 at=1088,0
+  rect window rect=0,0,560,300 fill=role:window
+  rect selected rect=16,36,528,28 fill=role:selected
+  text file rect=26,36,500,28 value="Asset.svg" fontSize=13 color=role:text
+  rect popup rect=30,69,254,176 fill=role:surface radius=6
+  text open rect=42,76,142,28 value="Open" fontSize=13 color=role:text
+  text open.keys rect=190,76,82,28 value="⌘O" fontSize=13 color=role:text_muted alignment=right
+  text preview rect=42,104,142,28 value="Quick Look" fontSize=13 color=role:text
+  text preview.keys rect=190,104,82,28 value="Space" fontSize=13 color=role:text_muted alignment=right
+  text rename rect=42,132,142,28 value="Rename" fontSize=13 color=role:text
+  text rename.keys rect=190,132,82,28 value="⇧F8" fontSize=13 color=role:text_muted alignment=right
+  text copy rect=42,160,142,28 value="Copy" fontSize=13 color=role:text
+  text copy.keys rect=190,160,82,28 value="⌘C" fontSize=13 color=role:text_muted alignment=right
+
+
+screen conflict "Settings · Shortcut Conflict" size=560x380 at=1088,360
+  rect window rect=0,0,560,380 fill=role:window
+  rect editor rect=46,54,468,272 fill=role:surface radius=7
+  text title rect=70,74,420,35 value="Edit shortcut" fontSize=16 color=role:text
+  text action rect=70,116,420,28 value="Rename" fontSize=13 color=role:text
+  rect capture rect=70,158,420,42 fill=role:window radius=4
+  text combination rect=70,158,420,42 value="⌘C" fontSize=15 color=role:text alignment=center
+  text conflict.message rect=70,208,420,32 value="⌘C is already assigned to Copy file or folder." fontSize=13 color=role:text
+  rect divider rect=70,250,420,1 fill=role:divider
+  rect clear rect=70,270,116,32 fill=role:window radius=4
+  text clear.label rect=70,270,116,32 value="Clear binding" fontSize=13 color=role:text alignment=center
+  rect cancel rect=336,270,72,32 fill=role:window radius=4
+  text cancel.label rect=336,270,72,32 value="Cancel" fontSize=13 color=role:text alignment=center
+  rect save rect=418,270,72,32 fill=role:window radius=4
+  text save.label rect=418,270,72,32 value="Save" fontSize=13 color=role:text_muted alignment=center

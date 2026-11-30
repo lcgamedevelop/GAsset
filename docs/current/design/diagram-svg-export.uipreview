@@ -1,0 +1,79 @@
+preview 1
+
+screen class-viewer "Class Diagrams · Export Menu" size=1920x1080 at=0,0
+  rect background rect=0,0,1920,1080 fill=role:window
+  text diagram.back.label rect=7,10,48,24 value="Back" fontSize=13 color=role:text alignment=center
+  icon target.previous rect=69,13,16,16 name=CUI_ICON_CHEVRON_LEFT color=role:text
+  icon target.next rect=101,13,16,16 name=CUI_ICON_CHEVRON_RIGHT color=role:text
+  text diagram.zoom.out rect=1258,10,24,24 value="−" fontSize=13 color=role:text alignment=center
+  rect diagram.zoom.rail rect=1291,21,108,3 fill=role:divider radius=1
+  rect diagram.zoom.thumb rect=1340,16,12,12 fill=role:action radius=6
+  text diagram.zoom.in rect=1407,10,24,24 value="+" fontSize=13 color=role:text alignment=center
+  text diagram.zoom.percent rect=1440,10,54,24 value="50%" fontSize=13 color=role:text alignment=center
+  text diagram.zoom.fit rect=1504,10,64,24 value="Fit" fontSize=13 color=role:text alignment=center
+  text diagram.title rect=143,10,162,24 value="Resource index" fontSize=13 color=role:text fontRole=medium
+  text diagram.path rect=300,10,700,24 value="docs/diagrams/resources.mmd:1" fontSize=13 color=role:text_muted
+  text diagram.source.label rect=1578,10,76,24 value="Source" fontSize=13 color=role:text alignment=center
+  rect diagram.export.button rect=1756,7,94,28 fill=role:surface radius=4
+  text diagram.export.label rect=1764,10,59,24 value="Export" fontSize=13 color=role:text alignment=center
+  icon diagram.export.arrow rect=1826,14,14,14 name=down color=role:text_muted
+  text diagram.refresh.label rect=1862,10,51,24 value="Refresh" fontSize=13 color=role:text alignment=center
+  rect diagram.viewport rect=7,44,1906,1029 fill=role:hover radius=5
+  rect class.image rect=164,232,1592,632 fill=role:surface
+  rect class.connector.1 rect=678,423,150,2 fill=role:action
+  rect class.connector.2 rect=755,423,2,95 fill=role:action
+  rect class.connector.3 rect=755,516,73,2 fill=role:action
+  rect class.connector.4 rect=1152,551,65,2 fill=role:action
+  rect class.connector.5 rect=1217,551,2,61 fill=role:action
+  rect class.connector.6 rect=1217,610,67,2 fill=role:action
+  rect class.system.border rect=354,338,324,196 fill=role:selected radius=4
+  rect class.system.surface rect=355,339,322,194 fill=role:selected radius=3
+  text class.system.name rect=360,346,312,24 value="ResourceSystem" fontSize=17 color=role:text fontRole=medium alignment=center
+  rect class.system.title.line rect=355,381,321,1 fill=role:action
+  text class.system.property.0 rect=366,389,301,24 value="- workspaces_ : WorkspaceSystem&" fontSize=14 color=role:text
+  text class.system.property.1 rect=366,415,301,24 value="- files_ : FileSystem&" fontSize=14 color=role:text
+  rect class.system.property.line rect=355,439,321,1 fill=role:action
+  text class.system.method.0 rect=366,445,301,24 value="+ open_workspace()" fontSize=14 color=role:text
+  text class.system.method.1 rect=366,471,301,24 value="+ scan()" fontSize=14 color=role:text
+  text class.system.method.2 rect=366,497,301,24 value="+ query()" fontSize=14 color=role:text
+  rect class.workspaces.border rect=828,468,324,144 fill=role:selected radius=4
+  rect class.workspaces.surface rect=829,469,322,142 fill=role:selected radius=3
+  text class.workspaces.name rect=834,476,312,24 value="WorkspaceSystem" fontSize=17 color=role:text fontRole=medium alignment=center
+  rect class.workspaces.title.line rect=829,511,321,1 fill=role:action
+  text class.workspaces.property.0 rect=840,519,301,24 value="- workspaces_ : WorkspaceRegistry" fontSize=14 color=role:text
+  rect class.workspaces.property.line rect=829,543,321,1 fill=role:action
+  text class.workspaces.method.0 rect=840,549,301,24 value="+ open()" fontSize=14 color=role:text
+  text class.workspaces.method.1 rect=840,575,301,24 value="+ close()" fontSize=14 color=role:text
+  rect class.files.border rect=1284,582,324,118 fill=role:selected radius=4
+  rect class.files.surface rect=1285,583,322,116 fill=role:selected radius=3
+  text class.files.name rect=1290,590,312,24 value="FileSystem" fontSize=17 color=role:text fontRole=medium alignment=center
+  rect class.files.title.line rect=1285,625,321,1 fill=role:action
+  rect class.files.property.line rect=1285,631,321,1 fill=role:action
+  text class.files.method.0 rect=1296,637,301,24 value="+ list()" fontSize=14 color=role:text
+  text class.files.method.1 rect=1296,663,301,24 value="+ read()" fontSize=14 color=role:text
+  rect diagram.export.menu rect=1743,40,107,65 fill=role:raised radius=6
+  text diagram.export.png rect=1754,43,86,28 value="PNG" fontSize=13 color=role:text
+  text diagram.export.svg rect=1754,72,86,28 value="SVG" fontSize=13 color=role:text
+
+screen narrow "Mind Maps · Narrow Viewer with Invalid Source" size=620x470 at=0,1120
+  rect background rect=0,0,620,470 fill=role:window
+  text back rect=7,6,56,28 value="Back" fontSize=13 color=role:text alignment=center
+  icon previous rect=73,11,16,16 name=CUI_ICON_CHEVRON_LEFT color=role:text
+  icon next rect=105,11,16,16 name=CUI_ICON_CHEVRON_RIGHT color=role:text
+  text title rect=136,6,140,28 value="Asset library" fontSize=13 color=role:text alignment=left
+  text path rect=284,6,315,28 value="docs/library.mmd:1" fontSize=13 color=role:text_muted alignment=left
+  text zoom.out rect=7,43,24,24 value="−" fontSize=13 color=role:text alignment=center
+  rect zoom.rail rect=40,54,60,3 fill=role:divider radius=1
+  rect zoom.thumb rect=62,50,10,10 fill=role:action radius=5
+  text zoom.in rect=106,43,24,24 value="+" fontSize=13 color=role:text alignment=center
+  text zoom.percent rect=134,43,42,24 value="50%" fontSize=13 color=role:text alignment=center
+  text fit rect=182,43,44,24 value="Fit" fontSize=13 color=role:text alignment=center
+  text source rect=233,43,62,24 value="Source" fontSize=13 color=role:text alignment=center
+  rect export.button rect=305,41,86,28 fill=role:surface radius=4
+  text export.label rect=310,43,58,24 value="Export" fontSize=13 color=role:text_disabled alignment=center
+  icon export.arrow rect=369,49,12,12 name=down color=role:text_disabled
+  text refresh rect=402,43,68,24 value="Refresh" fontSize=13 color=role:text alignment=center
+  text diagnostic rect=12,78,590,24 value="Parse error on file line 6" fontSize=13 color=role:text_muted alignment=left
+  rect canvas rect=8,108,604,352 fill=role:sidebar radius=5
+  rect diagram rect=118,171,384,226 fill=role:surface radius=3
+  text label rect=219,208,182,35 value="Asset library" fontSize=17 color=role:text alignment=center

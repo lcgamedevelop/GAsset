@@ -1,0 +1,302 @@
+---
+title: GAsset
+config:
+  layout: tidy-tree
+  htmlLabels: false
+---
+mindmap
+ root((GAsset))
+  workspace_sidebar[Workspace Sidebar]
+   Normal and Collapsed
+    Resize Normal from either side of the width divider or with arrow keys
+    Toggle the width with animation and fixed icon positions
+    Keep plugin glyphs and workspace initials at the same positions
+    Show Settings alone in the collapsed footer
+   Share a resizable section divider and two scroll positions
+   Add workspaces and open row actions in both states
+   Share colored plugin icons with Settings
+   Restore saved Normal width and retain the active page
+  workspaces_and_files[Workspaces and Files]
+   Add Workspace
+    Name and directory picker
+    Folder drop
+    Confirm or cancel
+   Workspace list
+    Switch workspace
+     Keep the sidebar width and divider position in the window
+    Rename and remove
+    Manage mounted folders
+   File pane
+    Path toolbar as the first row
+     Parent folder and breadcrumbs
+     Edit path and completion
+     Search and exact extension filters
+      Prepare local options before the popup opens
+      Refresh from catalog and provider changes
+      Show active progress and cancellation in Task Center
+      Retry stopped preparation in Filter
+      Group suffixes directly under their plugin or Unregistered
+      Align leading checkboxes at the two levels
+      Collapse categories from their heading
+      Start with Unregistered collapsed and retain selected suffixes
+      Select or clear all matching extensions in a group
+      Show a mixed checkbox when only some extensions are selected
+      Search and scroll extensions
+      Remove a chip or clear all
+     Details, Icons, Tree, and Columns
+    Keyboard navigation and keyed selection in each view
+     Range, additive selection, and select all
+     Shared file commands and keyboard context menus
+    Pane menu
+     Select workspace
+     Split right or down
+     Close pane
+    Details and Tree
+     Compact header and inset results
+     Name, Type, Size, and Modified
+     Visible columns and resize
+     Start, Center, or End alignment for headings and values
+     Keep disclosure and row details within a narrow Name column
+     Sort and folders first
+     Folder disclosure and open or closed icons in Tree
+     Incremental Tree updates
+      Reconcile both parents of a moved file
+      Apply current sort to affected siblings
+      Read dirty collapsed and offscreen branches on demand
+      Retain surviving selection and scroll anchor
+    Columns
+     Open a folder one level to the right
+     Change branches from an earlier column
+     Scroll horizontally through the folder trail
+    Resource type icons in each layout
+     Use file and folder icons from the framework
+     Use artwork registered by the item's provider and type
+     Show unique artwork for each built-in type
+    File information
+     Show metadata on hover by default
+     Open Details within the selected item when hover is disabled
+     Keep the inspector available in narrow panes
+    Quick Look and Open Viewer
+    Open a document in its viewer and return to the same pane
+    Context menus
+     Open
+     Copy, Cut, and Paste
+     Rename and Delete
+     New folder and Refresh
+     Add to Git projects
+     Copy path and Reveal
+     Undo last operation
+    Footer
+     Folder totals and scan status
+     Row or thumbnail size
+     Task Center beside the size control
+   File operations
+    Confirm destination and resolve conflicts
+    Copy, move, and import
+    Persist operation receipts
+    Retry and undo
+    Retain and restore deleted files
+  previews_and_plugins[Diagrams and UI Preview]
+   Workspace viewer
+    Preserve the current sidebar state
+    Right-side toolbar and canvas
+    Restore the last document or page for each Files and plugin entry
+    Keep zoom, position, and the return destination
+    One localized Export menu in document toolbars
+     Generic documents offer PNG dimensions and SVG
+   History
+    Recent successful opens per workspace and plugin
+    Name, Folder, Last Opened, and Status
+    Muted missing and unavailable entries
+    Return to history or Files
+    Browse Folders
+   Class Diagrams and Mind Maps
+    Browse mounts and folders
+    Search by name or path
+    Search canvas text labels
+    Details and thumbnails
+    Open indexed Markdown blocks
+    Source text and reload
+    Previous and next
+    Pan, fit, and zoom
+    Export menu offers full-canvas PNG and SVG
+   UI Preview
+    Browse canvases
+    Search and thumbnail modes
+    Previous and next canvas
+    Select screen or all screens
+    Current, Light, and Dark palettes
+    Fit and zoom
+    Export menu offers PNG for the focused or only screen
+   Document MCP
+    List, read, and validate
+    Revision-checked source edits
+    Live desktop view and export controls
+    Local history list, open, browser entry, and settings
+  git_plugin[Git]
+   Git Projects
+    Compact project header, Retry, and row menu
+    Discover nested repositories across the active workspace mounts
+    Mark registered repositories and add multiple selections together
+    Locate, select, and remove registrations
+   Repository
+    Return to Git Projects from the repository header
+    File changes and Commit history
+    Framed lists and file diff
+    Compare snapshots for staged, unstaged, or committed files
+     Resolve each side's assets from its captured revision
+     Visual before and after for artboards, class diagrams, and images
+     Pan and zoom linked views and fit both pictures
+     Switch to text from the same pair and show missing sides
+    Stage and Unstage
+    Review staged files and Commit
+    Load more history
+  remote_and_automation[Remote Connections and Automation]
+   Client Connection
+    HTTP or HTTPS MCP endpoint and Key
+    Add, edit, remove, and connect
+   Host switcher
+    Place Settings, Terminal, and the active host from the left
+    Show only a monitor for Local or a cloud for a resource server
+    Use the same host icons in the menu
+    Mark the current host and workspace in the menu
+    List local workspaces under one Local entry
+   Remote Files
+    Workspace and mount chooser
+    Browse, search, sort, and filter
+    Create folders, rename, delete, copy, move, and undo with a write grant
+    Upload and download over provisioned OpenSSH SFTP
+    Review mixed drops and skip identical items
+    Batch small files across subdirectories in both directions
+    Compress qualifying transfers and split oversized directories
+    Compare folders and apply verified incremental updates
+    Copy and move files or directories across workspaces and servers
+    Review paged server-side sync plans and continue them after restart
+    Resume SFTP uploads and downloads from confirmed offsets
+    Upload or download a file or folder
+    Confirm drop target and keep both
+    Transfer feedback and result
+   Server Host
+    Read status for the current remote server
+    Configure compression thresholds, batch size, transfer limits, and checkpoints
+   Local Automation
+    Active workspace grant
+    File, mount, and administration permissions
+    Open and close automation
+   Headless MCP
+    Select workspace and roots
+    Ready record and separate bearer file
+    Workspace tools and transfers
+  workspace_terminal[Workspace Terminal]
+   Show and hide from the Normal sidebar footer
+   Drag divider and switch bottom or right
+   Open, select, and close local shell sessions
+   Retain sessions across page changes and hiding
+   Cycle focus across sidebar, Files panes, and terminal
+  settings[Settings]
+   Full category row expands and selects
+   Category overview combines live child pages by heading
+   Child menu opens its own page
+   Search menus by category or submenu name
+   Search settings by entry label and description
+    Current values, Locate, and Back to results
+   Back to files and content headers share a height and aligned dividers
+    Center title, search, and restore on one row
+   Align information, status, and action slots across repeated rows
+    Move actions below the information when space is tight
+    Use a shared divider between settings fields and package or project rows
+   Wrap or truncate text within its field or control across Settings
+   Keyboard shortcuts by action group and platform
+    Capture or clear a binding
+    Show conflicting actions in overlapping focus scopes
+    Restore a single action or the selected page
+    Persist overrides by stable action ID
+    Update dispatch, menus, tooltips, and the open viewer from one lookup
+    Read or configure through application settings MCP
+   Restore defaults
+    Show the icon immediately before the property control when its value differs from the default
+    Confirm one restore for the selected page or category
+   Application icons
+    Share the default glyph and theme accent with each live role
+    Keep artwork colors through hover and selection
+    Replace an icon or restore its colored default
+   Apply MCP changes to the open page and affected views
+    Keep navigation and unrelated drafts
+   Application preferences
+    General includes startup, close behavior, and language
+    Appearance and colors includes theme, font, number format, and palettes
+    Custom icons
+    Editable keyboard shortcuts
+   Files and workspaces
+    Browsing and display owns layout, opening, completion, hover, sizing, and alignment
+    File operations owns delete confirmation, conflicts, and internal drag
+    Workspaces and bound folders
+    Global, workspace, directory, and explicit path ignore rules
+   Documents and thumbnails
+    Document history combines three independently saved provider counts
+    Image thumbnails includes formats, size, source bytes, and decoded pixels
+    Show local-only availability on a resource server
+   Tools and connections
+    Remote connections uses saved rows and add or edit dialogs
+    Server settings groups transfer policy and expandable status
+    Automation and MCP keeps permissions and grants per local workspace
+    Terminal groups startup, appearance, and interaction
+   Performance and maintenance
+    Selected-workspace cache usage and application cleanup policy
+    Resource tasks and the shared Task Center entry
+   Plugins
+    Install above the package list
+    Keep local and remote lifecycle state separate
+    Restore bundled switches without deleting installations
+    Unity defaults and detected-project actions
+    Keep packages without settings in management without empty leaves
+   Locate a setting by scrolling without changing its order
+   Discard or save provider drafts without manual refresh buttons
+   Reset page or category defaults without deleting managed records
+   Return to workspace
+  live_tasks[Task Center]
+   One table of active local and server work
+    Task, scope, phase, progress, elapsed time, and controls
+    Use counts or a percentage when known
+    Show a spinner while the total is unknown
+   Task owners report attempts independently
+    Index and prepare caches
+    Import, change files, and export
+    Compare, transfer, and synchronize
+   Clear rows on worker exit
+    Keep results with their owners
+    Review and resume through Sync and recovery
+  ui_theme[Themes and Palettes]
+   Light, Dark, and Follow System
+   Select profile for each appearance
+   Duplicate and edit
+   Preview colors and contrast
+   Save and use or discard draft
+  window_close[Window Close and Quit]
+   Quit application or Minimize window
+   Confirm unsaved palette changes
+   Restore the minimized window
+   Save state and drain work
+  plugin_settings[Plugin Settings]
+   Manage installed packages
+    Install, enable, disable, or remove
+    Restore bundled provider
+   Common Thumbnails
+    Formats, size, and decode limits
+   Resource Explorer
+    Sort, files, and browse preferences
+   Unity
+    Project detection and default ignores
+    Detect projects and apply defaults
+  mcp_host_git[MCP Host and Git Runtime]
+   Register the first workspace through MCP
+   Open and close independent workspace scopes
+   Use Git from desktop, headless, and remote workspace
+   Select repositories in independent logical views
+   Browse mounted folders with independent filters, selection, preview, and history
+   Review and confirm clipboard paste or indexed drops through MCP
+   Recover a paste receipt after reconnect
+   Run MCP terminal calls on the selected connection
+   Reject stale workspace and Git activation generations
+   Inspect Git receipts after reconnect
+   Install, disable, uninstall, and restore Git

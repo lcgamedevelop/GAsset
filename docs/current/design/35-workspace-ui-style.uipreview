@@ -1,0 +1,599 @@
+preview 1
+# Layout docs/current/workspace-ui-style.md
+# Class diagram docs/current/class-diagrams/workspace-ui-style.mmd
+# Sample workspace data. Use the project Graphite palette.
+
+screen files "Files · Details" size=1440x844 at=0,0
+  rect window.background rect=0,0,1440,844 fill=role:window
+  rect window.titlebar rect=0,0,1440,28 fill=role:raised
+  image window.app-icon rect=9,7,15,15 src="src/resources/icon.png" fit=contain
+  text window.title rect=31,6,160,21 value="GAsset" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  icon window.minimize rect=1333,7,14,14 name=CUI_ICON_MINUS color=role:text_muted
+  icon window.maximize rect=1379,8,12,12 name=CUI_ICON_SQUARE color=role:text_muted
+  icon window.close rect=1418,7,14,14 name=close color=role:text_muted
+  rect sidebar.body rect=0,28,202,816 fill=role:sidebar
+  rect sidebar.rule rect=201,28,1,816 fill=role:divider
+  text sidebar.plugins rect=9,39,179,21 value="Plugins" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  rect sidebar.files.selected rect=4,62,194,32 fill=role:selected radius=10
+  icon sidebar.files.icon rect=14,70,16,16 name=file color=role:text_muted
+  text sidebar.files.text rect=38,69,149,21 value="Files" fontSize=13 color=role:text alignment=left fontRole=body
+  icon sidebar.preview.icon rect=14,104,16,16 name=document.artboard color=#E7AA82
+  text sidebar.preview.text rect=38,103,149,21 value="UI Preview" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  icon sidebar.class.icon rect=14,138,16,16 name=document.class color=#9ABCF2
+  text sidebar.class.text rect=38,137,149,21 value="Class Diagrams" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  icon sidebar.mind.icon rect=14,172,16,16 name=document.mindmap color=#83CFB8
+  text sidebar.mind.text rect=38,171,149,21 value="Mind Maps" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  icon sidebar.git.icon rect=14,206,16,16 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text sidebar.git.text rect=38,205,149,21 value="Git" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  rect sidebar.sections rect=0,358,201,1 fill=role:divider
+  text sidebar.workspaces rect=9,366,151,21 value="Workspaces" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  icon sidebar.add-workspace rect=173,366,16,16 name=plus color=role:text_muted
+  rect sidebar.workspace.active rect=4,391,165,31 fill=role:selected radius=10
+  icon sidebar.workspace.icon rect=10,399,16,16 name=folder color=role:text_muted
+  text sidebar.workspace.name rect=34,398,129,21 value="GAsset" fontSize=13 color=role:text alignment=left fontRole=body
+  icon sidebar.workspace.menu rect=175,399,16,16 name=more color=role:text_muted
+  rect sidebar.footer rect=0,814,201,30 fill=role:raised
+  icon sidebar.settings.icon rect=11,821,16,16 name=settings color=role:text_muted
+  text sidebar.settings.label rect=31,820,65,21 value="Settings" fontSize=12 color=role:text alignment=left fontRole=body
+  icon sidebar.terminal rect=105,821,16,16 name=CUI_ICON_SQUARE_TERMINAL color=role:text_muted
+  icon sidebar.locations.icon rect=138,821,16,16 name=folder color=role:text_muted
+  text sidebar.locations.label rect=158,820,42,21 value="Locations" fontSize=12 color=role:text alignment=left fontRole=body
+  icon files.back.icon rect=218,44,16,16 name=back color=role:text
+  icon files.forward.icon rect=250,44,16,16 name=forward color=role:text_disabled
+  icon files.up.icon rect=282,44,16,16 name=up color=role:text
+  rect files.navigation.rule rect=313,42,1,21 fill=role:divider
+  icon files.mount rect=324,44,16,16 name=folder color=role:text_muted
+  icon files.mount.menu rect=345,46,12,12 name=down color=role:text_muted
+  text files.path.mount rect=365,43,51,21 value="GAsset" fontSize=13 color=role:text alignment=left fontRole=body
+  icon files.path.separator1 rect=418,46,12,12 name=right color=role:text_muted
+  text files.path.parent rect=436,43,35,21 value="docs" fontSize=13 color=role:text alignment=left fontRole=body
+  icon files.path.separator2 rect=469,46,12,12 name=right color=role:text_muted
+  rect files.path.current.surface rect=485,40,64,24 fill=role:selected radius=4
+  text files.path.current.label rect=491,43,52,21 value="current" fontSize=13 color=role:text alignment=center fontRole=body
+  rect files.search.edge rect=970,38,184,28 fill=role:control_border radius=4
+  rect files.search.surface rect=971,39,182,26 fill=role:surface radius=3
+  icon files.search.icon rect=978,44,16,16 name=search color=role:text_muted
+  text files.search.placeholder rect=1001,43,141,21 value="Search files" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  icon files.filter.icon rect=1168,44,16,16 name=filter color=role:text
+  rect files.details.surface rect=1195,38,28,28 fill=role:selected radius=4
+  icon files.details.icon rect=1201,44,16,16 name=list color=role:text
+  icon files.icons.icon rect=1233,44,16,16 name=grid color=role:text
+  icon files.tree.icon rect=1265,44,16,16 name=tree color=role:text
+  icon files.info.icon rect=1297,44,16,16 name=info color=role:text
+  rect files.pane.edge rect=1324,38,108,28 fill=role:control_border radius=4
+  rect files.pane.surface rect=1325,39,106,26 fill=role:surface radius=3
+  icon files.pane.icon rect=1332,44,16,16 name=CUI_ICON_PANEL_LEFT color=role:text
+  text files.pane.label rect=1348,43,79,21 value="GAsset" fontSize=13 color=role:text alignment=center fontRole=body
+  icon files.pane.menu rect=1410,46,12,12 name=down color=role:text_muted
+  rect files.table.edge rect=210,74,1222,724 fill=role:divider radius=4
+  rect files.table.body rect=211,75,1220,722 fill=role:surface radius=3
+  rect files.table.heading rect=211,75,1220,31 fill=role:raised radius=3
+  rect files.table.heading.rule rect=211,106,1220,1 fill=role:divider
+  text files.table.column.name rect=222,83,271,21 value="Name" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text files.table.column.type rect=858,83,175,21 value="Type" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text files.table.column.size rect=1038,83,113,21 value="Size" fontSize=12 color=role:text_muted alignment=right fontRole=body
+  text files.table.column.modified rect=1179,83,211,21 value="Modified" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  icon files.table.sort rect=265,85,12,12 name=CUI_ICON_CHEVRON_UP color=role:text_muted
+  icon files.entry.0.glyph rect=224,112,16,16 name=folder color=#C6AF87
+  text files.entry.0.name rect=248,111,600,21 value="class-diagrams" fontSize=13 color=role:text alignment=left fontRole=body
+  text files.entry.0.type rect=858,111,159,21 value="Folder" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  text files.entry.0.size rect=1038,111,113,21 value="—" fontSize=13 color=role:text_muted alignment=right fontRole=body
+  text files.entry.0.date rect=1179,111,224,21 value="2026-11-26  11:58" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect files.entry.0.rule rect=211,132,1220,1 fill=role:divider
+  icon files.entry.1.glyph rect=224,138,16,16 name=folder color=#C6AF87
+  text files.entry.1.name rect=248,137,600,21 value="design" fontSize=13 color=role:text alignment=left fontRole=body
+  text files.entry.1.type rect=858,137,159,21 value="Folder" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  text files.entry.1.size rect=1038,137,113,21 value="—" fontSize=13 color=role:text_muted alignment=right fontRole=body
+  text files.entry.1.date rect=1179,137,224,21 value="2026-11-26  12:04" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect files.entry.1.rule rect=211,158,1220,1 fill=role:divider
+  icon files.entry.2.glyph rect=224,164,16,16 name=folder color=#C6AF87
+  text files.entry.2.name rect=248,163,600,21 value="mindmaps" fontSize=13 color=role:text alignment=left fontRole=body
+  text files.entry.2.type rect=858,163,159,21 value="Folder" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  text files.entry.2.size rect=1038,163,113,21 value="—" fontSize=13 color=role:text_muted alignment=right fontRole=body
+  text files.entry.2.date rect=1179,163,224,21 value="2026-11-26  13:31" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect files.entry.2.rule rect=211,184,1220,1 fill=role:divider
+  icon files.entry.3.glyph rect=224,190,16,16 name=folder color=#C6AF87
+  text files.entry.3.name rect=248,189,600,21 value="plugins" fontSize=13 color=role:text alignment=left fontRole=body
+  text files.entry.3.type rect=858,189,159,21 value="Folder" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  text files.entry.3.size rect=1038,189,113,21 value="—" fontSize=13 color=role:text_muted alignment=right fontRole=body
+  text files.entry.3.date rect=1179,189,224,21 value="2026-11-26  11:58" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect files.entry.3.rule rect=211,210,1220,1 fill=role:divider
+  icon files.entry.4.glyph rect=224,216,16,16 name=file color=role:text_muted
+  text files.entry.4.name rect=248,215,600,21 value="architecture-constraints.md" fontSize=13 color=role:text alignment=left fontRole=body
+  text files.entry.4.type rect=858,215,159,21 value="Markdown" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  text files.entry.4.size rect=1038,215,113,21 value="2.8 KB" fontSize=13 color=role:text_muted alignment=right fontRole=body
+  text files.entry.4.date rect=1179,215,224,21 value="2026-11-26  12:04" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect files.entry.4.rule rect=211,236,1220,1 fill=role:divider
+  icon files.entry.5.glyph rect=224,242,16,16 name=file color=role:text_muted
+  text files.entry.5.name rect=248,241,600,21 value="architecture.md" fontSize=13 color=role:text alignment=left fontRole=body
+  text files.entry.5.type rect=858,241,159,21 value="Markdown" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  text files.entry.5.size rect=1038,241,113,21 value="7.6 KB" fontSize=13 color=role:text_muted alignment=right fontRole=body
+  text files.entry.5.date rect=1179,241,224,21 value="2026-11-26  13:31" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect files.entry.5.rule rect=211,262,1220,1 fill=role:divider
+  icon files.entry.6.glyph rect=224,268,16,16 name=file color=role:text_muted
+  text files.entry.6.name rect=248,267,600,21 value="building.md" fontSize=13 color=role:text alignment=left fontRole=body
+  text files.entry.6.type rect=858,267,159,21 value="Markdown" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  text files.entry.6.size rect=1038,267,113,21 value="3.5 KB" fontSize=13 color=role:text_muted alignment=right fontRole=body
+  text files.entry.6.date rect=1179,267,224,21 value="2026-11-26  11:58" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect files.entry.6.rule rect=211,288,1220,1 fill=role:divider
+  icon files.entry.7.glyph rect=224,294,16,16 name=file color=role:text_muted
+  text files.entry.7.name rect=248,293,600,21 value="development.md" fontSize=13 color=role:text alignment=left fontRole=body
+  text files.entry.7.type rect=858,293,159,21 value="Markdown" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  text files.entry.7.size rect=1038,293,113,21 value="2.2 KB" fontSize=13 color=role:text_muted alignment=right fontRole=body
+  text files.entry.7.date rect=1179,293,224,21 value="2026-11-26  12:04" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect files.entry.7.rule rect=211,314,1220,1 fill=role:divider
+  rect files.entry.8.selected rect=212,315,1218,25 fill=role:selected radius=4
+  icon files.entry.8.glyph rect=224,320,16,16 name=file color=role:text_muted
+  text files.entry.8.name rect=248,319,600,21 value="document-history.md" fontSize=13 color=role:text alignment=left fontRole=body
+  text files.entry.8.type rect=858,319,159,21 value="Markdown" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  text files.entry.8.size rect=1038,319,113,21 value="6.3 KB" fontSize=13 color=role:text_muted alignment=right fontRole=body
+  text files.entry.8.date rect=1179,319,224,21 value="2026-11-26  13:31" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect files.entry.8.rule rect=211,340,1220,1 fill=role:divider
+  icon files.entry.9.glyph rect=224,346,16,16 name=file color=role:text_muted
+  text files.entry.9.name rect=248,345,600,21 value="filesystem.md" fontSize=13 color=role:text alignment=left fontRole=body
+  text files.entry.9.type rect=858,345,159,21 value="Markdown" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  text files.entry.9.size rect=1038,345,113,21 value="8.4 KB" fontSize=13 color=role:text_muted alignment=right fontRole=body
+  text files.entry.9.date rect=1179,345,224,21 value="2026-11-26  11:58" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect files.entry.9.rule rect=211,366,1220,1 fill=role:divider
+  icon files.entry.10.glyph rect=224,372,16,16 name=file color=role:text_muted
+  text files.entry.10.name rect=248,371,600,21 value="icons.md" fontSize=13 color=role:text alignment=left fontRole=body
+  text files.entry.10.type rect=858,371,159,21 value="Markdown" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  text files.entry.10.size rect=1038,371,113,21 value="3.5 KB" fontSize=13 color=role:text_muted alignment=right fontRole=body
+  text files.entry.10.date rect=1179,371,224,21 value="2026-11-26  12:04" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect files.entry.10.rule rect=211,392,1220,1 fill=role:divider
+  icon files.entry.11.glyph rect=224,398,16,16 name=file color=role:text_muted
+  text files.entry.11.name rect=248,397,600,21 value="plugin-boundaries.md" fontSize=13 color=role:text alignment=left fontRole=body
+  text files.entry.11.type rect=858,397,159,21 value="Markdown" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  text files.entry.11.size rect=1038,397,113,21 value="6.1 KB" fontSize=13 color=role:text_muted alignment=right fontRole=body
+  text files.entry.11.date rect=1179,397,224,21 value="2026-11-26  13:31" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect files.entry.11.rule rect=211,418,1220,1 fill=role:divider
+  icon files.entry.12.glyph rect=224,424,16,16 name=file color=role:text_muted
+  text files.entry.12.name rect=248,423,600,21 value="resource-types.md" fontSize=13 color=role:text alignment=left fontRole=body
+  text files.entry.12.type rect=858,423,159,21 value="Markdown" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  text files.entry.12.size rect=1038,423,113,21 value="4.6 KB" fontSize=13 color=role:text_muted alignment=right fontRole=body
+  text files.entry.12.date rect=1179,423,224,21 value="2026-11-26  11:58" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect files.entry.12.rule rect=211,444,1220,1 fill=role:divider
+  icon files.entry.13.glyph rect=224,450,16,16 name=file color=role:text_muted
+  text files.entry.13.name rect=248,449,600,21 value="settings.md" fontSize=13 color=role:text alignment=left fontRole=body
+  text files.entry.13.type rect=858,449,159,21 value="Markdown" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  text files.entry.13.size rect=1038,449,113,21 value="1.9 KB" fontSize=13 color=role:text_muted alignment=right fontRole=body
+  text files.entry.13.date rect=1179,449,224,21 value="2026-11-26  12:04" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect files.entry.13.rule rect=211,470,1220,1 fill=role:divider
+  icon files.entry.14.glyph rect=224,476,16,16 name=file color=role:text_muted
+  text files.entry.14.name rect=248,475,600,21 value="systems.md" fontSize=13 color=role:text alignment=left fontRole=body
+  text files.entry.14.type rect=858,475,159,21 value="Markdown" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  text files.entry.14.size rect=1038,475,113,21 value="7.2 KB" fontSize=13 color=role:text_muted alignment=right fontRole=body
+  text files.entry.14.date rect=1179,475,224,21 value="2026-11-26  13:31" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect files.entry.14.rule rect=211,496,1220,1 fill=role:divider
+  icon files.entry.15.glyph rect=224,502,16,16 name=file color=role:text_muted
+  text files.entry.15.name rect=248,501,600,21 value="testing.md" fontSize=13 color=role:text alignment=left fontRole=body
+  text files.entry.15.type rect=858,501,159,21 value="Markdown" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  text files.entry.15.size rect=1038,501,113,21 value="2.3 KB" fontSize=13 color=role:text_muted alignment=right fontRole=body
+  text files.entry.15.date rect=1179,501,224,21 value="2026-11-26  11:58" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect files.entry.15.rule rect=211,522,1220,1 fill=role:divider
+  icon files.entry.16.glyph rect=224,528,16,16 name=file color=role:text_muted
+  text files.entry.16.name rect=248,527,600,21 value="ui-bindings.md" fontSize=13 color=role:text alignment=left fontRole=body
+  text files.entry.16.type rect=858,527,159,21 value="Markdown" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  text files.entry.16.size rect=1038,527,113,21 value="10.2 KB" fontSize=13 color=role:text_muted alignment=right fontRole=body
+  text files.entry.16.date rect=1179,527,224,21 value="2026-11-26  12:04" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect files.entry.16.rule rect=211,548,1220,1 fill=role:divider
+  icon files.entry.17.glyph rect=224,554,16,16 name=file color=role:text_muted
+  text files.entry.17.name rect=248,553,600,21 value="ui-design.md" fontSize=13 color=role:text alignment=left fontRole=body
+  text files.entry.17.type rect=858,553,159,21 value="Markdown" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  text files.entry.17.size rect=1038,553,113,21 value="4.9 KB" fontSize=13 color=role:text_muted alignment=right fontRole=body
+  text files.entry.17.date rect=1179,553,224,21 value="2026-11-26  13:31" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect files.entry.17.rule rect=211,574,1220,1 fill=role:divider
+  icon files.entry.18.glyph rect=224,580,16,16 name=file color=role:text_muted
+  text files.entry.18.name rect=248,579,600,21 value="ui-style.md" fontSize=13 color=role:text alignment=left fontRole=body
+  text files.entry.18.type rect=858,579,159,21 value="Markdown" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  text files.entry.18.size rect=1038,579,113,21 value="5.3 KB" fontSize=13 color=role:text_muted alignment=right fontRole=body
+  text files.entry.18.date rect=1179,579,224,21 value="2026-11-26  11:58" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect files.entry.18.rule rect=211,600,1220,1 fill=role:divider
+  icon files.entry.19.glyph rect=224,606,16,16 name=file color=role:text_muted
+  text files.entry.19.name rect=248,605,600,21 value="ui-theme.md" fontSize=13 color=role:text alignment=left fontRole=body
+  text files.entry.19.type rect=858,605,159,21 value="Markdown" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  text files.entry.19.size rect=1038,605,113,21 value="4.4 KB" fontSize=13 color=role:text_muted alignment=right fontRole=body
+  text files.entry.19.date rect=1179,605,224,21 value="2026-11-26  12:04" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect files.entry.19.rule rect=211,626,1220,1 fill=role:divider
+  icon files.entry.20.glyph rect=224,632,16,16 name=file color=role:text_muted
+  text files.entry.20.name rect=248,631,600,21 value="window-close.md" fontSize=13 color=role:text alignment=left fontRole=body
+  text files.entry.20.type rect=858,631,159,21 value="Markdown" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  text files.entry.20.size rect=1038,631,113,21 value="2.6 KB" fontSize=13 color=role:text_muted alignment=right fontRole=body
+  text files.entry.20.date rect=1179,631,224,21 value="2026-11-26  13:31" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect files.entry.20.rule rect=211,652,1220,1 fill=role:divider
+  icon files.entry.21.glyph rect=224,658,16,16 name=file color=role:text_muted
+  text files.entry.21.name rect=248,657,600,21 value="window-theme.md" fontSize=13 color=role:text alignment=left fontRole=body
+  text files.entry.21.type rect=858,657,159,21 value="Markdown" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  text files.entry.21.size rect=1038,657,113,21 value="2.3 KB" fontSize=13 color=role:text_muted alignment=right fontRole=body
+  text files.entry.21.date rect=1179,657,224,21 value="2026-11-26  11:58" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect files.entry.21.rule rect=211,678,1220,1 fill=role:divider
+  icon files.entry.22.glyph rect=224,684,16,16 name=file color=role:text_muted
+  text files.entry.22.name rect=248,683,600,21 value="workspace-terminal.md" fontSize=13 color=role:text alignment=left fontRole=body
+  text files.entry.22.type rect=858,683,159,21 value="Markdown" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  text files.entry.22.size rect=1038,683,113,21 value="3.6 KB" fontSize=13 color=role:text_muted alignment=right fontRole=body
+  text files.entry.22.date rect=1179,683,224,21 value="2026-11-26  12:04" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect files.entry.22.rule rect=211,704,1220,1 fill=role:divider
+  text files.footer.selection rect=222,811,842,21 value="document-history.md  ·  Markdown  ·  6.3 KB" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect files.footer.tasks.edge rect=1099,806,98,28 fill=role:control_border radius=4
+  rect files.footer.tasks.surface rect=1100,807,96,26 fill=role:surface radius=3
+  text files.footer.tasks.label rect=1103,811,89,21 value="Task Center" fontSize=13 color=role:text alignment=center fontRole=body
+  rect files.footer.size.divider rect=1205,807,1,26 fill=role:divider
+  text files.footer.size rect=1217,811,36,21 value="Size" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect files.footer.track rect=1254,818,128,4 fill=role:track radius=2
+  rect files.footer.knob rect=1294,815,10,10 fill=role:text radius=5
+  text files.footer.value rect=1390,811,35,21 value="26 px" fontSize=12 color=role:text_muted alignment=right fontRole=body
+
+screen git-projects "Git · Projects" size=1440x844 at=1490,0
+  rect window.background rect=0,0,1440,844 fill=role:window
+  rect window.titlebar rect=0,0,1440,28 fill=role:raised
+  image window.app-icon rect=9,7,15,15 src="src/resources/icon.png" fit=contain
+  text window.title rect=31,6,160,21 value="GAsset" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  icon window.minimize rect=1333,7,14,14 name=CUI_ICON_MINUS color=role:text_muted
+  icon window.maximize rect=1379,8,12,12 name=CUI_ICON_SQUARE color=role:text_muted
+  icon window.close rect=1418,7,14,14 name=close color=role:text_muted
+  rect sidebar.body rect=0,28,202,816 fill=role:sidebar
+  rect sidebar.rule rect=201,28,1,816 fill=role:divider
+  text sidebar.plugins rect=9,39,179,21 value="Plugins" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  icon sidebar.files.icon rect=14,70,16,16 name=file color=role:text_muted
+  text sidebar.files.text rect=38,69,149,21 value="Files" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  icon sidebar.preview.icon rect=14,104,16,16 name=document.artboard color=#E7AA82
+  text sidebar.preview.text rect=38,103,149,21 value="UI Preview" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  icon sidebar.class.icon rect=14,138,16,16 name=document.class color=#9ABCF2
+  text sidebar.class.text rect=38,137,149,21 value="Class Diagrams" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  icon sidebar.mind.icon rect=14,172,16,16 name=document.mindmap color=#83CFB8
+  text sidebar.mind.text rect=38,171,149,21 value="Mind Maps" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  rect sidebar.git.selected rect=4,198,194,32 fill=role:selected radius=10
+  icon sidebar.git.icon rect=14,206,16,16 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text sidebar.git.text rect=38,205,149,21 value="Git" fontSize=13 color=role:text alignment=left fontRole=body
+  rect sidebar.sections rect=0,358,201,1 fill=role:divider
+  text sidebar.workspaces rect=9,366,151,21 value="Workspaces" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  icon sidebar.add-workspace rect=173,366,16,16 name=plus color=role:text_muted
+  rect sidebar.workspace.active rect=4,391,165,31 fill=role:selected radius=10
+  icon sidebar.workspace.icon rect=10,399,16,16 name=folder color=role:text_muted
+  text sidebar.workspace.name rect=34,398,129,21 value="GAsset" fontSize=13 color=role:text alignment=left fontRole=body
+  icon sidebar.workspace.menu rect=175,399,16,16 name=more color=role:text_muted
+  rect sidebar.footer rect=0,814,201,30 fill=role:raised
+  icon sidebar.settings.icon rect=11,821,16,16 name=settings color=role:text_muted
+  text sidebar.settings.label rect=31,820,65,21 value="Settings" fontSize=12 color=role:text alignment=left fontRole=body
+  icon sidebar.terminal rect=105,821,16,16 name=CUI_ICON_SQUARE_TERMINAL color=role:text_muted
+  icon sidebar.locations.icon rect=138,821,16,16 name=folder color=role:text_muted
+  text sidebar.locations.label rect=158,820,42,21 value="Locations" fontSize=12 color=role:text alignment=left fontRole=body
+  icon page.icon rect=216,43,18,18 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text page.title rect=242,42,85,21 value="Git" fontSize=15 color=role:text alignment=left fontRole=medium
+  text page.context rect=276,43,432,21 value="Projects · GAsset" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  rect git.add.edge rect=1252,38,144,28 fill=role:control_border radius=4
+  rect git.add.surface rect=1253,39,142,26 fill=role:surface radius=3
+  icon git.add.icon rect=1260,44,16,16 name=plus color=role:text
+  text git.add.label rect=1276,43,115,21 value="Add to Git projects" fontSize=13 color=role:text alignment=center fontRole=body
+  icon git.refresh.icon rect=1410,44,16,16 name=refresh color=role:text
+  rect projects.table.edge rect=210,74,1222,762 fill=role:divider radius=4
+  rect projects.table.body rect=211,75,1220,760 fill=role:surface radius=3
+  rect projects.table.heading rect=211,75,1220,31 fill=role:raised radius=3
+  rect projects.table.heading.rule rect=211,106,1220,1 fill=role:divider
+  text projects.table.name rect=224,83,315,21 value="Project name" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text projects.table.root rect=550,83,512,21 value="Repository root" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect project.0.selected rect=212,107,1218,33 fill=role:selected radius=4
+  icon project.0.branch rect=224,116,16,16 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text project.0.name rect=249,115,274,21 value="GAsset" fontSize=13 color=role:text alignment=left fontRole=body
+  text project.0.path rect=550,115,604,21 value="." fontSize=13 color=role:text_muted alignment=left fontRole=body
+  icon project.0.menu.icon rect=1400,116,16,16 name=more color=role:text
+  rect project.0.rule rect=211,140,1220,1 fill=role:divider
+  icon project.1.branch rect=224,150,16,16 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text project.1.name rect=249,149,274,21 value="PreviewGallery" fontSize=13 color=role:text alignment=left fontRole=body
+  text project.1.path rect=550,149,604,21 value="examples/preview-gallery" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  icon project.1.menu.icon rect=1400,150,16,16 name=more color=role:text
+  rect project.1.rule rect=211,174,1220,1 fill=role:divider
+  icon project.2.branch rect=224,184,16,16 name=CUI_ICON_GIT_BRANCH color=role:text_disabled
+  text project.2.name rect=249,183,274,21 value="AssetTools" fontSize=13 color=role:text_disabled alignment=left fontRole=body
+  text project.2.path rect=550,183,604,21 value="tools/asset-tools" fontSize=13 color=role:text_disabled alignment=left fontRole=body
+  text project.2.state rect=1177,183,132,21 value="Repository unavailable" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text project.2.retry.label rect=1321,183,55,21 value="Retry" fontSize=13 color=role:text alignment=center fontRole=body
+  icon project.2.menu.icon rect=1400,184,16,16 name=more color=role:text
+  rect project.2.rule rect=211,208,1220,1 fill=role:divider
+
+screen git-changes "Git · File changes" size=1440x844 at=0,894
+  rect window.background rect=0,0,1440,844 fill=role:window
+  rect window.titlebar rect=0,0,1440,28 fill=role:raised
+  image window.app-icon rect=9,7,15,15 src="src/resources/icon.png" fit=contain
+  text window.title rect=31,6,160,21 value="GAsset" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  icon window.minimize rect=1333,7,14,14 name=CUI_ICON_MINUS color=role:text_muted
+  icon window.maximize rect=1379,8,12,12 name=CUI_ICON_SQUARE color=role:text_muted
+  icon window.close rect=1418,7,14,14 name=close color=role:text_muted
+  rect sidebar.body rect=0,28,202,816 fill=role:sidebar
+  rect sidebar.rule rect=201,28,1,816 fill=role:divider
+  text sidebar.plugins rect=9,39,179,21 value="Plugins" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  icon sidebar.files.icon rect=14,70,16,16 name=file color=role:text_muted
+  text sidebar.files.text rect=38,69,149,21 value="Files" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  icon sidebar.preview.icon rect=14,104,16,16 name=document.artboard color=#E7AA82
+  text sidebar.preview.text rect=38,103,149,21 value="UI Preview" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  icon sidebar.class.icon rect=14,138,16,16 name=document.class color=#9ABCF2
+  text sidebar.class.text rect=38,137,149,21 value="Class Diagrams" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  icon sidebar.mind.icon rect=14,172,16,16 name=document.mindmap color=#83CFB8
+  text sidebar.mind.text rect=38,171,149,21 value="Mind Maps" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  rect sidebar.git.selected rect=4,198,194,32 fill=role:selected radius=10
+  icon sidebar.git.icon rect=14,206,16,16 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text sidebar.git.text rect=38,205,149,21 value="Git" fontSize=13 color=role:text alignment=left fontRole=body
+  rect sidebar.sections rect=0,358,201,1 fill=role:divider
+  text sidebar.workspaces rect=9,366,151,21 value="Workspaces" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  icon sidebar.add-workspace rect=173,366,16,16 name=plus color=role:text_muted
+  rect sidebar.workspace.active rect=4,391,165,31 fill=role:selected radius=10
+  icon sidebar.workspace.icon rect=10,399,16,16 name=folder color=role:text_muted
+  text sidebar.workspace.name rect=34,398,129,21 value="GAsset" fontSize=13 color=role:text alignment=left fontRole=body
+  icon sidebar.workspace.menu rect=175,399,16,16 name=more color=role:text_muted
+  rect sidebar.footer rect=0,814,201,30 fill=role:raised
+  icon sidebar.settings.icon rect=11,821,16,16 name=settings color=role:text_muted
+  text sidebar.settings.label rect=31,820,65,21 value="Settings" fontSize=12 color=role:text alignment=left fontRole=body
+  icon sidebar.terminal rect=105,821,16,16 name=CUI_ICON_SQUARE_TERMINAL color=role:text_muted
+  icon sidebar.locations.icon rect=138,821,16,16 name=folder color=role:text_muted
+  text sidebar.locations.label rect=158,820,42,21 value="Locations" fontSize=12 color=role:text alignment=left fontRole=body
+  icon repo.back.icon rect=218,44,16,16 name=CUI_ICON_CHEVRON_LEFT color=role:text
+  text repo.back.label rect=234,43,82,21 value="Git Projects" fontSize=13 color=role:text alignment=center fontRole=body
+  rect repo.header.divider rect=327,40,1,24 fill=role:divider
+  icon repo.glyph rect=339,44,16,16 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text repo.name rect=363,42,66,21 value="GAsset" fontSize=15 color=role:text alignment=left fontRole=medium
+  text repo.branch rect=434,43,220,21 value="main" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  icon repo.refresh.icon rect=1320,44,16,16 name=refresh color=role:text
+  rect repo.commit.surface rect=1350,38,82,28 fill=role:action radius=4
+  text repo.commit.label rect=1354,43,73,21 value="Commit" fontSize=13 color=role:action_text alignment=center fontRole=body
+  rect repo.changes.tab.surface rect=210,75,104,28 fill=role:selected radius=4
+  text repo.changes.tab.label rect=214,80,95,21 value="File changes" fontSize=13 color=role:text alignment=center fontRole=body
+  text repo.history.tab.label rect=323,80,103,21 value="Commit history" fontSize=13 color=role:text alignment=center fontRole=body
+  rect repo.changes.edge rect=210,111,408,725 fill=role:divider radius=4
+  rect repo.changes.body rect=211,112,406,723 fill=role:surface radius=3
+  rect repo.changes.heading rect=211,112,406,31 fill=role:raised radius=3
+  rect repo.changes.heading.rule rect=211,143,406,1 fill=role:divider
+  text repo.changes.path rect=222,120,270,21 value="File path" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text repo.changes.state rect=524,120,82,21 value="Change" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text repo.changes.unstaged rect=222,150,268,21 value="Unstaged" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect repo.unstaged.0.selection rect=212,173,404,28 fill=role:selected radius=4
+  icon repo.unstaged.0.icon rect=222,180,14,14 name=file color=role:text_muted
+  text repo.unstaged.0.path rect=243,178,277,21 value="src/app/desktop/files.go" fontSize=13 color=role:text alignment=left fontRole=body
+  text repo.unstaged.0.status rect=524,178,84,21 value="Modified" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect repo.unstaged.0.rule rect=211,201,406,1 fill=role:divider
+  icon repo.unstaged.1.icon rect=222,209,14,14 name=file color=role:text_muted
+  text repo.unstaged.1.path rect=243,207,277,21 value="src/app/desktop/desktop.go" fontSize=13 color=role:text alignment=left fontRole=body
+  text repo.unstaged.1.status rect=524,207,84,21 value="Modified" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect repo.unstaged.1.rule rect=211,230,406,1 fill=role:divider
+  icon repo.unstaged.2.icon rect=222,238,14,14 name=file color=role:text_muted
+  text repo.unstaged.2.path rect=243,236,277,21 value="docs/current/mindmaps/overview.mmd" fontSize=13 color=role:text alignment=left fontRole=body
+  text repo.unstaged.2.status rect=524,236,84,21 value="Modified" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect repo.unstaged.2.rule rect=211,259,406,1 fill=role:divider
+  text repo.changes.staged rect=222,268,268,21 value="Staged" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  icon repo.staged.0.icon rect=222,299,14,14 name=file color=role:text_muted
+  text repo.staged.0.path rect=243,297,277,21 value="docs/current/ui-bindings.md" fontSize=13 color=role:text alignment=left fontRole=body
+  text repo.staged.0.status rect=524,297,84,21 value="Modified" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect repo.staged.0.rule rect=211,320,406,1 fill=role:divider
+  icon repo.staged.1.icon rect=222,328,14,14 name=file color=role:text_muted
+  text repo.staged.1.path rect=243,326,277,21 value="src/app/desktop/surface_locale_test.go" fontSize=13 color=role:text alignment=left fontRole=body
+  text repo.staged.1.status rect=524,326,84,21 value="Modified" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect repo.staged.1.rule rect=211,349,406,1 fill=role:divider
+  rect repo.stage.rule rect=211,797,406,1 fill=role:divider
+  rect repo.stage.edge rect=221,802,96,28 fill=role:control_border radius=4
+  rect repo.stage.surface rect=222,803,94,26 fill=role:surface radius=3
+  text repo.stage.label rect=225,807,87,21 value="Stage file" fontSize=13 color=role:text alignment=center fontRole=body
+  rect repo.diff.edge rect=626,111,806,725 fill=role:divider radius=4
+  rect repo.diff.body rect=627,112,804,723 fill=role:surface radius=3
+  rect repo.diff.heading rect=627,112,804,31 fill=role:raised radius=3
+  rect repo.diff.heading.rule rect=627,143,804,1 fill=role:divider
+  icon repo.diff.file-icon rect=637,120,16,16 name=file color=role:text_muted
+  text repo.diff.path rect=663,119,756,21 value="src/app/desktop/files.go" fontSize=13 color=role:text alignment=left fontRole=medium
+  rect repo.diff.divider rect=1029,144,1,691 fill=role:divider
+  rect repo.diff.side.0.heading rect=627,144,401,28 fill=role:surface
+  text repo.diff.side.0.label rect=638,149,379,21 value="Index" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect repo.diff.side.0.rule rect=627,171,401,1 fill=role:divider
+  text repo.diff.side.0.line.0.number rect=632,181,33,21 value="238" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.0.line.0.code rect=673,181,351,21 value="  minWidth := float32(415)" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.0.line.1.number rect=632,202,33,21 value="239" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.0.line.1.code rect=673,202,351,21 value="  if session != nil {" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.0.line.2.number rect=632,223,33,21 value="240" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.0.line.2.code rect=673,223,351,21 value="      minWidth = 550" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.0.line.3.number rect=632,244,33,21 value="241" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.0.line.3.code rect=673,244,351,21 value="  }" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.0.line.4.number rect=632,265,33,21 value="242" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.0.line.4.code rect=673,265,351,21 value="  " fontSize=13 color=role:text alignment=left fontRole=mono
+  rect repo.diff.side.0.line.5.background rect=627,284,401,21 fill=#3B2829
+  text repo.diff.side.0.line.5.number rect=632,286,33,21 value="243" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.0.line.5.code rect=673,286,351,21 value="− ui.Text(c, caption).Grow(1)" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.0.line.8.number rect=632,349,33,21 value="244" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.0.line.8.code rect=673,349,351,21 value="  if width < minWidth {" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.0.line.9.number rect=632,370,33,21 value="245" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.0.line.9.code rect=673,370,351,21 value="      return" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.0.line.10.number rect=632,391,33,21 value="246" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.0.line.10.code rect=673,391,351,21 value="  }" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.0.line.11.number rect=632,412,33,21 value="247" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.0.line.11.code rect=673,412,351,21 value="  ui.Row(c.Key(\"view-size\"))" fontSize=13 color=role:text alignment=left fontRole=mono
+  rect repo.diff.side.1.heading rect=1030,144,401,28 fill=role:surface
+  text repo.diff.side.1.label rect=1041,149,379,21 value="Working tree" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect repo.diff.side.1.rule rect=1030,171,401,1 fill=role:divider
+  text repo.diff.side.1.line.0.number rect=1035,181,33,21 value="238" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.1.line.0.code rect=1076,181,351,21 value="  minWidth := float32(415)" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.1.line.1.number rect=1035,202,33,21 value="239" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.1.line.1.code rect=1076,202,351,21 value="  if session != nil {" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.1.line.2.number rect=1035,223,33,21 value="240" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.1.line.2.code rect=1076,223,351,21 value="      minWidth = 550" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.1.line.3.number rect=1035,244,33,21 value="241" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.1.line.3.code rect=1076,244,351,21 value="  }" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.1.line.4.number rect=1035,265,33,21 value="242" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.1.line.4.code rect=1076,265,351,21 value="  " fontSize=13 color=role:text alignment=left fontRole=mono
+  rect repo.diff.side.1.line.5.background rect=1030,284,401,21 fill=#253A2E
+  text repo.diff.side.1.line.5.number rect=1035,286,33,21 value="243" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.1.line.5.code rect=1076,286,351,21 value="+ ui.Button(c, appLabel(c, \"tasks.open\"))" fontSize=13 color=role:text alignment=left fontRole=mono
+  rect repo.diff.side.1.line.6.background rect=1030,305,401,21 fill=#253A2E
+  text repo.diff.side.1.line.6.number rect=1035,307,33,21 value="244" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.1.line.6.code rect=1076,307,351,21 value="+     .Height(24).Shrink(0)" fontSize=13 color=role:text alignment=left fontRole=mono
+  rect repo.diff.side.1.line.7.background rect=1030,326,401,21 fill=#253A2E
+  text repo.diff.side.1.line.7.number rect=1035,328,33,21 value="245" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.1.line.7.code rect=1076,328,351,21 value="+     .OnClick(openTaskCenter)" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.1.line.8.number rect=1035,349,33,21 value="246" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.1.line.8.code rect=1076,349,351,21 value="  if width < minWidth {" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.1.line.9.number rect=1035,370,33,21 value="247" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.1.line.9.code rect=1076,370,351,21 value="      return" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.1.line.10.number rect=1035,391,33,21 value="248" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.1.line.10.code rect=1076,391,351,21 value="  }" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.1.line.11.number rect=1035,412,33,21 value="249" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.1.line.11.code rect=1076,412,351,21 value="  ui.Row(c.Key(\"view-size\"))" fontSize=13 color=role:text alignment=left fontRole=mono
+
+screen git-history "Git · Commit history" size=1440x844 at=1490,894
+  rect window.background rect=0,0,1440,844 fill=role:window
+  rect window.titlebar rect=0,0,1440,28 fill=role:raised
+  image window.app-icon rect=9,7,15,15 src="src/resources/icon.png" fit=contain
+  text window.title rect=31,6,160,21 value="GAsset" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  icon window.minimize rect=1333,7,14,14 name=CUI_ICON_MINUS color=role:text_muted
+  icon window.maximize rect=1379,8,12,12 name=CUI_ICON_SQUARE color=role:text_muted
+  icon window.close rect=1418,7,14,14 name=close color=role:text_muted
+  rect sidebar.body rect=0,28,202,816 fill=role:sidebar
+  rect sidebar.rule rect=201,28,1,816 fill=role:divider
+  text sidebar.plugins rect=9,39,179,21 value="Plugins" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  icon sidebar.files.icon rect=14,70,16,16 name=file color=role:text_muted
+  text sidebar.files.text rect=38,69,149,21 value="Files" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  icon sidebar.preview.icon rect=14,104,16,16 name=document.artboard color=#E7AA82
+  text sidebar.preview.text rect=38,103,149,21 value="UI Preview" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  icon sidebar.class.icon rect=14,138,16,16 name=document.class color=#9ABCF2
+  text sidebar.class.text rect=38,137,149,21 value="Class Diagrams" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  icon sidebar.mind.icon rect=14,172,16,16 name=document.mindmap color=#83CFB8
+  text sidebar.mind.text rect=38,171,149,21 value="Mind Maps" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  rect sidebar.git.selected rect=4,198,194,32 fill=role:selected radius=10
+  icon sidebar.git.icon rect=14,206,16,16 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text sidebar.git.text rect=38,205,149,21 value="Git" fontSize=13 color=role:text alignment=left fontRole=body
+  rect sidebar.sections rect=0,358,201,1 fill=role:divider
+  text sidebar.workspaces rect=9,366,151,21 value="Workspaces" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  icon sidebar.add-workspace rect=173,366,16,16 name=plus color=role:text_muted
+  rect sidebar.workspace.active rect=4,391,165,31 fill=role:selected radius=10
+  icon sidebar.workspace.icon rect=10,399,16,16 name=folder color=role:text_muted
+  text sidebar.workspace.name rect=34,398,129,21 value="GAsset" fontSize=13 color=role:text alignment=left fontRole=body
+  icon sidebar.workspace.menu rect=175,399,16,16 name=more color=role:text_muted
+  rect sidebar.footer rect=0,814,201,30 fill=role:raised
+  icon sidebar.settings.icon rect=11,821,16,16 name=settings color=role:text_muted
+  text sidebar.settings.label rect=31,820,65,21 value="Settings" fontSize=12 color=role:text alignment=left fontRole=body
+  icon sidebar.terminal rect=105,821,16,16 name=CUI_ICON_SQUARE_TERMINAL color=role:text_muted
+  icon sidebar.locations.icon rect=138,821,16,16 name=folder color=role:text_muted
+  text sidebar.locations.label rect=158,820,42,21 value="Locations" fontSize=12 color=role:text alignment=left fontRole=body
+  icon repo.back.icon rect=218,44,16,16 name=CUI_ICON_CHEVRON_LEFT color=role:text
+  text repo.back.label rect=234,43,82,21 value="Git Projects" fontSize=13 color=role:text alignment=center fontRole=body
+  rect repo.header.divider rect=327,40,1,24 fill=role:divider
+  icon repo.glyph rect=339,44,16,16 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text repo.name rect=363,42,66,21 value="GAsset" fontSize=15 color=role:text alignment=left fontRole=medium
+  text repo.branch rect=434,43,220,21 value="main" fontSize=13 color=role:text_muted alignment=left fontRole=body
+  icon repo.refresh.icon rect=1320,44,16,16 name=refresh color=role:text
+  rect repo.commit.surface rect=1350,38,82,28 fill=role:action radius=4
+  text repo.commit.label rect=1354,43,73,21 value="Commit" fontSize=13 color=role:action_text alignment=center fontRole=body
+  text repo.changes.tab.label rect=214,80,95,21 value="File changes" fontSize=13 color=role:text alignment=center fontRole=body
+  rect repo.history.tab.surface rect=319,75,112,28 fill=role:selected radius=4
+  text repo.history.tab.label rect=323,80,103,21 value="Commit history" fontSize=13 color=role:text alignment=center fontRole=body
+  rect repo.history.table.edge rect=210,111,408,725 fill=role:divider radius=4
+  rect repo.history.table.body rect=211,112,406,723 fill=role:surface radius=3
+  rect repo.history.table.heading rect=211,112,406,31 fill=role:raised radius=3
+  rect repo.history.table.heading.rule rect=211,143,406,1 fill=role:divider
+  text repo.history.column.subject rect=223,120,175,21 value="Subject" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text repo.history.column.author rect=401,120,52,21 value="Author" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text repo.history.column.date rect=453,120,88,21 value="Time" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text repo.history.column.hash rect=546,120,65,21 value="Commit" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect repo.history.row.0.selected rect=212,144,404,30 fill=role:selected radius=4
+  text repo.history.row.0.subject rect=223,151,172,21 value="Move Task Center to Files" fontSize=13 color=role:text alignment=left fontRole=body
+  text repo.history.row.0.author rect=401,151,47,21 value="dev" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text repo.history.row.0.time rect=453,151,87,21 value="11-26 13:58" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text repo.history.row.0.hash rect=546,151,60,21 value="962eb03" fontSize=12 color=role:text_muted alignment=left fontRole=mono
+  rect repo.history.row.0.rule rect=211,174,406,1 fill=role:divider
+  text repo.history.row.1.subject rect=223,182,172,21 value="Dock the workspace terminal" fontSize=13 color=role:text alignment=left fontRole=body
+  text repo.history.row.1.author rect=401,182,47,21 value="dev" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text repo.history.row.1.time rect=453,182,87,21 value="11-26 13:35" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text repo.history.row.1.hash rect=546,182,60,21 value="c51bc98" fontSize=12 color=role:text_muted alignment=left fontRole=mono
+  rect repo.history.row.1.rule rect=211,205,406,1 fill=role:divider
+  text repo.history.row.2.subject rect=223,213,172,21 value="Restore document state" fontSize=13 color=role:text alignment=left fontRole=body
+  text repo.history.row.2.author rect=401,213,47,21 value="dev" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text repo.history.row.2.time rect=453,213,87,21 value="11-26 12:08" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text repo.history.row.2.hash rect=546,213,60,21 value="faa6b83" fontSize=12 color=role:text_muted alignment=left fontRole=mono
+  rect repo.history.row.2.rule rect=211,236,406,1 fill=role:divider
+  text repo.history.row.3.subject rect=223,244,172,21 value="Keep the workspace sidebar" fontSize=13 color=role:text alignment=left fontRole=body
+  text repo.history.row.3.author rect=401,244,47,21 value="dev" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text repo.history.row.3.time rect=453,244,87,21 value="11-26 11:54" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text repo.history.row.3.hash rect=546,244,60,21 value="db57a5a" fontSize=12 color=role:text_muted alignment=left fontRole=mono
+  rect repo.history.row.3.rule rect=211,267,406,1 fill=role:divider
+  text repo.history.row.4.subject rect=223,275,172,21 value="Add document history" fontSize=13 color=role:text alignment=left fontRole=body
+  text repo.history.row.4.author rect=401,275,47,21 value="dev" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text repo.history.row.4.time rect=453,275,87,21 value="11-26 11:36" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text repo.history.row.4.hash rect=546,275,60,21 value="ed7457f" fontSize=12 color=role:text_muted alignment=left fontRole=mono
+  rect repo.history.row.4.rule rect=211,298,406,1 fill=role:divider
+  rect repo.history.more.edge rect=221,480,148,28 fill=role:control_border radius=4
+  rect repo.history.more.surface rect=222,481,146,26 fill=role:surface radius=3
+  text repo.history.more.label rect=225,485,139,21 value="Load older commits" fontSize=13 color=role:text alignment=center fontRole=body
+  rect repo.history.split rect=211,516,406,1 fill=role:divider
+  text repo.history.changed-files rect=223,526,310,21 value="Changed files" fontSize=13 color=role:text alignment=left fontRole=medium
+  rect repo.history.files.0.selection rect=212,553,404,28 fill=role:selected radius=4
+  icon repo.history.files.0.icon rect=222,560,14,14 name=file color=role:text_muted
+  text repo.history.files.0.path rect=243,558,277,21 value="src/app/desktop/files.go" fontSize=13 color=role:text alignment=left fontRole=body
+  text repo.history.files.0.status rect=524,558,84,21 value="Modified" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect repo.history.files.0.rule rect=211,581,406,1 fill=role:divider
+  icon repo.history.files.1.icon rect=222,589,14,14 name=file color=role:text_muted
+  text repo.history.files.1.path rect=243,587,277,21 value="src/app/desktop/desktop.go" fontSize=13 color=role:text alignment=left fontRole=body
+  text repo.history.files.1.status rect=524,587,84,21 value="Modified" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect repo.history.files.1.rule rect=211,610,406,1 fill=role:divider
+  icon repo.history.files.2.icon rect=222,618,14,14 name=file color=role:text_muted
+  text repo.history.files.2.path rect=243,616,277,21 value="src/app/desktop/surface_locale_test.go" fontSize=13 color=role:text alignment=left fontRole=body
+  text repo.history.files.2.status rect=524,616,84,21 value="Modified" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect repo.history.files.2.rule rect=211,639,406,1 fill=role:divider
+  icon repo.history.files.3.icon rect=222,647,14,14 name=file color=role:text_muted
+  text repo.history.files.3.path rect=243,645,277,21 value="docs/current/ui-bindings.md" fontSize=13 color=role:text alignment=left fontRole=body
+  text repo.history.files.3.status rect=524,645,84,21 value="Modified" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect repo.history.files.3.rule rect=211,668,406,1 fill=role:divider
+  rect repo.diff.edge rect=626,111,806,725 fill=role:divider radius=4
+  rect repo.diff.body rect=627,112,804,723 fill=role:surface radius=3
+  rect repo.diff.heading rect=627,112,804,31 fill=role:raised radius=3
+  rect repo.diff.heading.rule rect=627,143,804,1 fill=role:divider
+  icon repo.diff.file-icon rect=637,120,16,16 name=file color=role:text_muted
+  text repo.diff.path rect=663,119,756,21 value="src/app/desktop/files.go" fontSize=13 color=role:text alignment=left fontRole=medium
+  rect repo.diff.divider rect=1029,144,1,691 fill=role:divider
+  rect repo.diff.side.0.heading rect=627,144,401,28 fill=role:surface
+  text repo.diff.side.0.label rect=638,149,379,21 value="Parent commit" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect repo.diff.side.0.rule rect=627,171,401,1 fill=role:divider
+  text repo.diff.side.0.line.0.number rect=632,181,33,21 value="238" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.0.line.0.code rect=673,181,351,21 value="  minWidth := float32(415)" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.0.line.1.number rect=632,202,33,21 value="239" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.0.line.1.code rect=673,202,351,21 value="  if session != nil {" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.0.line.2.number rect=632,223,33,21 value="240" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.0.line.2.code rect=673,223,351,21 value="      minWidth = 550" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.0.line.3.number rect=632,244,33,21 value="241" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.0.line.3.code rect=673,244,351,21 value="  }" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.0.line.4.number rect=632,265,33,21 value="242" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.0.line.4.code rect=673,265,351,21 value="  " fontSize=13 color=role:text alignment=left fontRole=mono
+  rect repo.diff.side.0.line.5.background rect=627,284,401,21 fill=#3B2829
+  text repo.diff.side.0.line.5.number rect=632,286,33,21 value="243" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.0.line.5.code rect=673,286,351,21 value="− ui.Text(c, caption).Grow(1)" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.0.line.8.number rect=632,349,33,21 value="244" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.0.line.8.code rect=673,349,351,21 value="  if width < minWidth {" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.0.line.9.number rect=632,370,33,21 value="245" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.0.line.9.code rect=673,370,351,21 value="      return" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.0.line.10.number rect=632,391,33,21 value="246" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.0.line.10.code rect=673,391,351,21 value="  }" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.0.line.11.number rect=632,412,33,21 value="247" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.0.line.11.code rect=673,412,351,21 value="  ui.Row(c.Key(\"view-size\"))" fontSize=13 color=role:text alignment=left fontRole=mono
+  rect repo.diff.side.1.heading rect=1030,144,401,28 fill=role:surface
+  text repo.diff.side.1.label rect=1041,149,379,21 value="Selected commit" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  rect repo.diff.side.1.rule rect=1030,171,401,1 fill=role:divider
+  text repo.diff.side.1.line.0.number rect=1035,181,33,21 value="238" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.1.line.0.code rect=1076,181,351,21 value="  minWidth := float32(415)" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.1.line.1.number rect=1035,202,33,21 value="239" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.1.line.1.code rect=1076,202,351,21 value="  if session != nil {" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.1.line.2.number rect=1035,223,33,21 value="240" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.1.line.2.code rect=1076,223,351,21 value="      minWidth = 550" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.1.line.3.number rect=1035,244,33,21 value="241" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.1.line.3.code rect=1076,244,351,21 value="  }" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.1.line.4.number rect=1035,265,33,21 value="242" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.1.line.4.code rect=1076,265,351,21 value="  " fontSize=13 color=role:text alignment=left fontRole=mono
+  rect repo.diff.side.1.line.5.background rect=1030,284,401,21 fill=#253A2E
+  text repo.diff.side.1.line.5.number rect=1035,286,33,21 value="243" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.1.line.5.code rect=1076,286,351,21 value="+ ui.Button(c, appLabel(c, \"tasks.open\"))" fontSize=13 color=role:text alignment=left fontRole=mono
+  rect repo.diff.side.1.line.6.background rect=1030,305,401,21 fill=#253A2E
+  text repo.diff.side.1.line.6.number rect=1035,307,33,21 value="244" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.1.line.6.code rect=1076,307,351,21 value="+     .Height(24).Shrink(0)" fontSize=13 color=role:text alignment=left fontRole=mono
+  rect repo.diff.side.1.line.7.background rect=1030,326,401,21 fill=#253A2E
+  text repo.diff.side.1.line.7.number rect=1035,328,33,21 value="245" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.1.line.7.code rect=1076,328,351,21 value="+     .OnClick(openTaskCenter)" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.1.line.8.number rect=1035,349,33,21 value="246" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.1.line.8.code rect=1076,349,351,21 value="  if width < minWidth {" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.1.line.9.number rect=1035,370,33,21 value="247" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.1.line.9.code rect=1076,370,351,21 value="      return" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.1.line.10.number rect=1035,391,33,21 value="248" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.1.line.10.code rect=1076,391,351,21 value="  }" fontSize=13 color=role:text alignment=left fontRole=mono
+  text repo.diff.side.1.line.11.number rect=1035,412,33,21 value="249" fontSize=13 color=role:text_muted alignment=right fontRole=mono
+  text repo.diff.side.1.line.11.code rect=1076,412,351,21 value="  ui.Row(c.Key(\"view-size\"))" fontSize=13 color=role:text alignment=left fontRole=mono

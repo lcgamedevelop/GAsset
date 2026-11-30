@@ -1,0 +1,60 @@
+classDiagram
+direction LR
+class DiagramViewer {
+  +exportDiagramPNG()
+  +exportDiagramSVG()
+}
+class DocumentViewer {
+  +beginPNG()
+  +exportSVG()
+}
+class ArtboardViewer {
+  +exportArtboardPNG()
+}
+class ViewerExportMenu {
+  +viewerExportMenu(context, disabled, png, svg)
+}
+class DiagramMCP {
+  +export_svg(path, replace_existing) SVGResult
+}
+class Desktop {
+  +saveDiagramSVG(context, input, activeView, complete)
+  +savePreparedSVG(context, session, scene, destination, activeView, complete)
+}
+class Bridge {
+  +Snapshot() Scene
+}
+class Scene {
+  +Revision string
+  +SVG string
+  +Width float64
+  +Height float64
+}
+class NativeSaveDialog {
+  +chooseExport(session, format, filter, name, complete)
+}
+class Session {
+  +BeginWork()
+  +WriteMountedFileContext(context, path, replace, writer)
+}
+class LocalFilePublisher {
+  +ReplaceFileContext(context, path, writer)
+}
+class SVGResult {
+  +Path string
+  +Width float64
+  +Height float64
+}
+DiagramViewer --> ViewerExportMenu : supplies PNG and SVG
+DocumentViewer --> ViewerExportMenu : supplies PNG and SVG
+ArtboardViewer --> ViewerExportMenu : supplies PNG for one screen
+ViewerExportMenu --> Desktop : invokes selected export handler
+DiagramViewer --> Desktop : validate current diagram
+DocumentViewer --> Desktop : reuse SVG save operation
+DiagramMCP --> Desktop : validate workspace and provider
+Desktop --> Bridge : capture current scene
+Bridge *-- Scene : retains published scene
+Desktop --> NativeSaveDialog : select and confirm path
+Desktop --> Session : coordinate work and mounted publication
+Desktop --> LocalFilePublisher : publish user-selected path
+Desktop ..> SVGResult : report completed write

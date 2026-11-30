@@ -1,0 +1,396 @@
+preview 1
+# Guide docs/current/plugins/git.md#add-from-the-project-page
+# Mind map docs/current/mindmaps/overview.mmd · Git
+# Class diagram docs/current/class-diagrams/mcp-host-git.mmd
+
+screen git-add-scanning "Git · Scan Workspace" size=1920x1080 at=0,0
+  rect page.background rect=0,0,1920,1080 fill=role:window
+  rect page.sidebar rect=0,0,202,1080 fill=role:sidebar
+  rect page.edge rect=201,0,1,1080 fill=role:divider
+  text nav.plugins rect=12,8,166,24 value="Plugins" fontSize=13 color=role:text_muted
+  icon nav.files.icon rect=15,44,16,16 name=file color=role:text_muted
+  text nav.files.label rect=41,40,150,24 value="Files" fontSize=13 color=role:text
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,106,150,24 value="Class Diagrams" fontSize=13 color=role:text
+  icon nav.mindmap.icon rect=15,143,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,139,150,24 value="Mind Maps" fontSize=13 color=role:text
+  icon nav.preview.icon rect=15,77,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,73,150,24 value="UI Preview" fontSize=13 color=role:text
+  rect nav.git.selected rect=4,168,193,32 fill=role:selected radius=4
+  icon nav.git.icon rect=15,176,16,16 name=CUI_ICON_GIT_BRANCH color=role:text
+  text nav.git.label rect=41,172,150,24 value="Git" fontSize=13 color=role:text
+  rect nav.workspace.line rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=12,446,158,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.workspace.add rect=175,450,16,16 name=plus color=role:text
+  rect nav.workspace.selected rect=4,474,193,32 fill=role:selected radius=4
+  icon nav.workspace.icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace.name rect=41,478,135,24 value="Game Development" fontSize=13 color=role:text
+  icon nav.workspace.menu rect=173,482,16,16 name=more color=role:text
+  icon nav.settings.icon rect=15,1056,16,16 name=settings color=role:text
+  text nav.settings.label rect=41,1052,140,24 value="Settings" fontSize=13 color=role:text
+  text projects.title rect=216,10,290,30 value="Git projects" fontSize=15 color=role:text fontRole=medium
+  rect projects.add.border rect=1658,10,170,28 fill=role:control_border radius=4
+  rect projects.add.surface rect=1659,11,168,26 fill=role:raised radius=3
+  icon projects.add.icon rect=1670,16,16,16 name=plus color=role:text
+  text projects.add.label rect=1690,12,131,24 value="Add to Git projects" fontSize=13 color=role:text
+  icon projects.refresh rect=1844,16,16,16 name=refresh color=role:text
+  text projects.refresh.label rect=1865,12,46,24 value="Refresh" fontSize=13 color=role:text
+  rect projects.divider rect=202,46,1718,1 fill=role:divider
+  icon projects.item.icon rect=216,58,16,16 name=CUI_ICON_GIT_BRANCH color=role:text
+  text projects.item.label rect=241,53,152,26 value="UIAssets" fontSize=13 color=role:text
+  text projects.item.path rect=405,53,400,26 value="projects/UIAssets" fontSize=13 color=role:text_muted
+  icon projects.item.menu rect=1885,58,16,16 name=more color=role:text
+  rect modal.scrim rect=0,0,1920,1080 fill=#00000052
+  rect modal.shadow rect=613,433,694,226 fill=#00000026 radius=8
+  rect modal.border rect=615,427,690,226 fill=role:divider radius=8
+  rect modal.surface rect=616,428,688,224 fill=role:raised radius=7
+  text modal.title rect=655,465,574,24 value="Add to Git projects" fontSize=15 color=role:text fontRole=medium
+  icon modal.close rect=1251,469,16,16 name=close color=role:text
+  text form.workspace.label rect=655,502,96,24 value="Workspace" fontSize=13 color=role:text_muted
+  text form.workspace.value rect=759,502,506,24 value="Game Development" fontSize=13 color=role:text
+  icon scan.progress rect=655,538,16,16 name=CUI_ICON_LOADER_CIRCLE color=role:text_muted
+  text scan.status rect=679,534,586,24 value="Scanning workspace directories for Git repositories…" fontSize=13 color=role:text_muted
+  rect modal.footer rect=655,574,610,1 fill=role:divider
+  rect modal.cancel.border rect=1133,587,65,30 fill=role:control_border radius=4
+  rect modal.cancel.surface rect=1134,588,63,28 fill=role:raised radius=3
+  text modal.cancel.label rect=1133,587,65,30 value="Cancel" fontSize=13 color=role:text alignment=center
+  rect modal.add.surface rect=1206,587,59,30 fill=role:track radius=4
+  text modal.add.label rect=1206,587,59,30 value="Add" fontSize=13 color=role:text_disabled alignment=center
+
+screen git-add-ready "Git · Select Repositories" size=1920x1080 at=1984,0
+  rect page.background rect=0,0,1920,1080 fill=role:window
+  rect page.sidebar rect=0,0,202,1080 fill=role:sidebar
+  rect page.edge rect=201,0,1,1080 fill=role:divider
+  text nav.plugins rect=12,8,166,24 value="Plugins" fontSize=13 color=role:text_muted
+  icon nav.files.icon rect=15,44,16,16 name=file color=role:text_muted
+  text nav.files.label rect=41,40,150,24 value="Files" fontSize=13 color=role:text
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,106,150,24 value="Class Diagrams" fontSize=13 color=role:text
+  icon nav.mindmap.icon rect=15,143,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,139,150,24 value="Mind Maps" fontSize=13 color=role:text
+  icon nav.preview.icon rect=15,77,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,73,150,24 value="UI Preview" fontSize=13 color=role:text
+  rect nav.git.selected rect=4,168,193,32 fill=role:selected radius=4
+  icon nav.git.icon rect=15,176,16,16 name=CUI_ICON_GIT_BRANCH color=role:text
+  text nav.git.label rect=41,172,150,24 value="Git" fontSize=13 color=role:text
+  rect nav.workspace.line rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=12,446,158,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.workspace.add rect=175,450,16,16 name=plus color=role:text
+  rect nav.workspace.selected rect=4,474,193,32 fill=role:selected radius=4
+  icon nav.workspace.icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace.name rect=41,478,135,24 value="Game Development" fontSize=13 color=role:text
+  icon nav.workspace.menu rect=173,482,16,16 name=more color=role:text
+  icon nav.settings.icon rect=15,1056,16,16 name=settings color=role:text
+  text nav.settings.label rect=41,1052,140,24 value="Settings" fontSize=13 color=role:text
+  text projects.title rect=216,10,290,30 value="Git projects" fontSize=15 color=role:text fontRole=medium
+  rect projects.add.border rect=1658,10,170,28 fill=role:control_border radius=4
+  rect projects.add.surface rect=1659,11,168,26 fill=role:raised radius=3
+  icon projects.add.icon rect=1670,16,16,16 name=plus color=role:text
+  text projects.add.label rect=1690,12,131,24 value="Add to Git projects" fontSize=13 color=role:text
+  icon projects.refresh rect=1844,16,16,16 name=refresh color=role:text
+  text projects.refresh.label rect=1865,12,46,24 value="Refresh" fontSize=13 color=role:text
+  rect projects.divider rect=202,46,1718,1 fill=role:divider
+  icon projects.item.icon rect=216,58,16,16 name=CUI_ICON_GIT_BRANCH color=role:text
+  text projects.item.label rect=241,53,152,26 value="UIAssets" fontSize=13 color=role:text
+  text projects.item.path rect=405,53,400,26 value="projects/UIAssets" fontSize=13 color=role:text_muted
+  icon projects.item.menu rect=1885,58,16,16 name=more color=role:text
+  rect modal.scrim rect=0,0,1920,1080 fill=#00000052
+  rect modal.shadow rect=613,345,694,402 fill=#00000026 radius=8
+  rect modal.border rect=615,339,690,402 fill=role:divider radius=8
+  rect modal.surface rect=616,340,688,400 fill=role:raised radius=7
+  text modal.title rect=655,377,574,24 value="Add to Git projects" fontSize=15 color=role:text fontRole=medium
+  icon modal.close rect=1251,381,16,16 name=close color=role:text
+  text form.workspace.label rect=655,414,96,24 value="Workspace" fontSize=13 color=role:text_muted
+  text form.workspace.value rect=759,414,506,24 value="Game Development" fontSize=13 color=role:text
+  rect list.border rect=655,446,610,200 fill=role:divider radius=4
+  rect list.surface rect=656,447,608,198 fill=role:raised radius=3
+  rect game.checkbox rect=666,456,16,16 fill=role:text_disabled radius=4
+  icon game.check rect=668,458,12,12 name=CUI_ICON_CHECK color=role:action_text
+  text game.name rect=690,451,436,25 value="GameBox" fontSize=13 color=role:text_disabled
+  text game.path rect=690,471,560,20 value="/Volumes/Studio/Projects/GameBox" fontSize=12 color=role:text_muted
+  text game.registered rect=1169,451,86,25 value="Already added" fontSize=12 color=role:text_muted alignment=center
+  rect game.separator rect=656,495,608,1 fill=role:divider
+  rect editor.checkbox rect=666,506,16,16 fill=role:action radius=4
+  icon editor.check rect=668,508,12,12 name=CUI_ICON_CHECK color=role:action_text
+  text editor.name rect=690,501,436,25 value="LevelDesigner" fontSize=13 color=role:text
+  text editor.path rect=690,521,560,20 value="/Volumes/Studio/Projects/GameBox/Tools/LevelDesigner" fontSize=12 color=role:text_muted
+  rect editor.separator rect=656,545,608,1 fill=role:divider
+  rect ui.checkbox rect=666,556,16,16 fill=role:control_border radius=4
+  rect ui.checkbox.inner rect=667,557,14,14 fill=role:raised radius=3
+  text ui.name rect=690,551,436,25 value="UIAssets" fontSize=13 color=role:text
+  text ui.path rect=690,571,560,20 value="/Volumes/Studio/Projects/UIAssets" fontSize=12 color=role:text_muted
+  rect ui.separator rect=656,595,608,1 fill=role:divider
+  rect build.checkbox rect=666,606,16,16 fill=role:action radius=4
+  icon build.check rect=668,608,12,12 name=CUI_ICON_CHECK color=role:action_text
+  text build.name rect=690,601,436,25 value="BuildTools" fontSize=13 color=role:text
+  text build.path rect=690,621,560,20 value="/Volumes/Studio/Shared/BuildTools" fontSize=12 color=role:text_muted
+  rect modal.footer rect=655,662,610,1 fill=role:divider
+  text modal.summary rect=655,675,450,30 value="Selected: 2" fontSize=13 color=role:text_muted
+  rect modal.cancel.border rect=1133,675,65,30 fill=role:control_border radius=4
+  rect modal.cancel.surface rect=1134,676,63,28 fill=role:raised radius=3
+  text modal.cancel.label rect=1133,675,65,30 value="Cancel" fontSize=13 color=role:text alignment=center
+  rect modal.add.surface rect=1206,675,59,30 fill=role:action radius=4
+  text modal.add.label rect=1206,675,59,30 value="Add" fontSize=13 color=role:action_text alignment=center
+
+screen git-add-empty "Git · No Repositories Found" size=1920x1080 at=3968,0
+  rect page.background rect=0,0,1920,1080 fill=role:window
+  rect page.sidebar rect=0,0,202,1080 fill=role:sidebar
+  rect page.edge rect=201,0,1,1080 fill=role:divider
+  text nav.plugins rect=12,8,166,24 value="Plugins" fontSize=13 color=role:text_muted
+  icon nav.files.icon rect=15,44,16,16 name=file color=role:text_muted
+  text nav.files.label rect=41,40,150,24 value="Files" fontSize=13 color=role:text
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,106,150,24 value="Class Diagrams" fontSize=13 color=role:text
+  icon nav.mindmap.icon rect=15,143,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,139,150,24 value="Mind Maps" fontSize=13 color=role:text
+  icon nav.preview.icon rect=15,77,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,73,150,24 value="UI Preview" fontSize=13 color=role:text
+  rect nav.git.selected rect=4,168,193,32 fill=role:selected radius=4
+  icon nav.git.icon rect=15,176,16,16 name=CUI_ICON_GIT_BRANCH color=role:text
+  text nav.git.label rect=41,172,150,24 value="Git" fontSize=13 color=role:text
+  rect nav.workspace.line rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=12,446,158,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.workspace.add rect=175,450,16,16 name=plus color=role:text
+  rect nav.workspace.selected rect=4,474,193,32 fill=role:selected radius=4
+  icon nav.workspace.icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace.name rect=41,478,135,24 value="Game Development" fontSize=13 color=role:text
+  icon nav.workspace.menu rect=173,482,16,16 name=more color=role:text
+  icon nav.settings.icon rect=15,1056,16,16 name=settings color=role:text
+  text nav.settings.label rect=41,1052,140,24 value="Settings" fontSize=13 color=role:text
+  text projects.title rect=216,10,290,30 value="Git projects" fontSize=15 color=role:text fontRole=medium
+  rect projects.add.border rect=1658,10,170,28 fill=role:control_border radius=4
+  rect projects.add.surface rect=1659,11,168,26 fill=role:raised radius=3
+  icon projects.add.icon rect=1670,16,16,16 name=plus color=role:text
+  text projects.add.label rect=1690,12,131,24 value="Add to Git projects" fontSize=13 color=role:text
+  icon projects.refresh rect=1844,16,16,16 name=refresh color=role:text
+  text projects.refresh.label rect=1865,12,46,24 value="Refresh" fontSize=13 color=role:text
+  rect projects.divider rect=202,46,1718,1 fill=role:divider
+  icon projects.item.icon rect=216,58,16,16 name=CUI_ICON_GIT_BRANCH color=role:text
+  text projects.item.label rect=241,53,152,26 value="UIAssets" fontSize=13 color=role:text
+  text projects.item.path rect=405,53,400,26 value="projects/UIAssets" fontSize=13 color=role:text_muted
+  icon projects.item.menu rect=1885,58,16,16 name=more color=role:text
+  rect modal.scrim rect=0,0,1920,1080 fill=#00000052
+  rect modal.shadow rect=613,433,694,226 fill=#00000026 radius=8
+  rect modal.border rect=615,427,690,226 fill=role:divider radius=8
+  rect modal.surface rect=616,428,688,224 fill=role:raised radius=7
+  text modal.title rect=655,465,574,24 value="Add to Git projects" fontSize=15 color=role:text fontRole=medium
+  icon modal.close rect=1251,469,16,16 name=close color=role:text
+  text form.workspace.label rect=655,502,96,24 value="Workspace" fontSize=13 color=role:text_muted
+  text form.workspace.value rect=759,502,506,24 value="Game Development" fontSize=13 color=role:text
+  text scan.empty rect=655,534,610,24 value="No Git repositories found in this workspace." fontSize=13 color=role:text_muted
+  rect modal.footer rect=655,574,610,1 fill=role:divider
+  rect modal.cancel.border rect=1133,587,65,30 fill=role:control_border radius=4
+  rect modal.cancel.surface rect=1134,588,63,28 fill=role:raised radius=3
+  text modal.cancel.label rect=1133,587,65,30 value="Cancel" fontSize=13 color=role:text alignment=center
+  rect modal.add.surface rect=1206,587,59,30 fill=role:track radius=4
+  text modal.add.label rect=1206,587,59,30 value="Add" fontSize=13 color=role:text_disabled alignment=center
+
+screen git-add-error "Git · Repository Changed" size=1920x1080 at=0,1144
+  rect page.background rect=0,0,1920,1080 fill=role:window
+  rect page.sidebar rect=0,0,202,1080 fill=role:sidebar
+  rect page.edge rect=201,0,1,1080 fill=role:divider
+  text nav.plugins rect=12,8,166,24 value="Plugins" fontSize=13 color=role:text_muted
+  icon nav.files.icon rect=15,44,16,16 name=file color=role:text_muted
+  text nav.files.label rect=41,40,150,24 value="Files" fontSize=13 color=role:text
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,106,150,24 value="Class Diagrams" fontSize=13 color=role:text
+  icon nav.mindmap.icon rect=15,143,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,139,150,24 value="Mind Maps" fontSize=13 color=role:text
+  icon nav.preview.icon rect=15,77,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,73,150,24 value="UI Preview" fontSize=13 color=role:text
+  rect nav.git.selected rect=4,168,193,32 fill=role:selected radius=4
+  icon nav.git.icon rect=15,176,16,16 name=CUI_ICON_GIT_BRANCH color=role:text
+  text nav.git.label rect=41,172,150,24 value="Git" fontSize=13 color=role:text
+  rect nav.workspace.line rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=12,446,158,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.workspace.add rect=175,450,16,16 name=plus color=role:text
+  rect nav.workspace.selected rect=4,474,193,32 fill=role:selected radius=4
+  icon nav.workspace.icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace.name rect=41,478,135,24 value="Game Development" fontSize=13 color=role:text
+  icon nav.workspace.menu rect=173,482,16,16 name=more color=role:text
+  icon nav.settings.icon rect=15,1056,16,16 name=settings color=role:text
+  text nav.settings.label rect=41,1052,140,24 value="Settings" fontSize=13 color=role:text
+  text projects.title rect=216,10,290,30 value="Git projects" fontSize=15 color=role:text fontRole=medium
+  rect projects.add.border rect=1658,10,170,28 fill=role:control_border radius=4
+  rect projects.add.surface rect=1659,11,168,26 fill=role:raised radius=3
+  icon projects.add.icon rect=1670,16,16,16 name=plus color=role:text
+  text projects.add.label rect=1690,12,131,24 value="Add to Git projects" fontSize=13 color=role:text
+  icon projects.refresh rect=1844,16,16,16 name=refresh color=role:text
+  text projects.refresh.label rect=1865,12,46,24 value="Refresh" fontSize=13 color=role:text
+  rect projects.divider rect=202,46,1718,1 fill=role:divider
+  icon projects.item.icon rect=216,58,16,16 name=CUI_ICON_GIT_BRANCH color=role:text
+  text projects.item.label rect=241,53,152,26 value="UIAssets" fontSize=13 color=role:text
+  text projects.item.path rect=405,53,400,26 value="projects/UIAssets" fontSize=13 color=role:text_muted
+  icon projects.item.menu rect=1885,58,16,16 name=more color=role:text
+  rect modal.scrim rect=0,0,1920,1080 fill=#00000052
+  rect modal.shadow rect=613,324,694,444 fill=#00000026 radius=8
+  rect modal.border rect=615,318,690,444 fill=role:divider radius=8
+  rect modal.surface rect=616,319,688,442 fill=role:raised radius=7
+  text modal.title rect=655,356,574,24 value="Add to Git projects" fontSize=15 color=role:text fontRole=medium
+  icon modal.close rect=1251,360,16,16 name=close color=role:text
+  text form.workspace.label rect=655,393,96,24 value="Workspace" fontSize=13 color=role:text_muted
+  text form.workspace.value rect=759,393,506,24 value="Game Development" fontSize=13 color=role:text
+  rect list.border rect=655,425,610,200 fill=role:divider radius=4
+  rect list.surface rect=656,426,608,198 fill=role:raised radius=3
+  rect game.checkbox rect=666,435,16,16 fill=role:text_disabled radius=4
+  icon game.check rect=668,437,12,12 name=CUI_ICON_CHECK color=role:action_text
+  text game.name rect=690,430,436,25 value="GameBox" fontSize=13 color=role:text_disabled
+  text game.path rect=690,450,560,20 value="/Volumes/Studio/Projects/GameBox" fontSize=12 color=role:text_muted
+  text game.registered rect=1169,430,86,25 value="Already added" fontSize=12 color=role:text_muted alignment=center
+  rect game.separator rect=656,474,608,1 fill=role:divider
+  rect editor.checkbox rect=666,485,16,16 fill=role:action radius=4
+  icon editor.check rect=668,487,12,12 name=CUI_ICON_CHECK color=role:action_text
+  text editor.name rect=690,480,436,25 value="LevelDesigner" fontSize=13 color=role:text
+  text editor.path rect=690,500,560,20 value="/Volumes/Studio/Projects/GameBox/Tools/LevelDesigner" fontSize=12 color=role:text_muted
+  rect editor.separator rect=656,524,608,1 fill=role:divider
+  rect ui.checkbox rect=666,535,16,16 fill=role:control_border radius=4
+  rect ui.checkbox.inner rect=667,536,14,14 fill=role:raised radius=3
+  text ui.name rect=690,530,436,25 value="UIAssets" fontSize=13 color=role:text
+  text ui.path rect=690,550,560,20 value="/Volumes/Studio/Projects/UIAssets" fontSize=12 color=role:text_muted
+  rect ui.separator rect=656,574,608,1 fill=role:divider
+  rect build.checkbox rect=666,585,16,16 fill=role:action radius=4
+  icon build.check rect=668,587,12,12 name=CUI_ICON_CHECK color=role:action_text
+  text build.name rect=690,580,436,25 value="BuildTools" fontSize=13 color=role:text
+  text build.path rect=690,600,560,20 value="/Volumes/Studio/Shared/BuildTools" fontSize=12 color=role:text_muted
+  text scan.problem rect=655,632,509,30 value="The repository location or identity changed. Scan again before adding it." fontSize=13 color=role:text
+  rect scan.retry.border rect=1169,632,96,30 fill=role:control_border radius=4
+  rect scan.retry.surface rect=1170,633,94,28 fill=role:raised radius=3
+  text scan.retry rect=1169,632,96,30 value="Scan again" fontSize=13 color=role:text alignment=center
+  rect modal.footer rect=655,683,610,1 fill=role:divider
+  text modal.summary rect=655,696,450,30 value="Selected: 2" fontSize=13 color=role:text_muted
+  rect modal.cancel.border rect=1133,696,65,30 fill=role:control_border radius=4
+  rect modal.cancel.surface rect=1134,697,63,28 fill=role:raised radius=3
+  text modal.cancel.label rect=1133,696,65,30 value="Cancel" fontSize=13 color=role:text alignment=center
+  rect modal.add.surface rect=1206,696,59,30 fill=role:track radius=4
+  text modal.add.label rect=1206,696,59,30 value="Add" fontSize=13 color=role:text_disabled alignment=center
+
+screen git-add-saving "Git · Add Selected Repositories" size=1920x1080 at=1984,1144
+  rect page.background rect=0,0,1920,1080 fill=role:window
+  rect page.sidebar rect=0,0,202,1080 fill=role:sidebar
+  rect page.edge rect=201,0,1,1080 fill=role:divider
+  text nav.plugins rect=12,8,166,24 value="Plugins" fontSize=13 color=role:text_muted
+  icon nav.files.icon rect=15,44,16,16 name=file color=role:text_muted
+  text nav.files.label rect=41,40,150,24 value="Files" fontSize=13 color=role:text
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,106,150,24 value="Class Diagrams" fontSize=13 color=role:text
+  icon nav.mindmap.icon rect=15,143,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,139,150,24 value="Mind Maps" fontSize=13 color=role:text
+  icon nav.preview.icon rect=15,77,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,73,150,24 value="UI Preview" fontSize=13 color=role:text
+  rect nav.git.selected rect=4,168,193,32 fill=role:selected radius=4
+  icon nav.git.icon rect=15,176,16,16 name=CUI_ICON_GIT_BRANCH color=role:text
+  text nav.git.label rect=41,172,150,24 value="Git" fontSize=13 color=role:text
+  rect nav.workspace.line rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=12,446,158,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.workspace.add rect=175,450,16,16 name=plus color=role:text
+  rect nav.workspace.selected rect=4,474,193,32 fill=role:selected radius=4
+  icon nav.workspace.icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace.name rect=41,478,135,24 value="Game Development" fontSize=13 color=role:text
+  icon nav.workspace.menu rect=173,482,16,16 name=more color=role:text
+  icon nav.settings.icon rect=15,1056,16,16 name=settings color=role:text
+  text nav.settings.label rect=41,1052,140,24 value="Settings" fontSize=13 color=role:text
+  text projects.title rect=216,10,290,30 value="Git projects" fontSize=15 color=role:text fontRole=medium
+  rect projects.add.border rect=1658,10,170,28 fill=role:control_border radius=4
+  rect projects.add.surface rect=1659,11,168,26 fill=role:raised radius=3
+  icon projects.add.icon rect=1670,16,16,16 name=plus color=role:text
+  text projects.add.label rect=1690,12,131,24 value="Add to Git projects" fontSize=13 color=role:text
+  icon projects.refresh rect=1844,16,16,16 name=refresh color=role:text
+  text projects.refresh.label rect=1865,12,46,24 value="Refresh" fontSize=13 color=role:text
+  rect projects.divider rect=202,46,1718,1 fill=role:divider
+  icon projects.item.icon rect=216,58,16,16 name=CUI_ICON_GIT_BRANCH color=role:text
+  text projects.item.label rect=241,53,152,26 value="UIAssets" fontSize=13 color=role:text
+  text projects.item.path rect=405,53,400,26 value="projects/UIAssets" fontSize=13 color=role:text_muted
+  icon projects.item.menu rect=1885,58,16,16 name=more color=role:text
+  rect modal.scrim rect=0,0,1920,1080 fill=#00000052
+  rect modal.shadow rect=613,345,694,402 fill=#00000026 radius=8
+  rect modal.border rect=615,339,690,402 fill=role:divider radius=8
+  rect modal.surface rect=616,340,688,400 fill=role:raised radius=7
+  text modal.title rect=655,377,574,24 value="Add to Git projects" fontSize=15 color=role:text fontRole=medium
+  icon modal.close rect=1251,381,16,16 name=close color=role:text
+  text form.workspace.label rect=655,414,96,24 value="Workspace" fontSize=13 color=role:text_muted
+  text form.workspace.value rect=759,414,506,24 value="Game Development" fontSize=13 color=role:text
+  rect list.border rect=655,446,610,200 fill=role:divider radius=4
+  rect list.surface rect=656,447,608,198 fill=role:raised radius=3
+  rect game.checkbox rect=666,456,16,16 fill=role:text_disabled radius=4
+  icon game.check rect=668,458,12,12 name=CUI_ICON_CHECK color=role:action_text
+  text game.name rect=690,451,436,25 value="GameBox" fontSize=13 color=role:text_disabled
+  text game.path rect=690,471,560,20 value="/Volumes/Studio/Projects/GameBox" fontSize=12 color=role:text_muted
+  text game.registered rect=1169,451,86,25 value="Already added" fontSize=12 color=role:text_muted alignment=center
+  rect game.separator rect=656,495,608,1 fill=role:divider
+  rect editor.checkbox rect=666,506,16,16 fill=role:text_disabled radius=4
+  icon editor.check rect=668,508,12,12 name=CUI_ICON_CHECK color=role:action_text
+  text editor.name rect=690,501,436,25 value="LevelDesigner" fontSize=13 color=role:text_disabled
+  text editor.path rect=690,521,560,20 value="/Volumes/Studio/Projects/GameBox/Tools/LevelDesigner" fontSize=12 color=role:text_muted
+  rect editor.separator rect=656,545,608,1 fill=role:divider
+  rect ui.checkbox rect=666,556,16,16 fill=role:text_disabled radius=4
+  rect ui.checkbox.inner rect=667,557,14,14 fill=role:raised radius=3
+  text ui.name rect=690,551,436,25 value="UIAssets" fontSize=13 color=role:text_disabled
+  text ui.path rect=690,571,560,20 value="/Volumes/Studio/Projects/UIAssets" fontSize=12 color=role:text_muted
+  rect ui.separator rect=656,595,608,1 fill=role:divider
+  rect build.checkbox rect=666,606,16,16 fill=role:text_disabled radius=4
+  icon build.check rect=668,608,12,12 name=CUI_ICON_CHECK color=role:action_text
+  text build.name rect=690,601,436,25 value="BuildTools" fontSize=13 color=role:text_disabled
+  text build.path rect=690,621,560,20 value="/Volumes/Studio/Shared/BuildTools" fontSize=12 color=role:text_muted
+  rect modal.footer rect=655,662,610,1 fill=role:divider
+  text modal.summary rect=655,675,450,30 value="Adding…" fontSize=13 color=role:text_muted
+  rect modal.cancel.border rect=1133,675,65,30 fill=role:control_border radius=4
+  rect modal.cancel.surface rect=1134,676,63,28 fill=role:raised radius=3
+  text modal.cancel.label rect=1133,675,65,30 value="Cancel" fontSize=13 color=role:text_disabled alignment=center
+  rect modal.add.surface rect=1206,675,59,30 fill=role:track radius=4
+  text modal.add.label rect=1206,675,59,30 value="Add" fontSize=13 color=role:text_disabled alignment=center
+
+screen git-add-from-files "Git · Confirm a Files Folder" size=1920x1080 at=3968,1144
+  rect page.background rect=0,0,1920,1080 fill=role:window
+  rect page.sidebar rect=0,0,202,1080 fill=role:sidebar
+  rect page.edge rect=201,0,1,1080 fill=role:divider
+  text nav.plugins rect=12,8,166,24 value="Plugins" fontSize=13 color=role:text_muted
+  icon nav.files.icon rect=15,44,16,16 name=file color=role:text_muted
+  text nav.files.label rect=41,40,150,24 value="Files" fontSize=13 color=role:text
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,106,150,24 value="Class Diagrams" fontSize=13 color=role:text
+  icon nav.mindmap.icon rect=15,143,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,139,150,24 value="Mind Maps" fontSize=13 color=role:text
+  icon nav.preview.icon rect=15,77,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,73,150,24 value="UI Preview" fontSize=13 color=role:text
+  rect nav.git.selected rect=4,168,193,32 fill=role:selected radius=4
+  icon nav.git.icon rect=15,176,16,16 name=CUI_ICON_GIT_BRANCH color=role:text
+  text nav.git.label rect=41,172,150,24 value="Git" fontSize=13 color=role:text
+  rect nav.workspace.line rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=12,446,158,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.workspace.add rect=175,450,16,16 name=plus color=role:text
+  rect nav.workspace.selected rect=4,474,193,32 fill=role:selected radius=4
+  icon nav.workspace.icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace.name rect=41,478,135,24 value="Game Development" fontSize=13 color=role:text
+  icon nav.workspace.menu rect=173,482,16,16 name=more color=role:text
+  icon nav.settings.icon rect=15,1056,16,16 name=settings color=role:text
+  text nav.settings.label rect=41,1052,140,24 value="Settings" fontSize=13 color=role:text
+  text projects.title rect=216,10,290,30 value="Git projects" fontSize=15 color=role:text fontRole=medium
+  rect projects.add.border rect=1658,10,170,28 fill=role:control_border radius=4
+  rect projects.add.surface rect=1659,11,168,26 fill=role:raised radius=3
+  icon projects.add.icon rect=1670,16,16,16 name=plus color=role:text
+  text projects.add.label rect=1690,12,131,24 value="Add to Git projects" fontSize=13 color=role:text
+  icon projects.refresh rect=1844,16,16,16 name=refresh color=role:text
+  text projects.refresh.label rect=1865,12,46,24 value="Refresh" fontSize=13 color=role:text
+  rect projects.divider rect=202,46,1718,1 fill=role:divider
+  icon projects.item.icon rect=216,58,16,16 name=CUI_ICON_GIT_BRANCH color=role:text
+  text projects.item.label rect=241,53,152,26 value="UIAssets" fontSize=13 color=role:text
+  text projects.item.path rect=405,53,400,26 value="projects/UIAssets" fontSize=13 color=role:text_muted
+  icon projects.item.menu rect=1885,58,16,16 name=more color=role:text
+  rect modal.scrim rect=0,0,1920,1080 fill=#00000052
+  rect modal.shadow rect=683,415,554,262 fill=#00000026 radius=8
+  rect modal.border rect=685,409,550,262 fill=role:divider radius=8
+  rect modal.surface rect=686,410,548,260 fill=role:raised radius=7
+  text modal.title rect=725,447,434,24 value="Add to Git projects" fontSize=15 color=role:text fontRole=medium
+  icon modal.close rect=1181,451,16,16 name=close color=role:text
+  text form.workspace.label rect=725,484,96,24 value="Workspace" fontSize=13 color=role:text_muted
+  text form.workspace.value rect=829,484,366,24 value="Game Development" fontSize=13 color=role:text
+  text folder.name.label rect=725,516,96,24 value="Project name" fontSize=13 color=role:text_muted
+  text folder.name.value rect=829,516,366,24 value="GameBox" fontSize=13 color=role:text
+  text folder.path.label rect=725,549,96,24 value="Repository root" fontSize=13 color=role:text_muted
+  text folder.path.value rect=829,549,366,24 value="GameBox" fontSize=13 color=role:text
+  rect modal.footer rect=725,592,470,1 fill=role:divider
+  rect modal.cancel.border rect=1063,605,65,30 fill=role:control_border radius=4
+  rect modal.cancel.surface rect=1064,606,63,28 fill=role:raised radius=3
+  text modal.cancel.label rect=1063,605,65,30 value="Cancel" fontSize=13 color=role:text alignment=center
+  rect modal.add.surface rect=1136,605,59,30 fill=role:action radius=4
+  text modal.add.label rect=1136,605,59,30 value="Add" fontSize=13 color=role:action_text alignment=center

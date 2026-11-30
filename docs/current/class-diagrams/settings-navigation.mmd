@@ -1,0 +1,54 @@
+classDiagram
+    accTitle: Settings Navigation and Search
+    class Desktop {
+        +openSettings()
+        +selectSettingsPage(id)
+        +navigateSettingsPage(id, selected)
+        +renderSettingsPage(context, id)
+        +settingsResults(context)
+    }
+    class SettingsState {
+        +page
+        +collapsed
+        +menuQuery
+        +searchCollapsed
+        +contentQuery
+        +returnQuery
+        +focusedField
+        +locatePending
+    }
+    class SettingsGroup {
+        +id
+        +label
+        +pages
+    }
+    class SettingsPage {
+        +id
+        +title(locale)
+    }
+    class SettingsSection {
+        +label
+        +fields
+    }
+    class SettingField {
+        +key
+        +control()
+    }
+    class PaletteEditor {
+        +confirmLeaving()
+    }
+    class Preferences
+    class WorkspaceServices
+    class ProviderPackages
+
+    Desktop *-- SettingsState : window scope
+    Desktop --> SettingsGroup : builds the menu and combined page
+    SettingsGroup o-- SettingsPage : second-level pages
+    SettingsPage o-- SettingsSection : groups related fields
+    Desktop --> SettingField : renders native rows and search matches
+    SettingsSection o-- SettingField : preserves field order
+    Desktop --> PaletteEditor : confirms navigation from a draft
+    SettingsPage --> Preferences : existing desktop edits
+    SettingsPage --> WorkspaceServices : existing workspace actions
+    SettingsPage --> ProviderPackages : host management and local provider forms
+    note for SettingsPage "Six categories and eighteen stable pages. History shares a page while each provider retains its own draft and Save."

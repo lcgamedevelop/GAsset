@@ -1,0 +1,422 @@
+preview 1
+# GAsset artboards, 1920 × 1080. Preview appearance resolves semantic colors.
+
+screen mindmap-empty "Mind Maps · Empty Folder" size=1920x1080 at=0,0
+  rect window rect=0,0,1920,1080 fill=role:surface
+  rect nav.background rect=0,0,202,1080 fill=role:sidebar
+  text nav.caption rect=10,10,170,22 value="Plugins" fontSize=13 fontRole=body color=role:text_muted alignment=left
+  icon nav.files.icon rect=15,42,16,16 name=file color=role:text_muted
+  text nav.files.label rect=41,39,140,23 value="Files" fontSize=13 fontRole=body color=role:text_muted alignment=left
+  rect nav.map.selection rect=5,136,192,32 fill=role:selected radius=4
+  icon nav.preview.icon rect=15,76,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,73,140,23 value="UI Preview" fontSize=13 fontRole=body color=role:text_muted alignment=left
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,107,140,23 value="Class Diagrams" fontSize=13 fontRole=body color=role:text_muted alignment=left
+  icon nav.map.icon rect=15,144,16,16 name=tree color=role:text
+  text nav.map.label rect=41,141,140,23 value="Mind Maps" fontSize=13 fontRole=medium color=role:text alignment=left
+  icon nav.git.icon rect=15,178,16,16 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text nav.git.label rect=41,175,140,23 value="Git" fontSize=13 fontRole=body color=role:text_muted alignment=left
+  rect nav.divider rect=201,0,1,1080 fill=role:divider
+  rect nav.section rect=0,538,201,1 fill=role:divider
+  text nav.workspaces rect=10,549,110,22 value="Workspaces" fontSize=13 fontRole=body color=role:text_muted alignment=left
+  icon nav.add rect=172,550,16,16 name=plus color=role:text
+  rect nav.active rect=5,578,164,32 fill=role:selected radius=4
+  icon nav.root.icon rect=15,586,16,16 name=folder color=role:text
+  text nav.root.label rect=41,583,116,23 value="GAsset" fontSize=13 fontRole=medium color=role:text alignment=left
+  icon nav.options rect=175,586,16,16 name=more color=role:text
+  rect nav.bottom rect=0,1042,201,1 fill=role:divider
+  icon nav.settings.icon rect=14,1056,16,16 name=settings color=role:text
+  text nav.settings rect=39,1053,82,23 value="Settings" fontSize=13 fontRole=body color=role:text alignment=left
+  icon nav.location.icon rect=121,1056,15,15 name=folder color=role:text
+  text nav.location rect=141,1053,52,23 value="Location" fontSize=13 fontRole=body color=role:text alignment=left
+  rect tools.bg rect=202,0,1718,39 fill=role:window
+  rect tools.edge rect=202,38,1718,1 fill=role:divider
+  icon tools.back rect=214,11,16,16 name=back color=role:text_muted
+  rect tools.path.border rect=242,5,1282,28 fill=role:control_border radius=4
+  rect tools.path.fill rect=243,6,1280,26 fill=role:surface radius=3
+  icon tools.path.folder rect=251,11,16,16 name=folder color=role:text_muted
+  text path.0 rect=275,9,44,22 value="GAsset" fontSize=13 fontRole=body color=role:text_muted alignment=left
+  rect tools.query.border rect=1532,5,307,28 fill=role:control_border radius=4
+  rect tools.query.fill rect=1533,6,305,26 fill=role:surface radius=3
+  icon tools.search rect=1541,11,16,16 name=search color=role:text_muted
+  text tools.placeholder rect=1565,9,247,22 value="Find by name or path" fontSize=13 fontRole=body color=role:text_muted alignment=left
+  rect tools.mode.list rect=1847,5,28,28 fill=role:selected radius=4
+  icon tools.list rect=1853,11,16,16 name=list color=role:text
+  icon tools.grid rect=1887,11,16,16 name=grid color=role:text
+  text empty rect=211,43,1500,24 value="No matching documents in this folder" fontSize=13 color=role:text_muted
+  rect table.header rect=202,71,1718,38 fill=role:hover
+  text col.0 rect=252,81,230,22 value="Name" fontSize=12 fontRole=body color=role:text_muted alignment=left
+  text col.1 rect=825,81,230,22 value="Type" fontSize=12 fontRole=body color=role:text_muted alignment=left
+  rect col.div.1 rect=813,80,1,19 fill=role:divider
+  text col.2 rect=1214,81,230,22 value="Size" fontSize=12 fontRole=body color=role:text_muted alignment=left
+  rect col.div.2 rect=1202,80,1,19 fill=role:divider
+  text col.3 rect=1442,81,230,22 value="Modified" fontSize=12 fontRole=body color=role:text_muted alignment=left
+  rect col.div.3 rect=1430,80,1,19 fill=role:divider
+  rect table.rule rect=202,108,1718,1 fill=role:divider
+
+screen class-viewer "Class Diagrams · Viewer Content Excerpt" size=1920x1080 at=0,1152
+  rect background rect=0,0,1920,1080 fill=role:window
+  text diagram.back.label rect=7,10,48,24 value="Back" fontSize=13 color=role:text alignment=center
+  icon target.previous rect=69,13,16,16 name=CUI_ICON_CHEVRON_LEFT color=role:text
+  icon target.next rect=101,13,16,16 name=CUI_ICON_CHEVRON_RIGHT color=role:text
+  text diagram.zoom.out rect=1258,10,24,24 value="−" fontSize=13 color=role:text alignment=center
+  rect diagram.zoom.rail rect=1291,21,108,3 fill=role:divider radius=1
+  rect diagram.zoom.thumb rect=1340,16,12,12 fill=role:action radius=6
+  text diagram.zoom.in rect=1407,10,24,24 value="+" fontSize=13 color=role:text alignment=center
+  text diagram.zoom.percent rect=1440,10,54,24 value="50%" fontSize=13 color=role:text alignment=center
+  text diagram.zoom.fit rect=1504,10,64,24 value="Fit" fontSize=13 color=role:text alignment=center
+  text diagram.title rect=143,10,162,24 value="Resource index" fontSize=13 color=role:text fontRole=medium
+  text diagram.path rect=300,10,700,24 value="docs/diagrams/resources.mmd:1" fontSize=13 color=role:text_muted
+  text diagram.source.label rect=1653,10,101,24 value="Source" fontSize=13 color=role:text alignment=center
+  text diagram.export.label rect=1764,10,69,24 value="Export" fontSize=13 color=role:text alignment=center
+  icon diagram.export.label.arrow rect=1835,16,12,12 name=down color=role:text_muted
+  text diagram.refresh.label rect=1862,10,51,24 value="Refresh" fontSize=13 color=role:text alignment=center
+  rect diagram.viewport rect=7,44,1906,1029 fill=role:hover radius=5
+  rect class.image rect=164,232,1592,632 fill=role:surface
+  rect class.connector.1 rect=678,423,150,2 fill=role:action
+  rect class.connector.2 rect=755,423,2,95 fill=role:action
+  rect class.connector.3 rect=755,516,73,2 fill=role:action
+  rect class.connector.4 rect=1152,551,65,2 fill=role:action
+  rect class.connector.5 rect=1217,551,2,61 fill=role:action
+  rect class.connector.6 rect=1217,610,67,2 fill=role:action
+  rect class.system.border rect=354,338,324,196 fill=role:selected radius=4
+  rect class.system.surface rect=355,339,322,194 fill=role:selected radius=3
+  text class.system.name rect=360,346,312,24 value="ResourceSystem" fontSize=17 color=role:text fontRole=medium alignment=center
+  rect class.system.title.line rect=355,381,321,1 fill=role:action
+  text class.system.property.0 rect=366,389,301,24 value="- workspaces_ : WorkspaceSystem&" fontSize=14 color=role:text
+  text class.system.property.1 rect=366,415,301,24 value="- files_ : FileSystem&" fontSize=14 color=role:text
+  rect class.system.property.line rect=355,439,321,1 fill=role:action
+  text class.system.method.0 rect=366,445,301,24 value="+ open_workspace()" fontSize=14 color=role:text
+  text class.system.method.1 rect=366,471,301,24 value="+ scan()" fontSize=14 color=role:text
+  text class.system.method.2 rect=366,497,301,24 value="+ query()" fontSize=14 color=role:text
+  rect class.workspaces.border rect=828,468,324,144 fill=role:selected radius=4
+  rect class.workspaces.surface rect=829,469,322,142 fill=role:selected radius=3
+  text class.workspaces.name rect=834,476,312,24 value="WorkspaceSystem" fontSize=17 color=role:text fontRole=medium alignment=center
+  rect class.workspaces.title.line rect=829,511,321,1 fill=role:action
+  text class.workspaces.property.0 rect=840,519,301,24 value="- workspaces_ : WorkspaceRegistry" fontSize=14 color=role:text
+  rect class.workspaces.property.line rect=829,543,321,1 fill=role:action
+  text class.workspaces.method.0 rect=840,549,301,24 value="+ open()" fontSize=14 color=role:text
+  text class.workspaces.method.1 rect=840,575,301,24 value="+ close()" fontSize=14 color=role:text
+  rect class.files.border rect=1284,582,324,118 fill=role:selected radius=4
+  rect class.files.surface rect=1285,583,322,116 fill=role:selected radius=3
+  text class.files.name rect=1290,590,312,24 value="FileSystem" fontSize=17 color=role:text fontRole=medium alignment=center
+  rect class.files.title.line rect=1285,625,321,1 fill=role:action
+  rect class.files.property.line rect=1285,631,321,1 fill=role:action
+  text class.files.method.0 rect=1296,637,301,24 value="+ list()" fontSize=14 color=role:text
+  text class.files.method.1 rect=1296,663,301,24 value="+ read()" fontSize=14 color=role:text
+
+screen mindmap-viewer "Mind Maps · Viewer Excerpt" size=1920x1080 at=1984,1152
+  rect background rect=0,0,1920,1080 fill=role:window
+  text diagram.back.label rect=7,10,48,24 value="Back" fontSize=13 color=role:text alignment=center
+  icon target.previous rect=69,13,16,16 name=CUI_ICON_CHEVRON_LEFT color=role:text
+  icon target.next rect=101,13,16,16 name=CUI_ICON_CHEVRON_RIGHT color=role:text
+  text diagram.zoom.out rect=1258,10,24,24 value="−" fontSize=13 color=role:text alignment=center
+  rect diagram.zoom.rail rect=1291,21,108,3 fill=role:divider radius=1
+  rect diagram.zoom.thumb rect=1340,16,12,12 fill=role:action radius=6
+  text diagram.zoom.in rect=1407,10,24,24 value="+" fontSize=13 color=role:text alignment=center
+  text diagram.zoom.percent rect=1440,10,54,24 value="50%" fontSize=13 color=role:text alignment=center
+  text diagram.zoom.fit rect=1504,10,64,24 value="Fit" fontSize=13 color=role:text alignment=center
+  text diagram.title rect=143,10,162,24 value="GAsset Feature Map" fontSize=13 color=role:text fontRole=medium
+  text diagram.path rect=300,10,700,24 value="docs/current/mindmaps/overview.mmd:1" fontSize=13 color=role:text_muted
+  text diagram.source.label rect=1653,10,101,24 value="Source" fontSize=13 color=role:text alignment=center
+  text diagram.export.label rect=1764,10,69,24 value="Export" fontSize=13 color=role:text alignment=center
+  icon diagram.export.label.arrow rect=1835,16,12,12 name=down color=role:text_muted
+  text diagram.refresh.label rect=1862,10,51,24 value="Refresh" fontSize=13 color=role:text alignment=center
+  rect diagram.viewport rect=7,44,1906,1029 fill=role:hover radius=5
+  rect mindmap.image rect=10,299,1900,521 fill=role:surface
+  rect mindmap.files.root-end rect=886,559,77,8 fill=role:control_border radius=3
+  rect mindmap.files.root-bend rect=882,471,8,95 fill=role:control_border radius=3
+  rect mindmap.files.root-start rect=858,471,28,8 fill=role:control_border radius=3
+  rect mindmap.files.child-trunk rect=632,419,8,111 fill=role:hover radius=3
+  rect mindmap.files.child-start rect=636,471,41,8 fill=role:control_border radius=3
+  rect mindmap.files.leaf.0.link rect=596,419,40,8 fill=role:control_border radius=3
+  rect mindmap.files.leaf.0.fill rect=365,402,231,35 fill=role:hover radius=4
+  text mindmap.files.leaf.0.title rect=369,409,223,24 value="Features and Workspaces" fontSize=15 color=role:text alignment=center
+  rect mindmap.files.leaf.1.link rect=596,471,40,8 fill=role:control_border radius=3
+  rect mindmap.files.leaf.1.fill rect=365,454,231,35 fill=role:hover radius=4
+  text mindmap.files.leaf.1.title rect=369,461,223,24 value="File Panes and Context Menus" fontSize=15 color=role:text alignment=center
+  rect mindmap.files.leaf.2.link rect=596,523,40,8 fill=role:control_border radius=3
+  rect mindmap.files.leaf.2.fill rect=365,506,231,35 fill=role:hover radius=4
+  text mindmap.files.leaf.2.title rect=369,513,223,24 value="Add Workspace and File Dialogs" fontSize=15 color=role:text alignment=center
+  rect mindmap.files.fill rect=676,454,182,35 fill=role:hover radius=4
+  text mindmap.files.title rect=680,461,174,24 value="Workspaces and Files" fontSize=16 color=role:text alignment=center
+  rect mindmap.previews.root-end rect=963,559,77,8 fill=role:control_border radius=3
+  rect mindmap.previews.root-bend rect=1036,441,8,125 fill=role:control_border radius=3
+  rect mindmap.previews.root-start rect=1040,441,28,8 fill=role:control_border radius=3
+  rect mindmap.previews.child-trunk rect=1286,363,8,163 fill=role:selected radius=3
+  rect mindmap.previews.child-start rect=1250,441,41,8 fill=role:control_border radius=3
+  rect mindmap.previews.leaf.0.link rect=1290,363,40,8 fill=role:control_border radius=3
+  rect mindmap.previews.leaf.0.fill rect=1330,346,231,35 fill=role:selected radius=4
+  text mindmap.previews.leaf.0.title rect=1334,353,223,24 value="Diagram Browsers" fontSize=15 color=role:text alignment=center
+  rect mindmap.previews.leaf.1.link rect=1290,415,40,8 fill=role:control_border radius=3
+  rect mindmap.previews.leaf.1.fill rect=1330,398,231,35 fill=role:selected radius=4
+  text mindmap.previews.leaf.1.title rect=1334,405,223,24 value="Diagram Viewers" fontSize=15 color=role:text alignment=center
+  rect mindmap.previews.leaf.2.link rect=1290,467,40,8 fill=role:control_border radius=3
+  rect mindmap.previews.leaf.2.fill rect=1330,450,231,35 fill=role:selected radius=4
+  text mindmap.previews.leaf.2.title rect=1334,457,223,24 value="UI Preview Canvas" fontSize=15 color=role:text alignment=center
+  rect mindmap.previews.leaf.3.link rect=1290,519,40,8 fill=role:control_border radius=3
+  rect mindmap.previews.leaf.3.fill rect=1330,502,231,35 fill=role:selected radius=4
+  text mindmap.previews.leaf.3.title rect=1334,509,223,24 value="Plugin Management and Settings" fontSize=15 color=role:text alignment=center
+  rect mindmap.previews.fill rect=1068,424,182,35 fill=role:selected radius=4
+  text mindmap.previews.title rect=1072,431,174,24 value="Previews and Plugins" fontSize=16 color=role:text alignment=center
+  rect mindmap.remote.root-end rect=886,559,77,8 fill=role:control_border radius=3
+  rect mindmap.remote.root-bend rect=882,559,8,125 fill=role:control_border radius=3
+  rect mindmap.remote.root-start rect=858,677,28,8 fill=role:control_border radius=3
+  rect mindmap.remote.child-trunk rect=632,625,8,111 fill=role:raised radius=3
+  rect mindmap.remote.child-start rect=636,677,41,8 fill=role:control_border radius=3
+  rect mindmap.remote.leaf.0.link rect=596,625,40,8 fill=role:control_border radius=3
+  rect mindmap.remote.leaf.0.fill rect=365,608,231,35 fill=role:raised radius=4
+  text mindmap.remote.leaf.0.title rect=369,615,223,24 value="Servers Page" fontSize=15 color=role:action_text alignment=center
+  rect mindmap.remote.leaf.1.link rect=596,677,40,8 fill=role:control_border radius=3
+  rect mindmap.remote.leaf.1.fill rect=365,660,231,35 fill=role:raised radius=4
+  text mindmap.remote.leaf.1.title rect=369,667,223,24 value="Client and Host Settings" fontSize=15 color=role:action_text alignment=center
+  rect mindmap.remote.leaf.2.link rect=596,729,40,8 fill=role:control_border radius=3
+  rect mindmap.remote.leaf.2.fill rect=365,712,231,35 fill=role:raised radius=4
+  text mindmap.remote.leaf.2.title rect=369,719,223,24 value="CLI and MCP" fontSize=15 color=role:action_text alignment=center
+  rect mindmap.remote.fill rect=676,660,182,35 fill=role:raised radius=4
+  text mindmap.remote.title rect=680,667,174,24 value="Remote and Automation" fontSize=16 color=role:action_text alignment=center
+  rect mindmap.settings.root-end rect=963,559,77,8 fill=role:control_border radius=3
+  rect mindmap.settings.root-bend rect=1036,559,8,156 fill=role:control_border radius=3
+  rect mindmap.settings.root-start rect=1040,708,28,8 fill=role:control_border radius=3
+  rect mindmap.settings.child-trunk rect=1286,630,8,163 fill=role:track radius=3
+  rect mindmap.settings.child-start rect=1250,708,41,8 fill=role:control_border radius=3
+  rect mindmap.settings.leaf.0.link rect=1290,630,40,8 fill=role:control_border radius=3
+  rect mindmap.settings.leaf.0.fill rect=1330,613,231,35 fill=role:track radius=4
+  text mindmap.settings.leaf.0.title rect=1334,620,223,24 value="General, Locale, Appearance" fontSize=15 color=role:text alignment=center
+  rect mindmap.settings.leaf.1.link rect=1290,682,40,8 fill=role:control_border radius=3
+  rect mindmap.settings.leaf.1.fill rect=1330,665,231,35 fill=role:track radius=4
+  text mindmap.settings.leaf.1.title rect=1334,672,223,24 value="File and Workspace Settings" fontSize=15 color=role:text alignment=center
+  rect mindmap.settings.leaf.2.link rect=1290,734,40,8 fill=role:control_border radius=3
+  rect mindmap.settings.leaf.2.fill rect=1330,717,231,35 fill=role:track radius=4
+  text mindmap.settings.leaf.2.title rect=1334,724,223,24 value="Ignore Rules, Cache, Tasks" fontSize=15 color=role:text alignment=center
+  rect mindmap.settings.leaf.3.link rect=1290,786,40,8 fill=role:control_border radius=3
+  rect mindmap.settings.leaf.3.fill rect=1330,769,231,35 fill=role:track radius=4
+  text mindmap.settings.leaf.3.title rect=1334,776,223,24 value="Safe mode" fontSize=15 color=role:text alignment=center
+  rect mindmap.settings.fill rect=1068,691,182,35 fill=role:track radius=4
+  text mindmap.settings.title rect=1072,698,174,24 value="Settings and Recovery" fontSize=16 color=role:text alignment=center
+  rect mindmap.root.fill rect=919,519,88,88 fill=role:selected radius=44
+  text mindmap.root.label rect=924,552,78,24 value="GAsset" fontSize=17 color=role:action_text alignment=center
+
+screen mindmap-source "Mind Maps · Source Text" size=1920x1080 at=0,2304
+  rect background rect=0,0,1920,1080 fill=role:window
+  text diagram.back.label rect=7,10,48,24 value="Back" fontSize=13 color=role:text alignment=center
+  icon target.previous rect=69,13,16,16 name=CUI_ICON_CHEVRON_LEFT color=role:text
+  icon target.next rect=101,13,16,16 name=CUI_ICON_CHEVRON_RIGHT color=role:text
+  text diagram.zoom.out rect=1258,10,24,24 value="−" fontSize=13 color=role:text alignment=center
+  rect diagram.zoom.rail rect=1291,21,108,3 fill=role:divider radius=1
+  rect diagram.zoom.thumb rect=1340,16,12,12 fill=role:action radius=6
+  text diagram.zoom.in rect=1407,10,24,24 value="+" fontSize=13 color=role:text alignment=center
+  text diagram.zoom.percent rect=1440,10,54,24 value="50%" fontSize=13 color=role:text alignment=center
+  text diagram.zoom.fit rect=1504,10,64,24 value="Fit" fontSize=13 color=role:text alignment=center
+  text diagram.title rect=143,10,162,24 value="GAsset Feature Map" fontSize=13 color=role:text fontRole=medium
+  text diagram.path rect=300,10,700,24 value="docs/current/mindmaps/overview.mmd:1" fontSize=13 color=role:text_muted
+  text diagram.source.label rect=1653,10,101,24 value="Hide source" fontSize=13 color=role:text alignment=center
+  text diagram.export.label rect=1764,10,69,24 value="Export" fontSize=13 color=role:text alignment=center
+  icon diagram.export.label.arrow rect=1835,16,12,12 name=down color=role:text_muted
+  text diagram.refresh.label rect=1862,10,51,24 value="Refresh" fontSize=13 color=role:text alignment=center
+  rect diagram.viewport rect=7,44,1520,1029 fill=role:hover radius=5
+  rect mindmap.image rect=10,299,1514,521 fill=role:surface
+  rect mindmap.files.root-end rect=693,559,77,8 fill=role:control_border radius=3
+  rect mindmap.files.root-bend rect=689,471,8,95 fill=role:control_border radius=3
+  rect mindmap.files.root-start rect=665,471,28,8 fill=role:control_border radius=3
+  rect mindmap.files.child-trunk rect=439,419,8,111 fill=role:hover radius=3
+  rect mindmap.files.child-start rect=443,471,41,8 fill=role:control_border radius=3
+  rect mindmap.files.leaf.0.link rect=403,419,40,8 fill=role:control_border radius=3
+  rect mindmap.files.leaf.0.fill rect=172,402,231,35 fill=role:hover radius=4
+  text mindmap.files.leaf.0.title rect=176,409,223,24 value="Features and Workspaces" fontSize=15 color=role:text alignment=center
+  rect mindmap.files.leaf.1.link rect=403,471,40,8 fill=role:control_border radius=3
+  rect mindmap.files.leaf.1.fill rect=172,454,231,35 fill=role:hover radius=4
+  text mindmap.files.leaf.1.title rect=176,461,223,24 value="File Panes and Context Menus" fontSize=15 color=role:text alignment=center
+  rect mindmap.files.leaf.2.link rect=403,523,40,8 fill=role:control_border radius=3
+  rect mindmap.files.leaf.2.fill rect=172,506,231,35 fill=role:hover radius=4
+  text mindmap.files.leaf.2.title rect=176,513,223,24 value="Add Workspace and File Dialogs" fontSize=15 color=role:text alignment=center
+  rect mindmap.files.fill rect=483,454,182,35 fill=role:hover radius=4
+  text mindmap.files.title rect=487,461,174,24 value="Workspaces and Files" fontSize=16 color=role:text alignment=center
+  rect mindmap.previews.root-end rect=770,559,77,8 fill=role:control_border radius=3
+  rect mindmap.previews.root-bend rect=843,441,8,125 fill=role:control_border radius=3
+  rect mindmap.previews.root-start rect=847,441,28,8 fill=role:control_border radius=3
+  rect mindmap.previews.child-trunk rect=1093,363,8,163 fill=role:selected radius=3
+  rect mindmap.previews.child-start rect=1057,441,41,8 fill=role:control_border radius=3
+  rect mindmap.previews.leaf.0.link rect=1097,363,40,8 fill=role:control_border radius=3
+  rect mindmap.previews.leaf.0.fill rect=1137,346,231,35 fill=role:selected radius=4
+  text mindmap.previews.leaf.0.title rect=1141,353,223,24 value="Diagram Browsers" fontSize=15 color=role:text alignment=center
+  rect mindmap.previews.leaf.1.link rect=1097,415,40,8 fill=role:control_border radius=3
+  rect mindmap.previews.leaf.1.fill rect=1137,398,231,35 fill=role:selected radius=4
+  text mindmap.previews.leaf.1.title rect=1141,405,223,24 value="Diagram Viewers" fontSize=15 color=role:text alignment=center
+  rect mindmap.previews.leaf.2.link rect=1097,467,40,8 fill=role:control_border radius=3
+  rect mindmap.previews.leaf.2.fill rect=1137,450,231,35 fill=role:selected radius=4
+  text mindmap.previews.leaf.2.title rect=1141,457,223,24 value="UI Preview Canvas" fontSize=15 color=role:text alignment=center
+  rect mindmap.previews.leaf.3.link rect=1097,519,40,8 fill=role:control_border radius=3
+  rect mindmap.previews.leaf.3.fill rect=1137,502,231,35 fill=role:selected radius=4
+  text mindmap.previews.leaf.3.title rect=1141,509,223,24 value="Plugin Management and Settings" fontSize=15 color=role:text alignment=center
+  rect mindmap.previews.fill rect=875,424,182,35 fill=role:selected radius=4
+  text mindmap.previews.title rect=879,431,174,24 value="Previews and Plugins" fontSize=16 color=role:text alignment=center
+  rect mindmap.remote.root-end rect=693,559,77,8 fill=role:control_border radius=3
+  rect mindmap.remote.root-bend rect=689,559,8,125 fill=role:control_border radius=3
+  rect mindmap.remote.root-start rect=665,677,28,8 fill=role:control_border radius=3
+  rect mindmap.remote.child-trunk rect=439,625,8,111 fill=role:raised radius=3
+  rect mindmap.remote.child-start rect=443,677,41,8 fill=role:control_border radius=3
+  rect mindmap.remote.leaf.0.link rect=403,625,40,8 fill=role:control_border radius=3
+  rect mindmap.remote.leaf.0.fill rect=172,608,231,35 fill=role:raised radius=4
+  text mindmap.remote.leaf.0.title rect=176,615,223,24 value="Servers Page" fontSize=15 color=role:action_text alignment=center
+  rect mindmap.remote.leaf.1.link rect=403,677,40,8 fill=role:control_border radius=3
+  rect mindmap.remote.leaf.1.fill rect=172,660,231,35 fill=role:raised radius=4
+  text mindmap.remote.leaf.1.title rect=176,667,223,24 value="Client and Host Settings" fontSize=15 color=role:action_text alignment=center
+  rect mindmap.remote.leaf.2.link rect=403,729,40,8 fill=role:control_border radius=3
+  rect mindmap.remote.leaf.2.fill rect=172,712,231,35 fill=role:raised radius=4
+  text mindmap.remote.leaf.2.title rect=176,719,223,24 value="CLI and MCP" fontSize=15 color=role:action_text alignment=center
+  rect mindmap.remote.fill rect=483,660,182,35 fill=role:raised radius=4
+  text mindmap.remote.title rect=487,667,174,24 value="Remote and Automation" fontSize=16 color=role:action_text alignment=center
+  rect mindmap.settings.root-end rect=770,559,77,8 fill=role:control_border radius=3
+  rect mindmap.settings.root-bend rect=843,559,8,156 fill=role:control_border radius=3
+  rect mindmap.settings.root-start rect=847,708,28,8 fill=role:control_border radius=3
+  rect mindmap.settings.child-trunk rect=1093,630,8,163 fill=role:track radius=3
+  rect mindmap.settings.child-start rect=1057,708,41,8 fill=role:control_border radius=3
+  rect mindmap.settings.leaf.0.link rect=1097,630,40,8 fill=role:control_border radius=3
+  rect mindmap.settings.leaf.0.fill rect=1137,613,231,35 fill=role:track radius=4
+  text mindmap.settings.leaf.0.title rect=1141,620,223,24 value="General, Locale, Appearance" fontSize=15 color=role:text alignment=center
+  rect mindmap.settings.leaf.1.link rect=1097,682,40,8 fill=role:control_border radius=3
+  rect mindmap.settings.leaf.1.fill rect=1137,665,231,35 fill=role:track radius=4
+  text mindmap.settings.leaf.1.title rect=1141,672,223,24 value="File and Workspace Settings" fontSize=15 color=role:text alignment=center
+  rect mindmap.settings.leaf.2.link rect=1097,734,40,8 fill=role:control_border radius=3
+  rect mindmap.settings.leaf.2.fill rect=1137,717,231,35 fill=role:track radius=4
+  text mindmap.settings.leaf.2.title rect=1141,724,223,24 value="Ignore Rules, Cache, Tasks" fontSize=15 color=role:text alignment=center
+  rect mindmap.settings.leaf.3.link rect=1097,786,40,8 fill=role:control_border radius=3
+  rect mindmap.settings.leaf.3.fill rect=1137,769,231,35 fill=role:track radius=4
+  text mindmap.settings.leaf.3.title rect=1141,776,223,24 value="Safe mode" fontSize=15 color=role:text alignment=center
+  rect mindmap.settings.fill rect=875,691,182,35 fill=role:track radius=4
+  text mindmap.settings.title rect=879,698,174,24 value="Settings and Recovery" fontSize=16 color=role:text alignment=center
+  rect mindmap.root.fill rect=726,519,88,88 fill=role:selected radius=44
+  text mindmap.root.label rect=731,552,78,24 value="GAsset" fontSize=17 color=role:action_text alignment=center
+  text diagram.source.0 rect=1537,55,370,24 value="---" fontSize=13 color=role:text
+  text diagram.source.1 rect=1537,76,370,24 value="title: GAsset Feature Map" fontSize=13 color=role:text
+  text diagram.source.2 rect=1537,97,370,24 value="config:" fontSize=13 color=role:text
+  text diagram.source.3 rect=1537,118,370,24 value="  layout: tidy-tree" fontSize=13 color=role:text
+  text diagram.source.4 rect=1537,139,370,24 value="  htmlLabels: false" fontSize=13 color=role:text
+  text diagram.source.5 rect=1537,160,370,24 value="---" fontSize=13 color=role:text
+  text diagram.source.6 rect=1537,181,370,24 value="mindmap" fontSize=13 color=role:text
+  text diagram.source.7 rect=1537,202,370,24 value=" %% Index docs/README.md#feature-mind-map" fontSize=13 color=role:text
+  text diagram.source.8 rect=1537,223,370,24 value=" root((GAsset))" fontSize=13 color=role:text
+  text diagram.source.9 rect=1537,244,370,24 value="  workspaces_and_files[Workspaces and Files]" fontSize=13 color=role:text
+  text diagram.source.10 rect=1537,265,370,24 value="   %% Guide docs/current/filesystem.md#workspaces-a…" fontSize=13 color=role:text
+  text diagram.source.11 rect=1537,286,370,24 value="   Main Window" fontSize=13 color=role:text
+  text diagram.source.12 rect=1537,307,370,24 value="    Files" fontSize=13 color=role:text
+  text diagram.source.13 rect=1537,328,370,24 value="    Servers" fontSize=13 color=role:text
+  text diagram.source.14 rect=1537,349,370,24 value="    Mind Maps" fontSize=13 color=role:text
+  text diagram.source.15 rect=1537,370,370,24 value="    Class Diagrams" fontSize=13 color=role:text
+  text diagram.source.16 rect=1537,391,370,24 value="    UI Preview" fontSize=13 color=role:text
+  text diagram.source.17 rect=1537,412,370,24 value="    Settings" fontSize=13 color=role:text
+  text diagram.source.18 rect=1537,433,370,24 value="   Workspaces" fontSize=13 color=role:text
+  text diagram.source.19 rect=1537,454,370,24 value="    Add Workspace" fontSize=13 color=role:text
+  text diagram.source.20 rect=1537,475,370,24 value="    Click name to switch" fontSize=13 color=role:text
+  text diagram.source.21 rect=1537,496,370,24 value="    Drop a folder" fontSize=13 color=role:text
+  text diagram.source.22 rect=1537,517,370,24 value="    Entry menu" fontSize=13 color=role:text
+  text diagram.source.23 rect=1537,538,370,24 value="     Edit workspace" fontSize=13 color=role:text
+  text diagram.source.24 rect=1537,559,370,24 value="     Rename" fontSize=13 color=role:text
+  text diagram.source.25 rect=1537,580,370,24 value="     Open folder" fontSize=13 color=role:text
+
+screen mindmap-updating "Mind Maps · Source Changed" size=1920x1080 at=1984,2304
+  rect background rect=0,0,1920,1080 fill=role:window
+  text diagram.back.label rect=7,10,48,24 value="Back" fontSize=13 color=role:text alignment=center
+  icon target.previous rect=69,13,16,16 name=CUI_ICON_CHEVRON_LEFT color=role:text
+  icon target.next rect=101,13,16,16 name=CUI_ICON_CHEVRON_RIGHT color=role:text
+  text diagram.zoom.out rect=1258,10,24,24 value="−" fontSize=13 color=role:text alignment=center
+  rect diagram.zoom.rail rect=1291,21,108,3 fill=role:divider radius=1
+  rect diagram.zoom.thumb rect=1340,16,12,12 fill=role:action radius=6
+  text diagram.zoom.in rect=1407,10,24,24 value="+" fontSize=13 color=role:text alignment=center
+  text diagram.zoom.percent rect=1440,10,54,24 value="50%" fontSize=13 color=role:text alignment=center
+  text diagram.zoom.fit rect=1504,10,64,24 value="Fit" fontSize=13 color=role:text alignment=center
+  text diagram.title rect=143,10,162,24 value="GAsset Feature Map" fontSize=13 color=role:text fontRole=medium
+  text diagram.path rect=300,10,700,24 value="docs/current/mindmaps/overview.mmd:1" fontSize=13 color=role:text_muted
+  text diagram.source.label rect=1653,10,101,24 value="Source" fontSize=13 color=role:text alignment=center
+  text diagram.export.label rect=1764,10,69,24 value="Export" fontSize=13 color=role:text alignment=center
+  icon diagram.export.label.arrow rect=1835,16,12,12 name=down color=role:text_muted
+  text diagram.refresh.label rect=1862,10,51,24 value="Refresh" fontSize=13 color=role:text alignment=center
+  text diagram.status rect=7,41,1900,24 value="Source changed. Updating the preview…" fontSize=13 color=role:text_muted
+  rect diagram.viewport rect=7,70,1906,1003 fill=role:hover radius=5
+  rect mindmap.image rect=10,299,1900,521 fill=role:surface
+  rect mindmap.files.root-end rect=886,559,77,8 fill=role:control_border radius=3
+  rect mindmap.files.root-bend rect=882,471,8,95 fill=role:control_border radius=3
+  rect mindmap.files.root-start rect=858,471,28,8 fill=role:control_border radius=3
+  rect mindmap.files.child-trunk rect=632,419,8,111 fill=role:hover radius=3
+  rect mindmap.files.child-start rect=636,471,41,8 fill=role:control_border radius=3
+  rect mindmap.files.leaf.0.link rect=596,419,40,8 fill=role:control_border radius=3
+  rect mindmap.files.leaf.0.fill rect=365,402,231,35 fill=role:hover radius=4
+  text mindmap.files.leaf.0.title rect=369,409,223,24 value="Features and Workspaces" fontSize=15 color=role:text alignment=center
+  rect mindmap.files.leaf.1.link rect=596,471,40,8 fill=role:control_border radius=3
+  rect mindmap.files.leaf.1.fill rect=365,454,231,35 fill=role:hover radius=4
+  text mindmap.files.leaf.1.title rect=369,461,223,24 value="File Panes and Context Menus" fontSize=15 color=role:text alignment=center
+  rect mindmap.files.leaf.2.link rect=596,523,40,8 fill=role:control_border radius=3
+  rect mindmap.files.leaf.2.fill rect=365,506,231,35 fill=role:hover radius=4
+  text mindmap.files.leaf.2.title rect=369,513,223,24 value="Add Workspace and File Dialogs" fontSize=15 color=role:text alignment=center
+  rect mindmap.files.fill rect=676,454,182,35 fill=role:hover radius=4
+  text mindmap.files.title rect=680,461,174,24 value="Workspaces and Files" fontSize=16 color=role:text alignment=center
+  rect mindmap.previews.root-end rect=963,559,77,8 fill=role:control_border radius=3
+  rect mindmap.previews.root-bend rect=1036,441,8,125 fill=role:control_border radius=3
+  rect mindmap.previews.root-start rect=1040,441,28,8 fill=role:control_border radius=3
+  rect mindmap.previews.child-trunk rect=1286,363,8,163 fill=role:selected radius=3
+  rect mindmap.previews.child-start rect=1250,441,41,8 fill=role:control_border radius=3
+  rect mindmap.previews.leaf.0.link rect=1290,363,40,8 fill=role:control_border radius=3
+  rect mindmap.previews.leaf.0.fill rect=1330,346,231,35 fill=role:selected radius=4
+  text mindmap.previews.leaf.0.title rect=1334,353,223,24 value="Diagram Browsers" fontSize=15 color=role:text alignment=center
+  rect mindmap.previews.leaf.1.link rect=1290,415,40,8 fill=role:control_border radius=3
+  rect mindmap.previews.leaf.1.fill rect=1330,398,231,35 fill=role:selected radius=4
+  text mindmap.previews.leaf.1.title rect=1334,405,223,24 value="Diagram Viewers" fontSize=15 color=role:text alignment=center
+  rect mindmap.previews.leaf.2.link rect=1290,467,40,8 fill=role:control_border radius=3
+  rect mindmap.previews.leaf.2.fill rect=1330,450,231,35 fill=role:selected radius=4
+  text mindmap.previews.leaf.2.title rect=1334,457,223,24 value="UI Preview Canvas" fontSize=15 color=role:text alignment=center
+  rect mindmap.previews.leaf.3.link rect=1290,519,40,8 fill=role:control_border radius=3
+  rect mindmap.previews.leaf.3.fill rect=1330,502,231,35 fill=role:selected radius=4
+  text mindmap.previews.leaf.3.title rect=1334,509,223,24 value="Plugin Management and Settings" fontSize=15 color=role:text alignment=center
+  rect mindmap.previews.fill rect=1068,424,182,35 fill=role:selected radius=4
+  text mindmap.previews.title rect=1072,431,174,24 value="Previews and Plugins" fontSize=16 color=role:text alignment=center
+  rect mindmap.remote.root-end rect=886,559,77,8 fill=role:control_border radius=3
+  rect mindmap.remote.root-bend rect=882,559,8,125 fill=role:control_border radius=3
+  rect mindmap.remote.root-start rect=858,677,28,8 fill=role:control_border radius=3
+  rect mindmap.remote.child-trunk rect=632,625,8,111 fill=role:raised radius=3
+  rect mindmap.remote.child-start rect=636,677,41,8 fill=role:control_border radius=3
+  rect mindmap.remote.leaf.0.link rect=596,625,40,8 fill=role:control_border radius=3
+  rect mindmap.remote.leaf.0.fill rect=365,608,231,35 fill=role:raised radius=4
+  text mindmap.remote.leaf.0.title rect=369,615,223,24 value="Servers Page" fontSize=15 color=role:action_text alignment=center
+  rect mindmap.remote.leaf.1.link rect=596,677,40,8 fill=role:control_border radius=3
+  rect mindmap.remote.leaf.1.fill rect=365,660,231,35 fill=role:raised radius=4
+  text mindmap.remote.leaf.1.title rect=369,667,223,24 value="Client and Host Settings" fontSize=15 color=role:action_text alignment=center
+  rect mindmap.remote.leaf.2.link rect=596,729,40,8 fill=role:control_border radius=3
+  rect mindmap.remote.leaf.2.fill rect=365,712,231,35 fill=role:raised radius=4
+  text mindmap.remote.leaf.2.title rect=369,719,223,24 value="CLI and MCP" fontSize=15 color=role:action_text alignment=center
+  rect mindmap.remote.fill rect=676,660,182,35 fill=role:raised radius=4
+  text mindmap.remote.title rect=680,667,174,24 value="Remote and Automation" fontSize=16 color=role:action_text alignment=center
+  rect mindmap.settings.root-end rect=963,559,77,8 fill=role:control_border radius=3
+  rect mindmap.settings.root-bend rect=1036,559,8,156 fill=role:control_border radius=3
+  rect mindmap.settings.root-start rect=1040,708,28,8 fill=role:control_border radius=3
+  rect mindmap.settings.child-trunk rect=1286,630,8,163 fill=role:track radius=3
+  rect mindmap.settings.child-start rect=1250,708,41,8 fill=role:control_border radius=3
+  rect mindmap.settings.leaf.0.link rect=1290,630,40,8 fill=role:control_border radius=3
+  rect mindmap.settings.leaf.0.fill rect=1330,613,231,35 fill=role:track radius=4
+  text mindmap.settings.leaf.0.title rect=1334,620,223,24 value="General, Locale, Appearance" fontSize=15 color=role:text alignment=center
+  rect mindmap.settings.leaf.1.link rect=1290,682,40,8 fill=role:control_border radius=3
+  rect mindmap.settings.leaf.1.fill rect=1330,665,231,35 fill=role:track radius=4
+  text mindmap.settings.leaf.1.title rect=1334,672,223,24 value="File and Workspace Settings" fontSize=15 color=role:text alignment=center
+  rect mindmap.settings.leaf.2.link rect=1290,734,40,8 fill=role:control_border radius=3
+  rect mindmap.settings.leaf.2.fill rect=1330,717,231,35 fill=role:track radius=4
+  text mindmap.settings.leaf.2.title rect=1334,724,223,24 value="Ignore Rules, Cache, Tasks" fontSize=15 color=role:text alignment=center
+  rect mindmap.settings.leaf.3.link rect=1290,786,40,8 fill=role:control_border radius=3
+  rect mindmap.settings.leaf.3.fill rect=1330,769,231,35 fill=role:track radius=4
+  text mindmap.settings.leaf.3.title rect=1334,776,223,24 value="Safe mode" fontSize=15 color=role:text alignment=center
+  rect mindmap.settings.fill rect=1068,691,182,35 fill=role:track radius=4
+  text mindmap.settings.title rect=1072,698,174,24 value="Settings and Recovery" fontSize=16 color=role:text alignment=center
+  rect mindmap.root.fill rect=919,519,88,88 fill=role:selected radius=44
+  text mindmap.root.label rect=924,552,78,24 value="GAsset" fontSize=17 color=role:action_text alignment=center
+
+screen class-source-error "Class Diagrams · Read Failed" size=1920x1080 at=0,3456
+  rect background rect=0,0,1920,1080 fill=role:window
+  text diagram.back.label rect=7,10,48,24 value="Back" fontSize=13 color=role:text alignment=center
+  icon target.previous rect=69,13,16,16 name=CUI_ICON_CHEVRON_LEFT color=role:text
+  icon target.next rect=101,13,16,16 name=CUI_ICON_CHEVRON_RIGHT color=role:text
+  text diagram.title rect=143,10,162,24 value="Resource index" fontSize=13 color=role:text fontRole=medium
+  text diagram.path rect=300,10,700,24 value="docs/diagrams/resources.mmd:1" fontSize=13 color=role:text_muted
+  text diagram.source.label rect=1653,10,101,24 value="Source" fontSize=13 color=role:text alignment=center
+  text diagram.export.label rect=1764,10,69,24 value="Export" fontSize=13 color=role:text_muted alignment=center
+  icon diagram.export.label.arrow rect=1835,16,12,12 name=down color=role:text_disabled
+  text diagram.refresh.label rect=1862,10,51,24 value="Refresh" fontSize=13 color=role:text alignment=center
+  text diagram.status rect=7,41,1900,24 value="Cannot load the class diagram." fontSize=13 color=role:text_muted

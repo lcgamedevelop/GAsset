@@ -1,0 +1,783 @@
+preview 1
+# Interaction refinement artboards.
+
+screen file-drop-two-workspaces "Side-by-Side Panes · Drop into Folder" size=1920x1080 at=0,0
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  text nav.plugins rect=10,14,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  rect nav.files.selection rect=4,34,193,32 fill=role:selected radius=4
+  rect nav.files.selection.indicator rect=6,38,2,24 fill=role:control_border radius=1
+  icon nav.files.icon rect=15,42,16,16 name=file color=role:text
+  text nav.files.label rect=41,42,145,24 value="Files" fontSize=13 color=role:text
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,110,145,24 value="Class Diagrams" fontSize=13 color=role:text_muted
+  icon nav.mindmap.icon rect=15,144,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,144,145,24 value="Mind Maps" fontSize=13 color=role:text_muted
+  icon nav.preview.icon rect=15,76,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,76,145,24 value="UI Preview" fontSize=13 color=role:text_muted
+  rect nav.edge rect=201,0,1,1080 fill=role:divider
+  rect nav.workspace-divider rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=7,450,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.add rect=174,452,13,13 name=plus color=role:text
+  rect nav.workspace-selection rect=4,474,165,32 fill=role:selected radius=4
+  rect nav.workspace-selection.indicator rect=6,478,2,24 fill=role:control_border radius=1
+  icon nav.workspace-icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace-name rect=40,482,112,24 value="GAsset" fontSize=13 color=role:text fontRole=medium
+  icon nav.workspace-menu rect=176,484,13,13 name=more color=role:text
+  icon nav.assets.icon rect=15,516,16,16 name=folder color=role:text_muted
+  text nav.assets.label rect=40,516,112,22 value="Asset Library" fontSize=13 color=role:text
+  text nav.drop-hint rect=6,1035,192,24 value="Drop a local folder here" fontSize=12 color=role:text_muted
+  icon nav.settings-icon rect=15,1058,14,14 name=settings color=role:text
+  text nav.settings rect=35,1058,76,22 value="Settings" fontSize=12 color=role:text
+  rect nav.location.surface rect=115,1051,82,26 fill=role:hover radius=4
+  icon nav.location.icon rect=122,1057,14,14 name=folder color=role:text_muted
+  text nav.location.label rect=141,1056,53,21 value="Location" fontSize=13 color=role:text
+  rect left.pane-border rect=202,97,859,952 fill=role:divider radius=3
+  rect left.pane rect=203,98,857,950 fill=role:surface radius=3
+  rect left.pane-tab rect=202,0,859,28 fill=role:hover
+  icon left.pane-icon rect=212,7,14,14 name=folder color=role:text
+  text left.pane-name rect=233,6,190,24 value="GAsset" fontSize=13 color=role:text fontRole=medium
+  icon left.pane-close rect=1042,8,13,13 name=close color=role:text
+  icon left.navigation.back rect=214,38,15,15 name=back color=role:text_disabled
+  icon left.navigation.forward rect=243,38,15,15 name=forward color=role:text_disabled
+  icon left.navigation.up rect=272,38,15,15 name=up color=role:text
+  rect left.path-border rect=297,32,757,28 fill=role:control_border
+  rect left.path-fill rect=298,33,755,26 fill=role:surface
+  icon left.path-folder rect=306,38,15,15 name=folder color=role:text
+  rect left.project-chip rect=328,33,65,26 fill=role:selected radius=4
+  text left.project rect=339,38,60,24 value="GAsset" fontSize=13 color=role:text fontRole=medium
+  rect left.search.outline rect=206,65,122,28 fill=role:control_border radius=4
+  rect left.search.inside rect=207,66,120,26 fill=role:surface radius=3
+  icon left.search.icon rect=216,71,15,15 name=search color=role:text_muted
+  text left.search.value rect=238,70,82,23 value="Find files or…" fontSize=13 color=role:text_muted
+  icon left.toolbar.filter.icon rect=339,71,15,15 name=filter color=role:text
+  rect left.toolbar.list.surface rect=365,65,28,28 fill=role:selected radius=4
+  icon left.toolbar.list.icon rect=371,71,15,15 name=list color=role:text
+  icon left.toolbar.split.icon rect=403,71,15,15 name=split color=role:text
+  icon left.toolbar.info.icon rect=467,71,15,15 name=info color=role:text
+  rect left.header rect=203,98,857,39 fill=role:hover radius=3
+  text left.header.0 rect=215,110,407,24 value="Name" fontSize=12 color=role:text
+  icon left.sort.0 rect=248,112,11,11 name=up color=role:text
+  text left.header.1 rect=634,110,117,24 value="Type" fontSize=12 color=role:text_muted
+  icon left.sort.1 rect=667,112,11,11 name=CUI_ICON_CHEVRONS_UP_DOWN color=role:text_muted
+  rect left.header-line.1 rect=622,107,1,22 fill=role:divider
+  text left.header.2 rect=763,110,117,24 value="Size" fontSize=12 color=role:text_muted
+  icon left.sort.2 rect=796,112,11,11 name=CUI_ICON_CHEVRONS_UP_DOWN color=role:text_muted
+  rect left.header-line.2 rect=751,107,1,22 fill=role:divider
+  text left.header.3 rect=892,110,168,24 value="Modified" fontSize=12 color=role:text_muted
+  icon left.sort.3 rect=945,112,11,11 name=CUI_ICON_CHEVRONS_UP_DOWN color=role:text_muted
+  rect left.header-line.3 rect=880,107,1,22 fill=role:divider
+  rect left.header-bottom rect=203,136,857,1 fill=role:divider
+  icon left.row.1.icon rect=241,143,14,14 name=folder color=role:text
+  text left.row.1.name rect=263,142,355,22 value="assets" fontSize=13 color=role:text
+  text left.row.1.type rect=634,142,116,22 value="Folder" fontSize=13 color=role:text
+  text left.row.1.size rect=763,142,116,22 value="58.8 KB" fontSize=13 color=role:text alignment=right
+  text left.row.1.date rect=892,142,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect left.row.1.separator rect=203,162,857,1 fill=role:divider
+  rect polish.drag.source rect=204,163,853,25 fill=role:selected radius=4
+  icon left.row.2.icon rect=241,169,14,14 name=folder color=role:text
+  text left.row.2.name rect=263,168,355,22 value="docs" fontSize=13 color=role:text
+  text left.row.2.type rect=634,168,116,22 value="Folder" fontSize=13 color=role:text
+  text left.row.2.size rect=763,168,116,22 value="309.7 KB" fontSize=13 color=role:text alignment=right
+  text left.row.2.date rect=892,168,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect left.row.2.separator rect=203,188,857,1 fill=role:divider
+  icon left.row.3.icon rect=241,195,14,14 name=folder color=role:text
+  text left.row.3.name rect=263,194,355,22 value="include" fontSize=13 color=role:text
+  text left.row.3.type rect=634,194,116,22 value="Folder" fontSize=13 color=role:text
+  text left.row.3.size rect=763,194,116,22 value="388.6 KB" fontSize=13 color=role:text alignment=right
+  text left.row.3.date rect=892,194,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect left.row.3.separator rect=203,214,857,1 fill=role:divider
+  icon left.row.4.icon rect=241,221,14,14 name=folder color=role:text
+  text left.row.4.name rect=263,220,355,22 value="references" fontSize=13 color=role:text
+  text left.row.4.type rect=634,220,116,22 value="Folder" fontSize=13 color=role:text
+  text left.row.4.size rect=763,220,116,22 value="0 B" fontSize=13 color=role:text alignment=right
+  text left.row.4.date rect=892,220,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect left.row.4.separator rect=203,240,857,1 fill=role:divider
+  icon left.row.5.icon rect=241,247,14,14 name=folder color=role:text
+  text left.row.5.name rect=263,246,355,22 value="scripts" fontSize=13 color=role:text
+  text left.row.5.type rect=634,246,116,22 value="Folder" fontSize=13 color=role:text
+  text left.row.5.size rect=763,246,116,22 value="82.6 KB" fontSize=13 color=role:text alignment=right
+  text left.row.5.date rect=892,246,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect left.row.5.separator rect=203,266,857,1 fill=role:divider
+  icon left.row.6.icon rect=241,273,14,14 name=folder color=role:text
+  text left.row.6.name rect=263,272,355,22 value="src" fontSize=13 color=role:text
+  text left.row.6.type rect=634,272,116,22 value="Folder" fontSize=13 color=role:text
+  text left.row.6.size rect=763,272,116,22 value="4.70 MB" fontSize=13 color=role:text alignment=right
+  text left.row.6.date rect=892,272,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect left.row.6.separator rect=203,292,857,1 fill=role:divider
+  icon left.row.7.icon rect=241,299,14,14 name=folder color=role:text
+  text left.row.7.name rect=263,298,355,22 value="tests" fontSize=13 color=role:text
+  text left.row.7.type rect=634,298,116,22 value="Folder" fontSize=13 color=role:text
+  text left.row.7.size rect=763,298,116,22 value="381.3 KB" fontSize=13 color=role:text alignment=right
+  text left.row.7.date rect=892,298,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect left.row.7.separator rect=203,318,857,1 fill=role:divider
+  icon left.row.8.icon rect=241,325,14,14 name=folder color=role:text
+  text left.row.8.name rect=263,324,355,22 value="third_party" fontSize=13 color=role:text
+  text left.row.8.type rect=634,324,116,22 value="Folder" fontSize=13 color=role:text
+  text left.row.8.size rect=763,324,116,22 value="80.7 KB" fontSize=13 color=role:text alignment=right
+  text left.row.8.date rect=892,324,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect left.row.8.separator rect=203,344,857,1 fill=role:divider
+  icon left.row.9.icon rect=241,351,14,14 name=file color=role:text
+  text left.row.9.name rect=263,350,355,22 value="AGENTS.md" fontSize=13 color=role:text
+  text left.row.9.type rect=634,350,116,22 value="md" fontSize=13 color=role:text
+  text left.row.9.size rect=763,350,116,22 value="10.2 KB" fontSize=13 color=role:text alignment=right
+  text left.row.9.date rect=892,350,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect left.row.9.separator rect=203,370,857,1 fill=role:divider
+  icon left.row.10.icon rect=241,377,14,14 name=file color=role:text
+  text left.row.10.name rect=263,376,355,22 value="go.mod" fontSize=13 color=role:text
+  text left.row.10.type rect=634,376,116,22 value="txt" fontSize=13 color=role:text
+  text left.row.10.size rect=763,376,116,22 value="1.07 KB" fontSize=13 color=role:text alignment=right
+  text left.row.10.date rect=892,376,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect left.row.10.separator rect=203,396,857,1 fill=role:divider
+  icon left.row.11.icon rect=241,403,14,14 name=file color=role:text
+  text left.row.11.name rect=263,402,355,22 value="mygo.json" fontSize=13 color=role:text
+  text left.row.11.type rect=634,402,116,22 value="json" fontSize=13 color=role:text
+  text left.row.11.size rect=763,402,116,22 value="4.90 KB" fontSize=13 color=role:text alignment=right
+  text left.row.11.date rect=892,402,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect left.row.11.separator rect=203,422,857,1 fill=role:divider
+  rect right.pane-border rect=1061,97,859,952 fill=role:divider radius=3
+  rect right.pane rect=1062,98,857,950 fill=role:surface radius=3
+  rect right.pane-tab rect=1061,0,859,28 fill=role:selected
+  icon right.pane-icon rect=1071,7,14,14 name=folder color=role:text
+  text right.pane-name rect=1092,6,190,24 value="Asset Library" fontSize=13 color=role:text fontRole=medium
+  icon right.pane-close rect=1901,8,13,13 name=close color=role:text
+  icon right.navigation.back rect=1073,38,15,15 name=back color=role:text_disabled
+  icon right.navigation.forward rect=1102,38,15,15 name=forward color=role:text_disabled
+  icon right.navigation.up rect=1131,38,15,15 name=up color=role:text
+  rect right.path-border rect=1156,32,757,28 fill=role:control_border
+  rect right.path-fill rect=1157,33,755,26 fill=role:surface
+  icon right.path-folder rect=1165,38,15,15 name=folder color=role:text
+  rect right.project-chip rect=1187,33,95,26 fill=role:selected radius=4
+  text right.project rect=1198,38,90,24 value="Asset Library" fontSize=13 color=role:text fontRole=medium
+  icon right.path-separator rect=1287,40,12,12 name=right color=role:text_muted
+  text right.subdir rect=1305,38,160,24 value="Assets" fontSize=13 color=role:text
+  rect right.search.outline rect=1065,65,122,28 fill=role:control_border radius=4
+  rect right.search.inside rect=1066,66,120,26 fill=role:surface radius=3
+  icon right.search.icon rect=1075,71,15,15 name=search color=role:text_muted
+  text right.search.value rect=1097,70,82,23 value="Find files or…" fontSize=13 color=role:text_muted
+  icon right.toolbar.filter.icon rect=1198,71,15,15 name=filter color=role:text
+  rect right.toolbar.list.surface rect=1224,65,28,28 fill=role:selected radius=4
+  icon right.toolbar.list.icon rect=1230,71,15,15 name=list color=role:text
+  icon right.toolbar.split.icon rect=1262,71,15,15 name=split color=role:text
+  icon right.toolbar.info.icon rect=1326,71,15,15 name=info color=role:text
+  rect right.header rect=1062,98,857,39 fill=role:hover radius=3
+  text right.header.0 rect=1074,110,407,24 value="Name" fontSize=12 color=role:text
+  icon right.sort.0 rect=1107,112,11,11 name=up color=role:text
+  text right.header.1 rect=1493,110,117,24 value="Type" fontSize=12 color=role:text_muted
+  icon right.sort.1 rect=1526,112,11,11 name=CUI_ICON_CHEVRONS_UP_DOWN color=role:text_muted
+  rect right.header-line.1 rect=1481,107,1,22 fill=role:divider
+  text right.header.2 rect=1622,110,117,24 value="Size" fontSize=12 color=role:text_muted
+  icon right.sort.2 rect=1655,112,11,11 name=CUI_ICON_CHEVRONS_UP_DOWN color=role:text_muted
+  rect right.header-line.2 rect=1610,107,1,22 fill=role:divider
+  text right.header.3 rect=1751,110,168,24 value="Modified" fontSize=12 color=role:text_muted
+  icon right.sort.3 rect=1804,112,11,11 name=CUI_ICON_CHEVRONS_UP_DOWN color=role:text_muted
+  rect right.header-line.3 rect=1739,107,1,22 fill=role:divider
+  rect right.header-bottom rect=1062,136,857,1 fill=role:divider
+  rect polish.drag.target rect=1064,137,853,25 fill=role:focus radius=4
+  rect polish.drag.target-inner rect=1065,138,851,23 fill=role:selected radius=3
+  icon right.row.1.icon rect=1100,143,14,14 name=folder color=role:text
+  text right.row.1.name rect=1122,142,355,22 value="Textures" fontSize=13 color=role:text
+  text right.row.1.type rect=1493,142,116,22 value="Folder" fontSize=13 color=role:text
+  text right.row.1.size rect=1622,142,116,22 value="267.3 KB" fontSize=13 color=role:text alignment=right
+  text right.row.1.date rect=1751,142,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect right.row.1.separator rect=1062,162,857,1 fill=role:divider
+  icon right.row.2.icon rect=1100,169,14,14 name=file color=role:text
+  text right.row.2.name rect=1122,168,355,22 value="atlas.png" fontSize=13 color=role:text
+  text right.row.2.type rect=1493,168,116,22 value="png" fontSize=13 color=role:text
+  text right.row.2.size rect=1622,168,116,22 value="58.0 KB" fontSize=13 color=role:text alignment=right
+  text right.row.2.date rect=1751,168,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect right.row.2.separator rect=1062,188,857,1 fill=role:divider
+  icon right.row.3.icon rect=1100,195,14,14 name=file color=role:text
+  text right.row.3.name rect=1122,194,355,22 value="panel.png" fontSize=13 color=role:text
+  text right.row.3.type rect=1493,194,116,22 value="png" fontSize=13 color=role:text
+  text right.row.3.size rect=1622,194,116,22 value="59.0 KB" fontSize=13 color=role:text alignment=right
+  text right.row.3.date rect=1751,194,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect right.row.3.separator rect=1062,214,857,1 fill=role:divider
+  icon right.row.4.icon rect=1100,221,14,14 name=file color=role:text
+  text right.row.4.name rect=1122,220,355,22 value="readme.txt" fontSize=13 color=role:text
+  text right.row.4.type rect=1493,220,116,22 value="txt" fontSize=13 color=role:text
+  text right.row.4.size rect=1622,220,116,22 value="24.5 KB" fontSize=13 color=role:text alignment=right
+  text right.row.4.date rect=1751,220,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect right.row.4.separator rect=1062,240,857,1 fill=role:divider
+  rect pane-splitter rect=1060,0,2,1049 fill=role:divider
+  rect file-footer.top rect=202,1049,1718,1 fill=role:divider
+  text file-footer.summary rect=208,1059,430,21 value="GAsset · 1 selected" fontSize=12 color=role:text_muted
+  text file-footer.size rect=1702,1059,36,21 value="Size" fontSize=12 color=role:text_muted
+  rect file-footer.slider.track rect=1739,1064,123,4 fill=role:track radius=2
+  rect file-footer.slider.value rect=1739,1064,24,4 fill=role:action radius=2
+  rect file-footer.slider.knob-outline rect=1755,1057,18,18 fill=role:control_border radius=9
+  rect file-footer.slider.knob rect=1756,1058,16,16 fill=role:text radius=8
+  text file-footer.slider.label rect=1869,1058,65,22 value="26 px" fontSize=13 color=role:text_muted
+  icon polish.left.workspace-picker rect=288,6,16,16 name=down color=role:text_muted
+  icon polish.right.workspace-picker rect=1144,6,16,16 name=down color=role:text_muted
+  rect polish.drag.hint.outline rect=1199,157,245,28 fill=role:control_border radius=4
+  rect polish.drag.hint.surface rect=1200,158,243,26 fill=role:raised radius=3
+  icon polish.drag.copy rect=1207,163,16,16 name=copy color=role:text
+  text polish.drag.destination rect=1230,163,206,28 value="Copy docs to Textures" color=role:text fontSize=13 fontRole=medium
+
+screen file-navigation-retain "Side-by-Side Panes · Navigation Failed" size=1920x1080 at=1984,0
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  text nav.plugins rect=10,14,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  rect nav.files.selection rect=4,34,193,32 fill=role:selected radius=4
+  rect nav.files.selection.indicator rect=6,38,2,24 fill=role:control_border radius=1
+  icon nav.files.icon rect=15,42,16,16 name=file color=role:text
+  text nav.files.label rect=41,42,145,24 value="Files" fontSize=13 color=role:text
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,110,145,24 value="Class Diagrams" fontSize=13 color=role:text_muted
+  icon nav.mindmap.icon rect=15,144,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,144,145,24 value="Mind Maps" fontSize=13 color=role:text_muted
+  icon nav.preview.icon rect=15,76,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,76,145,24 value="UI Preview" fontSize=13 color=role:text_muted
+  rect nav.edge rect=201,0,1,1080 fill=role:divider
+  rect nav.workspace-divider rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=7,450,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.add rect=174,452,13,13 name=plus color=role:text
+  rect nav.workspace-selection rect=4,474,165,32 fill=role:selected radius=4
+  rect nav.workspace-selection.indicator rect=6,478,2,24 fill=role:control_border radius=1
+  icon nav.workspace-icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace-name rect=40,482,112,24 value="GAsset" fontSize=13 color=role:text fontRole=medium
+  icon nav.workspace-menu rect=176,484,13,13 name=more color=role:text
+  text nav.drop-hint rect=6,1035,192,24 value="Drop a local folder here" fontSize=12 color=role:text_muted
+  icon nav.settings-icon rect=15,1058,14,14 name=settings color=role:text
+  text nav.settings rect=35,1058,76,22 value="Settings" fontSize=12 color=role:text
+  rect nav.location.surface rect=115,1051,82,26 fill=role:hover radius=4
+  icon nav.location.icon rect=122,1057,14,14 name=folder color=role:text_muted
+  text nav.location.label rect=141,1056,53,21 value="Location" fontSize=13 color=role:text
+  rect left.pane-border rect=202,97,859,952 fill=role:divider radius=3
+  rect left.pane rect=203,98,857,950 fill=role:surface radius=3
+  rect left.pane-tab rect=202,0,859,28 fill=role:hover
+  icon left.pane-icon rect=212,7,14,14 name=folder color=role:text
+  text left.pane-name rect=233,6,190,24 value="GAsset" fontSize=13 color=role:text fontRole=medium
+  text left.pane-id rect=971,10,56,24 value="pane-2" fontSize=13 color=role:text_muted
+  icon left.pane-close rect=1042,8,13,13 name=close color=role:text
+  icon left.navigation.back rect=214,38,15,15 name=back color=role:text_disabled
+  icon left.navigation.forward rect=243,38,15,15 name=forward color=role:text_disabled
+  icon left.navigation.up rect=272,38,15,15 name=up color=role:text
+  rect left.path-border rect=297,32,757,28 fill=role:control_border
+  rect left.path-fill rect=298,33,755,26 fill=role:surface
+  icon left.path-folder rect=306,38,15,15 name=folder color=role:text
+  rect left.project-chip rect=328,33,65,26 fill=role:selected radius=4
+  text left.project rect=339,38,60,24 value="GAsset" fontSize=13 color=role:text fontRole=medium
+  rect left.search.outline rect=206,65,122,28 fill=role:control_border radius=4
+  rect left.search.inside rect=207,66,120,26 fill=role:surface radius=3
+  icon left.search.icon rect=216,71,15,15 name=search color=role:text_muted
+  text left.search.value rect=238,70,82,23 value="Find files or…" fontSize=13 color=role:text_muted
+  icon left.toolbar.filter.icon rect=339,71,15,15 name=filter color=role:text
+  rect left.toolbar.list.surface rect=365,65,28,28 fill=role:selected radius=4
+  icon left.toolbar.list.icon rect=371,71,15,15 name=list color=role:text
+  icon left.toolbar.split.icon rect=403,71,15,15 name=split color=role:text
+  icon left.toolbar.info.icon rect=467,71,15,15 name=info color=role:text
+  rect left.header rect=203,98,857,39 fill=role:hover radius=3
+  text left.header.0 rect=215,110,407,24 value="Name" fontSize=12 color=role:text
+  icon left.sort.0 rect=248,112,11,11 name=up color=role:text
+  text left.header.1 rect=634,110,117,24 value="Type" fontSize=12 color=role:text_muted
+  icon left.sort.1 rect=667,112,11,11 name=CUI_ICON_CHEVRONS_UP_DOWN color=role:text_muted
+  rect left.header-line.1 rect=622,107,1,22 fill=role:divider
+  text left.header.2 rect=763,110,117,24 value="Size" fontSize=12 color=role:text_muted
+  icon left.sort.2 rect=796,112,11,11 name=CUI_ICON_CHEVRONS_UP_DOWN color=role:text_muted
+  rect left.header-line.2 rect=751,107,1,22 fill=role:divider
+  text left.header.3 rect=892,110,168,24 value="Modified" fontSize=12 color=role:text_muted
+  icon left.sort.3 rect=945,112,11,11 name=CUI_ICON_CHEVRONS_UP_DOWN color=role:text_muted
+  rect left.header-line.3 rect=880,107,1,22 fill=role:divider
+  rect left.header-bottom rect=203,136,857,1 fill=role:divider
+  icon left.row.1.icon rect=241,143,14,14 name=folder color=role:text
+  text left.row.1.name rect=263,142,355,22 value="assets" fontSize=13 color=role:text
+  text left.row.1.type rect=634,142,116,22 value="Folder" fontSize=13 color=role:text
+  text left.row.1.size rect=763,142,116,22 value="58.8 KB" fontSize=13 color=role:text alignment=right
+  text left.row.1.date rect=892,142,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect left.row.1.separator rect=203,162,857,1 fill=role:divider
+  icon left.row.2.icon rect=241,169,14,14 name=folder color=role:text
+  text left.row.2.name rect=263,168,355,22 value="docs" fontSize=13 color=role:text
+  text left.row.2.type rect=634,168,116,22 value="Folder" fontSize=13 color=role:text
+  text left.row.2.size rect=763,168,116,22 value="309.7 KB" fontSize=13 color=role:text alignment=right
+  text left.row.2.date rect=892,168,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect left.row.2.separator rect=203,188,857,1 fill=role:divider
+  icon left.row.3.icon rect=241,195,14,14 name=folder color=role:text
+  text left.row.3.name rect=263,194,355,22 value="include" fontSize=13 color=role:text
+  text left.row.3.type rect=634,194,116,22 value="Folder" fontSize=13 color=role:text
+  text left.row.3.size rect=763,194,116,22 value="388.6 KB" fontSize=13 color=role:text alignment=right
+  text left.row.3.date rect=892,194,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect left.row.3.separator rect=203,214,857,1 fill=role:divider
+  icon left.row.4.icon rect=241,221,14,14 name=folder color=role:text
+  text left.row.4.name rect=263,220,355,22 value="references" fontSize=13 color=role:text
+  text left.row.4.type rect=634,220,116,22 value="Folder" fontSize=13 color=role:text
+  text left.row.4.size rect=763,220,116,22 value="0 B" fontSize=13 color=role:text alignment=right
+  text left.row.4.date rect=892,220,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect left.row.4.separator rect=203,240,857,1 fill=role:divider
+  icon left.row.5.icon rect=241,247,14,14 name=folder color=role:text
+  text left.row.5.name rect=263,246,355,22 value="scripts" fontSize=13 color=role:text
+  text left.row.5.type rect=634,246,116,22 value="Folder" fontSize=13 color=role:text
+  text left.row.5.size rect=763,246,116,22 value="82.6 KB" fontSize=13 color=role:text alignment=right
+  text left.row.5.date rect=892,246,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect left.row.5.separator rect=203,266,857,1 fill=role:divider
+  icon left.row.6.icon rect=241,273,14,14 name=folder color=role:text
+  text left.row.6.name rect=263,272,355,22 value="src" fontSize=13 color=role:text
+  text left.row.6.type rect=634,272,116,22 value="Folder" fontSize=13 color=role:text
+  text left.row.6.size rect=763,272,116,22 value="4.70 MB" fontSize=13 color=role:text alignment=right
+  text left.row.6.date rect=892,272,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect left.row.6.separator rect=203,292,857,1 fill=role:divider
+  icon left.row.7.icon rect=241,299,14,14 name=folder color=role:text
+  text left.row.7.name rect=263,298,355,22 value="tests" fontSize=13 color=role:text
+  text left.row.7.type rect=634,298,116,22 value="Folder" fontSize=13 color=role:text
+  text left.row.7.size rect=763,298,116,22 value="381.3 KB" fontSize=13 color=role:text alignment=right
+  text left.row.7.date rect=892,298,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect left.row.7.separator rect=203,318,857,1 fill=role:divider
+  icon left.row.8.icon rect=241,325,14,14 name=folder color=role:text
+  text left.row.8.name rect=263,324,355,22 value="third_party" fontSize=13 color=role:text
+  text left.row.8.type rect=634,324,116,22 value="Folder" fontSize=13 color=role:text
+  text left.row.8.size rect=763,324,116,22 value="80.7 KB" fontSize=13 color=role:text alignment=right
+  text left.row.8.date rect=892,324,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect left.row.8.separator rect=203,344,857,1 fill=role:divider
+  icon left.row.9.icon rect=241,351,14,14 name=file color=role:text
+  text left.row.9.name rect=263,350,355,22 value="AGENTS.md" fontSize=13 color=role:text
+  text left.row.9.type rect=634,350,116,22 value="md" fontSize=13 color=role:text
+  text left.row.9.size rect=763,350,116,22 value="10.2 KB" fontSize=13 color=role:text alignment=right
+  text left.row.9.date rect=892,350,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect left.row.9.separator rect=203,370,857,1 fill=role:divider
+  icon left.row.10.icon rect=241,377,14,14 name=file color=role:text
+  text left.row.10.name rect=263,376,355,22 value="go.mod" fontSize=13 color=role:text
+  text left.row.10.type rect=634,376,116,22 value="txt" fontSize=13 color=role:text
+  text left.row.10.size rect=763,376,116,22 value="1.07 KB" fontSize=13 color=role:text alignment=right
+  text left.row.10.date rect=892,376,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect left.row.10.separator rect=203,396,857,1 fill=role:divider
+  icon left.row.11.icon rect=241,403,14,14 name=file color=role:text
+  text left.row.11.name rect=263,402,355,22 value="mygo.json" fontSize=13 color=role:text
+  text left.row.11.type rect=634,402,116,22 value="json" fontSize=13 color=role:text
+  text left.row.11.size rect=763,402,116,22 value="4.90 KB" fontSize=13 color=role:text alignment=right
+  text left.row.11.date rect=892,402,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect left.row.11.separator rect=203,422,857,1 fill=role:divider
+  rect right.pane-border rect=1061,97,859,952 fill=role:divider radius=3
+  rect right.pane rect=1062,98,857,950 fill=role:surface radius=3
+  rect right.pane-tab rect=1061,0,859,28 fill=role:selected
+  icon right.pane-icon rect=1071,7,14,14 name=folder color=role:text
+  text right.pane-name rect=1092,6,190,24 value="docs / design" fontSize=13 color=role:text fontRole=medium
+  text right.pane-id rect=1830,10,56,24 value="pane-3" fontSize=13 color=role:text_muted
+  icon right.pane-close rect=1901,8,13,13 name=close color=role:text
+  icon right.navigation.back rect=1073,38,15,15 name=back color=role:text_disabled
+  icon right.navigation.forward rect=1102,38,15,15 name=forward color=role:text_disabled
+  icon right.navigation.up rect=1131,38,15,15 name=up color=role:text
+  rect right.path-border rect=1156,32,757,28 fill=role:control_border
+  rect right.path-fill rect=1157,33,755,26 fill=role:surface
+  icon right.path-folder rect=1165,38,15,15 name=folder color=role:text
+  rect right.project-chip rect=1187,33,65,26 fill=role:selected radius=4
+  text right.project rect=1198,38,60,24 value="GAsset" fontSize=13 color=role:text fontRole=medium
+  icon right.path-separator rect=1257,40,12,12 name=right color=role:text_muted
+  text right.subdir rect=1275,38,160,24 value="docs / design" fontSize=13 color=role:text
+  rect right.search.outline rect=1065,65,122,28 fill=role:control_border radius=4
+  rect right.search.inside rect=1066,66,120,26 fill=role:surface radius=3
+  icon right.search.icon rect=1075,71,15,15 name=search color=role:text_muted
+  text right.search.value rect=1097,70,82,23 value="Find files or…" fontSize=13 color=role:text_muted
+  icon right.toolbar.filter.icon rect=1198,71,15,15 name=filter color=role:text
+  rect right.toolbar.list.surface rect=1224,65,28,28 fill=role:selected radius=4
+  icon right.toolbar.list.icon rect=1230,71,15,15 name=list color=role:text
+  icon right.toolbar.split.icon rect=1262,71,15,15 name=split color=role:text
+  icon right.toolbar.info.icon rect=1326,71,15,15 name=info color=role:text
+  rect right.header rect=1062,98,857,39 fill=role:hover radius=3
+  text right.header.0 rect=1074,110,407,24 value="Name" fontSize=12 color=role:text
+  icon right.sort.0 rect=1107,112,11,11 name=up color=role:text
+  text right.header.1 rect=1493,110,117,24 value="Type" fontSize=12 color=role:text_muted
+  icon right.sort.1 rect=1526,112,11,11 name=CUI_ICON_CHEVRONS_UP_DOWN color=role:text_muted
+  rect right.header-line.1 rect=1481,107,1,22 fill=role:divider
+  text right.header.2 rect=1622,110,117,24 value="Size" fontSize=12 color=role:text_muted
+  icon right.sort.2 rect=1655,112,11,11 name=CUI_ICON_CHEVRONS_UP_DOWN color=role:text_muted
+  rect right.header-line.2 rect=1610,107,1,22 fill=role:divider
+  text right.header.3 rect=1751,110,168,24 value="Modified" fontSize=12 color=role:text_muted
+  icon right.sort.3 rect=1804,112,11,11 name=CUI_ICON_CHEVRONS_UP_DOWN color=role:text_muted
+  rect right.header-line.3 rect=1739,107,1,22 fill=role:divider
+  rect right.header-bottom rect=1062,136,857,1 fill=role:divider
+  icon right.row.1.icon rect=1100,143,14,14 name=folder color=role:text
+  text right.row.1.name rect=1122,142,355,22 value="icons" fontSize=13 color=role:text
+  text right.row.1.type rect=1493,142,116,22 value="Folder" fontSize=13 color=role:text
+  text right.row.1.size rect=1622,142,116,22 value="267.3 KB" fontSize=13 color=role:text alignment=right
+  text right.row.1.date rect=1751,142,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect right.row.1.separator rect=1062,162,857,1 fill=role:divider
+  icon right.row.2.icon rect=1100,169,14,14 name=file color=role:text
+  text right.row.2.name rect=1122,168,355,22 value="01-desktop.uipreview" fontSize=13 color=role:text
+  text right.row.2.type rect=1493,168,116,22 value="uipreview" fontSize=13 color=role:text
+  text right.row.2.size rect=1622,168,116,22 value="58.0 KB" fontSize=13 color=role:text alignment=right
+  text right.row.2.date rect=1751,168,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect right.row.2.separator rect=1062,188,857,1 fill=role:divider
+  icon right.row.3.icon rect=1100,195,14,14 name=file color=role:text
+  text right.row.3.name rect=1122,194,355,22 value="02-settings.uipreview" fontSize=13 color=role:text
+  text right.row.3.type rect=1493,194,116,22 value="uipreview" fontSize=13 color=role:text
+  text right.row.3.size rect=1622,194,116,22 value="59.0 KB" fontSize=13 color=role:text alignment=right
+  text right.row.3.date rect=1751,194,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect right.row.3.separator rect=1062,214,857,1 fill=role:divider
+  icon right.row.4.icon rect=1100,221,14,14 name=file color=role:text
+  text right.row.4.name rect=1122,220,355,22 value="03-tools.uipreview" fontSize=13 color=role:text
+  text right.row.4.type rect=1493,220,116,22 value="uipreview" fontSize=13 color=role:text
+  text right.row.4.size rect=1622,220,116,22 value="24.5 KB" fontSize=13 color=role:text alignment=right
+  text right.row.4.date rect=1751,220,167,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect right.row.4.separator rect=1062,240,857,1 fill=role:divider
+  rect pane-splitter rect=1060,0,2,1049 fill=role:divider
+  rect file-footer.top rect=202,1049,1718,1 fill=role:divider
+  text file-footer.summary rect=208,1059,430,21 value="9 files / 8 folders · 23.2 KB" fontSize=12 color=role:text_muted
+  text file-footer.size rect=1702,1059,36,21 value="Size" fontSize=12 color=role:text_muted
+  rect file-footer.slider.track rect=1739,1064,123,4 fill=role:track radius=2
+  rect file-footer.slider.value rect=1739,1064,24,4 fill=role:action radius=2
+  rect file-footer.slider.knob-outline rect=1755,1057,18,18 fill=role:control_border radius=9
+  rect file-footer.slider.knob rect=1756,1058,16,16 fill=role:text radius=8
+  text file-footer.slider.label rect=1869,1058,65,22 value="26 px" fontSize=13 color=role:text_muted
+  rect polish.navigation.frame rect=1062,116,818,136 fill=role:divider radius=6
+  rect polish.navigation.inside rect=1063,117,816,134 fill=role:raised radius=5
+  text polish.navigation.title rect=1078,135,786,24 value="Cannot open /Projects/AssetLibrary/Scenes" color=role:text fontSize=15 fontRole=medium
+  text polish.navigation.cause rect=1078,173,720,24 value="The folder is missing or offline. Previous contents are shown." color=role:text_muted fontSize=13
+  rect polish.navigation.return.outline rect=1628,204,102,30 fill=role:control_border radius=4
+  rect polish.navigation.return.inside rect=1629,205,100,28 fill=role:surface radius=3
+  text polish.navigation.return.value rect=1634,211,90,24 value="Return to folder" color=role:text fontSize=13 alignment=center
+  rect polish.navigation.retry.outline rect=1738,204,126,30 fill=role:action radius=4
+  text polish.navigation.retry.value rect=1741,211,120,24 value="Retry opening folder" color=role:action_text fontSize=13 alignment=center
+
+screen file-original-replaced "Delete Confirmation · File Replaced" size=1920x1080 at=0,1152
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  text nav.plugins rect=10,14,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  rect nav.files.selection rect=4,34,193,32 fill=role:selected radius=4
+  rect nav.files.selection.indicator rect=6,38,2,24 fill=role:control_border radius=1
+  icon nav.files.icon rect=15,42,16,16 name=file color=role:text
+  text nav.files.label rect=41,42,145,24 value="Files" fontSize=13 color=role:text
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,110,145,24 value="Class Diagrams" fontSize=13 color=role:text_muted
+  icon nav.mindmap.icon rect=15,144,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,144,145,24 value="Mind Maps" fontSize=13 color=role:text_muted
+  icon nav.preview.icon rect=15,76,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,76,145,24 value="UI Preview" fontSize=13 color=role:text_muted
+  rect nav.edge rect=201,0,1,1080 fill=role:divider
+  rect nav.workspace-divider rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=7,450,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.add rect=174,452,13,13 name=plus color=role:text
+  rect nav.workspace-selection rect=4,474,165,32 fill=role:selected radius=4
+  rect nav.workspace-selection.indicator rect=6,478,2,24 fill=role:control_border radius=1
+  icon nav.workspace-icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace-name rect=40,482,112,24 value="GAsset" fontSize=13 color=role:text fontRole=medium
+  icon nav.workspace-menu rect=176,484,13,13 name=more color=role:text
+  text nav.drop-hint rect=6,1035,192,24 value="Drop a local folder here" fontSize=12 color=role:text_muted
+  icon nav.settings-icon rect=15,1058,14,14 name=settings color=role:text
+  text nav.settings rect=35,1058,76,22 value="Settings" fontSize=12 color=role:text
+  rect nav.location.surface rect=115,1051,82,26 fill=role:hover radius=4
+  icon nav.location.icon rect=122,1057,14,14 name=folder color=role:text_muted
+  text nav.location.label rect=141,1056,53,21 value="Location" fontSize=13 color=role:text
+  rect files.pane-border rect=202,38,1718,1012 fill=role:divider radius=4
+  rect files.pane rect=203,39,1716,1010 fill=role:surface radius=3
+  icon files.navigation.back rect=214,11,15,15 name=back color=role:text_disabled
+  icon files.navigation.forward rect=243,11,15,15 name=forward color=role:text_disabled
+  icon files.navigation.up rect=272,11,15,15 name=up color=role:text
+  rect files.path-border rect=297,5,1195,28 fill=role:control_border
+  rect files.path-fill rect=298,6,1193,26 fill=role:surface
+  icon files.path-folder rect=306,11,15,15 name=folder color=role:text
+  rect files.project-chip rect=328,6,65,26 fill=role:selected radius=4
+  text files.project rect=339,11,60,24 value="GAsset" fontSize=13 color=role:text fontRole=medium
+  rect files.search.outline rect=1497,5,192,28 fill=role:control_border radius=4
+  rect files.search.inside rect=1498,6,190,26 fill=role:surface radius=3
+  icon files.search.icon rect=1507,11,15,15 name=search color=role:text_muted
+  text files.search.value rect=1529,10,152,23 value="Search files" fontSize=13 color=role:text_muted
+  icon files.toolbar.filter.icon rect=1700,11,15,15 name=filter color=role:text
+  rect files.toolbar.list.surface rect=1726,5,28,28 fill=role:selected radius=4
+  icon files.toolbar.list.icon rect=1732,11,15,15 name=list color=role:text
+  icon files.toolbar.grid.icon rect=1764,11,15,15 name=grid color=role:text
+  icon files.toolbar.tree.icon rect=1796,11,15,15 name=tree color=role:text
+  icon files.toolbar.split.icon rect=1828,11,15,15 name=split color=role:text
+  icon files.toolbar.info.icon rect=1892,11,15,15 name=info color=role:text
+  rect files.header rect=203,38,1716,39 fill=role:hover radius=3
+  text files.header.0 rect=215,50,465,24 value="Name" fontSize=12 color=role:text
+  icon files.sort.0 rect=248,52,11,11 name=up color=role:text
+  text files.header.1 rect=692,50,111,24 value="Type" fontSize=12 color=role:text_muted
+  icon files.sort.1 rect=725,52,11,11 name=CUI_ICON_CHEVRONS_UP_DOWN color=role:text_muted
+  rect files.header-line.1 rect=680,47,1,22 fill=role:divider
+  text files.header.2 rect=815,50,117,24 value="Size" fontSize=12 color=role:text_muted
+  icon files.sort.2 rect=848,52,11,11 name=CUI_ICON_CHEVRONS_UP_DOWN color=role:text_muted
+  rect files.header-line.2 rect=803,47,1,22 fill=role:divider
+  text files.header.3 rect=944,50,975,24 value="Modified" fontSize=12 color=role:text_muted
+  icon files.sort.3 rect=997,52,11,11 name=CUI_ICON_CHEVRONS_UP_DOWN color=role:text_muted
+  rect files.header-line.3 rect=932,47,1,22 fill=role:divider
+  rect files.header-bottom rect=203,76,1716,1 fill=role:divider
+  icon files.row.1.icon rect=241,83,14,14 name=folder color=role:text
+  text files.row.1.name rect=263,82,413,22 value="assets" fontSize=13 color=role:text
+  text files.row.1.type rect=692,82,110,22 value="Folder" fontSize=13 color=role:text
+  text files.row.1.size rect=815,82,116,22 value="58.8 KB" fontSize=13 color=role:text alignment=right
+  text files.row.1.date rect=944,82,974,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect files.row.1.separator rect=203,102,1716,1 fill=role:divider
+  icon files.row.2.icon rect=241,109,14,14 name=folder color=role:text
+  text files.row.2.name rect=263,108,413,22 value="docs" fontSize=13 color=role:text
+  text files.row.2.type rect=692,108,110,22 value="Folder" fontSize=13 color=role:text
+  text files.row.2.size rect=815,108,116,22 value="309.7 KB" fontSize=13 color=role:text alignment=right
+  text files.row.2.date rect=944,108,974,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect files.row.2.separator rect=203,128,1716,1 fill=role:divider
+  icon files.row.3.icon rect=241,135,14,14 name=folder color=role:text
+  text files.row.3.name rect=263,134,413,22 value="include" fontSize=13 color=role:text
+  text files.row.3.type rect=692,134,110,22 value="Folder" fontSize=13 color=role:text
+  text files.row.3.size rect=815,134,116,22 value="388.6 KB" fontSize=13 color=role:text alignment=right
+  text files.row.3.date rect=944,134,974,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect files.row.3.separator rect=203,154,1716,1 fill=role:divider
+  icon files.row.4.icon rect=241,161,14,14 name=folder color=role:text
+  text files.row.4.name rect=263,160,413,22 value="references" fontSize=13 color=role:text
+  text files.row.4.type rect=692,160,110,22 value="Folder" fontSize=13 color=role:text
+  text files.row.4.size rect=815,160,116,22 value="0 B" fontSize=13 color=role:text alignment=right
+  text files.row.4.date rect=944,160,974,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect files.row.4.separator rect=203,180,1716,1 fill=role:divider
+  icon files.row.5.icon rect=241,187,14,14 name=folder color=role:text
+  text files.row.5.name rect=263,186,413,22 value="scripts" fontSize=13 color=role:text
+  text files.row.5.type rect=692,186,110,22 value="Folder" fontSize=13 color=role:text
+  text files.row.5.size rect=815,186,116,22 value="82.6 KB" fontSize=13 color=role:text alignment=right
+  text files.row.5.date rect=944,186,974,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect files.row.5.separator rect=203,206,1716,1 fill=role:divider
+  icon files.row.6.icon rect=241,213,14,14 name=folder color=role:text
+  text files.row.6.name rect=263,212,413,22 value="src" fontSize=13 color=role:text
+  text files.row.6.type rect=692,212,110,22 value="Folder" fontSize=13 color=role:text
+  text files.row.6.size rect=815,212,116,22 value="4.70 MB" fontSize=13 color=role:text alignment=right
+  text files.row.6.date rect=944,212,974,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect files.row.6.separator rect=203,232,1716,1 fill=role:divider
+  icon files.row.7.icon rect=241,239,14,14 name=folder color=role:text
+  text files.row.7.name rect=263,238,413,22 value="tests" fontSize=13 color=role:text
+  text files.row.7.type rect=692,238,110,22 value="Folder" fontSize=13 color=role:text
+  text files.row.7.size rect=815,238,116,22 value="381.3 KB" fontSize=13 color=role:text alignment=right
+  text files.row.7.date rect=944,238,974,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect files.row.7.separator rect=203,258,1716,1 fill=role:divider
+  icon files.row.8.icon rect=241,265,14,14 name=folder color=role:text
+  text files.row.8.name rect=263,264,413,22 value="third_party" fontSize=13 color=role:text
+  text files.row.8.type rect=692,264,110,22 value="Folder" fontSize=13 color=role:text
+  text files.row.8.size rect=815,264,116,22 value="80.7 KB" fontSize=13 color=role:text alignment=right
+  text files.row.8.date rect=944,264,974,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect files.row.8.separator rect=203,284,1716,1 fill=role:divider
+  icon files.row.9.icon rect=241,291,14,14 name=file color=role:text
+  text files.row.9.name rect=263,290,413,22 value="AGENTS.md" fontSize=13 color=role:text
+  text files.row.9.type rect=692,290,110,22 value="md" fontSize=13 color=role:text
+  text files.row.9.size rect=815,290,116,22 value="10.2 KB" fontSize=13 color=role:text alignment=right
+  text files.row.9.date rect=944,290,974,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect files.row.9.separator rect=203,310,1716,1 fill=role:divider
+  icon files.row.10.icon rect=241,317,14,14 name=file color=role:text
+  text files.row.10.name rect=263,316,413,22 value="go.mod" fontSize=13 color=role:text
+  text files.row.10.type rect=692,316,110,22 value="txt" fontSize=13 color=role:text
+  text files.row.10.size rect=815,316,116,22 value="1.07 KB" fontSize=13 color=role:text alignment=right
+  text files.row.10.date rect=944,316,974,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect files.row.10.separator rect=203,336,1716,1 fill=role:divider
+  icon files.row.11.icon rect=241,343,14,14 name=file color=role:text
+  text files.row.11.name rect=263,342,413,22 value="mygo.json" fontSize=13 color=role:text
+  text files.row.11.type rect=692,342,110,22 value="json" fontSize=13 color=role:text
+  text files.row.11.size rect=815,342,116,22 value="4.90 KB" fontSize=13 color=role:text alignment=right
+  text files.row.11.date rect=944,342,974,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect files.row.11.separator rect=203,362,1716,1 fill=role:divider
+  icon files.row.12.icon rect=241,369,14,14 name=file color=role:text
+  text files.row.12.name rect=263,368,413,22 value="LICENSE" fontSize=13 color=role:text
+  text files.row.12.type rect=692,368,110,22 value="FILE" fontSize=13 color=role:text
+  text files.row.12.size rect=815,368,116,22 value="1.04 KB" fontSize=13 color=role:text alignment=right
+  text files.row.12.date rect=944,368,974,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect files.row.12.separator rect=203,388,1716,1 fill=role:divider
+  icon files.row.13.icon rect=241,395,14,14 name=file color=role:text
+  text files.row.13.name rect=263,394,413,22 value="README.md" fontSize=13 color=role:text
+  text files.row.13.type rect=692,394,110,22 value="md" fontSize=13 color=role:text
+  text files.row.13.size rect=815,394,116,22 value="992 B" fontSize=13 color=role:text alignment=right
+  text files.row.13.date rect=944,394,974,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect files.row.13.separator rect=203,414,1716,1 fill=role:divider
+  icon files.row.14.icon rect=241,421,14,14 name=file color=role:text
+  text files.row.14.name rect=263,420,413,22 value="tsconfig.base.json" fontSize=13 color=role:text
+  text files.row.14.type rect=692,420,110,22 value="json" fontSize=13 color=role:text
+  text files.row.14.size rect=815,420,116,22 value="364 B" fontSize=13 color=role:text alignment=right
+  text files.row.14.date rect=944,420,974,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect files.row.14.separator rect=203,440,1716,1 fill=role:divider
+  icon files.row.15.icon rect=241,447,14,14 name=file color=role:text
+  text files.row.15.name rect=263,446,413,22 value="tsconfig.json" fontSize=13 color=role:text
+  text files.row.15.type rect=692,446,110,22 value="json" fontSize=13 color=role:text
+  text files.row.15.size rect=815,446,116,22 value="1.58 KB" fontSize=13 color=role:text alignment=right
+  text files.row.15.date rect=944,446,974,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect files.row.15.separator rect=203,466,1716,1 fill=role:divider
+  icon files.row.16.icon rect=241,473,14,14 name=file color=role:text
+  text files.row.16.name rect=263,472,413,22 value="workspace-settings.json" fontSize=13 color=role:text
+  text files.row.16.type rect=692,472,110,22 value="json" fontSize=13 color=role:text
+  text files.row.16.size rect=815,472,116,22 value="288 B" fontSize=13 color=role:text alignment=right
+  text files.row.16.date rect=944,472,974,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect files.row.16.separator rect=203,492,1716,1 fill=role:divider
+  icon files.row.17.icon rect=241,499,14,14 name=file color=role:text
+  text files.row.17.name rect=263,498,413,22 value="asset-settings.json" fontSize=13 color=role:text
+  text files.row.17.type rect=692,498,110,22 value="json" fontSize=13 color=role:text
+  text files.row.17.size rect=815,498,116,22 value="1.85 KB" fontSize=13 color=role:text alignment=right
+  text files.row.17.date rect=944,498,974,22 value="2026-11-19 10:24" fontSize=13 color=role:text
+  rect files.row.17.separator rect=203,518,1716,1 fill=role:divider
+  rect file-footer.top rect=202,1049,1718,1 fill=role:divider
+  text file-footer.summary rect=208,1059,430,21 value="9 files / 8 folders · 23.2 KB" fontSize=12 color=role:text_muted
+  text file-footer.size rect=1702,1059,36,21 value="Size" fontSize=12 color=role:text_muted
+  rect file-footer.slider.track rect=1739,1064,123,4 fill=role:track radius=2
+  rect file-footer.slider.value rect=1739,1064,24,4 fill=role:action radius=2
+  rect file-footer.slider.knob-outline rect=1755,1057,18,18 fill=role:control_border radius=9
+  rect file-footer.slider.knob rect=1756,1058,16,16 fill=role:text radius=8
+  text file-footer.slider.label rect=1869,1058,65,22 value="26 px" fontSize=13 color=role:text_muted
+  rect polish.replaced.dim rect=0,0,1920,1080 fill=#00000052 radius=0
+  rect polish.replaced.frame rect=700,429,520,192 fill=role:divider radius=6
+  rect polish.replaced.inside rect=701,430,518,190 fill=role:raised radius=5
+  text polish.replaced.title rect=716,448,488,24 value="Original item has changed" color=role:text fontSize=15 fontRole=medium
+  text polish.replaced.item rect=716,484,488,22 value="README.md · GAsset" color=role:text fontSize=13
+  text polish.replaced.hint rect=716,515,488,22 value="The file moved. Select it again to delete." color=role:text_muted fontSize=12
+  rect polish.replaced.return.outline rect=1077,568,127,30 fill=role:action radius=4
+  text polish.replaced.return.value rect=1083,575,115,24 value="Back to files" color=role:action_text fontSize=13 alignment=center
+
+screen file-drop-four-panes "Four Panes · Drop on Empty Space" size=1920x1080 at=1984,1152
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  text nav.plugins rect=10,14,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  rect nav.files.selection rect=4,34,193,32 fill=role:selected radius=4
+  rect nav.files.selection.indicator rect=6,38,2,24 fill=role:control_border radius=1
+  icon nav.files.icon rect=15,42,16,16 name=file color=role:text
+  text nav.files.label rect=41,42,145,24 value="Files" fontSize=13 color=role:text
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,110,145,24 value="Class Diagrams" fontSize=13 color=role:text_muted
+  icon nav.mindmap.icon rect=15,144,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,144,145,24 value="Mind Maps" fontSize=13 color=role:text_muted
+  icon nav.preview.icon rect=15,76,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,76,145,24 value="UI Preview" fontSize=13 color=role:text_muted
+  rect nav.edge rect=201,0,1,1080 fill=role:divider
+  rect nav.workspace-divider rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=7,450,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.add rect=174,452,13,13 name=plus color=role:text
+  rect nav.workspace-selection rect=4,474,165,32 fill=role:selected radius=4
+  rect nav.workspace-selection.indicator rect=6,478,2,24 fill=role:control_border radius=1
+  icon nav.workspace-icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace-name rect=40,482,112,24 value="GAsset" fontSize=13 color=role:text fontRole=medium
+  icon nav.workspace-menu rect=176,484,13,13 name=more color=role:text
+  icon nav.assets.icon rect=15,516,16,16 name=folder color=role:text_muted
+  text nav.assets.label rect=40,516,112,22 value="Asset Library" fontSize=13 color=role:text
+  icon nav.archive.icon rect=15,550,16,16 name=folder color=role:text_muted
+  text nav.archive.label rect=40,550,112,22 value="Archive" fontSize=13 color=role:text
+  text nav.drop-hint rect=6,1035,192,24 value="Drop a local folder here" fontSize=12 color=role:text_muted
+  icon nav.settings-icon rect=15,1058,14,14 name=settings color=role:text
+  text nav.settings rect=35,1058,76,22 value="Settings" fontSize=12 color=role:text
+  rect nav.location.surface rect=115,1051,82,26 fill=role:hover radius=4
+  icon nav.location.icon rect=122,1057,14,14 name=folder color=role:text_muted
+  text nav.location.label rect=141,1056,53,21 value="Location" fontSize=13 color=role:text
+  rect file-footer.top rect=202,1049,1718,1 fill=role:divider
+  text file-footer.summary rect=208,1059,430,21 value="GAsset / docs / design · 1 selected" fontSize=12 color=role:text_muted
+  text file-footer.size rect=1702,1059,36,21 value="Size" fontSize=12 color=role:text_muted
+  rect file-footer.slider.track rect=1739,1064,123,4 fill=role:track radius=2
+  rect file-footer.slider.value rect=1739,1064,24,4 fill=role:action radius=2
+  rect file-footer.slider.knob-outline rect=1755,1057,18,18 fill=role:control_border radius=9
+  rect file-footer.slider.knob rect=1756,1058,16,16 fill=role:text radius=8
+  text file-footer.slider.label rect=1869,1058,51,22 value="26 px" fontSize=13 color=role:text_muted
+  rect pane.0.border rect=203,4,853,518 fill=role:divider radius=4
+  rect pane.0.surface rect=204,5,851,516 fill=role:surface radius=3
+  rect pane.0.tab rect=204,5,851,25 fill=role:selected radius=3
+  icon pane.0.folder rect=212,11,14,14 name=folder color=role:text
+  text pane.0.tab-name rect=232,9,787,24 value="GAsset" fontSize=13 color=role:text fontRole=medium
+  icon pane.0.close rect=1033,10,14,14 name=close color=role:text_muted
+  icon pane.0.path-back rect=212,41,14,14 name=back color=role:text_muted
+  icon pane.0.path-forward rect=240,41,14,14 name=forward color=role:text_muted
+  icon pane.0.path-up rect=268,41,14,14 name=up color=role:text_muted
+  rect pane.0.path.border rect=291,34,755,28 fill=role:control_border radius=4
+  rect pane.0.path.surface rect=292,35,753,26 fill=role:surface radius=3
+  text pane.0.path.value rect=301,40,739,23 value="GAsset / docs" fontSize=13 color=role:text
+  rect pane.0.search.border rect=212,65,165,28 fill=role:control_border radius=4
+  rect pane.0.search.surface rect=213,66,163,26 fill=role:surface radius=3
+  icon pane.0.search.search rect=220,71,15,15 name=search color=role:text_muted
+  text pane.0.search.value rect=242,71,129,23 value="Search files" fontSize=13 color=role:text_muted
+  icon pane.0.tool-filter rect=394,72,14,14 name=filter color=role:text
+  icon pane.0.tool-list rect=427,72,14,14 name=list color=role:text
+  icon pane.0.tool-split rect=460,72,14,14 name=split color=role:text
+  icon pane.0.tool-info rect=494,72,14,14 name=info color=role:text
+  rect pane.0.head rect=204,100,851,28 fill=role:hover
+  text pane.0.name-heading rect=215,106,613,24 value="Name" fontSize=13 color=role:text_muted
+  text pane.0.type-heading rect=856,106,91,24 value="Type" fontSize=13 color=role:text_muted
+  text pane.0.size-heading rect=957,106,85,24 value="Size" fontSize=13 color=role:text_muted
+  icon pane.0.row.0.icon rect=221,135,14,14 name=file color=role:text_muted
+  text pane.0.row.0.name rect=245,134,603,24 value="README.md" fontSize=13 color=role:text
+  text pane.0.row.0.type rect=856,134,91,24 value="md" fontSize=13 color=role:text_muted
+  text pane.0.row.0.size rect=957,134,85,24 value="4.2 KB" fontSize=13 color=role:text_muted alignment=right
+  rect pane.0.row.0.line rect=204,155,851,1 fill=role:divider
+  rect pane.1.border rect=1061,4,853,518 fill=role:divider radius=4
+  rect pane.1.surface rect=1062,5,851,516 fill=role:surface radius=3
+  rect pane.1.tab rect=1062,5,851,25 fill=role:hover radius=3
+  icon pane.1.folder rect=1070,11,14,14 name=folder color=role:text
+  text pane.1.tab-name rect=1090,9,787,24 value="Asset Library" fontSize=13 color=role:text fontRole=medium
+  icon pane.1.close rect=1891,10,14,14 name=close color=role:text_muted
+  icon pane.1.path-back rect=1070,41,14,14 name=back color=role:text_muted
+  icon pane.1.path-forward rect=1098,41,14,14 name=forward color=role:text_muted
+  icon pane.1.path-up rect=1126,41,14,14 name=up color=role:text_muted
+  rect pane.1.path.border rect=1149,34,755,28 fill=role:control_border radius=4
+  rect pane.1.path.surface rect=1150,35,753,26 fill=role:surface radius=3
+  text pane.1.path.value rect=1159,40,739,23 value="Asset Library / Assets" fontSize=13 color=role:text
+  rect pane.1.search.border rect=1070,65,165,28 fill=role:control_border radius=4
+  rect pane.1.search.surface rect=1071,66,163,26 fill=role:surface radius=3
+  icon pane.1.search.search rect=1078,71,15,15 name=search color=role:text_muted
+  text pane.1.search.value rect=1100,71,129,23 value="Search files" fontSize=13 color=role:text_muted
+  icon pane.1.tool-filter rect=1252,72,14,14 name=filter color=role:text
+  icon pane.1.tool-list rect=1285,72,14,14 name=list color=role:text
+  icon pane.1.tool-split rect=1318,72,14,14 name=split color=role:text
+  icon pane.1.tool-info rect=1352,72,14,14 name=info color=role:text
+  rect pane.1.head rect=1062,100,851,28 fill=role:hover
+  text pane.1.name-heading rect=1073,106,613,24 value="Name" fontSize=13 color=role:text_muted
+  text pane.1.type-heading rect=1714,106,91,24 value="Type" fontSize=13 color=role:text_muted
+  text pane.1.size-heading rect=1815,106,85,24 value="Size" fontSize=13 color=role:text_muted
+  icon pane.1.row.0.icon rect=1079,135,14,14 name=folder color=role:text_muted
+  text pane.1.row.0.name rect=1103,134,603,24 value="Textures" fontSize=13 color=role:text
+  text pane.1.row.0.type rect=1714,134,91,24 value="Folder" fontSize=13 color=role:text_muted
+  text pane.1.row.0.size rect=1815,134,85,24 value="4.2 KB" fontSize=13 color=role:text_muted alignment=right
+  rect pane.1.row.0.line rect=1062,155,851,1 fill=role:divider
+  rect pane.2.border rect=203,527,853,518 fill=role:divider radius=4
+  rect pane.2.surface rect=204,528,851,516 fill=role:surface radius=3
+  rect pane.2.tab rect=204,528,851,25 fill=role:hover radius=3
+  icon pane.2.folder rect=212,534,14,14 name=folder color=role:text
+  text pane.2.tab-name rect=232,532,787,24 value="GAsset" fontSize=13 color=role:text fontRole=medium
+  icon pane.2.close rect=1033,533,14,14 name=close color=role:text_muted
+  icon pane.2.path-back rect=212,564,14,14 name=back color=role:text_muted
+  icon pane.2.path-forward rect=240,564,14,14 name=forward color=role:text_muted
+  icon pane.2.path-up rect=268,564,14,14 name=up color=role:text_muted
+  rect pane.2.path.border rect=291,557,755,28 fill=role:control_border radius=4
+  rect pane.2.path.surface rect=292,558,753,26 fill=role:surface radius=3
+  text pane.2.path.value rect=301,563,739,23 value="GAsset / docs / design" fontSize=13 color=role:text
+  rect pane.2.search.border rect=212,588,165,28 fill=role:control_border radius=4
+  rect pane.2.search.surface rect=213,589,163,26 fill=role:surface radius=3
+  icon pane.2.search.search rect=220,594,15,15 name=search color=role:text_muted
+  text pane.2.search.value rect=242,594,129,23 value="Search files" fontSize=13 color=role:text_muted
+  icon pane.2.tool-filter rect=394,595,14,14 name=filter color=role:text
+  icon pane.2.tool-list rect=427,595,14,14 name=list color=role:text
+  icon pane.2.tool-split rect=460,595,14,14 name=split color=role:text
+  icon pane.2.tool-info rect=494,595,14,14 name=info color=role:text
+  rect pane.2.head rect=204,623,851,28 fill=role:hover
+  text pane.2.name-heading rect=215,629,613,24 value="Name" fontSize=13 color=role:text_muted
+  text pane.2.type-heading rect=856,629,91,24 value="Type" fontSize=13 color=role:text_muted
+  text pane.2.size-heading rect=957,629,85,24 value="Size" fontSize=13 color=role:text_muted
+  rect polish.drag.source rect=205,651,849,27 fill=role:selected radius=4
+  icon pane.2.row.0.icon rect=221,658,14,14 name=file color=role:text_muted
+  text pane.2.row.0.name rect=245,657,603,24 value="01-desktop.uipreview" fontSize=13 color=role:text
+  text pane.2.row.0.type rect=856,657,91,24 value="uipreview" fontSize=13 color=role:text_muted
+  text pane.2.row.0.size rect=957,657,85,24 value="4.2 KB" fontSize=13 color=role:text_muted alignment=right
+  rect pane.2.row.0.line rect=204,678,851,1 fill=role:divider
+  rect pane.3.border rect=1061,527,853,518 fill=role:divider radius=4
+  rect pane.3.surface rect=1062,528,851,516 fill=role:surface radius=3
+  rect pane.3.tab rect=1062,528,851,25 fill=role:hover radius=3
+  icon pane.3.folder rect=1070,534,14,14 name=folder color=role:text
+  text pane.3.tab-name rect=1090,532,787,24 value="Archive" fontSize=13 color=role:text fontRole=medium
+  icon pane.3.close rect=1891,533,14,14 name=close color=role:text_muted
+  icon pane.3.path-back rect=1070,564,14,14 name=back color=role:text_muted
+  icon pane.3.path-forward rect=1098,564,14,14 name=forward color=role:text_muted
+  icon pane.3.path-up rect=1126,564,14,14 name=up color=role:text_muted
+  rect pane.3.path.border rect=1149,557,755,28 fill=role:control_border radius=4
+  rect pane.3.path.surface rect=1150,558,753,26 fill=role:surface radius=3
+  text pane.3.path.value rect=1159,563,739,23 value="Archive / Designs" fontSize=13 color=role:text
+  rect pane.3.search.border rect=1070,588,165,28 fill=role:control_border radius=4
+  rect pane.3.search.surface rect=1071,589,163,26 fill=role:surface radius=3
+  icon pane.3.search.search rect=1078,594,15,15 name=search color=role:text_muted
+  text pane.3.search.value rect=1100,594,129,23 value="Search files" fontSize=13 color=role:text_muted
+  icon pane.3.tool-filter rect=1252,595,14,14 name=filter color=role:text
+  icon pane.3.tool-list rect=1285,595,14,14 name=list color=role:text
+  icon pane.3.tool-split rect=1318,595,14,14 name=split color=role:text
+  icon pane.3.tool-info rect=1352,595,14,14 name=info color=role:text
+  rect pane.3.head rect=1062,623,851,28 fill=role:hover
+  text pane.3.name-heading rect=1073,629,613,24 value="Name" fontSize=13 color=role:text_muted
+  text pane.3.type-heading rect=1714,629,91,24 value="Type" fontSize=13 color=role:text_muted
+  text pane.3.size-heading rect=1815,629,85,24 value="Size" fontSize=13 color=role:text_muted
+  icon pane.3.row.0.icon rect=1079,658,14,14 name=file color=role:text_muted
+  text pane.3.row.0.name rect=1103,657,603,24 value="notes.txt" fontSize=13 color=role:text
+  text pane.3.row.0.type rect=1714,657,91,24 value="txt" fontSize=13 color=role:text_muted
+  text pane.3.row.0.size rect=1815,657,85,24 value="4.2 KB" fontSize=13 color=role:text_muted alignment=right
+  rect pane.3.row.0.line rect=1062,678,851,1 fill=role:divider
+  icon polish.pane.0.workspace-picker rect=285,10,16,16 name=down color=role:text_muted
+  icon polish.pane.1.workspace-picker rect=1141,10,16,16 name=down color=role:text_muted
+  icon polish.pane.2.workspace-picker rect=285,533,16,16 name=down color=role:text_muted
+  icon polish.pane.3.workspace-picker rect=1129,533,16,16 name=down color=role:text_muted
+  rect polish.drag.target.top rect=1062,679,851,2 fill=role:focus radius=0
+  rect polish.drag.target.right rect=1911,681,2,362 fill=role:focus radius=0
+  rect polish.drag.target.bottom rect=1062,1043,851,2 fill=role:focus radius=0
+  rect polish.drag.target.left rect=1062,681,2,362 fill=role:focus radius=0
+  rect polish.drag.hint.outline rect=1169,727,245,28 fill=role:control_border radius=4
+  rect polish.drag.hint.surface rect=1170,728,243,26 fill=role:raised radius=3
+  icon polish.drag.copy rect=1177,733,16,16 name=copy color=role:text
+  text polish.drag.destination rect=1200,733,206,28 value="Copy to Archive / Designs" color=role:text fontSize=13 fontRole=medium

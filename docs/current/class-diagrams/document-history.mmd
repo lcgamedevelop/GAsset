@@ -1,0 +1,61 @@
+classDiagram
+    class Desktop {
+        +view(context)
+        +openFeature(id, title, typeID)
+        +submitFileEntry(pane, entry)
+        +openDocumentHistory(ctx, pane, id, complete)
+        +recordDocumentOpen()
+        +closeDocumentPreview()
+        +suspendDocumentPage()
+        +resumeDocumentPage(pane)
+    }
+    class browser {
+        Files state and mounted workspace
+        document pages by feature
+    }
+    class documentPageState {
+        folder mode
+        remembered document
+    }
+    class rememberedDocument {
+        mounted source and provider generation
+        Markdown selection or screen
+        source visibility and viewport
+    }
+    class documentResume {
+        scoped source validation
+        cancellation on navigation
+    }
+    class documentHistoryView {
+        rows and display limit
+        selection and scroll
+        request and open sequence
+    }
+    class previewState {
+        source pane and session
+        provider and generation
+        return destination
+        explicit open revision
+    }
+    class Session {
+        +RecordDocumentOpen(provider, entry, blockID, sourceRevision, opened, complete)
+        +RecentDocumentHistory(ctx, provider, kind, limit)
+        +ResolveDocumentHistory(ctx, provider, kind, id)
+    }
+    class Catalog {
+        document_open_history table
+    }
+    class HistorySettings {
+        +Snapshot(provider)
+        +Configure(ctx, provider, limit, expected)
+    }
+    Desktop *-- documentHistoryView : per pane and provider
+    Desktop *-- documentResume : one pending restoration
+    Desktop *-- previewState : document viewer beside the sidebar
+    browser *-- documentPageState : window state per feature
+    documentPageState *-- rememberedDocument : last open document
+    documentResume --> rememberedDocument : validate and reopen
+    Desktop --> HistorySettings : per-plugin application preference
+    Desktop --> Session : native and scoped MCP commands
+    Session *-- Catalog : per workspace
+    previewState --> Session : pinned source

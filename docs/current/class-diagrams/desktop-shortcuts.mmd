@@ -1,0 +1,40 @@
+classDiagram
+    accTitle: Desktop Shortcut Editing and Dispatch
+    class ShortcutCatalog {
+        ActionID
+        Defaults()
+        Editable()
+    }
+    class ShortcutOverrides {
+        Chords(action)
+        Apply(patch)
+    }
+    class DesktopStore {
+        Snapshot()
+        Configure(patch)
+        OnChanged()
+    }
+    class ShortcutEditor {
+        Capture()
+        Clear()
+        Save()
+    }
+    class Desktop {
+        Dispatch()
+        MenuHint()
+        Tooltip()
+    }
+    class DocumentsBridge {
+        ApplyShortcuts(revision, bindings)
+    }
+    class WebView
+    class ApplicationSettingsTools
+    ShortcutEditor --> DesktopStore : saves and restores action bindings
+    ApplicationSettingsTools --> DesktopStore : reads and configures settings
+    DesktopStore --> ShortcutOverrides : validates and persists atomically
+    ShortcutOverrides --> ShortcutCatalog : resolves scoped platform chords
+    Desktop --> DesktopStore : observes saved snapshots
+    Desktop --> ShortcutOverrides : resolves effective chords
+    Desktop --> DocumentsBridge : updates the current viewer
+    DocumentsBridge --> WebView : publishes revision-scoped bindings
+    WebView --> DocumentsBridge : reports a revision and action

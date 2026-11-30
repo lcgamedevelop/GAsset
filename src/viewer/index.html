@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; object-src 'none'; base-uri 'none'">
+  <title>GAsset Document Viewer</title>
+  <link rel="stylesheet" href="./viewer.css">
+</head>
+<body>
+  <main id="canvas" tabindex="0" aria-label="Graphic document"></main>
+  <form id="find" role="search" hidden>
+    <input id="query" aria-label="Find in Diagram" placeholder="Find in Diagram">
+    <output id="matches" aria-live="polite"></output>
+    <button id="previous" type="button" aria-label="Previous match">‹</button>
+    <button id="next" type="submit" aria-label="Next match">›</button>
+    <button id="close" type="button" aria-label="Close find">×</button>
+  </form>
+  <script type="module" src="./viewer.js"></script>
+</body>
+</html>

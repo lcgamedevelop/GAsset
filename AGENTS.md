@@ -1,0 +1,24 @@
+# AGENTS.md
+
+Applies throughout the repository. Follow Engine's shared engineering standards. GAsset uses Go and MyGo for the desktop and headless application. Write source, comments, logs, internal errors, repository documentation, and diagram labels in English. Put translations in separate locale resources.
+
+## Collaboration and Delivery
+
+- Check source, branch, and working tree before editing. Protect existing changes and follow the [architecture constraints](docs/current/architecture-constraints.md).
+- Use the [planning skill](.agents/skills/gasset-plan/SKILL.md) for new features and interaction or architecture changes. Review the plan and confirm class diagrams before implementation. Use the [implementation skill](.agents/skills/gasset-implement/SKILL.md) for confirmed scope.
+- Follow [Development and Maintenance](docs/current/development.md) for dependencies, Git, and documentation. Commits, pushes, merges, and remote history rewrites require explicit authorization.
+- Maintain the [feature map](docs/current/mindmaps/overview.mmd) and [documentation index](docs/README.md). Keep proposals and their artifacts in `docs/plans/`. Promote implemented contracts, diagrams, and artboards to `docs/current/`, repair links, and remove superseded plan entries. Keep pending scope in plans and raw evidence in ignored `build/`.
+
+## Code and Ownership
+
+- Format Go with `gofmt`. Keep entry selection in `src/main.go`, application composition in `src/app/`, shared services in `src/framework/`, providers in `src/plugins/`, public provider contracts in `src/sdk/`, bundled web rendering in `src/viewer/`, and packaging in `src/build/`.
+- Reuse the owning module's public interfaces and the pinned MyGo controls, shell, file watching, SQLite, CLI, and WebView. Extend a shared capability when its users benefit from the same contract. Keep one active schema and interface per capability.
+- Keep widget state scoped to its window and key controls by stable IDs. Build controls on the UI thread. Run I/O and process work on cancellable workers and publish via `Window.Update`. Center button labels on both axes and align row content vertically.
+- Desktop and headless share a runtime. A host owns its state directory exclusively. A workspace session owns its catalog, watches, provider scope, and work. Check mounted roots and source revisions before reads and writes. Stage writes on the destination volume and return one receipt per admitted operation.
+- Providers install, update, disable, and remove through the host under the public SDK. Built-in workers run in isolated processes of the application. External ZIPs carry their own executable. Check provider and workspace generations at dispatch. Keep provider registrations and saved data scoped.
+- Use the bundled viewer for graphics. Scope bindings to the current page and file. Keep file authority and export destinations in Go.
+- Publish changed business operations through their discoverable MCP tools. Share handlers between the desktop and MCP and document changed parameters, results, and limits.
+
+## Verification
+
+Build the viewer before Go tests. Set `CGO_ENABLED=0` and use the pinned toolchain. Run focused tests, the consolidated Go suite, and MyGo vet. Use `ui.NewTester` and isolated state for native and headless checks. Respect background-only validation by hiding processes and redirecting output. Package Windows x64 with `node src/build/package.mjs`. Report the tested platforms and remaining acceptance items. Trigger CI when authorized. [Build](docs/current/building.md) · [Testing](docs/current/testing.md)

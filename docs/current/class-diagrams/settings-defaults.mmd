@@ -1,0 +1,29 @@
+classDiagram
+    accTitle: Settings Headers, Scoped Defaults, and Live Updates
+    class Desktop {
+        pluginSettings()
+        settingsSidebar(headerHeight)
+        settingsToolbar(headerHeight, controlHeight)
+    }
+    note for Desktop "Both headers use the Back to files minimum of 48 DIP and the same divider drawing function."
+    class SettingsScope
+    class SettingEntry {
+        compareCurrentValue()
+        restoreDefault()
+    }
+    class DesktopStore {
+        Snapshot()
+        Configure()
+    }
+    class SettingsOwner
+    class MCP
+    class RemoteHostSettings
+    Desktop --> SettingsScope : selected page or category
+    SettingsScope --> SettingEntry : gathers scoped defaults
+    Desktop --> DesktopStore : reads and patches preferences
+    SettingEntry --> SettingsOwner : restores owner defaults
+    MCP --> DesktopStore : applies authorized patches
+    MCP --> SettingsOwner : uses existing owner mutations
+    SettingsOwner --> Desktop : publishes changed state
+    DesktopStore --> Desktop : requests a window update
+    RemoteHostSettings --> MCP : reads status and saves with revision

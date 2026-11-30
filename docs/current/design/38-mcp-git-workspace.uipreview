@@ -1,0 +1,85 @@
+preview 1
+# Runtime docs/current/mcp-host.md
+
+screen remote-git "Remote Git and MCP Terminal" size=1120x680 at=0,0
+  rect canvas rect=0,0,1120,680 fill=role:window
+  rect sidebar rect=0,0,190,680 fill=role:sidebar
+  rect sidebar.rule rect=189,0,1,680 fill=role:divider
+  text sidebar.title rect=10,8,146,25 value="Plugins" fontSize=13 color=role:text_muted
+  icon files.icon rect=14,45,16,16 name=CUI_ICON_FILE color=#8FC4EB
+  text files.label rect=38,44,130,24 value="Files" fontSize=13 color=role:text
+  rect git.active rect=4,70,180,32 fill=role:selected radius=8
+  icon git.icon rect=14,78,16,16 name=CUI_ICON_GIT_BRANCH color=#EF9B87
+  text git.label rect=38,77,130,24 value="Git" fontSize=13 color=role:text
+  rect sites.footer rect=0,648,189,32 fill=role:raised
+  text settings rect=13,657,72,22 value="Settings" fontSize=12 color=role:text
+  icon sites.icon rect=121,656,16,16 name=CUI_ICON_FOLDER color=role:text_muted
+  text sites.label rect=145,657,39,22 value="Sites" fontSize=12 color=role:text
+  icon back.icon rect=203,16,16,16 name=CUI_ICON_CHEVRON_LEFT color=role:text_muted
+  text back.label rect=225,16,103,23 value="Git Projects" fontSize=13 color=role:text
+  icon context.icon rect=342,16,16,16 name=CUI_ICON_GIT_BRANCH color=#EF9B87
+  text context.title rect=366,16,358,23 value="Studio / Assets / Asset Library" fontSize=13 color=role:text
+  text context.branch rect=728,16,90,23 value="main" fontSize=12 color=role:text_muted
+  rect refresh rect=934,10,76,27 fill=role:raised radius=4
+  text refresh.label rect=938,15,68,22 value="Refresh" fontSize=13 color=role:text alignment=center
+  rect commit rect=1018,10,92,27 fill=role:action radius=4
+  text commit.label rect=1022,15,84,22 value="Commit" fontSize=13 color=role:action_text alignment=center
+  rect tabs.changes rect=200,46,108,28 fill=role:selected radius=4
+  text tabs.changes.label rect=204,51,100,23 value="File changes" fontSize=13 color=role:text alignment=center
+  text tabs.history rect=321,51,141,23 value="Commit history" fontSize=13 color=role:text
+  rect projects.border rect=200,81,316,375 fill=role:divider radius=4
+  rect projects.panel rect=201,82,314,373 fill=role:surface radius=3
+  rect diff.border rect=525,81,585,375 fill=role:divider radius=4
+  rect diff.panel rect=526,82,583,373 fill=role:surface radius=3
+  rect projects.head rect=201,82,314,28 fill=role:raised
+  text projects.path rect=208,89,212,22 value="Path" fontSize=12 color=role:text_muted
+  text projects.state rect=428,89,69,22 value="State" fontSize=12 color=role:text_muted
+  rect project.active rect=201,139,314,31 fill=role:selected
+  text project.group rect=208,119,209,22 value="Unstaged" fontSize=12 color=role:text_muted
+  text project.name rect=209,147,214,23 value="docs/README.md" fontSize=13 color=role:text
+  text project.state rect=428,147,74,23 value="Modified" fontSize=12 color=role:text_muted
+  rect stage.button rect=208,419,75,28 fill=role:raised radius=4
+  text stage.label rect=212,424,67,23 value="Stage" fontSize=13 color=role:text alignment=center
+  rect diff.head rect=526,82,583,34 fill=role:raised
+  text diff.title rect=536,90,503,23 value="docs/README.md" fontSize=13 color=role:text
+  text diff.baseline rect=536,122,330,22 value="Index → Worktree" fontSize=12 color=role:text_muted
+  rect diff.old rect=526,155,290,27 fill=#3C282A
+  rect diff.new rect=816,155,293,27 fill=#273A31
+  text diff.old.label rect=534,162,274,22 value="12  - Draft architecture" fontSize=12 color=role:text
+  text diff.new.label rect=824,162,275,22 value="12  + MCP architecture" fontSize=12 color=role:text
+  rect terminal.bar rect=190,463,930,33 fill=role:raised
+  rect terminal.tab rect=198,468,85,25 fill=role:selected radius=4
+  text terminal.tab.label rect=202,473,77,22 value="MCP 1" fontSize=13 color=role:text alignment=center
+  rect terminal.add rect=1004,467,56,26 fill=role:surface radius=4
+  text terminal.add.label rect=1007,472,50,22 value="MCP" fontSize=12 color=role:text alignment=center
+  text terminal.hide rect=1073,473,39,22 value="Hide" fontSize=12 color=role:text_muted
+  rect terminal.body rect=190,496,930,184 fill=#181A1D
+  text terminal.command rect=201,511,904,23 value="MCP> call gasset.git.status {\"repo_id\":\"assets\"}" fontSize=13 color=#A6D8F9
+  text terminal.site rect=201,539,904,23 value="Studio / Assets" fontSize=12 color=role:text_muted
+  text terminal.result rect=201,564,904,23 value="{\"branch\":\"main\",\"changes\":[{\"path\":\"docs/README.md\",\"status\":\"Modified\"}]}" fontSize=12 color=#D7E3DC
+
+screen remote-plugins "Remote Git Uninstall" size=1120x680 at=1160,0
+  rect manage.canvas rect=0,0,1120,680 fill=role:window
+  rect manage.sidebar rect=0,0,190,680 fill=role:sidebar
+  rect manage.seam rect=189,0,1,680 fill=role:divider
+  text manage.heading rect=10,8,150,25 value="Settings" fontSize=13 color=role:text_muted
+  rect manage.selected rect=4,50,180,32 fill=role:selected radius=8
+  icon manage.plugins.icon rect=14,58,16,16 name=CUI_ICON_PACKAGE color=#BDADF2
+  text manage.plugins.label rect=38,57,130,24 value="Plugins" fontSize=13 color=role:text
+  text manage.site rect=208,16,280,28 value="Studio" fontSize=16 color=role:text
+  rect manage.table rect=201,51,907,609 fill=role:surface radius=4
+  icon manage.git.icon rect=219,69,16,16 name=CUI_ICON_GIT_BRANCH color=#EF9B87
+  text manage.git.label rect=244,68,345,24 value="Git" fontSize=13 color=role:text
+  rect manage.disable rect=887,61,94,28 fill=role:raised radius=4
+  text manage.disable.label rect=891,67,86,22 value="Disable" fontSize=13 color=role:text alignment=center
+  rect manage.remove rect=994,61,100,28 fill=role:raised radius=4
+  text manage.remove.label rect=998,67,92,22 value="Uninstall" fontSize=13 color=role:text alignment=center
+  rect manage.dim rect=0,0,1120,680 fill=#00000020
+  rect confirm.border rect=350,252,420,158 fill=role:divider radius=5
+  rect confirm.box rect=351,253,418,156 fill=role:raised radius=4
+  text confirm.title rect=370,270,380,30 value="Uninstall Plugin" fontSize=16 color=role:text
+  text confirm.name rect=370,313,380,25 value="Uninstall Git from Studio?" fontSize=13 color=role:text
+  rect confirm.cancel rect=565,361,80,30 fill=role:surface radius=4
+  text confirm.cancel.label rect=569,367,72,23 value="Cancel" fontSize=13 color=role:text alignment=center
+  rect confirm.action rect=657,361,93,30 fill=role:action radius=4
+  text confirm.action.label rect=661,367,85,23 value="Uninstall" fontSize=13 color=role:action_text alignment=center

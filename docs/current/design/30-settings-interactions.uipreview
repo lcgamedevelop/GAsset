@@ -1,0 +1,412 @@
+preview 1
+# Interaction refinement artboards.
+
+screen settings-search-control "Settings Search · Jump to Control" size=1920x1080 at=0,0
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  icon settings.back.icon rect=19,14,15,15 name=back color=role:text
+  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=role:text
+  rect settings.sidebar-top rect=7,47,192,1 fill=role:divider
+  text settings.pane-heading rect=8,59,120,24 value="Settings" fontSize=13 color=role:text fontRole=medium
+  rect settings.search.outline rect=8,78,191,28 fill=role:control_border radius=4
+  rect settings.search.inside rect=9,79,189,26 fill=role:surface radius=3
+  icon settings.search.icon rect=18,84,15,15 name=search color=role:text_muted
+  text settings.search.value rect=40,83,151,23 value="Cache" fontSize=13 color=role:text
+  icon settings.group.basic.arrow rect=17,122,13,13 name=down color=role:text_muted
+  text settings.group.basic.name rect=44,120,152,24 value="Preferences" fontSize=13 color=role:text_muted
+  icon settings.nav.general.icon rect=44,154,15,15 name=CUI_ICON_SLIDERS_HORIZONTAL color=role:text
+  text settings.nav.general.text rect=70,153,129,24 value="General" fontSize=13 color=role:text_muted
+  icon settings.nav.locale.icon rect=44,186,15,15 name=CUI_ICON_GLOBE color=role:text
+  text settings.nav.locale.text rect=70,185,129,24 value="Language & Locale" fontSize=13 color=role:text_muted
+  icon settings.nav.appearance.icon rect=44,218,15,15 name=CUI_ICON_PALETTE color=role:text
+  text settings.nav.appearance.text rect=70,217,129,24 value="Appearance" fontSize=13 color=role:text_muted
+  icon settings.nav.icons.icon rect=44,250,15,15 name=image color=role:text
+  text settings.nav.icons.text rect=70,249,129,24 value="Custom icons" fontSize=13 color=role:text_muted
+  icon settings.nav.shortcuts.icon rect=44,282,15,15 name=CUI_ICON_KEYBOARD color=role:text
+  text settings.nav.shortcuts.text rect=70,281,129,24 value="Keyboard shortcuts" fontSize=13 color=role:text_muted
+  icon settings.group.resources.arrow rect=17,321,13,13 name=down color=role:text_muted
+  text settings.group.resources.name rect=44,319,152,24 value="Resource management" fontSize=13 color=role:text_muted
+  icon settings.nav.file.icon rect=44,353,15,15 name=folder color=role:text
+  text settings.nav.file.text rect=70,352,129,24 value="File browsing" fontSize=13 color=role:text_muted
+  icon settings.nav.ignored.icon rect=44,385,15,15 name=CUI_ICON_EYE_OFF color=role:text
+  text settings.nav.ignored.text rect=70,384,129,24 value="Ignore rules" fontSize=13 color=role:text_muted
+  icon settings.nav.workspaces.icon rect=44,417,15,15 name=layers color=role:text
+  text settings.nav.workspaces.text rect=70,416,129,24 value="Workspace" fontSize=13 color=role:text_muted
+  icon settings.group.system.arrow rect=17,456,13,13 name=down color=role:text_muted
+  text settings.group.system.name rect=44,454,152,24 value="System" fontSize=13 color=role:text_muted
+  icon settings.nav.cache.icon rect=44,488,15,15 name=CUI_ICON_DATABASE color=role:text
+  text settings.nav.cache.text rect=70,487,129,24 value="Cache" fontSize=13 color=role:text_muted
+  icon settings.nav.tasks.icon rect=44,520,15,15 name=CUI_ICON_ACTIVITY color=role:text
+  text settings.nav.tasks.text rect=70,519,129,24 value="Resource tasks" fontSize=13 color=role:text_muted
+  icon settings.nav.host.icon rect=44,556,15,15 name=CUI_ICON_SERVER color=role:text_muted
+  text settings.nav.host.text rect=70,555,129,24 value="Server Host" fontSize=13 color=role:text_muted
+  icon settings.nav.client.icon rect=44,588,15,15 name=link color=role:text_muted
+  text settings.nav.client.text rect=70,587,129,24 value="Client Connection" fontSize=13 color=role:text_muted
+  icon settings.nav.automation.icon rect=44,620,15,15 name=CUI_ICON_ZAP color=role:text_muted
+  text settings.nav.automation.text rect=70,619,129,24 value="Automation" fontSize=13 color=role:text_muted
+  icon settings.group.plugins.arrow rect=17,655,13,13 name=down color=role:text_muted
+  text settings.group.plugins.name rect=44,653,152,24 value="Plugins" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-1.icon rect=44,687,15,15 name=box color=role:text
+  text settings.nav.plugin-1.text rect=70,686,129,24 value="Class diagrams" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-2.icon rect=44,719,15,15 name=box color=role:text
+  text settings.nav.plugin-2.text rect=70,718,129,24 value="Git" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-3.icon rect=44,751,15,15 name=box color=role:text
+  text settings.nav.plugin-3.text rect=70,750,129,24 value="Mind maps" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-4.icon rect=44,783,15,15 name=box color=role:text
+  text settings.nav.plugin-4.text rect=70,782,129,24 value="Resource explorer" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-5.icon rect=44,815,15,15 name=box color=role:text
+  text settings.nav.plugin-5.text rect=70,814,129,24 value="Common thumbnails" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-6.icon rect=44,847,15,15 name=box color=role:text
+  text settings.nav.plugin-6.text rect=70,846,129,24 value="DCC file types" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-7.icon rect=44,879,15,15 name=box color=role:text
+  text settings.nav.plugin-7.text rect=70,878,129,24 value="Unity" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-8.icon rect=44,911,15,15 name=box color=role:text
+  text settings.nav.plugin-8.text rect=70,910,129,24 value="UI Preview" fontSize=13 color=role:text_muted
+  text settings.title rect=218,16,560,24 value="Search results" fontSize=15 color=role:text fontRole=medium
+  icon settings.close.icon rect=1886,18,15,15 name=close color=role:text
+  rect settings.title-line rect=218,49,1690,1 fill=role:divider
+  icon settings.search.clear rect=175,85,13,13 name=close color=role:text_muted
+  text polish.search.heading rect=218,72,820,24 value="Settings Search for Cache" color=role:text fontSize=15 fontRole=medium
+  text polish.search.subheading rect=218,105,820,18 value="4 results" color=role:text_muted fontSize=12
+  rect polish.search.selected rect=218,137,1690,54 fill=role:selected radius=4
+  rect polish.search.marker rect=220,145,2,38 fill=role:control_border radius=1
+  text polish.search.name.0 rect=230,144,860,22 value="Cache Quota" color=role:text fontSize=13
+  text polish.search.location.0 rect=230,168,890,18 value="System / Cache · All workspaces" color=role:text_muted fontSize=12
+  rect polish.search.open.0.outline rect=1791,149,105,30 fill=role:control_border radius=4
+  rect polish.search.open.0.inside rect=1792,150,103,28 fill=role:surface radius=3
+  text polish.search.open.0.value rect=1797,156,93,24 value="Locate" color=role:text fontSize=13 alignment=center
+  rect polish.search.line.0 rect=218,192,1690,1 fill=role:divider radius=0
+  text polish.search.name.1 rect=230,204,860,22 value="Automatic cache cleanup" color=role:text fontSize=13
+  text polish.search.location.1 rect=230,228,890,18 value="System / Cache · All workspaces" color=role:text_muted fontSize=12
+  rect polish.search.open.1.outline rect=1791,209,105,30 fill=role:control_border radius=4
+  rect polish.search.open.1.inside rect=1792,210,103,28 fill=role:surface radius=3
+  text polish.search.open.1.value rect=1797,216,93,24 value="Locate" color=role:text fontSize=13 alignment=center
+  rect polish.search.line.1 rect=218,252,1690,1 fill=role:divider radius=0
+  text polish.search.name.2 rect=230,264,860,22 value="Clean unused cache" color=role:text fontSize=13
+  text polish.search.location.2 rect=230,288,890,18 value="System / Cache · Selected Workspace" color=role:text_muted fontSize=12
+  rect polish.search.open.2.outline rect=1791,269,105,30 fill=role:control_border radius=4
+  rect polish.search.open.2.inside rect=1792,270,103,28 fill=role:surface radius=3
+  text polish.search.open.2.value rect=1797,276,93,24 value="Locate" color=role:text fontSize=13 alignment=center
+  rect polish.search.line.2 rect=218,312,1690,1 fill=role:divider radius=0
+  text polish.search.name.3 rect=230,324,860,22 value="Regenerate cache" color=role:text fontSize=13
+  text polish.search.location.3 rect=230,348,890,18 value="System / Cache · Selected Workspace and Types" color=role:text_muted fontSize=12
+  rect polish.search.open.3.outline rect=1791,329,105,30 fill=role:control_border radius=4
+  rect polish.search.open.3.inside rect=1792,330,103,28 fill=role:surface radius=3
+  text polish.search.open.3.value rect=1797,336,93,24 value="Locate" color=role:text fontSize=13 alignment=center
+  rect polish.search.line.3 rect=218,372,1690,1 fill=role:divider radius=0
+
+screen settings-draft-leave "Plugin Settings · Leave with Draft Changes" size=1920x1080 at=1984,0
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  icon settings.back.icon rect=19,14,15,15 name=back color=role:text
+  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=role:text
+  rect settings.sidebar-top rect=7,47,192,1 fill=role:divider
+  text settings.pane-heading rect=8,59,120,24 value="Settings" fontSize=13 color=role:text fontRole=medium
+  rect settings.search.outline rect=8,78,191,28 fill=role:control_border radius=4
+  rect settings.search.inside rect=9,79,189,26 fill=role:surface radius=3
+  icon settings.search.icon rect=18,84,15,15 name=search color=role:text_muted
+  text settings.search.value rect=40,83,151,23 value="Search settings" fontSize=13 color=role:text_muted
+  icon settings.group.basic.arrow rect=17,122,13,13 name=down color=role:text_muted
+  text settings.group.basic.name rect=44,120,152,24 value="Preferences" fontSize=13 color=role:text_muted
+  icon settings.nav.general.icon rect=44,154,15,15 name=CUI_ICON_SLIDERS_HORIZONTAL color=role:text
+  text settings.nav.general.text rect=70,153,129,24 value="General" fontSize=13 color=role:text_muted
+  icon settings.nav.locale.icon rect=44,186,15,15 name=CUI_ICON_GLOBE color=role:text
+  text settings.nav.locale.text rect=70,185,129,24 value="Language & Locale" fontSize=13 color=role:text_muted
+  icon settings.nav.appearance.icon rect=44,218,15,15 name=CUI_ICON_PALETTE color=role:text
+  text settings.nav.appearance.text rect=70,217,129,24 value="Appearance" fontSize=13 color=role:text_muted
+  icon settings.nav.icons.icon rect=44,250,15,15 name=image color=role:text
+  text settings.nav.icons.text rect=70,249,129,24 value="Custom icons" fontSize=13 color=role:text_muted
+  icon settings.nav.shortcuts.icon rect=44,282,15,15 name=CUI_ICON_KEYBOARD color=role:text
+  text settings.nav.shortcuts.text rect=70,281,129,24 value="Keyboard shortcuts" fontSize=13 color=role:text_muted
+  icon settings.group.resources.arrow rect=17,321,13,13 name=down color=role:text_muted
+  text settings.group.resources.name rect=44,319,152,24 value="Resource management" fontSize=13 color=role:text_muted
+  icon settings.nav.file.icon rect=44,353,15,15 name=folder color=role:text
+  text settings.nav.file.text rect=70,352,129,24 value="File browsing" fontSize=13 color=role:text_muted
+  icon settings.nav.ignored.icon rect=44,385,15,15 name=CUI_ICON_EYE_OFF color=role:text
+  text settings.nav.ignored.text rect=70,384,129,24 value="Ignore rules" fontSize=13 color=role:text_muted
+  icon settings.nav.workspaces.icon rect=44,417,15,15 name=layers color=role:text
+  text settings.nav.workspaces.text rect=70,416,129,24 value="Workspace" fontSize=13 color=role:text_muted
+  icon settings.group.system.arrow rect=17,456,13,13 name=down color=role:text_muted
+  text settings.group.system.name rect=44,454,152,24 value="System" fontSize=13 color=role:text_muted
+  icon settings.nav.cache.icon rect=44,488,15,15 name=CUI_ICON_DATABASE color=role:text
+  text settings.nav.cache.text rect=70,487,129,24 value="Cache" fontSize=13 color=role:text_muted
+  icon settings.nav.tasks.icon rect=44,520,15,15 name=CUI_ICON_ACTIVITY color=role:text
+  text settings.nav.tasks.text rect=70,519,129,24 value="Resource tasks" fontSize=13 color=role:text_muted
+  icon settings.nav.host.icon rect=44,556,15,15 name=CUI_ICON_SERVER color=role:text_muted
+  text settings.nav.host.text rect=70,555,129,24 value="Server Host" fontSize=13 color=role:text_muted
+  icon settings.nav.client.icon rect=44,588,15,15 name=link color=role:text_muted
+  text settings.nav.client.text rect=70,587,129,24 value="Client Connection" fontSize=13 color=role:text_muted
+  icon settings.nav.automation.icon rect=44,620,15,15 name=CUI_ICON_ZAP color=role:text_muted
+  text settings.nav.automation.text rect=70,619,129,24 value="Automation" fontSize=13 color=role:text_muted
+  icon settings.group.plugins.arrow rect=17,655,13,13 name=down color=role:text_muted
+  text settings.group.plugins.name rect=44,653,152,24 value="Plugins" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-1.icon rect=44,687,15,15 name=box color=role:text
+  text settings.nav.plugin-1.text rect=70,686,129,24 value="Class diagrams" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-2.icon rect=44,719,15,15 name=box color=role:text
+  text settings.nav.plugin-2.text rect=70,718,129,24 value="Git" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-3.icon rect=44,751,15,15 name=box color=role:text
+  text settings.nav.plugin-3.text rect=70,750,129,24 value="Mind maps" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-4.icon rect=44,783,15,15 name=box color=role:text
+  text settings.nav.plugin-4.text rect=70,782,129,24 value="Resource explorer" fontSize=13 color=role:text_muted
+  rect settings.nav.plugin-5.selection rect=33,807,166,31 fill=role:selected radius=4
+  rect settings.nav.plugin-5.selection.indicator rect=35,811,2,23 fill=role:control_border radius=1
+  icon settings.nav.plugin-5.icon rect=44,815,15,15 name=box color=role:text
+  text settings.nav.plugin-5.text rect=70,814,129,24 value="Common thumbnails" fontSize=13 color=role:text
+  icon settings.nav.plugin-6.icon rect=44,847,15,15 name=box color=role:text
+  text settings.nav.plugin-6.text rect=70,846,129,24 value="DCC file types" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-7.icon rect=44,879,15,15 name=box color=role:text
+  text settings.nav.plugin-7.text rect=70,878,129,24 value="Unity" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-8.icon rect=44,911,15,15 name=box color=role:text
+  text settings.nav.plugin-8.text rect=70,910,129,24 value="UI Preview" fontSize=13 color=role:text_muted
+  text settings.title rect=218,16,560,24 value="Plugins / Common Thumbnails" fontSize=15 color=role:text fontRole=medium
+  icon settings.close.icon rect=1886,18,15,15 name=close color=role:text
+  rect settings.title-line rect=218,49,1690,1 fill=role:divider
+  text plugins.reload.label rect=1643,68,55,24 value="Refresh" fontSize=13 color=role:text alignment=center
+  text plugins.reset.label rect=1702,68,141,24 value="Restore plugin defaults" fontSize=13 color=role:text alignment=center
+  text plugins.save.label rect=1846,68,50,24 value="Save" fontSize=13 color=role:text_muted alignment=center
+  text thumbnail.formats rect=222,103,1240,24 value="Thumbnail formats" fontSize=13 color=role:text
+  rect thumbnail.jpeg.border rect=222,135,17,17 fill=role:action radius=4
+  icon thumbnail.jpeg.check rect=224,137,13,13 name=check color=role:action_text
+  text thumbnail.jpeg.label rect=247,135,57,24 value="JPEG" fontSize=13 color=role:text
+  rect thumbnail.png.border rect=306,135,17,17 fill=role:action radius=4
+  icon thumbnail.png.check rect=308,137,13,13 name=check color=role:action_text
+  text thumbnail.png.label rect=331,135,57,24 value="PNG" fontSize=13 color=role:text
+  rect thumbnail.bmp.border rect=390,135,17,17 fill=role:action radius=4
+  icon thumbnail.bmp.check rect=392,137,13,13 name=check color=role:action_text
+  text thumbnail.bmp.label rect=415,135,57,24 value="BMP" fontSize=13 color=role:text
+  rect thumbnail.gif.border rect=474,135,17,17 fill=role:action radius=4
+  icon thumbnail.gif.check rect=476,137,13,13 name=check color=role:action_text
+  text thumbnail.gif.label rect=499,135,57,24 value="GIF" fontSize=13 color=role:text
+  rect thumbnail.webp.border rect=558,135,17,17 fill=role:action radius=4
+  icon thumbnail.webp.check rect=560,137,13,13 name=check color=role:action_text
+  text thumbnail.webp.label rect=583,135,57,24 value="WEBP" fontSize=13 color=role:text
+  rect thumbnail.tiff.border rect=642,135,17,17 fill=role:action radius=4
+  icon thumbnail.tiff.check rect=644,137,13,13 name=check color=role:action_text
+  text thumbnail.tiff.label rect=667,135,57,24 value="TIFF" fontSize=13 color=role:text
+  rect thumbnail.ico.border rect=726,135,17,17 fill=role:action radius=4
+  icon thumbnail.ico.check rect=728,137,13,13 name=check color=role:action_text
+  text thumbnail.ico.label rect=751,135,57,24 value="ICO" fontSize=13 color=role:text
+  rect thumbnail.svg.border rect=810,135,17,17 fill=role:action radius=4
+  icon thumbnail.svg.check rect=812,137,13,13 name=check color=role:action_text
+  text thumbnail.svg.label rect=835,135,57,24 value="SVG" fontSize=13 color=role:text
+  text thumbnail.size rect=222,174,1200,24 value="Icon size" fontSize=13 color=role:text
+  rect thumbnail.size.value.border rect=1716,168,180,28 fill=role:control_border radius=4
+  rect thumbnail.size.value.surface rect=1717,169,178,26 fill=role:surface radius=3
+  text thumbnail.size.value.value rect=1726,173,148,23 value="Automatic" fontSize=13 color=role:text
+  icon thumbnail.size.value.arrow rect=1874,175,13,13 name=CUI_ICON_CHEVRONS_UP_DOWN color=role:text_muted
+  text thumbnail.source_limit rect=222,212,1200,24 value="Source file limit (MiB)" fontSize=13 color=role:text
+  rect thumbnail.source_limit.value.border rect=1716,206,180,28 fill=role:control_border radius=4
+  rect thumbnail.source_limit.value.surface rect=1717,207,178,26 fill=role:surface radius=3
+  text thumbnail.source_limit.value.value rect=1726,212,164,23 value="64" fontSize=13 color=role:text
+  text thumbnail.pixel_limit rect=222,250,1200,24 value="Decode limit (MP)" fontSize=13 color=role:text
+  rect thumbnail.pixel_limit.value.border rect=1716,244,180,28 fill=role:control_border radius=4
+  rect thumbnail.pixel_limit.value.surface rect=1717,245,178,26 fill=role:surface radius=3
+  text thumbnail.pixel_limit.value.value rect=1726,250,164,23 value="32" fontSize=13 color=role:text
+  rect polish.draft.dim rect=0,0,1920,1080 fill=#00000052 radius=0
+  rect polish.draft.frame rect=682,420,556,216 fill=role:divider radius=6
+  rect polish.draft.inside rect=683,421,554,214 fill=role:raised radius=5
+  text polish.draft.title rect=698,439,524,24 value="You have unsaved settings" color=role:text fontSize=15 fontRole=medium
+  text polish.draft.body rect=698,478,518,24 value="Common thumbnails" color=role:text fontSize=13
+  text polish.draft.scope rect=698,514,518,22 value="Applies to Common Thumbnails · All workspaces" color=role:text_muted fontSize=12
+  rect polish.draft.keep.outline rect=862,584,104,30 fill=role:control_border radius=4
+  rect polish.draft.keep.inside rect=863,585,102,28 fill=role:surface radius=3
+  text polish.draft.keep.value rect=868,591,92,24 value="Keep editing" color=role:text fontSize=13 alignment=center
+  rect polish.draft.discard.outline rect=974,584,104,30 fill=role:control_border radius=4
+  rect polish.draft.discard.inside rect=975,585,102,28 fill=role:surface radius=3
+  text polish.draft.discard.value rect=980,591,92,24 value="Discard changes" color=role:text fontSize=13 alignment=center
+  rect polish.draft.save.outline rect=1086,584,136,30 fill=role:action radius=4
+  text polish.draft.save.value rect=1092,591,124,24 value="Save and continue" color=role:action_text fontSize=13 alignment=center
+
+screen workspace-mount-roots "Settings · Manage Mounted Folders" size=1920x1080 at=0,1152
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  icon settings.back.icon rect=19,14,15,15 name=back color=role:text
+  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=role:text
+  rect settings.sidebar-top rect=7,47,192,1 fill=role:divider
+  text settings.pane-heading rect=8,59,120,24 value="Settings" fontSize=13 color=role:text fontRole=medium
+  rect settings.search.outline rect=8,78,191,28 fill=role:control_border radius=4
+  rect settings.search.inside rect=9,79,189,26 fill=role:surface radius=3
+  icon settings.search.icon rect=18,84,15,15 name=search color=role:text_muted
+  text settings.search.value rect=40,83,151,23 value="Search settings" fontSize=13 color=role:text_muted
+  icon settings.group.basic.arrow rect=17,122,13,13 name=down color=role:text_muted
+  text settings.group.basic.name rect=44,120,152,24 value="Preferences" fontSize=13 color=role:text_muted
+  icon settings.nav.general.icon rect=44,154,15,15 name=CUI_ICON_SLIDERS_HORIZONTAL color=role:text
+  text settings.nav.general.text rect=70,153,129,24 value="General" fontSize=13 color=role:text_muted
+  icon settings.nav.locale.icon rect=44,186,15,15 name=CUI_ICON_GLOBE color=role:text
+  text settings.nav.locale.text rect=70,185,129,24 value="Language & Locale" fontSize=13 color=role:text_muted
+  icon settings.nav.appearance.icon rect=44,218,15,15 name=CUI_ICON_PALETTE color=role:text
+  text settings.nav.appearance.text rect=70,217,129,24 value="Appearance" fontSize=13 color=role:text_muted
+  icon settings.nav.icons.icon rect=44,250,15,15 name=image color=role:text
+  text settings.nav.icons.text rect=70,249,129,24 value="Custom icons" fontSize=13 color=role:text_muted
+  icon settings.nav.shortcuts.icon rect=44,282,15,15 name=CUI_ICON_KEYBOARD color=role:text
+  text settings.nav.shortcuts.text rect=70,281,129,24 value="Keyboard shortcuts" fontSize=13 color=role:text_muted
+  icon settings.group.resources.arrow rect=17,321,13,13 name=down color=role:text_muted
+  text settings.group.resources.name rect=44,319,152,24 value="Resource management" fontSize=13 color=role:text_muted
+  icon settings.nav.file.icon rect=44,353,15,15 name=folder color=role:text
+  text settings.nav.file.text rect=70,352,129,24 value="File browsing" fontSize=13 color=role:text_muted
+  icon settings.nav.ignored.icon rect=44,385,15,15 name=CUI_ICON_EYE_OFF color=role:text
+  text settings.nav.ignored.text rect=70,384,129,24 value="Ignore rules" fontSize=13 color=role:text_muted
+  rect settings.nav.workspaces.selection rect=33,409,166,31 fill=role:selected radius=4
+  rect settings.nav.workspaces.selection.indicator rect=35,413,2,23 fill=role:control_border radius=1
+  icon settings.nav.workspaces.icon rect=44,417,15,15 name=layers color=role:text
+  text settings.nav.workspaces.text rect=70,416,129,24 value="Workspace" fontSize=13 color=role:text
+  icon settings.group.system.arrow rect=17,456,13,13 name=down color=role:text_muted
+  text settings.group.system.name rect=44,454,152,24 value="System" fontSize=13 color=role:text_muted
+  icon settings.nav.cache.icon rect=44,488,15,15 name=CUI_ICON_DATABASE color=role:text
+  text settings.nav.cache.text rect=70,487,129,24 value="Cache" fontSize=13 color=role:text_muted
+  icon settings.nav.tasks.icon rect=44,520,15,15 name=CUI_ICON_ACTIVITY color=role:text
+  text settings.nav.tasks.text rect=70,519,129,24 value="Resource tasks" fontSize=13 color=role:text_muted
+  icon settings.nav.host.icon rect=44,556,15,15 name=CUI_ICON_SERVER color=role:text_muted
+  text settings.nav.host.text rect=70,555,129,24 value="Server Host" fontSize=13 color=role:text_muted
+  icon settings.nav.client.icon rect=44,588,15,15 name=link color=role:text_muted
+  text settings.nav.client.text rect=70,587,129,24 value="Client Connection" fontSize=13 color=role:text_muted
+  icon settings.nav.automation.icon rect=44,620,15,15 name=CUI_ICON_ZAP color=role:text_muted
+  text settings.nav.automation.text rect=70,619,129,24 value="Automation" fontSize=13 color=role:text_muted
+  icon settings.group.plugins.arrow rect=17,655,13,13 name=down color=role:text_muted
+  text settings.group.plugins.name rect=44,653,152,24 value="Plugins" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-1.icon rect=44,687,15,15 name=box color=role:text
+  text settings.nav.plugin-1.text rect=70,686,129,24 value="Class diagrams" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-2.icon rect=44,719,15,15 name=box color=role:text
+  text settings.nav.plugin-2.text rect=70,718,129,24 value="Git" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-3.icon rect=44,751,15,15 name=box color=role:text
+  text settings.nav.plugin-3.text rect=70,750,129,24 value="Mind maps" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-4.icon rect=44,783,15,15 name=box color=role:text
+  text settings.nav.plugin-4.text rect=70,782,129,24 value="Resource explorer" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-5.icon rect=44,815,15,15 name=box color=role:text
+  text settings.nav.plugin-5.text rect=70,814,129,24 value="Common thumbnails" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-6.icon rect=44,847,15,15 name=box color=role:text
+  text settings.nav.plugin-6.text rect=70,846,129,24 value="DCC file types" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-7.icon rect=44,879,15,15 name=box color=role:text
+  text settings.nav.plugin-7.text rect=70,878,129,24 value="Unity" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-8.icon rect=44,911,15,15 name=box color=role:text
+  text settings.nav.plugin-8.text rect=70,910,129,24 value="UI Preview" fontSize=13 color=role:text_muted
+  text settings.title rect=218,16,560,24 value="Resources / Workspace" fontSize=15 color=role:text fontRole=medium
+  text settings.reset-global.text rect=1749,20,101,23 value="Restore defaults" fontSize=13 color=role:text alignment=center
+  icon settings.refresh.icon rect=1857,18,15,15 name=refresh color=role:text
+  icon settings.close.icon rect=1886,18,15,15 name=close color=role:text
+  rect settings.title-line rect=218,49,1690,1 fill=role:divider
+  text polish.roots.name rect=218,75,680,24 value="GAsset" color=role:text fontSize=15 fontRole=medium
+  text polish.roots.summary rect=218,107,740,20 value="Local workspace · 2 folders" color=role:text_muted fontSize=12
+  rect polish.roots.rename.outline rect=1562,72,100,30 fill=role:control_border radius=4
+  rect polish.roots.rename.inside rect=1563,73,98,28 fill=role:surface radius=3
+  text polish.roots.rename.value rect=1568,79,88,24 value="Rename" color=role:text fontSize=13 alignment=center
+  rect polish.roots.add.outline rect=1670,72,114,30 fill=role:control_border radius=4
+  rect polish.roots.add.inside rect=1671,73,112,28 fill=role:surface radius=3
+  text polish.roots.add.value rect=1676,79,102,24 value="Mounted folders" color=role:text fontSize=13 alignment=center
+  rect polish.roots.more.outline rect=1792,72,114,30 fill=role:control_border radius=4
+  rect polish.roots.more.inside rect=1793,73,112,28 fill=role:surface radius=3
+  text polish.roots.more.value rect=1798,79,102,24 value="Workspace menu" color=role:text fontSize=13 alignment=center
+  rect polish.roots.head rect=218,144,1690,1 fill=role:divider radius=0
+  icon polish.roots.icon.0 rect=222,167,16,16 name=folder color=role:text
+  text polish.roots.title.0 rect=248,165,470,20 value="GAsset" color=role:text fontSize=13 fontRole=medium
+  text polish.roots.path.0 rect=248,193,620,18 value="/Projects/GAsset" color=role:text_muted fontSize=12
+  text polish.roots.status.0 rect=1030,175,430,20 value="Current folder · Monitoring active" color=role:text fontSize=13
+  rect polish.roots.open.0.outline rect=1556,166,116,30 fill=role:control_border radius=4
+  rect polish.roots.open.0.inside rect=1557,167,114,28 fill=role:surface radius=3
+  text polish.roots.open.0.value rect=1562,173,104,24 value="Open folder" color=role:text fontSize=13 alignment=center
+  rect polish.roots.swap.0.outline rect=1680,166,104,30 fill=role:control_border radius=4
+  rect polish.roots.swap.0.inside rect=1681,167,102,28 fill=role:surface radius=3
+  text polish.roots.swap.0.value rect=1686,173,92,24 value="Change path" color=role:text fontSize=13 alignment=center
+  rect polish.roots.remove.0.outline rect=1792,166,114,30 fill=role:control_border radius=4
+  rect polish.roots.remove.0.inside rect=1793,167,112,28 fill=role:surface radius=3
+  text polish.roots.remove.0.value rect=1798,173,102,24 value="Unmount" color=role:text fontSize=13 alignment=center
+  rect polish.roots.line.0 rect=218,215,1690,1 fill=role:divider radius=0
+  icon polish.roots.icon.1 rect=222,235,16,16 name=folder color=role:text
+  text polish.roots.title.1 rect=248,233,470,20 value="AssetLibrary" color=role:text fontSize=13 fontRole=medium
+  text polish.roots.path.1 rect=248,261,620,18 value="/Projects/AssetLibrary" color=role:text_muted fontSize=12
+  text polish.roots.status.1 rect=1030,243,430,20 value="Disk Offline · Can Reconnect" color=role:text fontSize=13
+  rect polish.roots.rebind.1.outline rect=1792,234,114,30 fill=role:control_border radius=4
+  rect polish.roots.rebind.1.inside rect=1793,235,112,28 fill=role:surface radius=3
+  text polish.roots.rebind.1.value rect=1798,241,102,24 value="Rebind folder" color=role:text fontSize=13 alignment=center
+  rect polish.roots.line.1 rect=218,283,1690,1 fill=role:divider radius=0
+  text polish.roots.note rect=218,314,1150,18 value="Unmount leaves an offline record. Rebind to use the folder again." color=role:text_muted fontSize=12
+
+screen resource-task-target "Resource Tasks · Inspect a Mount" size=1920x1080 at=1984,1152
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  icon settings.back.icon rect=19,14,15,15 name=back color=role:text
+  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=role:text
+  rect settings.sidebar-top rect=7,47,192,1 fill=role:divider
+  text settings.pane-heading rect=8,59,120,24 value="Settings" fontSize=13 color=role:text fontRole=medium
+  rect settings.search.outline rect=8,78,191,28 fill=role:control_border radius=4
+  rect settings.search.inside rect=9,79,189,26 fill=role:surface radius=3
+  icon settings.search.icon rect=18,84,15,15 name=search color=role:text_muted
+  text settings.search.value rect=40,83,151,23 value="Search settings" fontSize=13 color=role:text_muted
+  icon settings.group.basic.arrow rect=17,122,13,13 name=down color=role:text_muted
+  text settings.group.basic.name rect=44,120,152,24 value="Preferences" fontSize=13 color=role:text_muted
+  icon settings.nav.general.icon rect=44,154,15,15 name=CUI_ICON_SLIDERS_HORIZONTAL color=role:text
+  text settings.nav.general.text rect=70,153,129,24 value="General" fontSize=13 color=role:text_muted
+  icon settings.nav.locale.icon rect=44,186,15,15 name=CUI_ICON_GLOBE color=role:text
+  text settings.nav.locale.text rect=70,185,129,24 value="Language & Locale" fontSize=13 color=role:text_muted
+  icon settings.nav.appearance.icon rect=44,218,15,15 name=CUI_ICON_PALETTE color=role:text
+  text settings.nav.appearance.text rect=70,217,129,24 value="Appearance" fontSize=13 color=role:text_muted
+  icon settings.nav.icons.icon rect=44,250,15,15 name=image color=role:text
+  text settings.nav.icons.text rect=70,249,129,24 value="Custom icons" fontSize=13 color=role:text_muted
+  icon settings.nav.shortcuts.icon rect=44,282,15,15 name=CUI_ICON_KEYBOARD color=role:text
+  text settings.nav.shortcuts.text rect=70,281,129,24 value="Keyboard shortcuts" fontSize=13 color=role:text_muted
+  icon settings.group.resources.arrow rect=17,321,13,13 name=down color=role:text_muted
+  text settings.group.resources.name rect=44,319,152,24 value="Resource management" fontSize=13 color=role:text_muted
+  icon settings.nav.file.icon rect=44,353,15,15 name=folder color=role:text
+  text settings.nav.file.text rect=70,352,129,24 value="File browsing" fontSize=13 color=role:text_muted
+  icon settings.nav.ignored.icon rect=44,385,15,15 name=CUI_ICON_EYE_OFF color=role:text
+  text settings.nav.ignored.text rect=70,384,129,24 value="Ignore rules" fontSize=13 color=role:text_muted
+  icon settings.nav.workspaces.icon rect=44,417,15,15 name=layers color=role:text
+  text settings.nav.workspaces.text rect=70,416,129,24 value="Workspace" fontSize=13 color=role:text_muted
+  icon settings.group.system.arrow rect=17,456,13,13 name=down color=role:text_muted
+  text settings.group.system.name rect=44,454,152,24 value="System" fontSize=13 color=role:text_muted
+  icon settings.nav.cache.icon rect=44,488,15,15 name=CUI_ICON_DATABASE color=role:text
+  text settings.nav.cache.text rect=70,487,129,24 value="Cache" fontSize=13 color=role:text_muted
+  rect settings.nav.tasks.selection rect=33,512,166,31 fill=role:selected radius=4
+  rect settings.nav.tasks.selection.indicator rect=35,516,2,23 fill=role:control_border radius=1
+  icon settings.nav.tasks.icon rect=44,520,15,15 name=CUI_ICON_ACTIVITY color=role:text
+  text settings.nav.tasks.text rect=70,519,129,24 value="Resource tasks" fontSize=13 color=role:text
+  icon settings.nav.host.icon rect=44,556,15,15 name=CUI_ICON_SERVER color=role:text_muted
+  text settings.nav.host.text rect=70,555,129,24 value="Server Host" fontSize=13 color=role:text_muted
+  icon settings.nav.client.icon rect=44,588,15,15 name=link color=role:text_muted
+  text settings.nav.client.text rect=70,587,129,24 value="Client Connection" fontSize=13 color=role:text_muted
+  icon settings.nav.automation.icon rect=44,620,15,15 name=CUI_ICON_ZAP color=role:text_muted
+  text settings.nav.automation.text rect=70,619,129,24 value="Automation" fontSize=13 color=role:text_muted
+  icon settings.group.plugins.arrow rect=17,655,13,13 name=down color=role:text_muted
+  text settings.group.plugins.name rect=44,653,152,24 value="Plugins" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-1.icon rect=44,687,15,15 name=box color=role:text
+  text settings.nav.plugin-1.text rect=70,686,129,24 value="Class diagrams" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-2.icon rect=44,719,15,15 name=box color=role:text
+  text settings.nav.plugin-2.text rect=70,718,129,24 value="Git" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-3.icon rect=44,751,15,15 name=box color=role:text
+  text settings.nav.plugin-3.text rect=70,750,129,24 value="Mind maps" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-4.icon rect=44,783,15,15 name=box color=role:text
+  text settings.nav.plugin-4.text rect=70,782,129,24 value="Resource explorer" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-5.icon rect=44,815,15,15 name=box color=role:text
+  text settings.nav.plugin-5.text rect=70,814,129,24 value="Common thumbnails" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-6.icon rect=44,847,15,15 name=box color=role:text
+  text settings.nav.plugin-6.text rect=70,846,129,24 value="DCC file types" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-7.icon rect=44,879,15,15 name=box color=role:text
+  text settings.nav.plugin-7.text rect=70,878,129,24 value="Unity" fontSize=13 color=role:text_muted
+  icon settings.nav.plugin-8.icon rect=44,911,15,15 name=box color=role:text
+  text settings.nav.plugin-8.text rect=70,910,129,24 value="UI Preview" fontSize=13 color=role:text_muted
+  text settings.title rect=218,16,560,24 value="System / Resource Tasks" fontSize=15 color=role:text fontRole=medium
+  text settings.reset-global.text rect=1749,20,101,23 value="Restore defaults" fontSize=13 color=role:text alignment=center
+  text settings.reset-page.text rect=1638,20,99,23 value="Reset this page" fontSize=13 color=role:text alignment=center
+  icon settings.refresh.icon rect=1857,18,15,15 name=refresh color=role:text
+  icon settings.close.icon rect=1886,18,15,15 name=close color=role:text
+  rect settings.title-line rect=218,49,1690,1 fill=role:divider
+  text polish.tasks.heading rect=218,73,750,24 value="GAsset / AssetLibrary" color=role:text fontSize=15 fontRole=medium
+  text polish.tasks.scope rect=218,106,1050,22 value="/Projects/AssetLibrary · Disk reconnected" color=role:text_muted fontSize=12
+  text polish.tasks.label.0 rect=222,167,220,24 value="Index" color=role:text fontSize=13
+  text polish.tasks.state.0 rect=454,167,1100,24 value="Folder changes pending" color=role:text_muted fontSize=13
+  rect polish.tasks.div.0 rect=218,204,1690,1 fill=role:divider radius=0
+  text polish.tasks.label.1 rect=222,221,220,24 value="Folder Statistics" color=role:text fontSize=13
+  text polish.tasks.state.1 rect=454,221,1100,24 value="Last result · 2,038 files" color=role:text_muted fontSize=13
+  rect polish.tasks.div.1 rect=218,258,1690,1 fill=role:divider radius=0
+  text polish.tasks.label.2 rect=222,275,220,24 value="Directory Monitoring" color=role:text fontSize=13
+  text polish.tasks.state.2 rect=454,275,1100,24 value="Interrupted · Waiting for re-registration" color=role:text_muted fontSize=13
+  rect polish.tasks.action.2.outline rect=1745,268,160,30 fill=role:control_border radius=4
+  rect polish.tasks.action.2.inside rect=1746,269,158,28 fill=role:surface radius=3
+  text polish.tasks.action.2.value rect=1751,275,148,24 value="Reconnect monitoring" color=role:text fontSize=13 alignment=center
+  rect polish.tasks.div.2 rect=218,312,1690,1 fill=role:divider radius=0
+  text polish.tasks.label.3 rect=222,329,220,24 value="Task History" color=role:text fontSize=13
+  text polish.tasks.state.3 rect=454,329,1100,24 value="Verification Incomplete · Source Inaccessible" color=role:text_muted fontSize=13
+  rect polish.tasks.action.3.outline rect=1745,322,160,30 fill=role:control_border radius=4
+  rect polish.tasks.action.3.inside rect=1746,323,158,28 fill=role:surface radius=3
+  text polish.tasks.action.3.value rect=1751,329,148,24 value="Check this folder" color=role:text fontSize=13 alignment=center
+  rect polish.tasks.div.3 rect=218,366,1690,1 fill=role:divider radius=0

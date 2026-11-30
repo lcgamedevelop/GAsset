@@ -1,0 +1,29 @@
+/build/
+/out/
+/references/*
+!/references/.gitkeep
+/.cache/
+/.idea/
+/.vs/
+/.vscode/
+*.user
+*.suo
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+
+/output/
+
+# Local workspaces, caches and performance results.
+.gasset/
+
+# Generated MyGo bindings, viewer dependencies, and bundled native assets.
+/src/viewer/node_modules/
+/src/viewer/mygo.ts
+/src/app/runtimeassets/payload/*
+!/src/app/runtimeassets/payload/README
+/src/framework/plugins/bundles/payload/*
+!/src/framework/plugins/bundles/payload/README
+/src/framework/rendering/assets/thumbnail.js
+/src/framework/rendering/assets/diagram-cjk/

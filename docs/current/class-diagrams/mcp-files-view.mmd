@@ -1,0 +1,42 @@
+classDiagram
+    accTitle: MCP Files Views and Reviewed Paste
+    class Runner
+    class workspaceRoute
+    class fileViewScope
+    class fileViewClipboardTools
+    class ViewSessions {
+        +Open()
+        +SaveFiles(id, revision, files)
+        +SetFileClipboard(id, revision, item)
+        +SaveFilePaste(id, revision, draft)
+        +TakeFilePaste(id, preview, owner, check)
+    }
+    class LogicalView
+    class FileViewState
+    class FileViewClipboard
+    class FileViewPaste
+    class PasteReview
+    class Session
+    class Files {
+        +PasteSelection(context, source, target, action, keepBoth)
+        +PasteReviewed(context, review, keepBoth, requestKey, authorize)
+    }
+    class CommandReceipt
+    class Receipt
+
+    Runner --> workspaceRoute : uses the tab's workspace view
+    workspaceRoute *-- ViewSessions : owns views within this grant
+    workspaceRoute --> fileViewScope : publishes view and browse tools
+    workspaceRoute --> fileViewClipboardTools : publishes writable clipboard tools
+    ViewSessions o-- LogicalView : tracks independent revisions
+    LogicalView o-- FileViewState : stores folder, filters, and asset references
+    ViewSessions o-- FileViewClipboard : stages an indexed source
+    ViewSessions o-- FileViewPaste : retains one pending review per view
+    FileViewPaste *-- PasteReview : pins source and destination revisions
+    fileViewScope --> Session : browses mounted folders
+    fileViewScope --> ViewSessions : applies revision-checked state changes
+    fileViewClipboardTools --> ViewSessions : consumes a reviewed paste
+    fileViewClipboardTools --> Files : confirms a reviewed file operation
+    fileViewClipboardTools --> Session : records the durable outcome
+    Session o-- CommandReceipt : admits and retrieves caller requests
+    Files --> Receipt : publishes operation and undo tokens

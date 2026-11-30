@@ -1,0 +1,11 @@
+{
+  "name": "GAsset",
+  "identifier": "com.lcgamedevelop.gasset.mygo",
+  "version": "0.1.0",
+  "out": "build/package",
+  "main": "./src",
+  "icon": "src/resources/icon.png",
+  "bindings": "src/viewer/mygo.ts",
+  "frontendDist": "build/viewer",
+  "buildCommand": "npm --prefix src/viewer run build"
+}

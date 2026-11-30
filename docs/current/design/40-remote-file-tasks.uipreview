@@ -1,0 +1,87 @@
+preview 1
+# docs/current/building.md, Go headless transfers
+
+screen transfer-settings "Server Host · Transfer settings" size=800x740 at=0,0
+  rect window rect=0,0,800,740 fill=role:window
+  rect surface rect=34,24,732,692 fill=role:surface radius=8
+  text host.title rect=62,46,600,38 value="Server Host" fontSize=24 fontRole=medium color=role:text
+  text host.name rect=62,100,518,31 value="Resource Server" fontSize=16 fontRole=medium color=role:text
+  rect host.refresh rect=620,98,117,32 fill=role:raised radius=4
+  text host.refresh.label rect=620,98,117,32 value="Refresh status" fontSize=13 alignment=center color=role:text
+  text host.ready rect=62,140,518,26 value="Status checked" fontSize=13 color=role:text_muted
+  text settings.title rect=62,184,660,33 value="Transfer settings" fontSize=18 fontRole=medium color=role:text
+  text compression.label rect=62,230,400,31 value="Compress from (MiB)" fontSize=14 color=role:text
+  rect compression.value rect=561,230,176,31 fill=role:window radius=4
+  text compression.text rect=572,230,140,31 value="16" fontSize=14 color=role:text
+  text small.label rect=62,270,400,31 value="Small file up to (KiB)" fontSize=14 color=role:text
+  rect small.value rect=561,270,176,31 fill=role:window radius=4
+  text small.text rect=572,270,140,31 value="64" fontSize=14 color=role:text
+  text minimum.label rect=62,310,400,31 value="Minimum files per batch" fontSize=14 color=role:text
+  rect minimum.value rect=561,310,176,31 fill=role:window radius=4
+  text minimum.text rect=572,310,140,31 value="128" fontSize=14 color=role:text
+  text maximum.label rect=62,350,400,31 value="Maximum files per batch" fontSize=14 color=role:text
+  rect maximum.value rect=561,350,176,31 fill=role:window radius=4
+  text maximum.text rect=572,350,140,31 value="256" fontSize=14 color=role:text
+  text savings.label rect=62,390,400,31 value="Minimum savings (%)" fontSize=14 color=role:text
+  rect savings.value rect=561,390,176,31 fill=role:window radius=4
+  text savings.text rect=572,390,140,31 value="5" fontSize=14 color=role:text
+  text file.label rect=62,430,400,31 value="Maximum file size (MiB)" fontSize=14 color=role:text
+  rect file.value rect=561,430,176,31 fill=role:window radius=4
+  text file.text rect=572,430,140,31 value="1024" fontSize=14 color=role:text
+  text archive.label rect=62,470,400,31 value="Maximum archive size (MiB)" fontSize=14 color=role:text
+  rect archive.value rect=561,470,176,31 fill=role:window radius=4
+  text archive.text rect=572,470,140,31 value="1024" fontSize=14 color=role:text
+  text entries.label rect=62,510,400,31 value="Maximum comparison entries" fontSize=14 color=role:text
+  rect entries.value rect=561,510,176,31 fill=role:window radius=4
+  text entries.text rect=572,510,140,31 value="2000000" fontSize=14 color=role:text
+  text checkpoint.label rect=62,550,400,31 value="Checkpoint interval (MiB)" fontSize=14 color=role:text
+  rect checkpoint.value rect=561,550,176,31 fill=role:window radius=4
+  text checkpoint.text rect=572,550,140,31 value="64" fontSize=14 color=role:text
+  rect settings.save rect=62,607,199,36 fill=role:raised radius=4
+  text settings.save.label rect=62,607,199,36 value="Save transfer settings" fontSize=14 alignment=center color=role:text
+
+screen folder-sync "Review folder sync" size=800x606 at=844,0
+  rect window rect=0,0,800,606 fill=role:window
+  rect surface rect=74,49,652,504 fill=role:surface radius=8
+  text title rect=94,67,612,36 value="Review folder sync" fontSize=20 fontRole=medium color=role:text
+  text source rect=94,113,612,28 value="From Source Workspace / Assets/Scenes" fontSize=14 color=role:text
+  text destination rect=94,147,612,28 value="To Destination Workspace / Archive/Scenes" fontSize=14 color=role:text
+  text status rect=94,181,612,28 value="Ready for review · 1,448 items scanned" fontSize=14 color=role:text
+  text summary rect=94,215,612,44 value="9 new · 4 updated · 711 identical · 1 conflict · 1 destination only · 0 unchecked · 44 MiB to copy" fontSize=14 color=role:text
+  rect filter rect=94,265,124,30 fill=role:raised radius=4
+  text filter.label rect=94,265,124,30 value="All items" fontSize=13 color=role:text alignment=center
+  rect previous rect=474,265,109,30 fill=role:raised radius=4
+  text previous.label rect=474,265,109,30 value="Previous page" fontSize=13 color=role:text alignment=center
+  rect next rect=591,265,115,30 fill=role:raised radius=4
+  text next.label rect=591,265,115,30 value="Next page" fontSize=13 color=role:text alignment=center
+  text item.first rect=94,317,454,26 value="Materials/metal.mat" fontSize=14 color=role:text
+  text item.first.state rect=565,317,141,26 value="New" fontSize=14 color=role:text
+  text item.second rect=94,354,454,26 value="Scenes/start.scene" fontSize=14 color=role:text
+  text item.second.state rect=565,354,141,26 value="Updated" fontSize=14 color=role:text
+  text item.third rect=94,391,454,26 value="Textures/terrain.png" fontSize=14 color=role:text
+  text item.third.state rect=565,391,141,26 value="Conflict" fontSize=14 color=role:text
+  rect keep.box rect=94,444,16,16 fill=role:window radius=3
+  text keep.label rect=121,436,210,32 value="Keep both" fontSize=14 color=role:text
+  rect cancel rect=94,491,90,34 fill=role:raised radius=4
+  text cancel.label rect=94,491,90,34 value="Cancel" fontSize=14 color=role:text alignment=center
+  rect close rect=510,491,80,34 fill=role:raised radius=4
+  text close.label rect=510,491,80,34 value="Close" fontSize=14 color=role:text alignment=center
+  rect run rect=598,491,108,34 fill=role:action radius=4
+  text run.label rect=598,491,108,34 value="Start sync" fontSize=14 color=role:action_text alignment=center
+
+screen transfer-recovery "Sync and recovery · Resume a transfer" size=800x350 at=1688,0
+  rect window rect=0,0,800,350 fill=role:window
+  rect surface rect=94,48,612,231 fill=role:surface radius=8
+  text title rect=114,67,452,34 value="Sync and recovery" fontSize=20 fontRole=medium color=role:text
+  rect close rect=605,67,80,34 fill=role:raised radius=4
+  text close.label rect=605,67,80,34 value="Close" fontSize=14 color=role:text alignment=center
+  text upload.name rect=114,121,335,25 value="Resource Server / archive.tar" fontSize=14 color=role:text
+  text upload.status rect=114,148,335,24 value="Upload · 64 MiB confirmed" fontSize=13 color=role:text_muted
+  rect resume rect=459,129,86,34 fill=role:raised radius=4
+  text resume.label rect=459,129,86,34 value="Resume" fontSize=14 color=role:text alignment=center
+  rect discard rect=554,129,131,34 fill=role:raised radius=4
+  text discard.label rect=554,129,131,34 value="Discard transfer" fontSize=14 color=role:text alignment=center
+  text plan.name rect=114,189,430,25 value="Resource Server / Archive / Scenes" fontSize=14 color=role:text
+  text plan.status rect=114,216,430,24 value="Paused" fontSize=13 color=role:text_muted
+  rect review rect=535,196,150,34 fill=role:raised radius=4
+  text review.label rect=535,196,150,34 value="Review folder sync" fontSize=14 color=role:text alignment=center

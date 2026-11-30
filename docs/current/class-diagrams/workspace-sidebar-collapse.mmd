@@ -1,0 +1,55 @@
+classDiagram
+  accTitle: Workspace Sidebar Layout and Width Animation
+  class Desktop {
+    -sidebarSize float32
+    -sidebarShare float32
+    -sidebarWidth float32
+    -windowStateKey string
+    -sidebarCollapsed bool
+    -sidebarPluginScroll ScrollState
+    -sidebarWorkspaceScroll ScrollState
+    -workspaceShell(context, theme, width, height)
+  }
+  class WorkspaceShell {
+    <<view>>
+    +nativeWidthDivider()
+    +toggleSidebar()
+    +workspaceRegion()
+  }
+  class Element {
+    <<MyGo>>
+    +Animate(key, target, duration) float32
+    +Jump(key, value) float32
+  }
+  class sidebarLayout {
+    -width float32
+    -normalWidth float32
+    +rowWidth() float32
+  }
+  class SidebarNavigation {
+    <<view>>
+    +sidebarPlugins()
+    +workspaceList()
+    +sidebarFooter(context, layout)
+  }
+  class WindowPresentation {
+    +SidebarWidth float32
+    +WindowState
+  }
+  class WindowStateStore {
+    +sidebarWidth(key)
+    +saveSidebarWidth(key, width)
+  }
+  class paneLayoutWriter {
+    +queueSidebarWidth(width)
+  }
+  Desktop *-- WorkspaceShell : renders
+  WorkspaceShell --> Element : samples toggle width
+  WorkspaceShell --> sidebarLayout : shares one width per frame
+  WorkspaceShell *-- SidebarNavigation : uses a stable slot
+  SidebarNavigation --> sidebarLayout : places footer controls from the leading edge and clips captions
+  Desktop --> SidebarNavigation : owns section share and scroll states
+  Desktop --> WindowStateStore : restores one preferred width per window
+  Desktop --> paneLayoutWriter : queues a manual width change
+  paneLayoutWriter --> WindowStateStore : saves the window's preferred width
+  WindowStateStore *-- WindowPresentation : stores width and geometry by key

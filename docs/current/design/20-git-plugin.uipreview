@@ -1,0 +1,950 @@
+preview 1
+# GAsset artboards, 1920 × 1080. Preview appearance resolves semantic colors.
+
+screen git-folder-menu "Git · Folder Menu" size=1920x1080 at=0,0
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  text nav.plugins rect=10,10,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  rect nav.selection rect=4,34,193,32 fill=role:selected radius=4
+  rect nav.selection.indicator rect=6,38,2,24 fill=role:control_border radius=1
+  icon nav.files.icon rect=15,42,16,16 name=file color=role:text
+  text nav.files.label rect=41,39,145,24 value="Files" fontSize=13 color=role:text
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,107,145,24 value="Class Diagrams" fontSize=13 color=role:text_muted
+  icon nav.mindmap.icon rect=15,144,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,141,145,24 value="Mind Maps" fontSize=13 color=role:text_muted
+  icon nav.preview.icon rect=15,76,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,73,145,24 value="UI Preview" fontSize=13 color=role:text_muted
+  icon nav.git.icon rect=15,178,16,16 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text nav.git.label rect=41,175,145,24 value="Git" fontSize=13 color=role:text_muted
+  rect nav.edge rect=201,0,1,1080 fill=role:divider
+  rect nav.workspace-divider rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=10,447,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.add rect=174,452,13,13 name=plus color=role:text
+  rect nav.workspace-selection rect=4,474,165,32 fill=role:selected radius=4
+  rect nav.workspace-selection.indicator rect=6,478,2,24 fill=role:control_border radius=1
+  icon nav.workspace.game.icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace.game.label rect=40,479,122,24 value="Game Development" fontSize=13 color=role:text
+  icon nav.workspace.game.menu rect=176,484,13,13 name=more color=role:text_muted
+  icon nav.workspace.art.icon rect=15,516,16,16 name=folder color=role:text
+  text nav.workspace.art.label rect=40,513,122,24 value="Asset Library" fontSize=13 color=role:text
+  icon nav.workspace.art.menu rect=176,518,13,13 name=more color=role:text_muted
+  icon nav.settings.icon rect=15,1057,14,14 name=settings color=role:text
+  text nav.settings.label rect=36,1054,110,24 value="Settings" fontSize=13 color=role:text
+  icon files.back rect=212,11,16,16 name=back color=role:text_muted
+  icon files.forward rect=242,11,16,16 name=forward color=role:text_disabled
+  icon files.up rect=272,11,16,16 name=up color=role:text
+  rect files.path.border rect=298,5,1250,28 fill=role:control_border radius=4
+  rect files.path.fill rect=299,6,1248,26 fill=role:surface radius=3
+  icon files.path.icon rect=304,11,16,16 name=folder color=role:text
+  text files.path.label rect=331,7,1206,24 value="Game Development / projects" fontSize=13 color=role:text
+  rect files.search.border rect=1556,5,180,28 fill=role:control_border radius=4
+  rect files.search.fill rect=1557,6,178,26 fill=role:surface radius=3
+  icon files.search.icon rect=1564,11,16,16 name=search color=role:text_muted
+  text files.search.text rect=1585,7,145,24 value="Search files" fontSize=13 color=role:text_muted
+  icon files.filter rect=1744,11,16,16 name=filter color=role:text
+  rect files.list.selected rect=1768,5,28,28 fill=role:selected radius=4
+  icon files.list rect=1774,11,16,16 name=list color=role:text
+  icon files.grid rect=1804,11,16,16 name=grid color=role:text_muted
+  icon files.tree rect=1834,11,16,16 name=tree color=role:text_muted
+  icon files.info rect=1864,11,16,16 name=info color=role:text
+  icon files.pane rect=1894,11,16,16 name=split color=role:text
+  rect files.header rect=202,50,1718,34 fill=role:hover
+  text files.name rect=222,54,518,24 value="Name" fontSize=13 color=role:text_muted
+  text files.type rect=850,54,230,24 value="Type" fontSize=13 color=role:text_muted
+  text files.modified rect=1372,54,520,24 value="Modified" fontSize=13 color=role:text_muted
+  rect files.selected rect=203,85,1716,32 fill=role:selected
+  icon files.row.0.icon rect=224,93,15,15 name=folder color=role:text_muted
+  text files.row.0.name rect=252,88,572,26 value="GameClient" fontSize=13 color=role:text
+  text files.row.0.type rect=850,88,230,26 value="Folder" fontSize=13 color=role:text
+  text files.row.0.modified rect=1372,88,520,26 value="11-20 09:12" fontSize=13 color=role:text_muted
+  rect files.row.0.line rect=202,116,1718,1 fill=role:divider
+  icon files.row.1.icon rect=224,125,15,15 name=folder color=role:text_muted
+  text files.row.1.name rect=252,120,572,26 value="UIAssets" fontSize=13 color=role:text
+  text files.row.1.type rect=850,120,230,26 value="Folder" fontSize=13 color=role:text
+  text files.row.1.modified rect=1372,120,520,26 value="11-20 09:12" fontSize=13 color=role:text_muted
+  rect files.row.1.line rect=202,148,1718,1 fill=role:divider
+  icon files.row.2.icon rect=224,157,15,15 name=folder color=role:text_muted
+  text files.row.2.name rect=252,152,572,26 value="References" fontSize=13 color=role:text
+  text files.row.2.type rect=850,152,230,26 value="Folder" fontSize=13 color=role:text
+  text files.row.2.modified rect=1372,152,520,26 value="11-20 09:12" fontSize=13 color=role:text_muted
+  rect files.row.2.line rect=202,180,1718,1 fill=role:divider
+  rect menu.shadow rect=385,106,238,135 fill=#00000020 radius=6
+  rect menu.border rect=381,102,238,135 fill=role:divider radius=6
+  rect menu.fill rect=382,103,236,133 fill=role:raised radius=5
+  icon menu.open.icon rect=396,114,15,15 name=folder color=role:text
+  text menu.open.label rect=421,110,187,24 value="Enter folder" fontSize=13 color=role:text
+  icon menu.rename.icon rect=396,145,15,15 name=edit color=role:text
+  text menu.rename.label rect=421,141,187,24 value="Rename" fontSize=13 color=role:text
+  icon menu.copy.icon rect=396,176,15,15 name=copy color=role:text
+  text menu.copy.label rect=421,172,187,24 value="Copy path" fontSize=13 color=role:text
+  rect menu.selection rect=386,200,228,29 fill=role:selected radius=4
+  icon menu.add-git.icon rect=396,207,15,15 name=CUI_ICON_GIT_BRANCH color=role:text
+  text menu.add-git.label rect=421,203,187,24 value="Add to Git projects" fontSize=13 color=role:text
+
+screen git-folder-confirm "Git · Confirm Folder Registration" size=1920x1080 at=1984,0
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  text nav.plugins rect=10,10,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  rect nav.selection rect=4,34,193,32 fill=role:selected radius=4
+  rect nav.selection.indicator rect=6,38,2,24 fill=role:control_border radius=1
+  icon nav.files.icon rect=15,42,16,16 name=file color=role:text
+  text nav.files.label rect=41,39,145,24 value="Files" fontSize=13 color=role:text
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,107,145,24 value="Class Diagrams" fontSize=13 color=role:text_muted
+  icon nav.mindmap.icon rect=15,144,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,141,145,24 value="Mind Maps" fontSize=13 color=role:text_muted
+  icon nav.preview.icon rect=15,76,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,73,145,24 value="UI Preview" fontSize=13 color=role:text_muted
+  icon nav.git.icon rect=15,178,16,16 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text nav.git.label rect=41,175,145,24 value="Git" fontSize=13 color=role:text_muted
+  rect nav.edge rect=201,0,1,1080 fill=role:divider
+  rect nav.workspace-divider rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=10,447,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.add rect=174,452,13,13 name=plus color=role:text
+  rect nav.workspace-selection rect=4,474,165,32 fill=role:selected radius=4
+  rect nav.workspace-selection.indicator rect=6,478,2,24 fill=role:control_border radius=1
+  icon nav.workspace.game.icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace.game.label rect=40,479,122,24 value="Game Development" fontSize=13 color=role:text
+  icon nav.workspace.game.menu rect=176,484,13,13 name=more color=role:text_muted
+  icon nav.workspace.art.icon rect=15,516,16,16 name=folder color=role:text
+  text nav.workspace.art.label rect=40,513,122,24 value="Asset Library" fontSize=13 color=role:text
+  icon nav.workspace.art.menu rect=176,518,13,13 name=more color=role:text_muted
+  icon nav.settings.icon rect=15,1057,14,14 name=settings color=role:text
+  text nav.settings.label rect=36,1054,110,24 value="Settings" fontSize=13 color=role:text
+  icon files.back rect=212,11,16,16 name=back color=role:text_muted
+  icon files.forward rect=242,11,16,16 name=forward color=role:text_disabled
+  icon files.up rect=272,11,16,16 name=up color=role:text
+  rect files.path.border rect=298,5,1250,28 fill=role:control_border radius=4
+  rect files.path.fill rect=299,6,1248,26 fill=role:surface radius=3
+  icon files.path.icon rect=304,11,16,16 name=folder color=role:text
+  text files.path.label rect=331,7,1206,24 value="Game Development / projects" fontSize=13 color=role:text
+  rect files.search.border rect=1556,5,180,28 fill=role:control_border radius=4
+  rect files.search.fill rect=1557,6,178,26 fill=role:surface radius=3
+  icon files.search.icon rect=1564,11,16,16 name=search color=role:text_muted
+  text files.search.text rect=1585,7,145,24 value="Search files" fontSize=13 color=role:text_muted
+  icon files.filter rect=1744,11,16,16 name=filter color=role:text
+  rect files.list.selected rect=1768,5,28,28 fill=role:selected radius=4
+  icon files.list rect=1774,11,16,16 name=list color=role:text
+  icon files.grid rect=1804,11,16,16 name=grid color=role:text_muted
+  icon files.tree rect=1834,11,16,16 name=tree color=role:text_muted
+  icon files.info rect=1864,11,16,16 name=info color=role:text
+  icon files.pane rect=1894,11,16,16 name=split color=role:text
+  rect files.header rect=202,50,1718,34 fill=role:hover
+  text files.name rect=222,54,518,24 value="Name" fontSize=13 color=role:text_muted
+  text files.type rect=850,54,230,24 value="Type" fontSize=13 color=role:text_muted
+  text files.modified rect=1372,54,520,24 value="Modified" fontSize=13 color=role:text_muted
+  rect files.selected rect=203,85,1716,32 fill=role:selected
+  icon files.row.0.icon rect=224,93,15,15 name=folder color=role:text_muted
+  text files.row.0.name rect=252,88,572,26 value="GameClient" fontSize=13 color=role:text
+  text files.row.0.type rect=850,88,230,26 value="Folder" fontSize=13 color=role:text
+  text files.row.0.modified rect=1372,88,520,26 value="11-20 09:12" fontSize=13 color=role:text_muted
+  rect files.row.0.line rect=202,116,1718,1 fill=role:divider
+  icon files.row.1.icon rect=224,125,15,15 name=folder color=role:text_muted
+  text files.row.1.name rect=252,120,572,26 value="UIAssets" fontSize=13 color=role:text
+  text files.row.1.type rect=850,120,230,26 value="Folder" fontSize=13 color=role:text
+  text files.row.1.modified rect=1372,120,520,26 value="11-20 09:12" fontSize=13 color=role:text_muted
+  rect files.row.1.line rect=202,148,1718,1 fill=role:divider
+  icon files.row.2.icon rect=224,157,15,15 name=folder color=role:text_muted
+  text files.row.2.name rect=252,152,572,26 value="References" fontSize=13 color=role:text
+  text files.row.2.type rect=850,152,230,26 value="Folder" fontSize=13 color=role:text
+  text files.row.2.modified rect=1372,152,520,26 value="11-20 09:12" fontSize=13 color=role:text_muted
+  rect files.row.2.line rect=202,180,1718,1 fill=role:divider
+  rect dialog.scrim rect=0,0,1920,1080 fill=#00000060
+  rect dialog.border rect=730,454,460,172 fill=role:control_border radius=6
+  rect dialog.surface rect=731,455,458,170 fill=role:raised radius=5
+  text dialog.title rect=746,466,390,24 value="Add to Git projects" fontSize=15 fontRole=medium color=role:text
+  icon dialog.close rect=1156,470,16,16 name=close color=role:text
+  text dialog.workspace rect=746,502,428,22 value="Workspace  Game Development" fontSize=13 color=role:text
+  text dialog.project rect=746,529,428,22 value="GameClient" fontSize=13 color=role:text
+  text dialog.root rect=746,552,428,22 value="projects/GameClient" fontSize=13 color=role:text_muted
+  text dialog.cancel rect=1027,583,72,30 value="Cancel" fontSize=13 color=role:text alignment=center
+  rect dialog.add.button rect=1107,583,67,30 fill=role:action radius=4
+  text dialog.add rect=1107,583,67,30 value="Add" fontSize=13 color=role:action_text alignment=center
+
+screen git-projects "Git · Workspace Projects" size=1920x1080 at=3968,0
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  text nav.plugins rect=10,10,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  icon nav.files.icon rect=15,42,16,16 name=file color=role:text_muted
+  text nav.files.label rect=41,39,145,24 value="Files" fontSize=13 color=role:text_muted
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,107,145,24 value="Class Diagrams" fontSize=13 color=role:text_muted
+  icon nav.mindmap.icon rect=15,144,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,141,145,24 value="Mind Maps" fontSize=13 color=role:text_muted
+  icon nav.preview.icon rect=15,76,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,73,145,24 value="UI Preview" fontSize=13 color=role:text_muted
+  rect nav.selection rect=4,204,193,32 fill=role:selected radius=4
+  rect nav.selection.indicator rect=6,208,2,24 fill=role:control_border radius=1
+  icon nav.git.icon rect=15,178,16,16 name=CUI_ICON_GIT_BRANCH color=role:text
+  text nav.git.label rect=41,175,145,24 value="Git" fontSize=13 color=role:text
+  rect nav.edge rect=201,0,1,1080 fill=role:divider
+  rect nav.workspace-divider rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=10,447,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.add rect=174,452,13,13 name=plus color=role:text
+  rect nav.workspace-selection rect=4,474,165,32 fill=role:selected radius=4
+  rect nav.workspace-selection.indicator rect=6,478,2,24 fill=role:control_border radius=1
+  icon nav.workspace.game.icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace.game.label rect=40,479,122,24 value="Game Development" fontSize=13 color=role:text
+  icon nav.workspace.game.menu rect=176,484,13,13 name=more color=role:text_muted
+  icon nav.workspace.art.icon rect=15,516,16,16 name=folder color=role:text
+  text nav.workspace.art.label rect=40,513,122,24 value="Asset Library" fontSize=13 color=role:text
+  icon nav.workspace.art.menu rect=176,518,13,13 name=more color=role:text_muted
+  icon nav.settings.icon rect=15,1057,14,14 name=settings color=role:text
+  text nav.settings.label rect=36,1054,110,24 value="Settings" fontSize=13 color=role:text
+  text projects.title rect=222,12,340,30 value="Git projects" fontSize=17 color=role:text fontRole=medium
+  text projects.workspace rect=222,46,300,24 value="Game Development" fontSize=13 color=role:text_muted
+  rect projects.line rect=202,81,1718,1 fill=role:divider
+  rect projects.header rect=202,82,1718,35 fill=role:hover
+  text projects.name rect=222,87,391,25 value="Project name" fontSize=13 color=role:text_muted
+  text projects.root rect=686,87,600,25 value="Repository root" fontSize=13 color=role:text_muted
+  icon projects.row.0.icon rect=222,129,15,15 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text projects.row.0.name rect=249,124,414,24 value="GameClient" fontSize=13 color=role:text
+  text projects.row.0.root rect=686,124,700,24 value="projects/GameClient" fontSize=13 color=role:text_muted fontRole=mono
+  icon projects.row.0.more rect=1880,129,15,15 name=more color=role:text
+  rect projects.row.0.line rect=202,152,1718,1 fill=role:divider
+  icon projects.row.1.icon rect=222,164,15,15 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text projects.row.1.name rect=249,159,414,24 value="UIAssets" fontSize=13 color=role:text_muted
+  text projects.row.1.root rect=686,159,700,24 value="projects/UIAssets" fontSize=13 color=role:text_muted fontRole=mono
+  icon projects.row.1.more rect=1880,164,15,15 name=more color=role:text
+  rect projects.row.1.line rect=202,187,1718,1 fill=role:divider
+  text projects.row.1.unavailable rect=1512,159,218,24 value="Cannot Read Folder" fontSize=13 color=role:text_muted
+  text projects.row.1.retry rect=1803,159,55,24 value="Retry" fontSize=13 color=role:text
+  rect projects.menu.shadow rect=1727,178,173,41 fill=#00000020 radius=5
+  rect projects.menu.border rect=1724,174,173,41 fill=role:divider radius=5
+  rect projects.menu.surface rect=1725,175,171,39 fill=role:raised radius=4
+  text projects.menu.remove rect=1741,182,146,24 value="Remove registration" fontSize=13 color=role:text
+
+screen git-empty "Git · No Projects" size=1920x1080 at=0,1144
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  text nav.plugins rect=10,10,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  icon nav.files.icon rect=15,42,16,16 name=file color=role:text_muted
+  text nav.files.label rect=41,39,145,24 value="Files" fontSize=13 color=role:text_muted
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,107,145,24 value="Class Diagrams" fontSize=13 color=role:text_muted
+  icon nav.mindmap.icon rect=15,144,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,141,145,24 value="Mind Maps" fontSize=13 color=role:text_muted
+  icon nav.preview.icon rect=15,76,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,73,145,24 value="UI Preview" fontSize=13 color=role:text_muted
+  rect nav.selection rect=4,204,193,32 fill=role:selected radius=4
+  rect nav.selection.indicator rect=6,208,2,24 fill=role:control_border radius=1
+  icon nav.git.icon rect=15,178,16,16 name=CUI_ICON_GIT_BRANCH color=role:text
+  text nav.git.label rect=41,175,145,24 value="Git" fontSize=13 color=role:text
+  rect nav.edge rect=201,0,1,1080 fill=role:divider
+  rect nav.workspace-divider rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=10,447,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.add rect=174,452,13,13 name=plus color=role:text
+  icon nav.workspace.game.icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace.game.label rect=40,479,122,24 value="Game Development" fontSize=13 color=role:text
+  icon nav.workspace.game.menu rect=176,484,13,13 name=more color=role:text_muted
+  rect nav.workspace-selection rect=4,508,165,32 fill=role:selected radius=4
+  rect nav.workspace-selection.indicator rect=6,512,2,24 fill=role:control_border radius=1
+  icon nav.workspace.art.icon rect=15,516,16,16 name=folder color=role:text
+  text nav.workspace.art.label rect=40,513,122,24 value="Asset Library" fontSize=13 color=role:text
+  icon nav.workspace.art.menu rect=176,518,13,13 name=more color=role:text_muted
+  icon nav.settings.icon rect=15,1057,14,14 name=settings color=role:text
+  text nav.settings.label rect=36,1054,110,24 value="Settings" fontSize=13 color=role:text
+  text projects.title rect=222,12,340,30 value="Git projects" fontSize=17 color=role:text fontRole=medium
+  text projects.workspace rect=222,46,300,24 value="Asset Library" fontSize=13 color=role:text_muted
+  rect projects.line rect=202,81,1718,1 fill=role:divider
+  icon empty.icon rect=1049,452,24,24 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text empty.title rect=817,488,488,30 value="No Git projects yet" fontSize=17 color=role:text alignment=center
+  text empty.details rect=767,522,588,30 value="In Files, right-click a Git folder and choose Add to Git Projects." fontSize=13 color=role:text_muted alignment=center
+  rect empty.open.border rect=1013,568,96,30 fill=role:divider radius=5
+  rect empty.open.fill rect=1014,569,94,28 fill=role:surface radius=4
+  text empty.open.label rect=1017,571,88,24 value="Open File" fontSize=13 color=role:text alignment=center
+
+screen git-changes "Git · File Changes" size=1920x1080 at=1984,1144
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  text nav.plugins rect=10,10,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  icon nav.files.icon rect=15,42,16,16 name=file color=role:text_muted
+  text nav.files.label rect=41,39,145,24 value="Files" fontSize=13 color=role:text_muted
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,107,145,24 value="Class Diagrams" fontSize=13 color=role:text_muted
+  icon nav.mindmap.icon rect=15,144,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,141,145,24 value="Mind Maps" fontSize=13 color=role:text_muted
+  icon nav.preview.icon rect=15,76,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,73,145,24 value="UI Preview" fontSize=13 color=role:text_muted
+  rect nav.selection rect=4,204,193,32 fill=role:selected radius=4
+  rect nav.selection.indicator rect=6,208,2,24 fill=role:control_border radius=1
+  icon nav.git.icon rect=15,178,16,16 name=CUI_ICON_GIT_BRANCH color=role:text
+  text nav.git.label rect=41,175,145,24 value="Git" fontSize=13 color=role:text
+  rect nav.edge rect=201,0,1,1080 fill=role:divider
+  rect nav.workspace-divider rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=10,447,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.add rect=174,452,13,13 name=plus color=role:text
+  rect nav.workspace-selection rect=4,474,165,32 fill=role:selected radius=4
+  rect nav.workspace-selection.indicator rect=6,478,2,24 fill=role:control_border radius=1
+  icon nav.workspace.game.icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace.game.label rect=40,479,122,24 value="Game Development" fontSize=13 color=role:text
+  icon nav.workspace.game.menu rect=176,484,13,13 name=more color=role:text_muted
+  icon nav.workspace.art.icon rect=15,516,16,16 name=folder color=role:text
+  text nav.workspace.art.label rect=40,513,122,24 value="Asset Library" fontSize=13 color=role:text
+  icon nav.workspace.art.menu rect=176,518,13,13 name=more color=role:text_muted
+  icon nav.settings.icon rect=15,1057,14,14 name=settings color=role:text
+  text nav.settings.label rect=36,1054,110,24 value="Settings" fontSize=13 color=role:text
+  icon repo.back.icon rect=223,18,15,15 name=back color=role:text
+  text repo.back.label rect=246,13,84,24 value="Git projects" fontSize=13 color=role:text
+  rect repo.back-divider rect=340,15,1,20 fill=role:divider
+  text repo.name rect=358,10,150,30 value="GameClient" fontSize=15 color=role:text fontRole=medium
+  icon repo.branch.icon rect=515,17,15,15 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text repo.branch.name rect=539,13,110,24 value="main" fontSize=13 color=role:text_muted
+  rect repo.commit.border rect=1811,10,86,30 fill=role:divider radius=5
+  rect repo.commit.fill rect=1812,11,84,28 fill=role:surface radius=4
+  text repo.commit.label rect=1815,13,78,24 value="Commit" fontSize=13 color=role:text alignment=center
+  rect repo.toolbar-divider rect=202,51,1718,1 fill=role:divider
+  text repo.changes.tab rect=224,58,82,29 value="File changes" fontSize=13 color=role:text fontRole=medium alignment=center
+  rect repo.active-tab rect=229,88,72,2 fill=role:control_border
+  text repo.history.tab rect=318,58,98,29 value="Commit history" fontSize=13 color=role:text_muted alignment=center
+  rect repo.tab-divider rect=202,90,1718,1 fill=role:divider
+  rect repo.split rect=642,91,1,989 fill=role:divider
+  rect changes.working.header rect=202,91,440,34 fill=role:hover
+  text changes.working.title rect=219,95,395,26 value="Unstaged (2)" fontSize=13 color=role:text fontRole=medium
+  rect changes.working.settings.selection rect=207,128,431,30 fill=role:selected radius=4
+  icon changes.working.settings.icon rect=222,136,15,15 name=file color=role:text_muted
+  text changes.working.settings.name rect=247,131,247,25 value="Settings/Interface.json" fontSize=13 color=role:text
+  text changes.working.settings.state rect=499,131,67,25 value="Modified" fontSize=12 color=role:text_muted
+  text changes.working.settings.action rect=568,131,62,25 value="Stage" fontSize=13 color=role:text alignment=right
+  icon changes.working.image.icon rect=222,168,15,15 name=image color=role:text_muted
+  text changes.working.image.name rect=247,163,247,25 value="UI/Icons.png" fontSize=13 color=role:text
+  text changes.working.image.state rect=499,163,67,25 value="Modified" fontSize=12 color=role:text_muted
+  text changes.working.image.action rect=568,163,62,25 value="Stage" fontSize=13 color=role:text alignment=right
+  rect changes.staged.header rect=202,206,440,34 fill=role:hover
+  text changes.staged.title rect=219,210,395,26 value="Staged (1)" fontSize=13 color=role:text fontRole=medium
+  icon changes.staged.settings.icon rect=222,252,15,15 name=file color=role:text_muted
+  text changes.staged.settings.name rect=247,247,247,25 value="Settings/Interface.json" fontSize=13 color=role:text
+  text changes.staged.settings.state rect=499,247,67,25 value="Modified" fontSize=12 color=role:text_muted
+  text changes.staged.settings.action rect=568,247,62,25 value="Unstage" fontSize=13 color=role:text alignment=right
+  icon diff.file.icon rect=661,105,15,15 name=file color=role:text
+  text diff.file.path rect=684,100,1120,26 value="Settings/Interface.json" fontSize=13 color=role:text fontRole=medium
+  rect diff.heading rect=643,134,1277,33 fill=role:hover
+  text diff.before.title rect=706,137,502,26 value="Index" fontSize=13 color=role:text_muted alignment=center
+  text diff.after.title rect=1345,137,502,26 value="Worktree" fontSize=13 color=role:text_muted alignment=center
+  rect diff.row-divider rect=643,166,1277,1 fill=role:divider
+  rect diff.center-divider rect=1280,134,1,946 fill=role:divider
+  text diff.before.1.number rect=651,172,29,24 value="1" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.1.code rect=723,172,547,24 value="{" fontSize=13 color=role:text fontRole=mono
+  rect diff.before.2.change rect=643,196,637,24 fill=role:selected
+  text diff.before.2.mark rect=692,196,22,24 value="-" fontSize=14 color=role:text fontRole=mono
+  text diff.before.2.number rect=651,196,29,24 value="2" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.2.code rect=723,196,547,24 value="  \"scale\": 1.10," fontSize=13 color=role:text fontRole=mono
+  text diff.before.3.number rect=651,220,29,24 value="3" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.3.code rect=723,220,547,24 value="  \"theme\": \"light\"," fontSize=13 color=role:text fontRole=mono
+  text diff.before.4.number rect=651,244,29,24 value="4" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.4.code rect=723,244,547,24 value="  \"compact\": true" fontSize=13 color=role:text fontRole=mono
+  text diff.before.5.number rect=651,268,29,24 value="5" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.5.code rect=723,268,547,24 value="}" fontSize=13 color=role:text fontRole=mono
+  text diff.after.1.number rect=1289,172,29,24 value="1" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.1.code rect=1361,172,549,24 value="{" fontSize=13 color=role:text fontRole=mono
+  rect diff.after.2.change rect=1281,196,639,24 fill=role:selected
+  text diff.after.2.mark rect=1330,196,22,24 value="+" fontSize=14 color=role:text fontRole=mono
+  text diff.after.2.number rect=1289,196,29,24 value="2" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.2.code rect=1361,196,549,24 value="  \"scale\": 1.15," fontSize=13 color=role:text fontRole=mono
+  text diff.after.3.number rect=1289,220,29,24 value="3" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.3.code rect=1361,220,549,24 value="  \"theme\": \"light\"," fontSize=13 color=role:text fontRole=mono
+  text diff.after.4.number rect=1289,244,29,24 value="4" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.4.code rect=1361,244,549,24 value="  \"compact\": true" fontSize=13 color=role:text fontRole=mono
+  text diff.after.5.number rect=1289,268,29,24 value="5" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.5.code rect=1361,268,549,24 value="}" fontSize=13 color=role:text fontRole=mono
+
+screen git-history "Git · Commit History" size=1920x1080 at=3968,1144
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  text nav.plugins rect=10,10,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  icon nav.files.icon rect=15,42,16,16 name=file color=role:text_muted
+  text nav.files.label rect=41,39,145,24 value="Files" fontSize=13 color=role:text_muted
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,107,145,24 value="Class Diagrams" fontSize=13 color=role:text_muted
+  icon nav.mindmap.icon rect=15,144,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,141,145,24 value="Mind Maps" fontSize=13 color=role:text_muted
+  icon nav.preview.icon rect=15,76,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,73,145,24 value="UI Preview" fontSize=13 color=role:text_muted
+  rect nav.selection rect=4,204,193,32 fill=role:selected radius=4
+  rect nav.selection.indicator rect=6,208,2,24 fill=role:control_border radius=1
+  icon nav.git.icon rect=15,178,16,16 name=CUI_ICON_GIT_BRANCH color=role:text
+  text nav.git.label rect=41,175,145,24 value="Git" fontSize=13 color=role:text
+  rect nav.edge rect=201,0,1,1080 fill=role:divider
+  rect nav.workspace-divider rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=10,447,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.add rect=174,452,13,13 name=plus color=role:text
+  rect nav.workspace-selection rect=4,474,165,32 fill=role:selected radius=4
+  rect nav.workspace-selection.indicator rect=6,478,2,24 fill=role:control_border radius=1
+  icon nav.workspace.game.icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace.game.label rect=40,479,122,24 value="Game Development" fontSize=13 color=role:text
+  icon nav.workspace.game.menu rect=176,484,13,13 name=more color=role:text_muted
+  icon nav.workspace.art.icon rect=15,516,16,16 name=folder color=role:text
+  text nav.workspace.art.label rect=40,513,122,24 value="Asset Library" fontSize=13 color=role:text
+  icon nav.workspace.art.menu rect=176,518,13,13 name=more color=role:text_muted
+  icon nav.settings.icon rect=15,1057,14,14 name=settings color=role:text
+  text nav.settings.label rect=36,1054,110,24 value="Settings" fontSize=13 color=role:text
+  icon repo.back.icon rect=223,18,15,15 name=back color=role:text
+  text repo.back.label rect=246,13,84,24 value="Git projects" fontSize=13 color=role:text
+  rect repo.back-divider rect=340,15,1,20 fill=role:divider
+  text repo.name rect=358,10,150,30 value="GameClient" fontSize=15 color=role:text fontRole=medium
+  icon repo.branch.icon rect=515,17,15,15 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text repo.branch.name rect=539,13,110,24 value="main" fontSize=13 color=role:text_muted
+  rect repo.commit.border rect=1811,10,86,30 fill=role:divider radius=5
+  rect repo.commit.fill rect=1812,11,84,28 fill=role:surface radius=4
+  text repo.commit.label rect=1815,13,78,24 value="Commit" fontSize=13 color=role:text alignment=center
+  rect repo.toolbar-divider rect=202,51,1718,1 fill=role:divider
+  text repo.changes.tab rect=224,58,82,29 value="File changes" fontSize=13 color=role:text_muted alignment=center
+  text repo.history.tab rect=318,58,98,29 value="Commit history" fontSize=13 color=role:text fontRole=medium alignment=center
+  rect repo.active-tab rect=323,88,88,2 fill=role:control_border
+  rect repo.tab-divider rect=202,90,1718,1 fill=role:divider
+  rect repo.split rect=642,91,1,989 fill=role:divider
+  rect history.header rect=202,91,440,34 fill=role:hover
+  text history.column.sha rect=220,95,73,26 value="Hash" fontSize=12 color=role:text_muted
+  text history.column.message rect=300,95,147,26 value="Commit message" fontSize=12 color=role:text_muted
+  text history.column.author rect=459,95,65,26 value="Author" fontSize=12 color=role:text_muted
+  text history.column.time rect=545,95,86,26 value="Date" fontSize=12 color=role:text_muted
+  rect history.selected rect=207,130,429,32 fill=role:selected radius=4
+  text history.row.0.sha rect=220,133,73,24 value="6c2fb17" fontSize=12 color=role:text fontRole=mono
+  text history.row.0.title rect=300,133,147,24 value="Refine the UI Layout" fontSize=13 color=role:text
+  text history.row.0.author rect=459,133,72,24 value="Chen" fontSize=12 color=role:text_muted
+  text history.row.0.time rect=545,133,86,24 value="11-20 09:12" fontSize=12 color=role:text_muted
+  rect history.row.0.line rect=213,163,421,1 fill=role:divider
+  text history.row.1.sha rect=220,168,73,24 value="b314d2a" fontSize=12 color=role:text fontRole=mono
+  text history.row.1.title rect=300,168,147,24 value="Add base UI assets" fontSize=13 color=role:text
+  text history.row.1.author rect=459,168,72,24 value="Chen" fontSize=12 color=role:text_muted
+  text history.row.1.time rect=545,168,86,24 value="11-19 16:40" fontSize=12 color=role:text_muted
+  rect history.row.1.line rect=213,198,421,1 fill=role:divider
+  text history.commit.title rect=663,101,833,29 value="Refine the UI Layout" fontSize=15 color=role:text fontRole=medium
+  text history.commit.meta rect=663,131,833,24 value="6c2fb17  ·  Chen  ·  11-20 09:12" fontSize=13 color=role:text_muted
+  rect history.commit.line rect=643,163,1277,1 fill=role:divider
+  text history.files.title rect=663,171,360,25 value="Changed files" fontSize=13 color=role:text fontRole=medium
+  rect history.files.selection rect=653,202,1255,30 fill=role:selected radius=4
+  icon history.files.icon rect=665,209,15,15 name=file color=role:text_muted
+  text history.files.path rect=688,205,1040,24 value="Settings/Layout.json" fontSize=13 color=role:text
+  text history.files.state rect=1819,205,74,24 value="Modified" fontSize=13 color=role:text_muted alignment=right
+  rect diff.heading rect=643,245,1277,33 fill=role:hover
+  text diff.before.title rect=706,248,502,26 value="Parent" fontSize=13 color=role:text_muted alignment=center
+  text diff.after.title rect=1345,248,502,26 value="This commit" fontSize=13 color=role:text_muted alignment=center
+  rect diff.row-divider rect=643,277,1277,1 fill=role:divider
+  rect diff.center-divider rect=1280,245,1,835 fill=role:divider
+  text diff.before.1.number rect=651,283,29,24 value="1" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.1.code rect=723,283,547,24 value="{" fontSize=13 color=role:text fontRole=mono
+  rect diff.before.2.change rect=643,307,637,24 fill=role:selected
+  text diff.before.2.mark rect=692,307,22,24 value="-" fontSize=14 color=role:text fontRole=mono
+  text diff.before.2.number rect=651,307,29,24 value="2" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.2.code rect=723,307,547,24 value="  \"gutter\": 8," fontSize=13 color=role:text fontRole=mono
+  text diff.before.3.number rect=651,331,29,24 value="3" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.3.code rect=723,331,547,24 value="  \"detailsWidth\": 230" fontSize=13 color=role:text fontRole=mono
+  text diff.before.4.number rect=651,355,29,24 value="4" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.4.code rect=723,355,547,24 value="}" fontSize=13 color=role:text fontRole=mono
+  text diff.after.1.number rect=1289,283,29,24 value="1" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.1.code rect=1361,283,549,24 value="{" fontSize=13 color=role:text fontRole=mono
+  rect diff.after.2.change rect=1281,307,639,24 fill=role:selected
+  text diff.after.2.mark rect=1330,307,22,24 value="+" fontSize=14 color=role:text fontRole=mono
+  text diff.after.2.number rect=1289,307,29,24 value="2" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.2.code rect=1361,307,549,24 value="  \"gutter\": 12," fontSize=13 color=role:text fontRole=mono
+  text diff.after.3.number rect=1289,331,29,24 value="3" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.3.code rect=1361,331,549,24 value="  \"detailsWidth\": 230" fontSize=13 color=role:text fontRole=mono
+  text diff.after.4.number rect=1289,355,29,24 value="4" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.4.code rect=1361,355,549,24 value="}" fontSize=13 color=role:text fontRole=mono
+
+screen git-commit "Git · Local Commit" size=1920x1080 at=0,2288
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  text nav.plugins rect=10,10,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  icon nav.files.icon rect=15,42,16,16 name=file color=role:text_muted
+  text nav.files.label rect=41,39,145,24 value="Files" fontSize=13 color=role:text_muted
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,107,145,24 value="Class Diagrams" fontSize=13 color=role:text_muted
+  icon nav.mindmap.icon rect=15,144,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,141,145,24 value="Mind Maps" fontSize=13 color=role:text_muted
+  icon nav.preview.icon rect=15,76,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,73,145,24 value="UI Preview" fontSize=13 color=role:text_muted
+  rect nav.selection rect=4,204,193,32 fill=role:selected radius=4
+  rect nav.selection.indicator rect=6,208,2,24 fill=role:control_border radius=1
+  icon nav.git.icon rect=15,178,16,16 name=CUI_ICON_GIT_BRANCH color=role:text
+  text nav.git.label rect=41,175,145,24 value="Git" fontSize=13 color=role:text
+  rect nav.edge rect=201,0,1,1080 fill=role:divider
+  rect nav.workspace-divider rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=10,447,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.add rect=174,452,13,13 name=plus color=role:text
+  rect nav.workspace-selection rect=4,474,165,32 fill=role:selected radius=4
+  rect nav.workspace-selection.indicator rect=6,478,2,24 fill=role:control_border radius=1
+  icon nav.workspace.game.icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace.game.label rect=40,479,122,24 value="Game Development" fontSize=13 color=role:text
+  icon nav.workspace.game.menu rect=176,484,13,13 name=more color=role:text_muted
+  icon nav.workspace.art.icon rect=15,516,16,16 name=folder color=role:text
+  text nav.workspace.art.label rect=40,513,122,24 value="Asset Library" fontSize=13 color=role:text
+  icon nav.workspace.art.menu rect=176,518,13,13 name=more color=role:text_muted
+  icon nav.settings.icon rect=15,1057,14,14 name=settings color=role:text
+  text nav.settings.label rect=36,1054,110,24 value="Settings" fontSize=13 color=role:text
+  icon repo.back.icon rect=223,18,15,15 name=back color=role:text
+  text repo.back.label rect=246,13,84,24 value="Git projects" fontSize=13 color=role:text
+  rect repo.back-divider rect=340,15,1,20 fill=role:divider
+  text repo.name rect=358,10,150,30 value="GameClient" fontSize=15 color=role:text fontRole=medium
+  icon repo.branch.icon rect=515,17,15,15 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text repo.branch.name rect=539,13,110,24 value="main" fontSize=13 color=role:text_muted
+  rect repo.commit.border rect=1811,10,86,30 fill=role:divider radius=5
+  rect repo.commit.fill rect=1812,11,84,28 fill=role:surface radius=4
+  text repo.commit.label rect=1815,13,78,24 value="Commit" fontSize=13 color=role:text alignment=center
+  rect repo.toolbar-divider rect=202,51,1718,1 fill=role:divider
+  text repo.changes.tab rect=224,58,82,29 value="File changes" fontSize=13 color=role:text fontRole=medium alignment=center
+  rect repo.active-tab rect=229,88,72,2 fill=role:control_border
+  text repo.history.tab rect=318,58,98,29 value="Commit history" fontSize=13 color=role:text_muted alignment=center
+  rect repo.tab-divider rect=202,90,1718,1 fill=role:divider
+  rect repo.split rect=642,91,1,989 fill=role:divider
+  rect changes.working.header rect=202,91,440,34 fill=role:hover
+  text changes.working.title rect=219,95,395,26 value="Unstaged (2)" fontSize=13 color=role:text fontRole=medium
+  icon changes.working.settings.icon rect=222,136,15,15 name=file color=role:text_muted
+  text changes.working.settings.name rect=247,131,247,25 value="Settings/Interface.json" fontSize=13 color=role:text
+  text changes.working.settings.state rect=499,131,67,25 value="Modified" fontSize=12 color=role:text_muted
+  text changes.working.settings.action rect=568,131,62,25 value="Stage" fontSize=13 color=role:text alignment=right
+  icon changes.working.image.icon rect=222,168,15,15 name=image color=role:text_muted
+  text changes.working.image.name rect=247,163,247,25 value="UI/Icons.png" fontSize=13 color=role:text
+  text changes.working.image.state rect=499,163,67,25 value="Modified" fontSize=12 color=role:text_muted
+  text changes.working.image.action rect=568,163,62,25 value="Stage" fontSize=13 color=role:text alignment=right
+  rect changes.staged.header rect=202,206,440,34 fill=role:hover
+  text changes.staged.title rect=219,210,395,26 value="Staged (1)" fontSize=13 color=role:text fontRole=medium
+  rect changes.staged.settings.selection rect=207,244,431,30 fill=role:selected radius=4
+  icon changes.staged.settings.icon rect=222,252,15,15 name=file color=role:text_muted
+  text changes.staged.settings.name rect=247,247,247,25 value="Settings/Interface.json" fontSize=13 color=role:text
+  text changes.staged.settings.state rect=499,247,67,25 value="Modified" fontSize=12 color=role:text_muted
+  text changes.staged.settings.action rect=568,247,62,25 value="Unstage" fontSize=13 color=role:text alignment=right
+  icon diff.file.icon rect=661,105,15,15 name=file color=role:text
+  text diff.file.path rect=684,100,1120,26 value="Settings/Interface.json" fontSize=13 color=role:text fontRole=medium
+  rect diff.heading rect=643,134,1277,33 fill=role:hover
+  text diff.before.title rect=706,137,502,26 value="HEAD" fontSize=13 color=role:text_muted alignment=center
+  text diff.after.title rect=1345,137,502,26 value="Index" fontSize=13 color=role:text_muted alignment=center
+  rect diff.row-divider rect=643,166,1277,1 fill=role:divider
+  rect diff.center-divider rect=1280,134,1,946 fill=role:divider
+  text diff.before.1.number rect=651,172,29,24 value="1" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.1.code rect=723,172,547,24 value="{" fontSize=13 color=role:text fontRole=mono
+  rect diff.before.2.change rect=643,196,637,24 fill=role:selected
+  text diff.before.2.mark rect=692,196,22,24 value="-" fontSize=14 color=role:text fontRole=mono
+  text diff.before.2.number rect=651,196,29,24 value="2" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.2.code rect=723,196,547,24 value="  \"scale\": 1.00," fontSize=13 color=role:text fontRole=mono
+  text diff.before.3.number rect=651,220,29,24 value="3" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.3.code rect=723,220,547,24 value="  \"theme\": \"light\"," fontSize=13 color=role:text fontRole=mono
+  text diff.before.4.number rect=651,244,29,24 value="4" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.4.code rect=723,244,547,24 value="  \"compact\": true" fontSize=13 color=role:text fontRole=mono
+  text diff.before.5.number rect=651,268,29,24 value="5" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.5.code rect=723,268,547,24 value="}" fontSize=13 color=role:text fontRole=mono
+  text diff.after.1.number rect=1289,172,29,24 value="1" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.1.code rect=1361,172,549,24 value="{" fontSize=13 color=role:text fontRole=mono
+  rect diff.after.2.change rect=1281,196,639,24 fill=role:selected
+  text diff.after.2.mark rect=1330,196,22,24 value="+" fontSize=14 color=role:text fontRole=mono
+  text diff.after.2.number rect=1289,196,29,24 value="2" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.2.code rect=1361,196,549,24 value="  \"scale\": 1.10," fontSize=13 color=role:text fontRole=mono
+  text diff.after.3.number rect=1289,220,29,24 value="3" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.3.code rect=1361,220,549,24 value="  \"theme\": \"light\"," fontSize=13 color=role:text fontRole=mono
+  text diff.after.4.number rect=1289,244,29,24 value="4" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.4.code rect=1361,244,549,24 value="  \"compact\": true" fontSize=13 color=role:text fontRole=mono
+  text diff.after.5.number rect=1289,268,29,24 value="5" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.5.code rect=1361,268,549,24 value="}" fontSize=13 color=role:text fontRole=mono
+  rect modal.dimmer rect=0,0,1920,1080 fill=#0000003B
+  rect modal.shadow rect=664,334,600,426 fill=#00000025 radius=10
+  rect modal.border rect=660,327,600,426 fill=role:track radius=9
+  rect modal.surface rect=661,328,598,424 fill=role:raised radius=8
+  text modal.title rect=680,343,538,31 value="Local commit" fontSize=17 color=role:text fontRole=medium
+  icon modal.close rect=1226,350,14,14 name=close color=role:text_muted
+  rect modal.header-line rect=661,383,598,1 fill=role:divider
+  text commit.branch.label rect=684,394,90,25 value="Current branch" fontSize=13 color=role:text_muted
+  icon commit.branch.icon rect=794,400,15,15 name=CUI_ICON_GIT_BRANCH color=role:text
+  text commit.branch.value rect=817,394,400,25 value="main" fontSize=13 color=role:text
+  text commit.files.title rect=684,431,552,26 value="Files to commit (1)" fontSize=13 color=role:text fontRole=medium
+  rect commit.files.background rect=684,465,552,39 fill=role:hover radius=4
+  icon commit.files.icon rect=696,476,15,15 name=file color=role:text_muted
+  text commit.files.path rect=720,471,411,26 value="Settings/Interface.json" fontSize=13 color=role:text
+  text commit.files.state rect=1143,471,77,26 value="Modified" fontSize=13 color=role:text_muted alignment=right
+  text commit.message.title rect=684,523,552,26 value="Commit message" fontSize=13 color=role:text fontRole=medium
+  rect commit.message.border rect=684,556,552,129 fill=role:control_border radius=5
+  rect commit.message.surface rect=685,557,550,127 fill=role:surface radius=4
+  text commit.message.value rect=696,564,526,26 value="Adjust UI Scale" fontSize=13 color=role:text
+  rect commit.cancel.border rect=1056,703,84,30 fill=role:divider radius=5
+  rect commit.cancel.fill rect=1057,704,82,28 fill=role:surface radius=4
+  text commit.cancel.label rect=1060,706,76,24 value="Cancel" fontSize=13 color=role:text alignment=center
+  rect commit.confirm.border rect=1152,703,84,30 fill=role:action radius=5
+  rect commit.confirm.fill rect=1153,704,82,28 fill=role:action radius=4
+  text commit.confirm.label rect=1156,706,76,24 value="Commit" fontSize=13 color=role:action_text alignment=center
+
+screen git-changes-synced "Git · Changes After an AI Commit" size=1920x1080 at=1984,2288
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  text nav.plugins rect=10,10,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  icon nav.files.icon rect=15,42,16,16 name=file color=role:text_muted
+  text nav.files.label rect=41,39,145,24 value="Files" fontSize=13 color=role:text_muted
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,107,145,24 value="Class Diagrams" fontSize=13 color=role:text_muted
+  icon nav.mindmap.icon rect=15,144,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,141,145,24 value="Mind Maps" fontSize=13 color=role:text_muted
+  icon nav.preview.icon rect=15,76,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,73,145,24 value="UI Preview" fontSize=13 color=role:text_muted
+  rect nav.selection rect=4,204,193,32 fill=role:selected radius=4
+  rect nav.selection.indicator rect=6,208,2,24 fill=role:control_border radius=1
+  icon nav.git.icon rect=15,178,16,16 name=CUI_ICON_GIT_BRANCH color=role:text
+  text nav.git.label rect=41,175,145,24 value="Git" fontSize=13 color=role:text
+  rect nav.edge rect=201,0,1,1080 fill=role:divider
+  rect nav.workspace-divider rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=10,447,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.add rect=174,452,13,13 name=plus color=role:text
+  rect nav.workspace-selection rect=4,474,165,32 fill=role:selected radius=4
+  rect nav.workspace-selection.indicator rect=6,478,2,24 fill=role:control_border radius=1
+  icon nav.workspace.game.icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace.game.label rect=40,479,122,24 value="Game Development" fontSize=13 color=role:text
+  icon nav.workspace.game.menu rect=176,484,13,13 name=more color=role:text_muted
+  icon nav.workspace.art.icon rect=15,516,16,16 name=folder color=role:text
+  text nav.workspace.art.label rect=40,513,122,24 value="Asset Library" fontSize=13 color=role:text
+  icon nav.workspace.art.menu rect=176,518,13,13 name=more color=role:text_muted
+  icon nav.settings.icon rect=15,1057,14,14 name=settings color=role:text
+  text nav.settings.label rect=36,1054,110,24 value="Settings" fontSize=13 color=role:text
+  icon repo.back.icon rect=223,18,15,15 name=back color=role:text
+  text repo.back.label rect=246,13,84,24 value="Git projects" fontSize=13 color=role:text
+  rect repo.back-divider rect=340,15,1,20 fill=role:divider
+  text repo.name rect=358,10,150,30 value="GameClient" fontSize=15 color=role:text fontRole=medium
+  icon repo.branch.icon rect=515,17,15,15 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text repo.branch.name rect=539,13,110,24 value="main" fontSize=13 color=role:text_muted
+  rect repo.commit.border rect=1811,10,86,30 fill=role:divider radius=5
+  rect repo.commit.fill rect=1812,11,84,28 fill=role:hover radius=4
+  text repo.commit.label rect=1815,13,78,24 value="Commit" fontSize=13 color=role:text_muted alignment=center
+  rect repo.toolbar-divider rect=202,51,1718,1 fill=role:divider
+  text repo.changes.tab rect=224,58,82,29 value="File changes" fontSize=13 color=role:text fontRole=medium alignment=center
+  rect repo.active-tab rect=229,88,72,2 fill=role:control_border
+  text repo.history.tab rect=318,58,98,29 value="Commit history" fontSize=13 color=role:text_muted alignment=center
+  rect repo.tab-divider rect=202,90,1718,1 fill=role:divider
+  rect repo.split rect=642,91,1,989 fill=role:divider
+  rect changes.working.header rect=202,91,440,34 fill=role:hover
+  text changes.working.title rect=219,95,395,26 value="Unstaged (2)" fontSize=13 color=role:text fontRole=medium
+  rect changes.working.settings.selection rect=207,128,431,30 fill=role:selected radius=4
+  icon changes.working.settings.icon rect=222,136,15,15 name=file color=role:text_muted
+  text changes.working.settings.name rect=247,131,247,25 value="Settings/Interface.json" fontSize=13 color=role:text
+  text changes.working.settings.state rect=499,131,67,25 value="Modified" fontSize=12 color=role:text_muted
+  text changes.working.settings.action rect=568,131,62,25 value="Stage" fontSize=13 color=role:text alignment=right
+  icon changes.working.image.icon rect=222,168,15,15 name=image color=role:text_muted
+  text changes.working.image.name rect=247,163,247,25 value="UI/Icons.png" fontSize=13 color=role:text
+  text changes.working.image.state rect=499,163,67,25 value="Modified" fontSize=12 color=role:text_muted
+  text changes.working.image.action rect=568,163,62,25 value="Stage" fontSize=13 color=role:text alignment=right
+  rect changes.staged.header rect=202,206,440,34 fill=role:hover
+  text changes.staged.title rect=219,210,395,26 value="Staged (0)" fontSize=13 color=role:text fontRole=medium
+  text changes.staged.empty rect=222,244,397,26 value="No staged files" fontSize=13 color=role:text_muted
+  icon diff.file.icon rect=661,105,15,15 name=file color=role:text
+  text diff.file.path rect=684,100,1120,26 value="Settings/Interface.json" fontSize=13 color=role:text fontRole=medium
+  rect diff.heading rect=643,134,1277,33 fill=role:hover
+  text diff.before.title rect=706,137,502,26 value="Index" fontSize=13 color=role:text_muted alignment=center
+  text diff.after.title rect=1345,137,502,26 value="Worktree" fontSize=13 color=role:text_muted alignment=center
+  rect diff.row-divider rect=643,166,1277,1 fill=role:divider
+  rect diff.center-divider rect=1280,134,1,946 fill=role:divider
+  text diff.before.1.number rect=651,172,29,24 value="1" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.1.code rect=723,172,547,24 value="{" fontSize=13 color=role:text fontRole=mono
+  rect diff.before.2.change rect=643,196,637,24 fill=role:selected
+  text diff.before.2.mark rect=692,196,22,24 value="-" fontSize=14 color=role:text fontRole=mono
+  text diff.before.2.number rect=651,196,29,24 value="2" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.2.code rect=723,196,547,24 value="  \"scale\": 1.10," fontSize=13 color=role:text fontRole=mono
+  text diff.before.3.number rect=651,220,29,24 value="3" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.3.code rect=723,220,547,24 value="  \"theme\": \"light\"," fontSize=13 color=role:text fontRole=mono
+  text diff.before.4.number rect=651,244,29,24 value="4" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.4.code rect=723,244,547,24 value="  \"compact\": true" fontSize=13 color=role:text fontRole=mono
+  text diff.before.5.number rect=651,268,29,24 value="5" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.5.code rect=723,268,547,24 value="}" fontSize=13 color=role:text fontRole=mono
+  text diff.after.1.number rect=1289,172,29,24 value="1" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.1.code rect=1361,172,549,24 value="{" fontSize=13 color=role:text fontRole=mono
+  rect diff.after.2.change rect=1281,196,639,24 fill=role:selected
+  text diff.after.2.mark rect=1330,196,22,24 value="+" fontSize=14 color=role:text fontRole=mono
+  text diff.after.2.number rect=1289,196,29,24 value="2" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.2.code rect=1361,196,549,24 value="  \"scale\": 1.15," fontSize=13 color=role:text fontRole=mono
+  text diff.after.3.number rect=1289,220,29,24 value="3" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.3.code rect=1361,220,549,24 value="  \"theme\": \"light\"," fontSize=13 color=role:text fontRole=mono
+  text diff.after.4.number rect=1289,244,29,24 value="4" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.4.code rect=1361,244,549,24 value="  \"compact\": true" fontSize=13 color=role:text fontRole=mono
+  text diff.after.5.number rect=1289,268,29,24 value="5" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.5.code rect=1361,268,549,24 value="}" fontSize=13 color=role:text fontRole=mono
+
+screen git-synced "Git · Select an AI Commit" size=1920x1080 at=3968,2288
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  text nav.plugins rect=10,10,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  icon nav.files.icon rect=15,42,16,16 name=file color=role:text_muted
+  text nav.files.label rect=41,39,145,24 value="Files" fontSize=13 color=role:text_muted
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,107,145,24 value="Class Diagrams" fontSize=13 color=role:text_muted
+  icon nav.mindmap.icon rect=15,144,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,141,145,24 value="Mind Maps" fontSize=13 color=role:text_muted
+  icon nav.preview.icon rect=15,76,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,73,145,24 value="UI Preview" fontSize=13 color=role:text_muted
+  rect nav.selection rect=4,204,193,32 fill=role:selected radius=4
+  rect nav.selection.indicator rect=6,208,2,24 fill=role:control_border radius=1
+  icon nav.git.icon rect=15,178,16,16 name=CUI_ICON_GIT_BRANCH color=role:text
+  text nav.git.label rect=41,175,145,24 value="Git" fontSize=13 color=role:text
+  rect nav.edge rect=201,0,1,1080 fill=role:divider
+  rect nav.workspace-divider rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=10,447,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.add rect=174,452,13,13 name=plus color=role:text
+  rect nav.workspace-selection rect=4,474,165,32 fill=role:selected radius=4
+  rect nav.workspace-selection.indicator rect=6,478,2,24 fill=role:control_border radius=1
+  icon nav.workspace.game.icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace.game.label rect=40,479,122,24 value="Game Development" fontSize=13 color=role:text
+  icon nav.workspace.game.menu rect=176,484,13,13 name=more color=role:text_muted
+  icon nav.workspace.art.icon rect=15,516,16,16 name=folder color=role:text
+  text nav.workspace.art.label rect=40,513,122,24 value="Asset Library" fontSize=13 color=role:text
+  icon nav.workspace.art.menu rect=176,518,13,13 name=more color=role:text_muted
+  icon nav.settings.icon rect=15,1057,14,14 name=settings color=role:text
+  text nav.settings.label rect=36,1054,110,24 value="Settings" fontSize=13 color=role:text
+  icon repo.back.icon rect=223,18,15,15 name=back color=role:text
+  text repo.back.label rect=246,13,84,24 value="Git projects" fontSize=13 color=role:text
+  rect repo.back-divider rect=340,15,1,20 fill=role:divider
+  text repo.name rect=358,10,150,30 value="GameClient" fontSize=15 color=role:text fontRole=medium
+  icon repo.branch.icon rect=515,17,15,15 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text repo.branch.name rect=539,13,110,24 value="main" fontSize=13 color=role:text_muted
+  rect repo.commit.border rect=1811,10,86,30 fill=role:divider radius=5
+  rect repo.commit.fill rect=1812,11,84,28 fill=role:hover radius=4
+  text repo.commit.label rect=1815,13,78,24 value="Commit" fontSize=13 color=role:text_muted alignment=center
+  rect repo.toolbar-divider rect=202,51,1718,1 fill=role:divider
+  text repo.changes.tab rect=224,58,82,29 value="File changes" fontSize=13 color=role:text_muted alignment=center
+  text repo.history.tab rect=318,58,98,29 value="Commit history" fontSize=13 color=role:text fontRole=medium alignment=center
+  rect repo.active-tab rect=323,88,88,2 fill=role:control_border
+  rect repo.tab-divider rect=202,90,1718,1 fill=role:divider
+  rect repo.split rect=642,91,1,989 fill=role:divider
+  rect history.header rect=202,91,440,34 fill=role:hover
+  text history.column.sha rect=220,95,73,26 value="Hash" fontSize=12 color=role:text_muted
+  text history.column.message rect=300,95,147,26 value="Commit message" fontSize=12 color=role:text_muted
+  text history.column.author rect=459,95,65,26 value="Author" fontSize=12 color=role:text_muted
+  text history.column.time rect=545,95,86,26 value="Date" fontSize=12 color=role:text_muted
+  rect history.selected rect=207,130,429,32 fill=role:selected radius=4
+  text history.row.0.sha rect=220,133,73,24 value="a91d4e2" fontSize=12 color=role:text fontRole=mono
+  text history.row.0.title rect=300,133,147,24 value="Adjust UI Scale" fontSize=13 color=role:text
+  text history.row.0.author rect=459,133,72,24 value="Dev Agent" fontSize=12 color=role:text_muted
+  text history.row.0.time rect=545,133,86,24 value="11-20 09:34" fontSize=12 color=role:text_muted
+  rect history.row.0.line rect=213,163,421,1 fill=role:divider
+  text history.row.1.sha rect=220,168,73,24 value="6c2fb17" fontSize=12 color=role:text fontRole=mono
+  text history.row.1.title rect=300,168,147,24 value="Refine the UI Layout" fontSize=13 color=role:text
+  text history.row.1.author rect=459,168,72,24 value="Chen" fontSize=12 color=role:text_muted
+  text history.row.1.time rect=545,168,86,24 value="11-20 09:12" fontSize=12 color=role:text_muted
+  rect history.row.1.line rect=213,198,421,1 fill=role:divider
+  text history.row.2.sha rect=220,203,73,24 value="b314d2a" fontSize=12 color=role:text fontRole=mono
+  text history.row.2.title rect=300,203,147,24 value="Add base UI assets" fontSize=13 color=role:text
+  text history.row.2.author rect=459,203,72,24 value="Chen" fontSize=12 color=role:text_muted
+  text history.row.2.time rect=545,203,86,24 value="11-19 16:40" fontSize=12 color=role:text_muted
+  rect history.row.2.line rect=213,233,421,1 fill=role:divider
+  text history.commit.title rect=663,101,833,29 value="Adjust UI Scale" fontSize=15 color=role:text fontRole=medium
+  text history.commit.meta rect=663,131,833,24 value="a91d4e2  ·  Dev Agent  ·  11-20 09:34" fontSize=13 color=role:text_muted
+  rect history.commit.line rect=643,163,1277,1 fill=role:divider
+  text history.files.title rect=663,171,360,25 value="Changed files" fontSize=13 color=role:text fontRole=medium
+  rect history.files.selection rect=653,202,1255,30 fill=role:selected radius=4
+  icon history.files.icon rect=665,209,15,15 name=file color=role:text_muted
+  text history.files.path rect=688,205,1040,24 value="Settings/Interface.json" fontSize=13 color=role:text
+  text history.files.state rect=1819,205,74,24 value="Modified" fontSize=13 color=role:text_muted alignment=right
+  rect diff.heading rect=643,245,1277,33 fill=role:hover
+  text diff.before.title rect=706,248,502,26 value="Parent" fontSize=13 color=role:text_muted alignment=center
+  text diff.after.title rect=1345,248,502,26 value="This commit" fontSize=13 color=role:text_muted alignment=center
+  rect diff.row-divider rect=643,277,1277,1 fill=role:divider
+  rect diff.center-divider rect=1280,245,1,835 fill=role:divider
+  text diff.before.1.number rect=651,283,29,24 value="1" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.1.code rect=723,283,547,24 value="{" fontSize=13 color=role:text fontRole=mono
+  rect diff.before.2.change rect=643,307,637,24 fill=role:selected
+  text diff.before.2.mark rect=692,307,22,24 value="-" fontSize=14 color=role:text fontRole=mono
+  text diff.before.2.number rect=651,307,29,24 value="2" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.2.code rect=723,307,547,24 value="  \"scale\": 1.00," fontSize=13 color=role:text fontRole=mono
+  text diff.before.3.number rect=651,331,29,24 value="3" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.3.code rect=723,331,547,24 value="  \"theme\": \"light\"," fontSize=13 color=role:text fontRole=mono
+  text diff.before.4.number rect=651,355,29,24 value="4" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.4.code rect=723,355,547,24 value="  \"compact\": true" fontSize=13 color=role:text fontRole=mono
+  text diff.before.5.number rect=651,379,29,24 value="5" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.5.code rect=723,379,547,24 value="}" fontSize=13 color=role:text fontRole=mono
+  text diff.after.1.number rect=1289,283,29,24 value="1" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.1.code rect=1361,283,549,24 value="{" fontSize=13 color=role:text fontRole=mono
+  rect diff.after.2.change rect=1281,307,639,24 fill=role:selected
+  text diff.after.2.mark rect=1330,307,22,24 value="+" fontSize=14 color=role:text fontRole=mono
+  text diff.after.2.number rect=1289,307,29,24 value="2" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.2.code rect=1361,307,549,24 value="  \"scale\": 1.10," fontSize=13 color=role:text fontRole=mono
+  text diff.after.3.number rect=1289,331,29,24 value="3" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.3.code rect=1361,331,549,24 value="  \"theme\": \"light\"," fontSize=13 color=role:text fontRole=mono
+  text diff.after.4.number rect=1289,355,29,24 value="4" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.4.code rect=1361,355,549,24 value="  \"compact\": true" fontSize=13 color=role:text fontRole=mono
+  text diff.after.5.number rect=1289,379,29,24 value="5" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.5.code rect=1361,379,549,24 value="}" fontSize=13 color=role:text fontRole=mono
+
+screen git-binary "Git · Binary Changes" size=1920x1080 at=0,3432
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  text nav.plugins rect=10,10,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  icon nav.files.icon rect=15,42,16,16 name=file color=role:text_muted
+  text nav.files.label rect=41,39,145,24 value="Files" fontSize=13 color=role:text_muted
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,107,145,24 value="Class Diagrams" fontSize=13 color=role:text_muted
+  icon nav.mindmap.icon rect=15,144,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,141,145,24 value="Mind Maps" fontSize=13 color=role:text_muted
+  icon nav.preview.icon rect=15,76,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,73,145,24 value="UI Preview" fontSize=13 color=role:text_muted
+  rect nav.selection rect=4,204,193,32 fill=role:selected radius=4
+  rect nav.selection.indicator rect=6,208,2,24 fill=role:control_border radius=1
+  icon nav.git.icon rect=15,178,16,16 name=CUI_ICON_GIT_BRANCH color=role:text
+  text nav.git.label rect=41,175,145,24 value="Git" fontSize=13 color=role:text
+  rect nav.edge rect=201,0,1,1080 fill=role:divider
+  rect nav.workspace-divider rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=10,447,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.add rect=174,452,13,13 name=plus color=role:text
+  rect nav.workspace-selection rect=4,474,165,32 fill=role:selected radius=4
+  rect nav.workspace-selection.indicator rect=6,478,2,24 fill=role:control_border radius=1
+  icon nav.workspace.game.icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace.game.label rect=40,479,122,24 value="Game Development" fontSize=13 color=role:text
+  icon nav.workspace.game.menu rect=176,484,13,13 name=more color=role:text_muted
+  icon nav.workspace.art.icon rect=15,516,16,16 name=folder color=role:text
+  text nav.workspace.art.label rect=40,513,122,24 value="Asset Library" fontSize=13 color=role:text
+  icon nav.workspace.art.menu rect=176,518,13,13 name=more color=role:text_muted
+  icon nav.settings.icon rect=15,1057,14,14 name=settings color=role:text
+  text nav.settings.label rect=36,1054,110,24 value="Settings" fontSize=13 color=role:text
+  icon repo.back.icon rect=223,18,15,15 name=back color=role:text
+  text repo.back.label rect=246,13,84,24 value="Git projects" fontSize=13 color=role:text
+  rect repo.back-divider rect=340,15,1,20 fill=role:divider
+  text repo.name rect=358,10,150,30 value="GameClient" fontSize=15 color=role:text fontRole=medium
+  icon repo.branch.icon rect=515,17,15,15 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text repo.branch.name rect=539,13,110,24 value="main" fontSize=13 color=role:text_muted
+  rect repo.commit.border rect=1811,10,86,30 fill=role:divider radius=5
+  rect repo.commit.fill rect=1812,11,84,28 fill=role:surface radius=4
+  text repo.commit.label rect=1815,13,78,24 value="Commit" fontSize=13 color=role:text alignment=center
+  rect repo.toolbar-divider rect=202,51,1718,1 fill=role:divider
+  text repo.changes.tab rect=224,58,82,29 value="File changes" fontSize=13 color=role:text fontRole=medium alignment=center
+  rect repo.active-tab rect=229,88,72,2 fill=role:control_border
+  text repo.history.tab rect=318,58,98,29 value="Commit history" fontSize=13 color=role:text_muted alignment=center
+  rect repo.tab-divider rect=202,90,1718,1 fill=role:divider
+  rect repo.split rect=642,91,1,989 fill=role:divider
+  rect changes.working.header rect=202,91,440,34 fill=role:hover
+  text changes.working.title rect=219,95,395,26 value="Unstaged (2)" fontSize=13 color=role:text fontRole=medium
+  icon changes.working.settings.icon rect=222,136,15,15 name=file color=role:text_muted
+  text changes.working.settings.name rect=247,131,247,25 value="Settings/Interface.json" fontSize=13 color=role:text
+  text changes.working.settings.state rect=499,131,67,25 value="Modified" fontSize=12 color=role:text_muted
+  text changes.working.settings.action rect=568,131,62,25 value="Stage" fontSize=13 color=role:text alignment=right
+  rect changes.working.image.selection rect=207,160,431,30 fill=role:selected radius=4
+  icon changes.working.image.icon rect=222,168,15,15 name=image color=role:text_muted
+  text changes.working.image.name rect=247,163,247,25 value="UI/Icons.png" fontSize=13 color=role:text
+  text changes.working.image.state rect=499,163,67,25 value="Modified" fontSize=12 color=role:text_muted
+  text changes.working.image.action rect=568,163,62,25 value="Stage" fontSize=13 color=role:text alignment=right
+  rect changes.staged.header rect=202,206,440,34 fill=role:hover
+  text changes.staged.title rect=219,210,395,26 value="Staged (1)" fontSize=13 color=role:text fontRole=medium
+  icon changes.staged.settings.icon rect=222,252,15,15 name=file color=role:text_muted
+  text changes.staged.settings.name rect=247,247,247,25 value="Settings/Interface.json" fontSize=13 color=role:text
+  text changes.staged.settings.state rect=499,247,67,25 value="Modified" fontSize=12 color=role:text_muted
+  text changes.staged.settings.action rect=568,247,62,25 value="Unstage" fontSize=13 color=role:text alignment=right
+  icon diff.file.icon rect=661,105,15,15 name=image color=role:text
+  text diff.file.path rect=684,100,1120,26 value="UI/Icons.png" fontSize=13 color=role:text fontRole=medium
+  rect diff.heading rect=643,134,1277,33 fill=role:hover
+  text diff.binary rect=665,138,1100,26 value="Binary file · Modified" fontSize=13 color=role:text_muted
+
+screen git-commit-conflict "Git · Staged Changes" size=1920x1080 at=1984,3432
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  text nav.plugins rect=10,10,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  icon nav.files.icon rect=15,42,16,16 name=file color=role:text_muted
+  text nav.files.label rect=41,39,145,24 value="Files" fontSize=13 color=role:text_muted
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,107,145,24 value="Class Diagrams" fontSize=13 color=role:text_muted
+  icon nav.mindmap.icon rect=15,144,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,141,145,24 value="Mind Maps" fontSize=13 color=role:text_muted
+  icon nav.preview.icon rect=15,76,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,73,145,24 value="UI Preview" fontSize=13 color=role:text_muted
+  rect nav.selection rect=4,204,193,32 fill=role:selected radius=4
+  rect nav.selection.indicator rect=6,208,2,24 fill=role:control_border radius=1
+  icon nav.git.icon rect=15,178,16,16 name=CUI_ICON_GIT_BRANCH color=role:text
+  text nav.git.label rect=41,175,145,24 value="Git" fontSize=13 color=role:text
+  rect nav.edge rect=201,0,1,1080 fill=role:divider
+  rect nav.workspace-divider rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=10,447,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.add rect=174,452,13,13 name=plus color=role:text
+  rect nav.workspace-selection rect=4,474,165,32 fill=role:selected radius=4
+  rect nav.workspace-selection.indicator rect=6,478,2,24 fill=role:control_border radius=1
+  icon nav.workspace.game.icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace.game.label rect=40,479,122,24 value="Game Development" fontSize=13 color=role:text
+  icon nav.workspace.game.menu rect=176,484,13,13 name=more color=role:text_muted
+  icon nav.workspace.art.icon rect=15,516,16,16 name=folder color=role:text
+  text nav.workspace.art.label rect=40,513,122,24 value="Asset Library" fontSize=13 color=role:text
+  icon nav.workspace.art.menu rect=176,518,13,13 name=more color=role:text_muted
+  icon nav.settings.icon rect=15,1057,14,14 name=settings color=role:text
+  text nav.settings.label rect=36,1054,110,24 value="Settings" fontSize=13 color=role:text
+  icon repo.back.icon rect=223,18,15,15 name=back color=role:text
+  text repo.back.label rect=246,13,84,24 value="Git projects" fontSize=13 color=role:text
+  rect repo.back-divider rect=340,15,1,20 fill=role:divider
+  text repo.name rect=358,10,150,30 value="GameClient" fontSize=15 color=role:text fontRole=medium
+  icon repo.branch.icon rect=515,17,15,15 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text repo.branch.name rect=539,13,110,24 value="main" fontSize=13 color=role:text_muted
+  rect repo.commit.border rect=1811,10,86,30 fill=role:divider radius=5
+  rect repo.commit.fill rect=1812,11,84,28 fill=role:surface radius=4
+  text repo.commit.label rect=1815,13,78,24 value="Commit" fontSize=13 color=role:text alignment=center
+  rect repo.toolbar-divider rect=202,51,1718,1 fill=role:divider
+  text repo.changes.tab rect=224,58,82,29 value="File changes" fontSize=13 color=role:text fontRole=medium alignment=center
+  rect repo.active-tab rect=229,88,72,2 fill=role:control_border
+  text repo.history.tab rect=318,58,98,29 value="Commit history" fontSize=13 color=role:text_muted alignment=center
+  rect repo.tab-divider rect=202,90,1718,1 fill=role:divider
+  rect repo.split rect=642,91,1,989 fill=role:divider
+  rect changes.working.header rect=202,91,440,34 fill=role:hover
+  text changes.working.title rect=219,95,395,26 value="Unstaged (2)" fontSize=13 color=role:text fontRole=medium
+  icon changes.working.settings.icon rect=222,136,15,15 name=file color=role:text_muted
+  text changes.working.settings.name rect=247,131,247,25 value="Settings/Interface.json" fontSize=13 color=role:text
+  text changes.working.settings.state rect=499,131,67,25 value="Modified" fontSize=12 color=role:text_muted
+  text changes.working.settings.action rect=568,131,62,25 value="Stage" fontSize=13 color=role:text alignment=right
+  icon changes.working.image.icon rect=222,168,15,15 name=image color=role:text_muted
+  text changes.working.image.name rect=247,163,247,25 value="UI/Icons.png" fontSize=13 color=role:text
+  text changes.working.image.state rect=499,163,67,25 value="Modified" fontSize=12 color=role:text_muted
+  text changes.working.image.action rect=568,163,62,25 value="Stage" fontSize=13 color=role:text alignment=right
+  rect changes.staged.header rect=202,206,440,34 fill=role:hover
+  text changes.staged.title rect=219,210,395,26 value="Staged (1)" fontSize=13 color=role:text fontRole=medium
+  rect changes.staged.settings.selection rect=207,244,431,30 fill=role:selected radius=4
+  icon changes.staged.settings.icon rect=222,252,15,15 name=file color=role:text_muted
+  text changes.staged.settings.name rect=247,247,247,25 value="Settings/Interface.json" fontSize=13 color=role:text
+  text changes.staged.settings.state rect=499,247,67,25 value="Modified" fontSize=12 color=role:text_muted
+  text changes.staged.settings.action rect=568,247,62,25 value="Unstage" fontSize=13 color=role:text alignment=right
+  icon diff.file.icon rect=661,105,15,15 name=file color=role:text
+  text diff.file.path rect=684,100,1120,26 value="Settings/Interface.json" fontSize=13 color=role:text fontRole=medium
+  rect diff.heading rect=643,134,1277,33 fill=role:hover
+  text diff.before.title rect=706,137,502,26 value="HEAD" fontSize=13 color=role:text_muted alignment=center
+  text diff.after.title rect=1345,137,502,26 value="Index" fontSize=13 color=role:text_muted alignment=center
+  rect diff.row-divider rect=643,166,1277,1 fill=role:divider
+  rect diff.center-divider rect=1280,134,1,946 fill=role:divider
+  text diff.before.1.number rect=651,172,29,24 value="1" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.1.code rect=723,172,547,24 value="{" fontSize=13 color=role:text fontRole=mono
+  rect diff.before.2.change rect=643,196,637,24 fill=role:selected
+  text diff.before.2.mark rect=692,196,22,24 value="-" fontSize=14 color=role:text fontRole=mono
+  text diff.before.2.number rect=651,196,29,24 value="2" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.2.code rect=723,196,547,24 value="  \"scale\": 1.00," fontSize=13 color=role:text fontRole=mono
+  text diff.before.3.number rect=651,220,29,24 value="3" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.3.code rect=723,220,547,24 value="  \"theme\": \"light\"," fontSize=13 color=role:text fontRole=mono
+  text diff.before.4.number rect=651,244,29,24 value="4" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.4.code rect=723,244,547,24 value="  \"compact\": true" fontSize=13 color=role:text fontRole=mono
+  text diff.before.5.number rect=651,268,29,24 value="5" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.before.5.code rect=723,268,547,24 value="}" fontSize=13 color=role:text fontRole=mono
+  text diff.after.1.number rect=1289,172,29,24 value="1" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.1.code rect=1361,172,549,24 value="{" fontSize=13 color=role:text fontRole=mono
+  rect diff.after.2.change rect=1281,196,639,24 fill=role:selected
+  text diff.after.2.mark rect=1330,196,22,24 value="+" fontSize=14 color=role:text fontRole=mono
+  text diff.after.2.number rect=1289,196,29,24 value="2" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.2.code rect=1361,196,549,24 value="  \"scale\": 1.10," fontSize=13 color=role:text fontRole=mono
+  text diff.after.3.number rect=1289,220,29,24 value="3" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.3.code rect=1361,220,549,24 value="  \"theme\": \"light\"," fontSize=13 color=role:text fontRole=mono
+  text diff.after.4.number rect=1289,244,29,24 value="4" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.4.code rect=1361,244,549,24 value="  \"compact\": true" fontSize=13 color=role:text fontRole=mono
+  text diff.after.5.number rect=1289,268,29,24 value="5" fontSize=12 color=role:text_muted fontRole=mono alignment=right
+  text diff.after.5.code rect=1361,268,549,24 value="}" fontSize=13 color=role:text fontRole=mono
+  rect modal.dimmer rect=0,0,1920,1080 fill=#0000003B
+  rect modal.shadow rect=664,334,600,485 fill=#00000025 radius=10
+  rect modal.border rect=660,327,600,485 fill=role:track radius=9
+  rect modal.surface rect=661,328,598,483 fill=role:raised radius=8
+  text modal.title rect=680,343,538,31 value="Local commit" fontSize=17 color=role:text fontRole=medium
+  icon modal.close rect=1226,350,14,14 name=close color=role:text_muted
+  rect modal.header-line rect=661,383,598,1 fill=role:divider
+  text commit.branch.label rect=684,394,90,25 value="Current branch" fontSize=13 color=role:text_muted
+  icon commit.branch.icon rect=794,400,15,15 name=CUI_ICON_GIT_BRANCH color=role:text
+  text commit.branch.value rect=817,394,400,25 value="main" fontSize=13 color=role:text
+  text commit.files.title rect=684,431,552,26 value="Files to commit (1)" fontSize=13 color=role:text fontRole=medium
+  rect commit.files.background rect=684,465,552,39 fill=role:hover radius=4
+  icon commit.files.icon rect=696,476,15,15 name=file color=role:text_muted
+  text commit.files.path rect=720,471,411,26 value="Settings/Interface.json" fontSize=13 color=role:text
+  text commit.files.state rect=1143,471,77,26 value="Modified" fontSize=13 color=role:text_muted alignment=right
+  text commit.message.title rect=684,523,552,26 value="Commit message" fontSize=13 color=role:text fontRole=medium
+  rect commit.message.border rect=684,556,552,129 fill=role:control_border radius=5
+  rect commit.message.surface rect=685,557,550,127 fill=role:surface radius=4
+  text commit.message.value rect=696,564,526,26 value="Adjust UI Scale" fontSize=13 color=role:text
+  rect commit.conflict.background rect=684,698,552,37 fill=role:hover radius=4
+  text commit.conflict.message rect=696,704,507,26 value="Staged content changed. Review the new diff." fontSize=13 color=role:text
+  rect commit.conflict.review.border rect=684,760,126,30 fill=role:divider radius=5
+  rect commit.conflict.review.fill rect=685,761,124,28 fill=role:surface radius=4
+  text commit.conflict.review.label rect=688,763,118,24 value="Review staged diff" fontSize=13 color=role:text alignment=center
+  rect commit.cancel.border rect=1056,760,84,30 fill=role:divider radius=5
+  rect commit.cancel.fill rect=1057,761,82,28 fill=role:surface radius=4
+  text commit.cancel.label rect=1060,763,76,24 value="Cancel" fontSize=13 color=role:text alignment=center
+  rect commit.confirm.border rect=1152,760,84,30 fill=role:divider radius=5
+  rect commit.confirm.fill rect=1153,761,82,28 fill=role:hover radius=4
+  text commit.confirm.label rect=1156,763,76,24 value="Commit" fontSize=13 color=role:text_muted alignment=center

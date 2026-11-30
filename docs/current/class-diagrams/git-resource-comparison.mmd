@@ -1,0 +1,42 @@
+classDiagram
+  class GitDiffPanel
+  class CompareViewport {
+    scale
+    offset
+    Pan()
+    Zoom()
+    Fit()
+  }
+  class GitProjects {
+    Compare()
+    ReadComparison()
+  }
+  class GitSnapshotWorker {
+    CaptureComparison()
+    ReadComparisonAsset()
+  }
+  class GitComparisonPair {
+    before
+    after
+  }
+  class ComparisonService {
+    Compare()
+    Prepare()
+    Render()
+  }
+  class ProviderHost {
+    Comparison()
+    CallOwned()
+  }
+  class ComparisonProvider {
+    Compare()
+  }
+  class BundledRenderer
+  GitDiffPanel --> GitProjects : calls the workspace tools
+  GitDiffPanel --> CompareViewport : shares the visual position
+  GitProjects --> GitSnapshotWorker : captures a scoped Git pair
+  GitSnapshotWorker --> GitComparisonPair : pins versions and assets
+  GitProjects --> ComparisonService : supplies both captured versions
+  ComparisonService --> ProviderHost : resolves and dispatches the active capability
+  ProviderHost --> ComparisonProvider : selects its presentation
+  ComparisonService --> BundledRenderer : prepares both pictures

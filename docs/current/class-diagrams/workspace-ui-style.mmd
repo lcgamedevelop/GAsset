@@ -1,0 +1,42 @@
+classDiagram
+  class Desktop {
+    -workspacePage(context, theme, width, height)
+    -content(context, width, height)
+    -renderFilePanes(context, group, node, width, height)
+    -filePane(context, pane, width, height)
+    -gitPage(context, width, height)
+    -gitProjectsPage(context, width, headerHeight, gap)
+    -gitRepositoryHeader(context, compact)
+    -gitRepositoryTabs(context)
+    -gitRepositoryList(context, headerHeight, compact)
+    -gitDiffPanel(context, headerHeight, compact)
+  }
+  class WorkspaceStyle {
+    <<presentation>>
+    +workspaceInsets(width, height)
+    +workspaceTableHeaderHeight(context, height)
+    +workspaceFrame(context, element)
+    +workspaceTableFrame(context, headerHeight)
+  }
+  class FilePaneGroup {
+    -layout
+    -browsers
+    -focused
+  }
+  class Browser {
+    -place
+    -selected
+    -toolbarState
+  }
+  class GitState {
+    -list
+    -repository
+    -view
+    -changes
+    -history
+    -diff
+  }
+  Desktop ..> WorkspaceStyle : draws native controls
+  Desktop *-- FilePaneGroup
+  FilePaneGroup *-- Browser
+  Desktop *-- GitState

@@ -1,0 +1,184 @@
+package plugins
+
+import (
+	"archive/zip"
+	"context"
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"slices"
+	"testing"
+
+	"github.com/lcgamedevelop/GAsset/src/sdk"
+)
+
+func TestIncompleteGitContractKeepsInstalledPackage(t *testing.T) {
+	host, err := OpenHost(t.Context(), t.TempDir(), "unused")
+	if err != nil {
+		t.Fatal(err)
+	}
+	before, ok := host.Find("git")
+	if !ok {
+		t.Fatal("prepared Git bundle is missing")
+	}
+	path := filepath.Join(t.TempDir(), "replacement.zip")
+	file, err := os.Create(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	archive := zip.NewWriter(file)
+	entry, err := archive.Create("manifest.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	manifest := before.Manifest
+	manifest.Actions = []string{"status"}
+	manifest.Executables = map[string]string{platform(): "worker"}
+	manifest.Views = []sdk.UIContribution{{ID: "repositories", Label: "Git", Kind: "repository"}}
+	if err := json.NewEncoder(entry).Encode(manifest); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := archive.Create("worker"); err != nil {
+		t.Fatal(err)
+	}
+	if err := archive.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := file.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := host.PrepareInstall(path); err == nil {
+		t.Fatal("accepted an incomplete Git replacement contract")
+	}
+	after, ok := host.Find("git")
+	if !ok || after.Generation != before.Generation || after.InstallationID != before.InstallationID {
+		t.Fatalf("invalid archive replaced an active package: %+v", after)
+	}
+}
+
+func TestBundledGitSnapshotUpgradeKeepsEnabledStateAndRetiresOldInstallation(t *testing.T) {
+	state := t.TempDir()
+	host, err := OpenHost(t.Context(), state, "unused")
+	if err != nil {
+		t.Fatal(err)
+	}
+	packages := host.Packages()
+	index := packageIndex(packages, "git")
+	if index < 0 || !sdk.SupportsGitComparison(packages[index].Actions) {
+		t.Skip("build the Git bundle before testing the snapshot upgrade")
+	}
+	packages[index].Actions = sdk.GitWorkerActions()
+	packages[index].Version, packages[index].Enabled = "1.0.0", false
+	old := packages[index]
+	if err := host.save(packages, host.Revision(), nil); err != nil {
+		t.Fatal(err)
+	}
+	host.CloseScope("")
+	upgraded, err := OpenHost(t.Context(), state, "unused")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer upgraded.CloseScope("")
+	packages = upgraded.Packages()
+	current := packages[packageIndex(packages, "git")]
+	if current.Enabled || !sdk.SupportsGitComparison(current.Actions) ||
+		current.Generation == old.Generation || current.Source == old.Source {
+		t.Fatalf("invalid bundled worker migration: %+v", current)
+	}
+	if _, err := os.Stat(old.Source); !os.IsNotExist(err) {
+		t.Fatalf("old bundled worker directory remains: %v", err)
+	}
+}
+
+func TestBundledRemovalSurvivesRestart(t *testing.T) {
+	directory := t.TempDir()
+	executable := filepath.Join(directory, "GAsset.exe")
+	host, err := OpenHost(t.Context(), directory, executable)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(host.Packages()) != 8 {
+		t.Fatal("bundled provider set is incomplete")
+	}
+	if err := host.Remove("image-thumbnails"); err != nil {
+		t.Fatal(err)
+	}
+	reopened, err := OpenHost(t.Context(), directory, executable)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := reopened.Find("image-thumbnails"); ok {
+		t.Fatal("removed bundle was restored")
+	}
+	if _, ok := reopened.Find("mind-maps"); !ok {
+		t.Fatal("unrelated bundle was removed")
+	}
+	if _, ok := reopened.Find("dcc"); !ok {
+		t.Fatal("DCC depends on the image bundle")
+	}
+	if len(reopened.Contributions()) == 0 {
+		t.Fatal("unrelated contributions disappeared")
+	}
+}
+
+func TestExplorerAddedToOldRegistryOnlyOnce(t *testing.T) {
+	dir := t.TempDir()
+	registry := filepath.Join(dir, "providers", "packages.json")
+	if err := os.Mkdir(filepath.Dir(registry), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	legacy := slices.DeleteFunc(builtinPackages("unused"), func(pkg Package) bool { return pkg.ID == ExplorerID })
+	legacy[0].Enabled = false
+	data, err := json.Marshal(legacy)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(registry, data, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	host, err := OpenHost(t.Context(), dir, "unused")
+	if err != nil || host.ExplorerGeneration() == "" {
+		t.Fatalf("Explorer missing after registry migration: %v", err)
+	}
+	if _, found := host.Find(legacy[0].ID); found {
+		t.Fatal("registry migration enabled another provider")
+	}
+	if err := host.Remove(ExplorerID); err != nil {
+		t.Fatal(err)
+	}
+	host, err = OpenHost(t.Context(), dir, "unused")
+	if err != nil || host.ExplorerGeneration() != "" {
+		t.Fatalf("Explorer removal did not survive restart: %v", err)
+	}
+	if err := host.RestoreBundled(ExplorerID); err != nil || host.ExplorerGeneration() == "" {
+		t.Fatalf("Explorer could not be explicitly restored: %v", err)
+	}
+}
+
+func TestRegistrySnapshotsAndClosedScopes(t *testing.T) {
+	ctx, cancel := context.WithCancel(t.Context())
+	defer cancel()
+	host, err := OpenHost(ctx, t.TempDir(), "unused")
+	if err != nil {
+		t.Fatal(err)
+	}
+	snapshot := host.Packages()
+	snapshot[0].Types[0].Label = "Modified"
+	if host.Packages()[0].Types[0].Label == "Modified" {
+		t.Fatal("mutable registration escaped")
+	}
+	_, provider, ok := host.ResourceType("class-diagrams", "class")
+	if !ok {
+		t.Fatal("registered type is missing")
+	}
+	if err := host.SetEnabled(provider.ID, false); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := host.Find(provider.ID); ok {
+		t.Fatal("disabled provider remained available")
+	}
+	host.CloseScope("closed")
+	if _, err := host.acquire(ctx, workerKey{scope: "closed", plugin: "mind-maps"}, "inspect"); err == nil {
+		t.Fatal("closed scope started another worker")
+	}
+}

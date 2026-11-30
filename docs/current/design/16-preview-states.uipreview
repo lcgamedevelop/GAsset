@@ -1,0 +1,373 @@
+preview 1
+# GAsset artboards, 1920 × 1080. Preview appearance resolves semantic colors.
+
+screen preview-no-files "UI Preview · Empty Folder" size=1920x1080 at=0,0
+  rect window rect=0,0,1920,1080 fill=role:surface
+  rect nav.background rect=0,0,202,1080 fill=role:sidebar
+  text nav.caption rect=10,10,170,22 value="Plugins" fontSize=13 fontRole=body color=role:text_muted alignment=left
+  icon nav.files.icon rect=15,42,16,16 name=file color=role:text_muted
+  text nav.files.label rect=41,39,140,23 value="Files" fontSize=13 fontRole=body color=role:text_muted alignment=left
+  rect nav.preview.selection rect=5,68,192,32 fill=role:selected radius=4
+  icon nav.preview.icon rect=15,76,16,16 name=image color=role:text
+  text nav.preview.label rect=41,73,140,23 value="UI Preview" fontSize=13 fontRole=medium color=role:text alignment=left
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,107,140,23 value="Class Diagrams" fontSize=13 fontRole=body color=role:text_muted alignment=left
+  icon nav.map.icon rect=15,144,16,16 name=tree color=role:text_muted
+  text nav.map.label rect=41,141,140,23 value="Mind Maps" fontSize=13 fontRole=body color=role:text_muted alignment=left
+  icon nav.git.icon rect=15,178,16,16 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text nav.git.label rect=41,175,140,23 value="Git" fontSize=13 fontRole=body color=role:text_muted alignment=left
+  rect nav.divider rect=201,0,1,1080 fill=role:divider
+  rect nav.section rect=0,538,201,1 fill=role:divider
+  text nav.workspaces rect=10,549,110,22 value="Workspaces" fontSize=13 fontRole=body color=role:text_muted alignment=left
+  icon nav.add rect=172,550,16,16 name=plus color=role:text
+  rect nav.active rect=5,578,164,32 fill=role:selected radius=4
+  icon nav.root.icon rect=15,586,16,16 name=folder color=role:text
+  text nav.root.label rect=41,583,116,23 value="GAsset" fontSize=13 fontRole=medium color=role:text alignment=left
+  icon nav.options rect=175,586,16,16 name=more color=role:text
+  rect nav.bottom rect=0,1042,201,1 fill=role:divider
+  icon nav.settings.icon rect=14,1056,16,16 name=settings color=role:text
+  text nav.settings rect=39,1053,82,23 value="Settings" fontSize=13 fontRole=body color=role:text alignment=left
+  icon nav.location.icon rect=121,1056,15,15 name=folder color=role:text
+  text nav.location rect=141,1053,52,23 value="Location" fontSize=13 fontRole=body color=role:text alignment=left
+  rect tools.bg rect=202,0,1718,39 fill=role:window
+  rect tools.edge rect=202,38,1718,1 fill=role:divider
+  icon tools.back rect=214,11,16,16 name=back color=role:text_muted
+  rect tools.path.border rect=242,5,1282,28 fill=role:control_border radius=4
+  rect tools.path.fill rect=243,6,1280,26 fill=role:surface radius=3
+  icon tools.path.folder rect=251,11,16,16 name=folder color=role:text_muted
+  text path.0 rect=275,9,45,22 value="GAsset" fontSize=13 fontRole=body color=role:text_muted alignment=left
+  rect tools.query.border rect=1532,5,307,28 fill=role:control_border radius=4
+  rect tools.query.fill rect=1533,6,305,26 fill=role:surface radius=3
+  icon tools.search rect=1541,11,16,16 name=search color=role:text_muted
+  text tools.placeholder rect=1565,9,247,22 value="Find by name or path" fontSize=13 fontRole=body color=role:text_muted alignment=left
+  rect tools.mode.list rect=1847,5,28,28 fill=role:selected radius=4
+  icon tools.list rect=1853,11,16,16 name=list color=role:text
+  icon tools.grid rect=1887,11,16,16 name=grid color=role:text
+  text empty rect=211,43,1500,24 value="No matching documents in this folder" fontSize=13 color=role:text_muted
+  rect table.header rect=202,71,1718,38 fill=role:hover
+  text col.0 rect=252,81,230,22 value="Name" fontSize=12 fontRole=body color=role:text_muted alignment=left
+  text col.1 rect=825,81,230,22 value="Type" fontSize=12 fontRole=body color=role:text_muted alignment=left
+  rect col.div.1 rect=813,80,1,19 fill=role:divider
+  text col.2 rect=1214,81,230,22 value="Size" fontSize=12 fontRole=body color=role:text_muted alignment=left
+  rect col.div.2 rect=1202,80,1,19 fill=role:divider
+  text col.3 rect=1442,81,230,22 value="Modified" fontSize=12 fontRole=body color=role:text_muted alignment=left
+  rect col.div.3 rect=1430,80,1,19 fill=role:divider
+  rect table.rule rect=202,108,1718,1 fill=role:divider
+
+screen preview-empty-canvas "UI Preview · No Screens" size=1920x1080 at=1984,0
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  text nav.plugins rect=10,10,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  icon nav.files.icon rect=15,42,16,16 name=file color=role:text_muted
+  text nav.files.label rect=41,41,145,24 value="Files" fontSize=13 color=role:text_muted
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,109,145,24 value="Class Diagrams" fontSize=13 color=role:text_muted
+  icon nav.mindmap.icon rect=15,144,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,143,145,24 value="Mind Maps" fontSize=13 color=role:text_muted
+  rect nav.preview.selection rect=4,68,193,32 fill=role:selected radius=4
+  rect nav.preview.selection.indicator rect=6,72,2,24 fill=role:control_border radius=1
+  icon nav.preview.icon rect=15,76,16,16 name=image color=role:text
+  text nav.preview.label rect=41,75,145,24 value="UI Preview" fontSize=13 color=role:text
+  icon nav.git.icon rect=15,178,16,16 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text nav.git.label rect=41,177,145,24 value="Git" fontSize=13 color=role:text_muted
+  rect nav.edge rect=201,0,1,1080 fill=role:divider
+  rect nav.workspace-divider rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=7,450,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.add rect=174,452,13,13 name=plus color=role:text
+  rect nav.workspace-selection rect=4,474,165,32 fill=role:selected radius=4
+  rect nav.workspace-selection.indicator rect=6,478,2,24 fill=role:control_border radius=1
+  icon nav.workspace-icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace-name rect=40,482,112,24 value="GAsset" fontSize=13 color=role:text fontRole=medium
+  icon nav.workspace-menu rect=176,484,13,13 name=more color=role:text
+  text nav.drop-hint rect=6,1030,192,24 value="Drop a local folder here" fontSize=12 color=role:text_muted
+  icon nav.settings-icon rect=15,1058,14,14 name=settings color=role:text
+  text nav.settings rect=35,1058,76,22 value="Settings" fontSize=12 color=role:text
+  rect nav.location.surface rect=115,1051,82,26 fill=role:hover radius=4
+  icon nav.location.icon rect=122,1057,14,14 name=folder color=role:text_muted
+  text nav.location.label rect=141,1055,53,21 value="Location" fontSize=13 color=role:text
+  text preview.back rect=211,12,48,24 value="Back" fontSize=13 color=role:text alignment=center
+  icon target.previous rect=275,13,16,16 name=CUI_ICON_CHEVRON_LEFT color=role:text
+  icon target.next rect=307,13,16,16 name=CUI_ICON_CHEVRON_RIGHT color=role:text
+  text preview.filename rect=345,13,320,23 value="draft.uipreview" fontSize=13 color=role:text
+  text preview.status rect=211,45,1680,24 value="This canvas has no screens." fontSize=13 color=role:text_muted
+  rect preview.viewport rect=211,76,1701,995 fill=role:hover
+
+screen preview-invalid "UI Preview · Validation Failed" size=1920x1080 at=0,1152
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  text nav.plugins rect=10,10,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  icon nav.files.icon rect=15,42,16,16 name=file color=role:text_muted
+  text nav.files.label rect=41,41,145,24 value="Files" fontSize=13 color=role:text_muted
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,109,145,24 value="Class Diagrams" fontSize=13 color=role:text_muted
+  icon nav.mindmap.icon rect=15,144,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,143,145,24 value="Mind Maps" fontSize=13 color=role:text_muted
+  rect nav.preview.selection rect=4,68,193,32 fill=role:selected radius=4
+  rect nav.preview.selection.indicator rect=6,72,2,24 fill=role:control_border radius=1
+  icon nav.preview.icon rect=15,76,16,16 name=image color=role:text
+  text nav.preview.label rect=41,75,145,24 value="UI Preview" fontSize=13 color=role:text
+  icon nav.git.icon rect=15,178,16,16 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text nav.git.label rect=41,177,145,24 value="Git" fontSize=13 color=role:text_muted
+  rect nav.edge rect=201,0,1,1080 fill=role:divider
+  rect nav.workspace-divider rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=7,450,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.add rect=174,452,13,13 name=plus color=role:text
+  rect nav.workspace-selection rect=4,474,165,32 fill=role:selected radius=4
+  rect nav.workspace-selection.indicator rect=6,478,2,24 fill=role:control_border radius=1
+  icon nav.workspace-icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace-name rect=40,482,112,24 value="GAsset" fontSize=13 color=role:text fontRole=medium
+  icon nav.workspace-menu rect=176,484,13,13 name=more color=role:text
+  text nav.drop-hint rect=6,1030,192,24 value="Drop a local folder here" fontSize=12 color=role:text_muted
+  icon nav.settings-icon rect=15,1058,14,14 name=settings color=role:text
+  text nav.settings rect=35,1058,76,22 value="Settings" fontSize=12 color=role:text
+  rect nav.location.surface rect=115,1051,82,26 fill=role:hover radius=4
+  icon nav.location.icon rect=122,1057,14,14 name=folder color=role:text_muted
+  text nav.location.label rect=141,1055,53,21 value="Location" fontSize=13 color=role:text
+  text preview.back rect=211,12,48,24 value="Back" fontSize=13 color=role:text alignment=center
+  icon target.previous rect=275,13,16,16 name=CUI_ICON_CHEVRON_LEFT color=role:text
+  icon target.next rect=307,13,16,16 name=CUI_ICON_CHEVRON_RIGHT color=role:text
+  text preview.filename rect=345,13,320,23 value="draft.uipreview" fontSize=13 color=role:text
+  text preview.status rect=211,45,1680,24 value="docs/current/design/draft.uipreview:4:3 Unknown element label" fontSize=13 color=role:text
+  rect preview.viewport rect=211,76,1701,995 fill=role:hover
+
+screen preview-all-artboards "UI Preview · All Screens and Export" size=1920x1080 at=1984,1152
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  text nav.plugins rect=10,10,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  icon nav.files.icon rect=15,42,16,16 name=file color=role:text_muted
+  text nav.files.label rect=41,41,145,24 value="Files" fontSize=13 color=role:text_muted
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,109,145,24 value="Class Diagrams" fontSize=13 color=role:text_muted
+  icon nav.mindmap.icon rect=15,144,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,143,145,24 value="Mind Maps" fontSize=13 color=role:text_muted
+  rect nav.preview.selection rect=4,68,193,32 fill=role:selected radius=4
+  rect nav.preview.selection.indicator rect=6,72,2,24 fill=role:control_border radius=1
+  icon nav.preview.icon rect=15,76,16,16 name=image color=role:text
+  text nav.preview.label rect=41,75,145,24 value="UI Preview" fontSize=13 color=role:text
+  icon nav.git.icon rect=15,178,16,16 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text nav.git.label rect=41,177,145,24 value="Git" fontSize=13 color=role:text_muted
+  rect nav.edge rect=201,0,1,1080 fill=role:divider
+  rect nav.workspace-divider rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=7,450,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.add rect=174,452,13,13 name=plus color=role:text
+  rect nav.workspace-selection rect=4,474,165,32 fill=role:selected radius=4
+  rect nav.workspace-selection.indicator rect=6,478,2,24 fill=role:control_border radius=1
+  icon nav.workspace-icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace-name rect=40,482,112,24 value="GAsset" fontSize=13 color=role:text fontRole=medium
+  icon nav.workspace-menu rect=176,484,13,13 name=more color=role:text
+  text nav.drop-hint rect=6,1030,192,24 value="Drop a local folder here" fontSize=12 color=role:text_muted
+  icon nav.settings-icon rect=15,1058,14,14 name=settings color=role:text
+  text nav.settings rect=35,1058,76,22 value="Settings" fontSize=12 color=role:text
+  rect nav.location.surface rect=115,1051,82,26 fill=role:hover radius=4
+  icon nav.location.icon rect=122,1057,14,14 name=folder color=role:text_muted
+  text nav.location.label rect=141,1055,53,21 value="Location" fontSize=13 color=role:text
+  text preview.back rect=211,12,48,24 value="Back" fontSize=13 color=role:text alignment=center
+  icon target.previous rect=275,13,16,16 name=CUI_ICON_CHEVRON_LEFT color=role:text
+  icon target.next rect=307,13,16,16 name=CUI_ICON_CHEVRON_RIGHT color=role:text
+  text preview.filename rect=345,13,320,23 value="01-desktop.uipreview" fontSize=13 color=role:text
+  rect preview.artboard.outline rect=1383,8,155,28 fill=role:control_border radius=4
+  rect preview.artboard.inside rect=1384,9,153,26 fill=role:surface radius=3
+  text preview.artboard.value rect=1394,13,119,23 value="All screens" fontSize=13 color=role:text
+  icon preview.artboard.arrow rect=1514,15,14,14 name=CUI_ICON_CHEVRONS_UP_DOWN color=role:text_muted
+  text preview.zoom-out.text rect=1550,13,30,23 value="−" fontSize=13 color=role:text alignment=center
+  rect preview.zoom.rail rect=1590,22,90,3 fill=role:divider radius=1
+  rect preview.zoom.thumb rect=1631,17,12,12 fill=role:action radius=6
+  text preview.zoom.percent rect=1718,13,54,23 value="50%" fontSize=13 color=role:text alignment=center
+  text preview.zoom-in.text rect=1686,13,30,23 value="+" fontSize=13 color=role:text alignment=center
+  text preview.fit.text rect=1776,13,50,23 value="Fit" fontSize=13 color=role:text alignment=center
+  text preview.export.text rect=1830,13,63,23 value="Export" fontSize=13 color=role:text_muted alignment=center
+  icon preview.export.text.arrow rect=1895,18,12,12 name=down color=role:text_disabled
+  rect preview.canvas rect=211,43,1701,1028 fill=role:hover
+  text preview.thumbnail.0.title rect=385,144,670,24 value="Table" fontSize=12 color=role:text
+  rect preview.thumbnail.0.border rect=385,168,683,385 fill=role:control_border radius=3
+  rect preview.thumbnail.0.surface rect=386,169,681,383 fill=role:surface radius=2
+  rect preview.thumbnail.0.navigation rect=386,169,68,383 fill=role:hover
+  rect preview.thumbnail.0.toolbar rect=460,174,595,18 fill=role:hover radius=3
+  rect preview.thumbnail.0.row.0 rect=459,202,598,1 fill=role:divider
+  rect preview.thumbnail.0.row.1 rect=459,216,598,1 fill=role:divider
+  rect preview.thumbnail.0.row.2 rect=459,230,598,1 fill=role:divider
+  rect preview.thumbnail.0.row.3 rect=459,244,598,1 fill=role:divider
+  rect preview.thumbnail.0.row.4 rect=459,258,598,1 fill=role:divider
+  rect preview.thumbnail.0.row.5 rect=459,272,598,1 fill=role:divider
+  rect preview.thumbnail.0.row.6 rect=459,286,598,1 fill=role:divider
+  rect preview.thumbnail.0.row.7 rect=459,300,598,1 fill=role:divider
+  text preview.thumbnail.1.title rect=1118,144,670,24 value="Add workspace" fontSize=12 color=role:text
+  rect preview.thumbnail.1.border rect=1118,168,683,385 fill=role:control_border radius=3
+  rect preview.thumbnail.1.surface rect=1119,169,681,383 fill=role:surface radius=2
+  rect preview.thumbnail.1.navigation rect=1119,169,68,383 fill=role:hover
+  rect preview.thumbnail.1.toolbar rect=1193,174,595,18 fill=role:hover radius=3
+  rect preview.thumbnail.1.scrim rect=1119,169,681,383 fill=#00000052
+  rect preview.thumbnail.1.dialog rect=1342,272,235,171 fill=role:raised radius=3
+  text preview.thumbnail.1.dialog.title rect=1353,284,215,24 value="Add workspace" fontSize=10 color=role:text
+  rect preview.thumbnail.1.dialog.field rect=1353,319,210,15 fill=role:hover radius=2
+  rect preview.thumbnail.1.dialog.field2 rect=1353,344,210,15 fill=role:hover radius=2
+  text preview.thumbnail.2.title rect=385,575,670,24 value="Split horizontally" fontSize=12 color=role:text
+  rect preview.thumbnail.2.border rect=385,599,683,385 fill=role:control_border radius=3
+  rect preview.thumbnail.2.surface rect=386,600,681,383 fill=role:surface radius=2
+  rect preview.thumbnail.2.navigation rect=386,600,68,383 fill=role:hover
+  rect preview.thumbnail.2.toolbar rect=460,605,595,18 fill=role:hover radius=3
+  rect preview.thumbnail.2.split rect=760,629,2,350 fill=role:divider
+  rect preview.thumbnail.2.row.0 rect=459,633,598,1 fill=role:divider
+  rect preview.thumbnail.2.row.1 rect=459,647,598,1 fill=role:divider
+  rect preview.thumbnail.2.row.2 rect=459,661,598,1 fill=role:divider
+  rect preview.thumbnail.2.row.3 rect=459,675,598,1 fill=role:divider
+  rect preview.thumbnail.2.row.4 rect=459,689,598,1 fill=role:divider
+  rect preview.thumbnail.2.row.5 rect=459,703,598,1 fill=role:divider
+  rect preview.thumbnail.2.row.6 rect=459,717,598,1 fill=role:divider
+  rect preview.thumbnail.2.row.7 rect=459,731,598,1 fill=role:divider
+  text preview.thumbnail.3.title rect=1118,575,670,24 value="Thumbnail Grid" fontSize=12 color=role:text
+  rect preview.thumbnail.3.border rect=1118,599,683,385 fill=role:control_border radius=3
+  rect preview.thumbnail.3.surface rect=1119,600,681,383 fill=role:surface radius=2
+  rect preview.thumbnail.3.navigation rect=1119,600,68,383 fill=role:hover
+  rect preview.thumbnail.3.toolbar rect=1193,605,595,18 fill=role:hover radius=3
+  rect preview.thumbnail.3.tile.0.0 rect=1197,632,70,70 fill=role:hover radius=4
+  rect preview.thumbnail.3.tile.0.1 rect=1282,632,70,70 fill=role:hover radius=4
+  rect preview.thumbnail.3.tile.0.2 rect=1367,632,70,70 fill=role:hover radius=4
+  rect preview.thumbnail.3.tile.0.3 rect=1452,632,70,70 fill=role:hover radius=4
+  rect preview.thumbnail.3.tile.0.4 rect=1537,632,70,70 fill=role:hover radius=4
+  rect preview.thumbnail.3.tile.0.5 rect=1622,632,70,70 fill=role:hover radius=4
+  rect preview.thumbnail.3.tile.0.6 rect=1707,632,70,70 fill=role:hover radius=4
+  rect preview.thumbnail.3.tile.1.0 rect=1197,716,70,70 fill=role:hover radius=4
+  rect preview.thumbnail.3.tile.1.1 rect=1282,716,70,70 fill=role:hover radius=4
+  rect preview.thumbnail.3.tile.1.2 rect=1367,716,70,70 fill=role:hover radius=4
+  rect preview.thumbnail.3.tile.1.3 rect=1452,716,70,70 fill=role:hover radius=4
+  rect preview.thumbnail.3.tile.1.4 rect=1537,716,70,70 fill=role:hover radius=4
+  rect preview.thumbnail.3.tile.1.5 rect=1622,716,70,70 fill=role:hover radius=4
+  rect preview.thumbnail.3.tile.1.6 rect=1707,716,70,70 fill=role:hover radius=4
+  rect preview.thumbnail.3.tile.2.0 rect=1197,800,70,70 fill=role:hover radius=4
+  rect preview.thumbnail.3.tile.2.1 rect=1282,800,70,70 fill=role:hover radius=4
+  rect preview.thumbnail.3.tile.2.2 rect=1367,800,70,70 fill=role:hover radius=4
+  rect preview.thumbnail.3.tile.2.3 rect=1452,800,70,70 fill=role:hover radius=4
+  rect preview.thumbnail.3.tile.2.4 rect=1537,800,70,70 fill=role:hover radius=4
+  rect preview.thumbnail.3.tile.2.5 rect=1622,800,70,70 fill=role:hover radius=4
+  rect preview.thumbnail.3.tile.2.6 rect=1707,800,70,70 fill=role:hover radius=4
+
+screen preview-exporting "UI Preview · Export PNG" size=1920x1080 at=0,2304
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  text nav.plugins rect=10,10,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  icon nav.files.icon rect=15,42,16,16 name=file color=role:text_muted
+  text nav.files.label rect=41,41,145,24 value="Files" fontSize=13 color=role:text_muted
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,109,145,24 value="Class Diagrams" fontSize=13 color=role:text_muted
+  icon nav.mindmap.icon rect=15,144,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,143,145,24 value="Mind Maps" fontSize=13 color=role:text_muted
+  rect nav.preview.selection rect=4,68,193,32 fill=role:selected radius=4
+  rect nav.preview.selection.indicator rect=6,72,2,24 fill=role:control_border radius=1
+  icon nav.preview.icon rect=15,76,16,16 name=image color=role:text
+  text nav.preview.label rect=41,75,145,24 value="UI Preview" fontSize=13 color=role:text
+  icon nav.git.icon rect=15,178,16,16 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text nav.git.label rect=41,177,145,24 value="Git" fontSize=13 color=role:text_muted
+  rect nav.edge rect=201,0,1,1080 fill=role:divider
+  rect nav.workspace-divider rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=7,450,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.add rect=174,452,13,13 name=plus color=role:text
+  rect nav.workspace-selection rect=4,474,165,32 fill=role:selected radius=4
+  rect nav.workspace-selection.indicator rect=6,478,2,24 fill=role:control_border radius=1
+  icon nav.workspace-icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace-name rect=40,482,112,24 value="GAsset" fontSize=13 color=role:text fontRole=medium
+  icon nav.workspace-menu rect=176,484,13,13 name=more color=role:text
+  text nav.drop-hint rect=6,1030,192,24 value="Drop a local folder here" fontSize=12 color=role:text_muted
+  icon nav.settings-icon rect=15,1058,14,14 name=settings color=role:text
+  text nav.settings rect=35,1058,76,22 value="Settings" fontSize=12 color=role:text
+  rect nav.location.surface rect=115,1051,82,26 fill=role:hover radius=4
+  icon nav.location.icon rect=122,1057,14,14 name=folder color=role:text_muted
+  text nav.location.label rect=141,1055,53,21 value="Location" fontSize=13 color=role:text
+  text preview.back rect=211,12,48,24 value="Back" fontSize=13 color=role:text alignment=center
+  icon target.previous rect=275,13,16,16 name=CUI_ICON_CHEVRON_LEFT color=role:text
+  icon target.next rect=307,13,16,16 name=CUI_ICON_CHEVRON_RIGHT color=role:text
+  text preview.filename rect=345,13,320,23 value="01-desktop.uipreview" fontSize=13 color=role:text
+  rect preview.artboard.outline rect=1383,8,155,28 fill=role:control_border radius=4
+  rect preview.artboard.inside rect=1384,9,153,26 fill=role:surface radius=3
+  text preview.artboard.value rect=1394,13,119,23 value="Table" fontSize=13 color=role:text
+  icon preview.artboard.arrow rect=1514,15,14,14 name=CUI_ICON_CHEVRONS_UP_DOWN color=role:text_muted
+  text preview.zoom-out.text rect=1550,13,30,23 value="−" fontSize=13 color=role:text alignment=center
+  rect preview.zoom.rail rect=1590,22,90,3 fill=role:divider radius=1
+  rect preview.zoom.thumb rect=1631,17,12,12 fill=role:action radius=6
+  text preview.zoom.percent rect=1718,13,54,23 value="50%" fontSize=13 color=role:text alignment=center
+  text preview.zoom-in.text rect=1686,13,30,23 value="+" fontSize=13 color=role:text alignment=center
+  text preview.fit.text rect=1776,13,50,23 value="Fit" fontSize=13 color=role:text alignment=center
+  text preview.export.text rect=1830,13,63,23 value="Export" fontSize=13 color=role:text_muted alignment=center
+  icon preview.export.text.arrow rect=1895,18,12,12 name=down color=role:text_disabled
+  rect preview.canvas rect=211,43,1701,1028 fill=role:hover
+  text preview.board-title rect=437,186,410,24 value="Table" fontSize=12 color=role:text
+  rect preview.board-border rect=436,205,1250,704 fill=role:control_border radius=2
+  rect preview.board rect=437,206,1248,702 fill=role:surface
+  rect preview.board-navigation rect=559,206,1,702 fill=role:divider
+  rect preview.board-file-selected rect=441,226,114,21 fill=role:selected radius=6
+  icon preview.board-feature.0.icon rect=447,231,10,10 name=file color=role:text
+  text preview.board-feature.0.label rect=463,230,80,13 value="Files" fontSize=9 color=role:text
+  icon preview.board-feature.1.icon rect=447,252,10,10 name=box color=role:text
+  text preview.board-feature.1.label rect=463,251,80,13 value="Server" fontSize=9 color=role:text
+  icon preview.board-feature.2.icon rect=447,273,10,10 name=box color=role:text
+  text preview.board-feature.2.label rect=463,272,80,13 value="Class Diagrams" fontSize=9 color=role:text
+  icon preview.board-feature.3.icon rect=447,294,10,10 name=tree color=role:text
+  text preview.board-feature.3.label rect=463,293,80,13 value="Mind Maps" fontSize=9 color=role:text
+  icon preview.board-feature.4.icon rect=447,315,10,10 name=image color=role:text
+  text preview.board-feature.4.label rect=463,314,80,13 value="UI Preview" fontSize=9 color=role:text
+  rect preview.board-workspace rect=437,438,123,1 fill=role:divider
+  icon preview.board-gasset-icon rect=447,457,10,10 name=folder color=role:text
+  text preview.board-gasset rect=464,456,92,24 value="GAsset" fontSize=9 color=role:text fontRole=medium
+  rect preview.board-path rect=573,210,1098,22 fill=role:hover radius=4
+  text preview.board-path-label rect=582,214,190,24 value="GAsset" fontSize=9 color=role:text
+  rect preview.board-table-header rect=561,238,1123,20 fill=role:hover
+  text preview.board-header.133 rect=570,242,210,24 value="Name" fontSize=9 color=role:text
+  text preview.board-header.354 rect=791,242,82,24 value="Type" fontSize=9 color=role:text
+  text preview.board-header.447 rect=884,242,130,24 value="Size" fontSize=9 color=role:text
+  icon preview.board-row.0.icon rect=580,262,9,9 name=folder color=role:text
+  text preview.board-row.0.name rect=595,260,200,15 value="assets" fontSize=9 color=role:text
+  text preview.board-row.0.type rect=791,260,80,15 value="Folder" fontSize=9 color=role:text
+  text preview.board-row.0.size rect=884,260,90,15 value="58.8 KB" fontSize=9 color=role:text
+  rect preview.board-row.0.divider rect=561,274,1123,1 fill=role:divider
+  icon preview.board-row.1.icon rect=580,278,9,9 name=folder color=role:text
+  text preview.board-row.1.name rect=595,276,200,15 value="docs" fontSize=9 color=role:text
+  text preview.board-row.1.type rect=791,276,80,15 value="Folder" fontSize=9 color=role:text
+  text preview.board-row.1.size rect=884,276,90,15 value="309.7 KB" fontSize=9 color=role:text
+  rect preview.board-row.1.divider rect=561,290,1123,1 fill=role:divider
+  icon preview.board-row.2.icon rect=580,294,9,9 name=folder color=role:text
+  text preview.board-row.2.name rect=595,292,200,15 value="include" fontSize=9 color=role:text
+  text preview.board-row.2.type rect=791,292,80,15 value="Folder" fontSize=9 color=role:text
+  text preview.board-row.2.size rect=884,292,90,15 value="388.6 KB" fontSize=9 color=role:text
+  rect preview.board-row.2.divider rect=561,306,1123,1 fill=role:divider
+  icon preview.board-row.3.icon rect=580,310,9,9 name=folder color=role:text
+  text preview.board-row.3.name rect=595,308,200,15 value="references" fontSize=9 color=role:text
+  text preview.board-row.3.type rect=791,308,80,15 value="Folder" fontSize=9 color=role:text
+  text preview.board-row.3.size rect=884,308,90,15 value="0 B" fontSize=9 color=role:text
+  rect preview.board-row.3.divider rect=561,322,1123,1 fill=role:divider
+  icon preview.board-row.4.icon rect=580,326,9,9 name=folder color=role:text
+  text preview.board-row.4.name rect=595,324,200,15 value="scripts" fontSize=9 color=role:text
+  text preview.board-row.4.type rect=791,324,80,15 value="Folder" fontSize=9 color=role:text
+  text preview.board-row.4.size rect=884,324,90,15 value="82.6 KB" fontSize=9 color=role:text
+  rect preview.board-row.4.divider rect=561,338,1123,1 fill=role:divider
+  icon preview.board-row.5.icon rect=580,342,9,9 name=folder color=role:text
+  text preview.board-row.5.name rect=595,340,200,15 value="src" fontSize=9 color=role:text
+  text preview.board-row.5.type rect=791,340,80,15 value="Folder" fontSize=9 color=role:text
+  text preview.board-row.5.size rect=884,340,90,15 value="4.70 MB" fontSize=9 color=role:text
+  rect preview.board-row.5.divider rect=561,354,1123,1 fill=role:divider
+  icon preview.board-row.6.icon rect=580,358,9,9 name=folder color=role:text
+  text preview.board-row.6.name rect=595,356,200,15 value="tests" fontSize=9 color=role:text
+  text preview.board-row.6.type rect=791,356,80,15 value="Folder" fontSize=9 color=role:text
+  text preview.board-row.6.size rect=884,356,90,15 value="381.3 KB" fontSize=9 color=role:text
+  rect preview.board-row.6.divider rect=561,370,1123,1 fill=role:divider
+  icon preview.board-row.7.icon rect=580,374,9,9 name=folder color=role:text
+  text preview.board-row.7.name rect=595,372,200,15 value="third_party" fontSize=9 color=role:text
+  text preview.board-row.7.type rect=791,372,80,15 value="Folder" fontSize=9 color=role:text
+  text preview.board-row.7.size rect=884,372,90,15 value="80.7 KB" fontSize=9 color=role:text
+  rect preview.board-row.7.divider rect=561,386,1123,1 fill=role:divider
+  icon preview.board-row.8.icon rect=580,390,9,9 name=file color=role:text
+  text preview.board-row.8.name rect=595,388,200,15 value="AGENTS.md" fontSize=9 color=role:text
+  text preview.board-row.8.type rect=791,388,80,15 value="md" fontSize=9 color=role:text
+  text preview.board-row.8.size rect=884,388,90,15 value="10.2 KB" fontSize=9 color=role:text
+  rect preview.board-row.8.divider rect=561,402,1123,1 fill=role:divider
+  icon preview.board-row.9.icon rect=580,406,9,9 name=file color=role:text
+  text preview.board-row.9.name rect=595,404,200,15 value="go.mod" fontSize=9 color=role:text
+  text preview.board-row.9.type rect=791,404,80,15 value="txt" fontSize=9 color=role:text
+  text preview.board-row.9.size rect=884,404,90,15 value="1.07 KB" fontSize=9 color=role:text
+  rect preview.board-row.9.divider rect=561,418,1123,1 fill=role:divider
+  icon preview.board-row.10.icon rect=580,422,9,9 name=file color=role:text
+  text preview.board-row.10.name rect=595,420,200,15 value="mygo.json" fontSize=9 color=role:text
+  text preview.board-row.10.type rect=791,420,80,15 value="json" fontSize=9 color=role:text
+  text preview.board-row.10.size rect=884,420,90,15 value="4.90 KB" fontSize=9 color=role:text
+  rect preview.board-row.10.divider rect=561,434,1123,1 fill=role:divider
+  rect preview.export.status.surface rect=211,43,1701,25 fill=role:surface
+  text preview.export.status rect=211,45,1550,24 value="Exporting PNG…" fontSize=13 color=role:text_muted

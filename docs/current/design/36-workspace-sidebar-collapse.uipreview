@@ -1,0 +1,144 @@
+preview 1
+# Guide docs/current/workspace-sidebar-collapse.md
+# Normal and Collapsed, with one sampled frame of the width transition.
+
+screen comparison "Sidebar Width Transition" size=1072x636 at=0,0
+  rect canvas rect=0,0,1072,636 fill=role:window
+  text normal.caption rect=24,15,328,26 value="Normal" fontSize=14 color=role:text fontRole=medium
+  rect normal.frame rect=23,50,330,562 fill=role:divider radius=5
+  rect normal.workspace rect=24,51,328,560 fill=role:surface radius=4
+  rect normal.sidebar rect=24,51,204,560 fill=role:sidebar
+  rect normal.boundary rect=228,51,1,560 fill=role:divider
+  rect normal.boundary.grip rect=227,346,3,30 fill=role:text_muted radius=1
+  text normal.plugins rect=34,61,157,22 value="Plugins" fontSize=13 color=role:text_muted
+  rect normal.toggle rect=196,55,28,28 fill=role:hover radius=6
+  icon normal.toggle.icon rect=202,61,16,16 name=CUI_ICON_PANEL_LEFT color=#BDADF2
+  rect normal.files.active rect=28,85,196,32 fill=role:selected radius=7
+  icon normal.files.icon rect=34,93,16,16 name=CUI_ICON_FILE color=#8FC4EB
+  text normal.files.label rect=60,92,160,25 value="Files" fontSize=13 color=role:text
+  icon normal.artboards.icon rect=34,127,16,16 name=document.artboard color=#E7AA82
+  text normal.artboards.label rect=60,126,160,25 value="UI Preview" fontSize=13 color=role:text
+  icon normal.class.icon rect=34,161,16,16 name=document.class color=#9ABCF2
+  text normal.class.label rect=60,160,160,25 value="Class Diagrams" fontSize=13 color=role:text
+  icon normal.mindmap.icon rect=34,195,16,16 name=document.mindmap color=#83CFB8
+  text normal.mindmap.label rect=60,194,160,25 value="Mind Maps" fontSize=13 color=role:text
+  icon normal.git.icon rect=34,229,16,16 name=CUI_ICON_GIT_BRANCH color=#EF9B87
+  text normal.git.label rect=60,228,160,25 value="Git" fontSize=13 color=role:text
+  rect normal.section.divider rect=24,273,204,1 fill=role:divider
+  rect normal.section.grip rect=117,272,18,3 fill=role:text_muted radius=1
+  text normal.workspaces.label rect=34,284,157,22 value="Workspaces" fontSize=13 color=role:text_muted
+  icon normal.workspace.add rect=200,285,16,16 name=CUI_ICON_PLUS color=role:text_muted
+  rect normal.gasset.active rect=28,308,196,32 fill=role:selected radius=7
+  text normal.gasset.initial rect=28,315,28,25 value="G" fontSize=15 color=#9ABCF2 alignment=center fontRole=medium
+  text normal.gasset.label rect=60,315,135,25 value="GAsset" fontSize=13 color=role:text
+  icon normal.gasset.actions rect=201,316,16,16 name=CUI_ICON_ELLIPSIS color=role:text_muted
+  text normal.library.initial rect=28,349,28,25 value="L" fontSize=15 color=#BDADF2 alignment=center fontRole=medium
+  text normal.library.label rect=60,349,160,25 value="Library" fontSize=13 color=role:text
+  text normal.samples.initial rect=28,383,28,25 value="S" fontSize=15 color=#83CFB8 alignment=center fontRole=medium
+  text normal.samples.label rect=60,383,160,25 value="Samples" fontSize=13 color=role:text
+  rect normal.footer rect=24,581,204,30 fill=role:raised
+  rect normal.footer.rule rect=24,581,204,1 fill=role:divider
+  icon normal.footer.settings.icon rect=34,588,16,16 name=CUI_ICON_SETTINGS color=role:text_muted
+  text normal.footer.settings.label rect=56,588,53,23 value="Settings" fontSize=13 color=role:text
+  icon normal.footer.terminal.icon rect=115,588,16,16 name=CUI_ICON_SQUARE_TERMINAL color=role:text_muted
+  icon normal.footer.host.icon rect=142,588,16,16 name=CUI_ICON_MONITOR color=role:text_muted
+  rect normal.path rect=240,61,104,29 fill=role:raised radius=4
+  icon normal.path.icon rect=246,67,16,16 name=CUI_ICON_FOLDER color=role:text_muted
+  text normal.path.label rect=268,68,75,22 value="GAsset" fontSize=13 color=role:text
+  rect normal.files.header rect=240,98,104,25 fill=role:raised radius=3
+  text normal.files.header.label rect=248,103,90,20 value="Name" fontSize=12 color=role:text_muted
+  icon normal.files.0.icon rect=247,131,16,16 name=CUI_ICON_FOLDER color=#C9B88C
+  text normal.files.0.label rect=269,131,75,22 value="docs" fontSize=13 color=role:text
+  rect normal.files.0.rule rect=240,153,104,1 fill=role:divider
+  icon normal.files.1.icon rect=247,160,16,16 name=CUI_ICON_FOLDER color=#C9B88C
+  text normal.files.1.label rect=269,160,75,22 value="references" fontSize=13 color=role:text
+  rect normal.files.1.rule rect=240,182,104,1 fill=role:divider
+  icon normal.files.2.icon rect=247,189,16,16 name=CUI_ICON_FOLDER color=#C9B88C
+  text normal.files.2.label rect=269,189,75,22 value="src" fontSize=13 color=role:text
+  rect normal.files.2.rule rect=240,211,104,1 fill=role:divider
+  text transition.caption rect=372,15,328,26 value="During toggle" fontSize=14 color=role:text fontRole=medium
+  rect transition.frame rect=371,50,330,562 fill=role:divider radius=5
+  rect transition.workspace rect=372,51,328,560 fill=role:surface radius=4
+  rect transition.sidebar rect=372,51,104,560 fill=role:sidebar
+  rect transition.boundary rect=476,51,1,560 fill=role:divider
+  text transition.plugins rect=382,61,57,22 value="Plugins" fontSize=13 color=role:text_muted
+  rect transition.toggle rect=444,55,28,28 fill=role:hover radius=6
+  icon transition.toggle.icon rect=450,61,16,16 name=CUI_ICON_PANEL_LEFT color=#BDADF2
+  rect transition.files.active rect=376,85,96,32 fill=role:selected radius=7
+  icon transition.files.icon rect=382,93,16,16 name=CUI_ICON_FILE color=#8FC4EB
+  text transition.files.label rect=408,92,60,25 value="Files" fontSize=13 color=role:text
+  icon transition.artboards.icon rect=382,127,16,16 name=document.artboard color=#E7AA82
+  text transition.artboards.label rect=408,126,60,25 value="UI Preview" fontSize=13 color=role:text
+  icon transition.class.icon rect=382,161,16,16 name=document.class color=#9ABCF2
+  text transition.class.label rect=408,160,60,25 value="Class Diagrams" fontSize=13 color=role:text
+  icon transition.mindmap.icon rect=382,195,16,16 name=document.mindmap color=#83CFB8
+  text transition.mindmap.label rect=408,194,60,25 value="Mind Maps" fontSize=13 color=role:text
+  icon transition.git.icon rect=382,229,16,16 name=CUI_ICON_GIT_BRANCH color=#EF9B87
+  text transition.git.label rect=408,228,60,25 value="Git" fontSize=13 color=role:text
+  rect transition.section.divider rect=372,273,104,1 fill=role:divider
+  rect transition.section.grip rect=415,272,18,3 fill=role:text_muted radius=1
+  text transition.workspaces.label rect=382,284,57,22 value="Workspaces" fontSize=13 color=role:text_muted
+  icon transition.workspace.add rect=448,285,16,16 name=CUI_ICON_PLUS color=role:text_muted
+  rect transition.gasset.active rect=376,308,96,32 fill=role:selected radius=7
+  text transition.gasset.initial rect=376,315,28,25 value="G" fontSize=15 color=#9ABCF2 alignment=center fontRole=medium
+  text transition.gasset.label rect=408,315,35,25 value="GAsset" fontSize=13 color=role:text
+  icon transition.gasset.actions rect=449,316,16,16 name=CUI_ICON_ELLIPSIS color=role:text_muted
+  text transition.library.initial rect=376,349,28,25 value="L" fontSize=15 color=#BDADF2 alignment=center fontRole=medium
+  text transition.library.label rect=408,349,60,25 value="Library" fontSize=13 color=role:text
+  text transition.samples.initial rect=376,383,28,25 value="S" fontSize=15 color=#83CFB8 alignment=center fontRole=medium
+  text transition.samples.label rect=408,383,60,25 value="Samples" fontSize=13 color=role:text
+  rect transition.footer rect=372,581,104,30 fill=role:raised
+  rect transition.footer.rule rect=372,581,104,1 fill=role:divider
+  icon transition.footer.settings.icon rect=382,588,16,16 name=CUI_ICON_SETTINGS color=role:text_muted
+  text transition.footer.settings.label rect=404,588,53,23 value="Settings" fontSize=13 color=role:text
+  rect transition.path rect=488,61,204,29 fill=role:raised radius=4
+  icon transition.path.icon rect=494,67,16,16 name=CUI_ICON_FOLDER color=role:text_muted
+  text transition.path.label rect=516,68,175,22 value="GAsset" fontSize=13 color=role:text
+  rect transition.files.header rect=488,98,204,25 fill=role:raised radius=3
+  text transition.files.header.label rect=496,103,190,20 value="Name" fontSize=12 color=role:text_muted
+  icon transition.files.0.icon rect=495,131,16,16 name=CUI_ICON_FOLDER color=#C9B88C
+  text transition.files.0.label rect=517,131,175,22 value="docs" fontSize=13 color=role:text
+  rect transition.files.0.rule rect=488,153,204,1 fill=role:divider
+  icon transition.files.1.icon rect=495,160,16,16 name=CUI_ICON_FOLDER color=#C9B88C
+  text transition.files.1.label rect=517,160,175,22 value="references" fontSize=13 color=role:text
+  rect transition.files.1.rule rect=488,182,204,1 fill=role:divider
+  icon transition.files.2.icon rect=495,189,16,16 name=CUI_ICON_FOLDER color=#C9B88C
+  text transition.files.2.label rect=517,189,175,22 value="src" fontSize=13 color=role:text
+  rect transition.files.2.rule rect=488,211,204,1 fill=role:divider
+  text collapsed.caption rect=720,15,328,26 value="Collapsed" fontSize=14 color=role:text fontRole=medium
+  rect collapsed.frame rect=719,50,330,562 fill=role:divider radius=5
+  rect collapsed.workspace rect=720,51,328,560 fill=role:surface radius=4
+  rect collapsed.sidebar rect=720,51,36,560 fill=role:sidebar
+  rect collapsed.boundary rect=756,51,1,560 fill=role:divider
+  rect collapsed.toggle rect=724,55,28,28 fill=role:hover radius=6
+  icon collapsed.toggle.icon rect=730,61,16,16 name=CUI_ICON_PANEL_LEFT color=#BDADF2
+  rect collapsed.files.active rect=724,85,28,32 fill=role:selected radius=7
+  icon collapsed.files.icon rect=730,93,16,16 name=CUI_ICON_FILE color=#8FC4EB
+  icon collapsed.artboards.icon rect=730,127,16,16 name=document.artboard color=#E7AA82
+  icon collapsed.class.icon rect=730,161,16,16 name=document.class color=#9ABCF2
+  icon collapsed.mindmap.icon rect=730,195,16,16 name=document.mindmap color=#83CFB8
+  icon collapsed.git.icon rect=730,229,16,16 name=CUI_ICON_GIT_BRANCH color=#EF9B87
+  rect collapsed.section.divider rect=720,273,36,1 fill=role:divider
+  rect collapsed.section.grip rect=729,272,18,3 fill=role:text_muted radius=1
+  icon collapsed.workspace.add rect=728,285,16,16 name=CUI_ICON_PLUS color=role:text_muted
+  rect collapsed.gasset.active rect=724,308,28,32 fill=role:selected radius=7
+  text collapsed.gasset.initial rect=724,315,28,25 value="G" fontSize=15 color=#9ABCF2 alignment=center fontRole=medium
+  text collapsed.library.initial rect=724,349,28,25 value="L" fontSize=15 color=#BDADF2 alignment=center fontRole=medium
+  text collapsed.samples.initial rect=724,383,28,25 value="S" fontSize=15 color=#83CFB8 alignment=center fontRole=medium
+  rect collapsed.footer rect=720,581,36,30 fill=role:raised
+  rect collapsed.footer.rule rect=720,581,36,1 fill=role:divider
+  icon collapsed.footer.settings.icon rect=730,588,16,16 name=CUI_ICON_SETTINGS color=role:text_muted
+  rect collapsed.path rect=768,61,272,29 fill=role:raised radius=4
+  icon collapsed.path.icon rect=774,67,16,16 name=CUI_ICON_FOLDER color=role:text_muted
+  text collapsed.path.label rect=796,68,243,22 value="GAsset" fontSize=13 color=role:text
+  rect collapsed.files.header rect=768,98,272,25 fill=role:raised radius=3
+  text collapsed.files.header.label rect=776,103,258,20 value="Name" fontSize=12 color=role:text_muted
+  icon collapsed.files.0.icon rect=775,131,16,16 name=CUI_ICON_FOLDER color=#C9B88C
+  text collapsed.files.0.label rect=797,131,243,22 value="docs" fontSize=13 color=role:text
+  rect collapsed.files.0.rule rect=768,153,272,1 fill=role:divider
+  icon collapsed.files.1.icon rect=775,160,16,16 name=CUI_ICON_FOLDER color=#C9B88C
+  text collapsed.files.1.label rect=797,160,243,22 value="references" fontSize=13 color=role:text
+  rect collapsed.files.1.rule rect=768,182,272,1 fill=role:divider
+  icon collapsed.files.2.icon rect=775,189,16,16 name=CUI_ICON_FOLDER color=#C9B88C
+  text collapsed.files.2.label rect=797,189,243,22 value="src" fontSize=13 color=role:text
+  rect collapsed.files.2.rule rect=768,211,272,1 fill=role:divider

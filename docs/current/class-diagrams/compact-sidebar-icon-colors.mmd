@@ -1,0 +1,25 @@
+classDiagram
+    accTitle: Desktop Application Icons
+    class ApplicationIconCatalog {
+        Artwork(role)
+        Accent(role, theme)
+    }
+    class IconStore {
+        Lookup(role)
+        Set(role, source)
+    }
+    class ApplicationIconRenderer {
+        Draw(role, size)
+        DrawVariant(role, artwork, size)
+    }
+    class Desktop
+    class CustomIconsPage
+    class ResourceProviders
+    class ApplicationIconTools
+    ApplicationIconRenderer --> ApplicationIconCatalog : chooses built-in artwork and accent
+    ApplicationIconRenderer --> IconStore : reads role override
+    Desktop --> ApplicationIconRenderer : draws navigation, files, and commands
+    CustomIconsPage --> ApplicationIconRenderer : previews each role
+    CustomIconsPage --> IconStore : replaces and restores artwork
+    ApplicationIconTools --> IconStore : uses the same stored overrides
+    Desktop --> ResourceProviders : reads contributed resource artwork

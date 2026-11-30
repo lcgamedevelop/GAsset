@@ -1,0 +1,79 @@
+package plugins
+
+import (
+	"slices"
+
+	"github.com/lcgamedevelop/GAsset/src/sdk"
+)
+
+type Contribution struct {
+	sdk.UIContribution
+	Owner sdk.OwnerRef
+}
+
+type Snapshot struct {
+	Revision string
+	Packages []Package
+}
+
+func (h *Host) Snapshot() Snapshot {
+	h.mu.RLock()
+	defer h.mu.RUnlock()
+	return Snapshot{Revision: h.revision, Packages: clonePackages(h.packages)}
+}
+
+func (h *Host) Revision() string {
+	h.mu.RLock()
+	defer h.mu.RUnlock()
+	return h.revision
+}
+
+func (h *Host) Contributions() []Contribution {
+	return h.Snapshot().Contributions()
+}
+
+func (s Snapshot) Contributions() []Contribution {
+	var result []Contribution
+	for _, provider := range s.Packages {
+		if provider.Enabled {
+			for _, view := range provider.Views {
+				result = append(result, Contribution{UIContribution: view, Owner: sdk.OwnerRef{
+					ProviderID: provider.ID, Generation: provider.Generation,
+				}})
+			}
+		}
+	}
+	return result
+}
+
+func (h *Host) ResourceType(providerID, typeID string) (sdk.ResourceType, Package, bool) {
+	provider, ok := h.Find(providerID)
+	if !ok {
+		return sdk.ResourceType{}, Package{}, false
+	}
+	for _, kind := range provider.Types {
+		if kind.ID == typeID {
+			return kind, provider, true
+		}
+	}
+	return sdk.ResourceType{}, Package{}, false
+}
+
+func (h *Host) CapabilityAction(providerID, typeID, capabilityID string) (string, bool) {
+	provider, ok := h.Find(providerID)
+	if !ok {
+		return "", false
+	}
+	for _, capability := range provider.Capabilities {
+		if capability.ID == capabilityID && (len(capability.Types) == 0 || slices.Contains(capability.Types, typeID)) {
+			return capability.Action, true
+		}
+	}
+	return "", false
+}
+
+func (h *Host) ScopeAvailable(scope string) bool {
+	h.mu.RLock()
+	defer h.mu.RUnlock()
+	return !h.closedScopes[scope] && h.ctx.Err() == nil
+}

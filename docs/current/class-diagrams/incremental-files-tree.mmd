@@ -1,0 +1,101 @@
+classDiagram
+  accTitle: Incremental Files Tree Updates
+
+  class Session {
+    +Generation string
+    -watch(ctx, root)
+    -queueWatchBatch(root, events)
+    +BrowseReferences(ctx, query, metadataLimit, additionalNames)
+    +SubscribeCatalogChanges(callback)
+  }
+  class Catalog {
+    +Revision(ctx) int64
+    -scan(ctx, root, directory, classifier, rules, changes)
+    -readPublishedChanges(ctx, scope, priorFailures, coverageUnknown, batch)
+  }
+  class CatalogChangeBatch {
+    +Generation string
+    +Revision int64
+    +Paths []CatalogPathChange
+    +LiveScopes []MountedPathKey
+    +FailedScopes []MountedPathKey
+    +RecoveryScopes []MountedPathKey
+  }
+  class CatalogPathChange {
+    +Path MountedPathKey
+    +Fields CatalogFields
+  }
+  class MountedPathKey {
+    +RootID string
+    +Relative string
+    +Parent() MountedPathKey
+    +Within(scope) bool
+  }
+  class Desktop {
+    -requestWorkspaceSession(id)
+    -dispatchTreeNotifications()
+    -outlineView(context, pane, width)
+    -requestVisibleTreeWork(pane)
+    -finishTreeBranch(pane, branch, ticket, result)
+    -commitPath(pane, folder, request)
+  }
+  class sessionOpen {
+    -value Session
+    -stopChanges()
+    -published AtomicRevision
+  }
+  class treeChangeDispatcher {
+    -pending map
+    -scheduled bool
+  }
+  class browser {
+    -place ViewState
+    -revision uint64
+    -tree outlineState
+  }
+  class outlineState {
+    -markDirty(batch, sort, hidden)
+    -demand() treeDemand
+    -replaceBranch(key, references, entries)
+    -restorePosition() bool
+  }
+  class treeBranch {
+    -items []treeItem
+    -revision int64
+    -dirty int64
+    -loading bool
+  }
+  class treeNode {
+    -ref Reference
+    -entry Entry
+    -dirty int64
+  }
+  class branchReadTicket {
+    -parent MountedPathKey
+    -session Session
+    -paneRevision uint64
+    -revision int64
+  }
+  class OutlineState {
+    <<MyGo>>
+    +Generation uint64
+    +Open Selection
+    +List ListState
+  }
+
+  Session *-- Catalog : owns the index
+  Catalog --> CatalogChangeBatch : captures committed scopes
+  Session --> CatalogChangeBatch : publishes changes
+  CatalogChangeBatch *-- CatalogPathChange : lists indexed changes
+  CatalogPathChange --> MountedPathKey : identifies the affected row
+  Desktop *-- sessionOpen : retains desktop subscription
+  sessionOpen --> Session : uses the shared runtime session
+  Desktop *-- treeChangeDispatcher : queues scoped notifications
+  treeChangeDispatcher --> CatalogChangeBatch : coalesces window work
+  Desktop o-- browser : owns file panes
+  browser *-- outlineState : owns the tree projection
+  outlineState o-- treeBranch : caches sibling lists
+  outlineState o-- treeNode : caches row metadata
+  Desktop --> branchReadTicket : validates worker results
+  branchReadTicket --> Session : reads through the mounted query
+  outlineState *-- OutlineState : preserves native viewport and selection

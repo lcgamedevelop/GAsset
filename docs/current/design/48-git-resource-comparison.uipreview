@@ -1,0 +1,52 @@
+preview 1
+# Guide docs/current/git-resource-comparison.md
+
+screen visual "Git · Visual comparison" size=1080x590 at=0,0
+  rect window rect=0,0,1080,590 fill=role:window
+  rect changes rect=12,13,285,563 fill=role:surface radius=4
+  text changes.title rect=22,14,260,34 value="Commit files" fontSize=13 color=role:text
+  rect selected rect=15,54,278,33 fill=role:selected radius=3
+  text file rect=25,54,258,33 value="docs/task-center.mmd" fontSize=13 color=role:text
+  rect diff rect=308,13,760,563 fill=role:surface radius=4
+  rect heading rect=309,14,758,37 fill=role:raised
+  text path rect=320,14,548,37 value="docs/task-center.mmd" fontSize=13 fontRole=medium color=role:text
+  rect visual.button rect=920,20,68,25 fill=role:selected radius=4
+  text visual.label rect=920,20,68,25 value="Visual" fontSize=13 alignment=center color=role:text
+  text text.label rect=994,20,65,25 value="Text" fontSize=13 alignment=center color=role:text
+  text link rect=320,52,400,34 value="Linked views" fontSize=13 color=role:text_muted
+  text shrink rect=924,52,34,34 value="−" fontSize=16 alignment=center color=role:text
+  text enlarge rect=963,52,34,34 value="+" fontSize=16 alignment=center color=role:text
+  rect fit.button rect=1002,56,54,26 fill=role:raised radius=4
+  text fit.label rect=1002,56,54,26 value="Fit" fontSize=13 alignment=center color=role:text
+  rect sides rect=309,87,758,34 fill=role:raised
+  text old rect=321,87,346,34 value="Parent commit · 12c38db" fontSize=13 color=role:text
+  text next rect=699,87,355,34 value="Selected commit · 617e9bf" fontSize=13 color=role:text
+  rect divider rect=687,87,1,487 fill=role:divider
+  rect before.image rect=330,152,334,384 fill=role:window radius=4
+  rect after.image rect=710,152,334,384 fill=role:window radius=4
+  rect old.workspace rect=404,209,186,64 fill=role:raised radius=5
+  text old.workspace.label rect=405,209,184,64 value="Workspace" fontSize=17 alignment=center color=role:text
+  rect old.relation rect=496,273,2,70 fill=role:divider
+  rect old.registry rect=404,343,186,64 fill=role:raised radius=5
+  text old.registry.label rect=405,343,184,64 value="TaskRegistry" fontSize=17 alignment=center color=role:text
+  rect next.workspace rect=785,188,184,61 fill=role:raised radius=5
+  text next.workspace.label rect=785,188,184,61 value="Workspace" fontSize=17 alignment=center color=role:text
+  rect next.relation rect=876,249,2,52 fill=role:divider
+  rect next.registry rect=785,301,184,61 fill=role:raised radius=5
+  text next.registry.label rect=785,301,184,61 value="TaskRegistry" fontSize=17 alignment=center color=role:text
+  rect next.active.relation rect=876,362,2,52 fill=role:divider
+  rect next.active rect=785,414,184,61 fill=role:raised radius=5
+  text next.active.label rect=785,414,184,61 value="Task" fontSize=17 alignment=center color=role:text
+
+screen addition "Git · Added image" size=940x440 at=1130,0
+  rect window rect=0,0,940,440 fill=role:window
+  rect diff rect=14,14,912,412 fill=role:surface radius=4
+  rect heading rect=15,15,910,41 fill=role:raised
+  text path rect=28,15,700,41 value="assets/cover.png" fontSize=13 color=role:text
+  text linked rect=28,57,690,33 value="Linked views · Refresh to capture current versions" fontSize=13 color=role:text_muted
+  rect sides rect=15,92,910,34 fill=role:raised
+  text before rect=28,92,429,34 value="Index" fontSize=13 color=role:text
+  text after rect=484,92,429,34 value="Worktree" fontSize=13 color=role:text
+  rect divider rect=469,92,1,333 fill=role:divider
+  text missing rect=34,252,402,30 value="File absent in this version" fontSize=13 alignment=center color=role:text_muted
+  rect picture rect=504,152,387,245 fill=role:selected radius=4

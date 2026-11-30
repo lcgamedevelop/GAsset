@@ -1,0 +1,112 @@
+preview 1
+# Guide docs/current/settings.md
+
+screen navigation-general "General" size=1280x850 at=0,0
+  rect background rect=0,0,1280,850 fill=role:window
+  rect sidebar rect=0,0,224,850 fill=role:sidebar
+  rect navigation.rule rect=223,0,1,850 fill=role:divider
+  text back rect=16,8,200,32 value="Back to files" fontSize=13 color=role:text
+  rect left-header.rule rect=8,48,208,1 fill=role:divider
+  rect menu-search.surface rect=8,58,208,28 fill=role:raised
+  text menu-search rect=16,58,192,28 value="Search menus" fontSize=12 color=role:text_muted
+  text category.basic rect=16,102,200,30 value="Application preferences" fontSize=12 color=role:text_muted
+  rect selected rect=32,134,184,32 fill=role:selected
+  text nav.general rect=48,134,164,32 value="General" fontSize=12 color=role:text
+  text nav.appearance rect=48,166,164,32 value="Appearance and colors" fontSize=12 color=role:text
+  text nav.icons rect=48,198,164,32 value="Custom icons" fontSize=12 color=role:text
+  text nav.shortcuts rect=48,230,164,32 value="Keyboard shortcuts" fontSize=12 color=role:text
+  text category.resources rect=16,262,200,30 value="Files and workspaces" fontSize=12 color=role:text_muted
+  text category.documents rect=16,294,200,30 value="Documents and thumbnails" fontSize=12 color=role:text_muted
+  text category.connections rect=16,326,200,30 value="Tools and connections" fontSize=12 color=role:text_muted
+  text category.maintenance rect=16,358,200,30 value="Performance and maintenance" fontSize=12 color=role:text_muted
+  text category.plugins rect=16,390,200,30 value="Plugins" fontSize=12 color=role:text_muted
+  text content.title rect=240,8,530,32 value="Application preferences / General" fontSize=14 color=role:text
+  rect content-search.surface rect=808,10,300,28 fill=role:raised
+  text content-search rect=818,10,280,28 value="Search settings" fontSize=12 color=role:text_muted
+  text defaults rect=1122,8,142,32 value="Restore defaults" fontSize=12 color=role:text
+  rect content-header.rule rect=240,48,1024,1 fill=role:divider
+  text summary rect=244,65,1008,42 value="Choose how the application starts, closes, and displays its language." fontSize=12 color=role:text_muted
+  text section.0 rect=244,118,1008,30 value="Startup and window" fontSize=13 color=role:text
+  rect section-rule.0 rect=244,148,1008,1 fill=role:divider
+  text field.1 rect=244,160,650,27 value="Startup page" fontSize=13 color=role:text
+  rect editor.1 rect=1002,160,250,30 fill=role:raised
+  text value.1 rect=1012,160,230,30 value="app" fontSize=12 color=role:text
+  rect field-rule.1 rect=244,212,1008,1 fill=role:divider
+  text field.2 rect=244,225,650,27 value="When closing the main window" fontSize=13 color=role:text
+  rect editor.2 rect=1002,225,250,30 fill=role:raised
+  text value.2 rect=1012,225,230,30 value="quit" fontSize=12 color=role:text
+  rect field-rule.2 rect=244,277,1008,1 fill=role:divider
+  text section.3 rect=244,290,1008,30 value="Language" fontSize=13 color=role:text
+  rect section-rule.3 rect=244,320,1008,1 fill=role:divider
+  text field.4 rect=244,332,650,27 value="Interface language" fontSize=13 color=role:text
+  rect editor.4 rect=1002,332,250,30 fill=role:raised
+  text value.4 rect=1012,332,230,30 value="zh-Hans" fontSize=12 color=role:text
+  rect field-rule.4 rect=244,384,1008,1 fill=role:divider
+  text footer rect=244,805,1008,25 value="Changes apply to the scope of this page." fontSize=11 color=role:text_muted
+
+screen navigation-files "Browsing and display" size=1280x850 at=1344,0
+  rect background rect=0,0,1280,850 fill=role:window
+  rect sidebar rect=0,0,224,850 fill=role:sidebar
+  rect navigation.rule rect=223,0,1,850 fill=role:divider
+  text back rect=16,8,200,32 value="Back to files" fontSize=13 color=role:text
+  rect left-header.rule rect=8,48,208,1 fill=role:divider
+  rect menu-search.surface rect=8,58,208,28 fill=role:raised
+  text menu-search rect=16,58,192,28 value="Search menus" fontSize=12 color=role:text_muted
+  text category.basic rect=16,102,200,30 value="Application preferences" fontSize=12 color=role:text_muted
+  text category.resources rect=16,134,200,30 value="Files and workspaces" fontSize=12 color=role:text_muted
+  rect selected rect=32,166,184,32 fill=role:selected
+  text nav.files rect=48,166,164,32 value="Browsing and display" fontSize=12 color=role:text
+  text nav.file_actions rect=48,198,164,32 value="File operations" fontSize=12 color=role:text
+  text nav.workspaces rect=48,230,164,32 value="Workspaces and folders" fontSize=12 color=role:text
+  text nav.ignored rect=48,262,164,32 value="Ignore rules" fontSize=12 color=role:text
+  text category.documents rect=16,294,200,30 value="Documents and thumbnails" fontSize=12 color=role:text_muted
+  text category.connections rect=16,326,200,30 value="Tools and connections" fontSize=12 color=role:text_muted
+  text category.maintenance rect=16,358,200,30 value="Performance and maintenance" fontSize=12 color=role:text_muted
+  text category.plugins rect=16,390,200,30 value="Plugins" fontSize=12 color=role:text_muted
+  text content.title rect=240,8,530,32 value="Files and workspaces / Browsing and display" fontSize=14 color=role:text
+  rect content-search.surface rect=808,10,300,28 fill=role:raised
+  text content-search rect=818,10,280,28 value="Search settings" fontSize=12 color=role:text_muted
+  text defaults rect=1122,8,142,32 value="Restore defaults" fontSize=12 color=role:text
+  rect content-header.rule rect=240,48,1024,1 fill=role:divider
+  text summary rect=244,65,1008,42 value="Choose how files are displayed, opened, and described while browsing." fontSize=12 color=role:text_muted
+  text section.0 rect=244,118,1008,30 value="Browsing behavior" fontSize=13 color=role:text
+  rect section-rule.0 rect=244,148,1008,1 fill=role:divider
+  text field.1 rect=244,160,650,27 value="Default file layout" fontSize=13 color=role:text
+  rect editor.1 rect=1002,160,250,30 fill=role:raised
+  text value.1 rect=1012,160,230,30 value="Details" fontSize=12 color=role:text
+  rect field-rule.1 rect=244,212,1008,1 fill=role:divider
+  text field.2 rect=244,225,650,27 value="Open files on double click" fontSize=13 color=role:text
+  rect editor.2 rect=1002,225,250,30 fill=role:raised
+  text value.2 rect=1012,225,230,30 value="SystemApp" fontSize=12 color=role:text
+  rect field-rule.2 rect=244,277,1008,1 fill=role:divider
+  text field.3 rect=244,290,650,27 value="Path completion" fontSize=13 color=role:text
+  rect editor.3 rect=1002,290,250,30 fill=role:raised
+  text value.3 rect=1012,290,230,30 value="On" fontSize=12 color=role:text
+  rect field-rule.3 rect=244,342,1008,1 fill=role:divider
+  text field.4 rect=244,355,650,27 value="File information on hover" fontSize=13 color=role:text
+  rect editor.4 rect=1002,355,250,30 fill=role:raised
+  text value.4 rect=1012,355,230,30 value="On" fontSize=12 color=role:text
+  rect field-rule.4 rect=244,407,1008,1 fill=role:divider
+  text section.5 rect=244,420,1008,30 value="Lists and thumbnails" fontSize=13 color=role:text
+  rect section-rule.5 rect=244,450,1008,1 fill=role:divider
+  text field.6 rect=244,462,650,27 value="Folders first" fontSize=13 color=role:text
+  rect editor.6 rect=1002,462,250,30 fill=role:raised
+  text value.6 rect=1012,462,230,30 value="On" fontSize=12 color=role:text
+  rect field-rule.6 rect=244,514,1008,1 fill=role:divider
+  text field.7 rect=244,527,650,27 value="Showhidden" fontSize=13 color=role:text
+  rect editor.7 rect=1002,527,250,30 fill=role:raised
+  text value.7 rect=1012,527,230,30 value="Off" fontSize=12 color=role:text
+  rect field-rule.7 rect=244,579,1008,1 fill=role:divider
+  text field.8 rect=244,592,650,27 value="List row height" fontSize=13 color=role:text
+  rect editor.8 rect=1002,592,250,30 fill=role:raised
+  text value.8 rect=1012,592,230,30 value="26" fontSize=12 color=role:text
+  rect field-rule.8 rect=244,644,1008,1 fill=role:divider
+  text field.9 rect=244,657,650,27 value="Icon size" fontSize=13 color=role:text
+  rect editor.9 rect=1002,657,250,30 fill=role:raised
+  text value.9 rect=1012,657,230,30 value="138" fontSize=12 color=role:text
+  rect field-rule.9 rect=244,709,1008,1 fill=role:divider
+  text field.10 rect=244,722,650,27 value="File table alignment" fontSize=13 color=role:text
+  rect editor.10 rect=1002,722,250,30 fill=role:raised
+  text value.10 rect=1012,722,230,30 value="start" fontSize=12 color=role:text
+  rect field-rule.10 rect=244,774,1008,1 fill=role:divider
+  text footer rect=244,805,1008,25 value="Changes apply to the scope of this page." fontSize=11 color=role:text_muted

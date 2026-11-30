@@ -1,0 +1,59 @@
+classDiagram
+  accTitle: Files Table Alignment
+
+  class Desktop {
+    -appearanceSettings(context)
+    -updateSettings(value)
+    -applySettings(value)
+    -localizedFileColumns(context, pane, width) TableColumn[]
+    -results(context, pane, width)
+    -outlineView(context, pane, width)
+    -fileTableCell(context, pane, entry, column, folderArtwork, selected)
+  }
+  class settingsState {
+    -values DesktopPreferences
+    -busy bool
+    -err error
+  }
+  class DesktopPreferences {
+    +FileTableAlignment FileTableAlignment
+    -validate()
+  }
+  class FileTableAlignment {
+    <<enumeration>>
+    start
+    center
+    end
+  }
+  class DesktopSettingsStore {
+    <<functions>>
+    +DefaultDesktop()
+    +LoadDesktop(stateDir)
+    +SaveDesktop(ctx, stateDir, value)
+  }
+  class TableColumn {
+    <<MyGo>>
+    +ID string
+    +Align Align
+    +MinWidth float32
+    +MaxWidth float32
+  }
+  class OutlineState {
+    <<MyGo>>
+    +List ListState
+    +Prefix callback
+  }
+  class OutlineView {
+    <<functions>>
+    +outlineDropPrefix(context, row, nameWidth, reserveInfo)
+  }
+
+  Desktop *-- settingsState : publishes accepted settings
+  settingsState *-- DesktopPreferences : holds current preferences
+  DesktopPreferences --> FileTableAlignment : validates the choice
+  Desktop --> DesktopSettingsStore : saves and restores
+  Desktop --> TableColumn : configures alignment and width
+  Desktop --> OutlineState : renders and retains Tree state
+  OutlineState --> OutlineView : supplies row through Prefix
+  Desktop --> OutlineView : resolves Name width from ListState.Columns
+  OutlineView --> TableColumn : fits disclosure and indentation in Name

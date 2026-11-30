@@ -1,0 +1,205 @@
+preview 1
+# Guide docs/current/document-history.md
+# Class diagram docs/current/class-diagrams/document-history.mmd
+# Switching sidebar entries restores the last document or page in the active workspace pane.
+
+screen files-icons "Files · Document Icons" size=1920x1080 at=0,0
+  rect shell.background rect=0,0,1920,1080 fill=role:surface
+  rect sidebar.surface rect=0,0,202,1080 fill=role:sidebar
+  rect sidebar.divider rect=201,0,1,1080 fill=role:divider
+  text sidebar.plugins rect=12,6,170,23 value="Plugins" fontSize=13 color=role:text_muted
+  rect sidebar.selected rect=4,33,193,32 fill=role:selected radius=5
+  icon sidebar.icon.0 rect=15,41,16,16 name=file color=role:text_muted
+  text sidebar.item.0 rect=40,37,150,24 value="Files" fontSize=13 color=role:text
+  icon sidebar.icon.1 rect=15,75,16,16 name=document.artboard color=#925331
+  text sidebar.item.1 rect=40,71,150,24 value="UI Preview" fontSize=13 color=role:text
+  icon sidebar.icon.2 rect=15,109,16,16 name=document.class color=#355C98
+  text sidebar.item.2 rect=40,105,150,24 value="Class Diagrams" fontSize=13 color=role:text
+  icon sidebar.icon.3 rect=15,143,16,16 name=document.mindmap color=#216959
+  text sidebar.item.3 rect=40,139,150,24 value="Mind Maps" fontSize=13 color=role:text
+  rect workspace.divider rect=0,453,202,1 fill=role:divider
+  text workspace.title rect=12,458,160,24 value="Workspaces" fontSize=13 color=role:text_muted
+  rect workspace.selected rect=4,488,193,32 fill=role:selected radius=5
+  icon workspace.icon rect=15,496,16,16 name=folder color=role:text
+  text workspace.name rect=40,492,154,24 value="GAsset" fontSize=13 color=role:text
+  icon settings.icon rect=15,1054,16,16 name=settings color=role:text
+  text settings.label rect=40,1050,142,24 value="Settings" fontSize=13 color=role:text
+  rect files.bar rect=202,0,1718,38 fill=role:raised
+  text files.path rect=216,5,426,28 value="GAsset  ›  docs  ›  current" fontSize=13 color=role:text
+  icon files.grid rect=1872,10,16,16 name=grid color=role:text
+  rect tile.0 rect=214,51,148,153 fill=role:raised radius=4
+  icon tile.icon.0 rect=264,83,48,48 name=document.artboard color=#925331
+  text tile.label.0 rect=224,171,128,22 value="sidebar.uipreview" fontSize=13 color=role:text
+  rect tile.1 rect=372,51,148,153 fill=role:raised radius=4
+  icon tile.icon.1 rect=422,83,48,48 name=document.class color=#355C98
+  text tile.label.1 rect=382,171,128,22 value="file-panes.mmd" fontSize=13 color=role:text
+  rect tile.2 rect=530,51,148,153 fill=role:raised radius=4
+  icon tile.icon.2 rect=580,83,48,48 name=document.mindmap color=#216959
+  text tile.label.2 rect=540,171,128,22 value="overview.mmd" fontSize=13 color=role:text
+
+screen plugin-history "Plugin History" size=1920x1080 at=1984,0
+  rect shell.background rect=0,0,1920,1080 fill=role:surface
+  rect sidebar.surface rect=0,0,202,1080 fill=role:sidebar
+  rect sidebar.divider rect=201,0,1,1080 fill=role:divider
+  text sidebar.plugins rect=12,6,170,23 value="Plugins" fontSize=13 color=role:text_muted
+  icon sidebar.icon.0 rect=15,41,16,16 name=file color=role:text_muted
+  text sidebar.item.0 rect=40,37,150,24 value="Files" fontSize=13 color=role:text
+  icon sidebar.icon.1 rect=15,75,16,16 name=document.artboard color=#925331
+  text sidebar.item.1 rect=40,71,150,24 value="UI Preview" fontSize=13 color=role:text
+  icon sidebar.icon.2 rect=15,109,16,16 name=document.class color=#355C98
+  text sidebar.item.2 rect=40,105,150,24 value="Class Diagrams" fontSize=13 color=role:text
+  rect sidebar.selected rect=4,135,193,32 fill=role:selected radius=5
+  icon sidebar.icon.3 rect=15,143,16,16 name=document.mindmap color=#216959
+  text sidebar.item.3 rect=40,139,150,24 value="Mind Maps" fontSize=13 color=role:text
+  rect workspace.divider rect=0,453,202,1 fill=role:divider
+  text workspace.title rect=12,458,160,24 value="Workspaces" fontSize=13 color=role:text_muted
+  rect workspace.selected rect=4,488,193,32 fill=role:selected radius=5
+  icon workspace.icon rect=15,496,16,16 name=folder color=role:text
+  text workspace.name rect=40,492,154,24 value="GAsset" fontSize=13 color=role:text
+  icon settings.icon rect=15,1054,16,16 name=settings color=role:text
+  text settings.label rect=40,1050,142,24 value="Settings" fontSize=13 color=role:text
+  icon history.icon rect=215,15,18,18 name=document.mindmap color=#216959
+  text history.plugin rect=241,8,104,32 value="Mind Maps" fontSize=13 color=role:text
+  text history.title rect=347,8,210,32 value="History" fontSize=13 color=role:text_muted
+  rect browse.button rect=1777,10,132,28 fill=role:control_border radius=4
+  rect browse.fill rect=1778,11,130,26 fill=role:surface radius=3
+  text browse.label rect=1789,13,120,22 value="Browse Folders" fontSize=13 color=role:text
+  rect history.border rect=210,46,1700,997 fill=role:divider radius=4
+  rect history.surface rect=211,47,1698,995 fill=role:surface radius=4
+  rect history.header rect=211,47,1698,36 fill=role:raised
+  text history.column.0 rect=225,52,297,24 value="Name" fontSize=13 color=role:text_muted
+  text history.column.1 rect=525,52,273,24 value="Folder" fontSize=13 color=role:text_muted
+  text history.column.2 rect=803,52,150,24 value="Last Opened" fontSize=13 color=role:text_muted
+  text history.column.3 rect=963,52,137,24 value="Status" fontSize=13 color=role:text_muted
+  rect history.selection rect=212,84,1696,32 fill=role:selected radius=4
+  rect history.rule.0 rect=212,116,1696,1 fill=role:divider
+  icon history.row.icon.0 rect=225,92,16,16 name=document.mindmap color=#216959
+  text history.row.name.0 rect=249,88,270,24 value="overview.mmd" fontSize=13 color=role:text
+  text history.row.folder.0 rect=525,88,273,24 value="GAsset/docs/current/mindmaps" fontSize=13 color=role:text_muted
+  text history.row.time.0 rect=803,88,150,24 value="2026-11-26 10:46" fontSize=13 color=role:text_muted
+  text history.row.status.0 rect=963,88,137,24 value="Available" fontSize=13 color=role:text_muted
+  rect history.rule.1 rect=212,150,1696,1 fill=role:divider
+  icon history.row.icon.1 rect=225,126,16,16 name=document.mindmap color=#216959
+  text history.row.name.1 rect=249,122,270,24 value="workspace-layout.mmd" fontSize=13 color=role:text
+  text history.row.folder.1 rect=525,122,273,24 value="GAsset/docs/plans" fontSize=13 color=role:text_muted
+  text history.row.time.1 rect=803,122,150,24 value="2026-11-26 09:12" fontSize=13 color=role:text_muted
+  text history.row.status.1 rect=963,122,137,24 value="Available" fontSize=13 color=role:text_muted
+  rect history.rule.2 rect=212,184,1696,1 fill=role:divider
+  icon history.row.icon.2 rect=225,160,16,16 name=document.mindmap color=role:text_disabled
+  text history.row.name.2 rect=249,156,270,24 value="first-draft.mmd" fontSize=13 color=role:text_disabled
+  text history.row.folder.2 rect=525,156,273,24 value="GAsset/docs/plans" fontSize=13 color=role:text_disabled
+  text history.row.time.2 rect=803,156,150,24 value="2026-11-25 16:20" fontSize=13 color=role:text_disabled
+  text history.row.status.2 rect=963,156,137,24 value="File missing" fontSize=13 color=role:text_disabled
+  text history.limit rect=213,1048,600,25 value="Showing up to 100 recent documents" fontSize=13 color=role:text_muted
+
+screen plugin-settings "Settings · History Display Count" size=1920x1080 at=3968,0
+  rect shell.background rect=0,0,1920,1080 fill=role:surface
+  rect sidebar.surface rect=0,0,202,1080 fill=role:sidebar
+  rect sidebar.divider rect=201,0,1,1080 fill=role:divider
+  text settings.title rect=16,9,170,30 value="Settings" fontSize=16 color=role:text
+  text settings.group rect=16,56,170,30 value="Plugins" fontSize=13 color=role:text_muted
+  rect settings.selection rect=8,120,185,32 fill=role:selected radius=4
+  text settings.plugin.heading rect=219,12,300,32 value="Mind Maps" fontSize=18 color=role:text
+  icon settings.plugin.icon.0 rect=20,60,16,16 name=document.artboard color=#925331
+  text settings.plugin.label.0 rect=44,56,130,25 value="UI Preview" fontSize=13 color=role:text
+  icon settings.plugin.icon.1 rect=20,94,16,16 name=document.class color=#355C98
+  text settings.plugin.label.1 rect=44,90,130,25 value="Class Diagrams" fontSize=13 color=role:text
+  icon settings.plugin.icon.2 rect=20,128,16,16 name=document.mindmap color=#216959
+  text settings.plugin.label.2 rect=44,124,130,25 value="Mind Maps" fontSize=13 color=role:text
+  text settings.history.count rect=223,65,650,24 value="Display Count" fontSize=13 color=role:text
+  text settings.history.help rect=223,92,850,22 value="Choose how many recent documents this plugin shows, from 1 to 1000." fontSize=12 color=role:text_muted
+  text settings.history.reset rect=1652,78,26,26 value="↶" fontSize=15 color=role:text alignment=center
+  rect settings.history.border rect=1686,76,150,30 fill=role:control_border radius=4
+  rect settings.history.input rect=1687,77,148,28 fill=role:surface radius=3
+  text settings.history.value rect=1697,79,100,24 value="32" fontSize=13 color=role:text
+  icon settings.history.chevron rect=1815,84,14,14 name=down color=role:text
+  text settings.history.save.label rect=1844,76,60,30 value="Save" fontSize=13 color=role:text_disabled alignment=center
+  rect settings.history.rule rect=219,120,1685,1 fill=role:divider
+
+screen from-files "Viewer · Opened from Files" size=1920x1080 at=5952,0
+  rect viewer.surface rect=0,0,1920,1080 fill=role:surface
+  rect sidebar.surface rect=0,0,202,1080 fill=role:sidebar
+  rect sidebar.divider rect=201,0,1,1080 fill=role:divider
+  text sidebar.plugins rect=12,6,170,23 value="Plugins" fontSize=13 color=role:text_muted
+  rect sidebar.selected rect=4,33,193,32 fill=role:selected radius=5
+  icon sidebar.icon.0 rect=15,41,16,16 name=file color=role:text_muted
+  text sidebar.item.0 rect=40,37,150,24 value="Files" fontSize=13 color=role:text
+  icon sidebar.icon.1 rect=15,75,16,16 name=document.artboard color=#925331
+  text sidebar.item.1 rect=40,71,150,24 value="UI Preview" fontSize=13 color=role:text
+  icon sidebar.icon.2 rect=15,109,16,16 name=document.class color=#355C98
+  text sidebar.item.2 rect=40,105,150,24 value="Class Diagrams" fontSize=13 color=role:text
+  icon sidebar.icon.3 rect=15,143,16,16 name=document.mindmap color=#216959
+  text sidebar.item.3 rect=40,139,150,24 value="Mind Maps" fontSize=13 color=role:text
+  icon sidebar.icon.4 rect=15,177,16,16 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text sidebar.item.4 rect=40,173,150,24 value="Git" fontSize=13 color=role:text
+  rect workspace.divider rect=0,453,202,1 fill=role:divider
+  text workspace.title rect=12,458,160,24 value="Workspaces" fontSize=13 color=role:text_muted
+  rect workspace.selected rect=4,488,193,32 fill=role:selected radius=5
+  icon workspace.icon rect=15,496,16,16 name=folder color=role:text
+  text workspace.name rect=40,492,154,24 value="GAsset" fontSize=13 color=role:text
+  icon settings.icon rect=15,1054,16,16 name=settings color=role:text
+  text settings.label rect=40,1050,142,24 value="Settings" fontSize=13 color=role:text
+  rect viewer.toolbar rect=202,0,1718,42 fill=role:raised
+  icon viewer.back.icon rect=217,13,16,16 name=back color=role:text
+  text viewer.back rect=238,6,220,30 value="Back to Files" fontSize=13 color=role:text
+  text viewer.title rect=470,6,260,30 value="Overview" fontSize=13 color=role:text
+  text viewer.path rect=727,6,554,30 value="docs/current/mindmaps/overview.mmd:1" fontSize=13 color=role:text_muted
+  text viewer.source rect=1608,6,92,30 value="Source" fontSize=13 color=role:text
+  text viewer.export rect=1690,6,108,30 value="Export" fontSize=13 color=role:text
+  icon viewer.export.arrow rect=1800,15,12,12 name=down color=role:text_muted
+  text viewer.refresh rect=1830,6,80,30 value="Refresh" fontSize=13 color=role:text
+  rect canvas.surface rect=208,47,1706,1027 fill=role:sidebar radius=5
+  rect canvas.branch.one rect=923,493,116,2 fill=#216959
+  rect canvas.branch.two rect=1038,429,2,131 fill=#216959
+  rect canvas.branch.three rect=1039,429,76,2 fill=#216959
+  rect canvas.branch.four rect=1039,558,76,2 fill=#216959
+  rect canvas.root rect=755,471,169,48 fill=role:selected radius=8
+  text canvas.root.label rect=770,480,130,28 value="Workspace" fontSize=13 color=role:text
+  rect canvas.leaf.one rect=1113,405,144,48 fill=role:surface radius=8
+  text canvas.leaf.one.label rect=1125,415,120,28 value="Files" fontSize=13 color=role:text
+  rect canvas.leaf.two rect=1113,534,144,48 fill=role:surface radius=8
+  text canvas.leaf.two.label rect=1125,544,120,28 value="Plugins" fontSize=13 color=role:text
+
+screen from-history "Viewer · Opened from History" size=1920x1080 at=7936,0
+  rect viewer.surface rect=0,0,1920,1080 fill=role:surface
+  rect sidebar.surface rect=0,0,202,1080 fill=role:sidebar
+  rect sidebar.divider rect=201,0,1,1080 fill=role:divider
+  text sidebar.plugins rect=12,6,170,23 value="Plugins" fontSize=13 color=role:text_muted
+  icon sidebar.icon.0 rect=15,41,16,16 name=file color=role:text_muted
+  text sidebar.item.0 rect=40,37,150,24 value="Files" fontSize=13 color=role:text
+  icon sidebar.icon.1 rect=15,75,16,16 name=document.artboard color=#925331
+  text sidebar.item.1 rect=40,71,150,24 value="UI Preview" fontSize=13 color=role:text
+  icon sidebar.icon.2 rect=15,109,16,16 name=document.class color=#355C98
+  text sidebar.item.2 rect=40,105,150,24 value="Class Diagrams" fontSize=13 color=role:text
+  rect sidebar.selected rect=4,135,193,32 fill=role:selected radius=5
+  icon sidebar.icon.3 rect=15,143,16,16 name=document.mindmap color=#216959
+  text sidebar.item.3 rect=40,139,150,24 value="Mind Maps" fontSize=13 color=role:text
+  icon sidebar.icon.4 rect=15,177,16,16 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text sidebar.item.4 rect=40,173,150,24 value="Git" fontSize=13 color=role:text
+  rect workspace.divider rect=0,453,202,1 fill=role:divider
+  text workspace.title rect=12,458,160,24 value="Workspaces" fontSize=13 color=role:text_muted
+  rect workspace.selected rect=4,488,193,32 fill=role:selected radius=5
+  icon workspace.icon rect=15,496,16,16 name=folder color=role:text
+  text workspace.name rect=40,492,154,24 value="GAsset" fontSize=13 color=role:text
+  icon settings.icon rect=15,1054,16,16 name=settings color=role:text
+  text settings.label rect=40,1050,142,24 value="Settings" fontSize=13 color=role:text
+  rect viewer.toolbar rect=202,0,1718,42 fill=role:raised
+  icon viewer.back.icon rect=217,13,16,16 name=back color=role:text
+  text viewer.back rect=238,6,220,30 value="Back to Mind Map History" fontSize=13 color=role:text
+  text viewer.title rect=470,6,260,30 value="Overview" fontSize=13 color=role:text
+  text viewer.path rect=727,6,554,30 value="docs/current/mindmaps/overview.mmd:1" fontSize=13 color=role:text_muted
+  text viewer.source rect=1608,6,92,30 value="Source" fontSize=13 color=role:text
+  text viewer.export rect=1690,6,108,30 value="Export" fontSize=13 color=role:text
+  icon viewer.export.arrow rect=1800,15,12,12 name=down color=role:text_muted
+  text viewer.refresh rect=1830,6,80,30 value="Refresh" fontSize=13 color=role:text
+  rect canvas.surface rect=208,47,1706,1027 fill=role:sidebar radius=5
+  rect canvas.branch.one rect=923,493,116,2 fill=#216959
+  rect canvas.branch.two rect=1038,429,2,131 fill=#216959
+  rect canvas.branch.three rect=1039,429,76,2 fill=#216959
+  rect canvas.branch.four rect=1039,558,76,2 fill=#216959
+  rect canvas.root rect=755,471,169,48 fill=role:selected radius=8
+  text canvas.root.label rect=770,480,130,28 value="Workspace" fontSize=13 color=role:text
+  rect canvas.leaf.one rect=1113,405,144,48 fill=role:surface radius=8
+  text canvas.leaf.one.label rect=1125,415,120,28 value="Files" fontSize=13 color=role:text
+  rect canvas.leaf.two rect=1113,534,144,48 fill=role:surface radius=8
+  text canvas.leaf.two.label rect=1125,544,120,28 value="Plugins" fontSize=13 color=role:text

@@ -1,0 +1,133 @@
+package sdk
+
+const ProtocolVersion = 1
+const FrameLimit = 256 << 10
+
+type ResourceType struct {
+	ID         string   `json:"id"`
+	Label      string   `json:"label"`
+	Extensions []string `json:"extensions"`
+	Header     string   `json:"header,omitempty"`
+	Renderer   string   `json:"renderer,omitempty"`
+	Icon       string   `json:"icon,omitempty"`
+}
+
+type Capability struct {
+	ID     string   `json:"id"`
+	Action string   `json:"action"`
+	Types  []string `json:"types,omitempty"`
+}
+
+type UIContribution struct {
+	ID          string   `json:"id"`
+	Label       string   `json:"label"`
+	Kind        string   `json:"kind"`
+	TypeIDs     []string `json:"types,omitempty"`
+	QueryAction string   `json:"queryAction,omitempty"`
+}
+
+type Manifest struct {
+	ID                     string            `json:"id"`
+	Name                   string            `json:"name"`
+	Version                string            `json:"version"`
+	Protocol               int               `json:"protocol"`
+	Executables            map[string]string `json:"executables"`
+	Types                  []ResourceType    `json:"types,omitempty"`
+	Actions                []string          `json:"actions"`
+	Capabilities           []Capability      `json:"capabilities,omitempty"`
+	Views                  []UIContribution  `json:"views,omitempty"`
+	Index                  int               `json:"index,omitempty"`
+	Scope                  string            `json:"scope,omitempty"`
+	Stage                  string            `json:"stage,omitempty"`
+	SharedWorkspaceRuntime bool              `json:"sharedWorkspaceRuntime,omitempty"`
+	HeadlessSupport        *bool             `json:"headlessSupport,omitempty"`
+	SettingsSchemaID       string            `json:"settingsSchemaId,omitempty"`
+	SettingsSchemaVersion  int               `json:"settingsSchemaVersion,omitempty"`
+}
+
+type OwnerRef struct {
+	ProviderID string `json:"providerId"`
+	Generation string `json:"generation"`
+	Scope      string `json:"scope"`
+}
+
+type PreviewSource struct {
+	Kind string `json:"kind"`
+	Path string `json:"path"`
+}
+
+type FileRequest struct {
+	Path string `json:"path" jsonschema:"absolute path to the selected asset"`
+	Root string `json:"root" jsonschema:"absolute mounted root for the asset"`
+}
+
+type Inspection struct {
+	Title   string         `json:"title,omitempty"`
+	Detail  string         `json:"detail,omitempty"`
+	Width   int            `json:"width,omitempty"`
+	Height  int            `json:"height,omitempty"`
+	Project string         `json:"project,omitempty"`
+	Preview *PreviewSource `json:"preview,omitempty"`
+}
+
+type RepositoryRequest struct {
+	Root     string `json:"root" jsonschema:"absolute path of the mounted repository"`
+	File     string `json:"file,omitempty" jsonschema:"repository-relative file path"`
+	Revision string `json:"revision,omitempty" jsonschema:"commit to compare with its parent"`
+	Staged   bool   `json:"staged,omitempty" jsonschema:"compare the staged version against HEAD"`
+	Identity string `json:"identity,omitempty" jsonschema:"validated identity of the registered worktree"`
+	Message  string `json:"message,omitempty" jsonschema:"confirmed local commit message"`
+	Cursor   string `json:"cursor,omitempty" jsonschema:"continuation returned by repository history"`
+	Limit    *int   `json:"limit,omitempty" jsonschema:"history page size from 1 to 100, defaults to 40"`
+}
+
+type Change struct {
+	Path    string `json:"path"`
+	Status  string `json:"status"`
+	Removed bool   `json:"removed,omitempty"`
+	Staged  bool   `json:"staged,omitempty"`
+}
+
+type RepositoryStatus struct {
+	Branch  string   `json:"branch"`
+	Head    string   `json:"head,omitempty"`
+	Changes []Change `json:"changes"`
+}
+
+type CommitReview struct {
+	Branch       string   `json:"branch"`
+	Revision     string   `json:"revision"`
+	CanCommit    bool     `json:"can_commit"`
+	HasConflicts bool     `json:"has_conflicts"`
+	Files        []Change `json:"changes"`
+}
+
+type CommitReceipt struct {
+	RequestID    string `json:"request_id,omitempty"`
+	Effects      string `json:"effects"`
+	CommitOID    string `json:"commit_oid"`
+	PreviousHead string `json:"previous_head"`
+	Diagnostic   string `json:"diagnostic,omitempty"`
+}
+
+type Commit struct {
+	Hash     string `json:"hash"`
+	OID      string `json:"oid"`
+	ShortOID string `json:"short_oid"`
+	Subject  string `json:"subject"`
+	Author   string `json:"author"`
+	Date     string `json:"date"`
+	Time     string `json:"time"`
+}
+
+type History struct {
+	Head    string   `json:"head"`
+	Cursor  string   `json:"cursor"`
+	Commits []Commit `json:"commits"`
+}
+
+type Difference struct {
+	Before string `json:"before"`
+	After  string `json:"after"`
+	Binary bool   `json:"binary,omitempty"`
+}

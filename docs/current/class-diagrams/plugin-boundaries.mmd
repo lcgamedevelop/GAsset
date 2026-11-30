@@ -1,0 +1,55 @@
+classDiagram
+    accTitle: Provider Host and Workers
+    class Host {
+        +Install(path, expected)
+        +SetEnabledExpected(id, generation, enabled)
+        +RemoveExpected(id, generation)
+        +RestoreBundled(id)
+        +RetryCleanup(id, installation)
+        +Snapshot()
+        +ResourceIcon(providerID, typeID)
+        +CallOwned(ctx, owner, action, args, out, publishing)
+        +CloseScope(scope)
+    }
+    class Package {
+        bool Builtin
+        bool Enabled
+        string Generation
+        string InstallationID
+    }
+    class Manifest {
+        string ID
+        string Version
+        int Protocol
+    }
+    class ResourceType {
+        string ID
+        string Icon
+    }
+    class IconArtwork
+    class Desktop {
+        +drawAssetIcon(entry)
+    }
+    class UIContribution
+    class Snapshot {
+        string Revision
+        +Contributions()
+    }
+    class CleanupRecord
+    class Removal
+    class worker
+    class ClientSession
+
+    Host o-- Package : registry
+    Host --> Snapshot : published registry revision
+    Host o-- CleanupRecord : retired installations
+    Host --> Removal : committed uninstall status
+    Snapshot o-- Package : installed packages
+    Package *-- Manifest
+    Manifest o-- ResourceType
+    Manifest o-- UIContribution
+    Package o-- IconArtwork : decoded type artwork
+    Desktop --> Host : active provider and type
+    Host o-- worker : scope and provider
+    worker --> Package : current generation
+    worker *-- ClientSession : bounded stdio

@@ -1,0 +1,30 @@
+preview 1
+# Guide docs/current/settings.md#restore-defaults
+# Class diagram docs/current/class-diagrams/settings-defaults.mmd
+
+screen defaults "Settings · Scoped Defaults" size=1000x520 at=0,0
+  rect window rect=0,0,1000,520 fill=role:window
+  rect sidebar rect=0,0,224,520 fill=role:sidebar
+  text back rect=16,10,192,28 value="Back to files" fontSize=13 color=role:text
+  rect sidebar.divider rect=8,48,208,1 fill=role:divider
+  text category rect=22,119,176,32 value="Preferences" fontSize=13 color=role:text
+  rect selected rect=32,150,187,33 fill=role:selected radius=4
+  text general rect=48,151,160,32 value="General" fontSize=13 color=role:text
+  text title rect=240,10,280,28 value="Preferences / General" fontSize=15 color=role:text
+  rect search rect=523,10,281,28 fill=role:surface radius=4
+  text search.label rect=539,10,257,28 value="Search settings" fontSize=13 color=role:text_muted
+  text restore rect=812,10,171,28 value="Restore default settings" fontSize=13 color=role:text alignment=center
+  rect divider rect=240,48,744,1 fill=role:divider
+  text startup rect=244,61,492,30 value="Startup page" fontSize=13 color=role:text
+  text startup.value rect=784,61,196,30 value="Workspace home" fontSize=13 color=role:text
+  rect startup.rule rect=240,110,740,1 fill=role:divider
+  text close rect=244,121,492,30 value="Window close behavior" fontSize=13 color=role:text
+  text close.value rect=784,121,196,30 value="Quit" fontSize=13 color=role:text
+  rect close.rule rect=240,170,740,1 fill=role:divider
+  text layout.reset rect=750,179,26,30 value="↶" fontSize=15 color=role:text alignment=center
+  text layout rect=244,179,492,30 value="Default file layout" fontSize=13 color=role:text
+  text layout.value rect=784,179,196,30 value="Columns" fontSize=13 color=role:text
+  rect layout.rule rect=240,230,740,1 fill=role:divider
+  text open.reset rect=750,239,26,30 value="↶" fontSize=15 color=role:text alignment=center
+  text open rect=244,239,492,30 value="Open files on double click" fontSize=13 color=role:text
+  text open.value rect=784,239,196,30 value="File information" fontSize=13 color=role:text

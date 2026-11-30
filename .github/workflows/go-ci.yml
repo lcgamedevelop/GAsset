@@ -1,0 +1,110 @@
+name: Go port self-hosted build and tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      runner_label:
+        description: Label of a self-hosted runner
+        type: string
+        required: true
+        default: gasset
+      target:
+        description: Package target
+        type: choice
+        required: true
+        default: all
+        options:
+          - all
+          - windows-amd64
+          - windows-arm64
+          - linux-amd64
+          - linux-arm64
+          - darwin-amd64
+          - darwin-arm64
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: [self-hosted, "${{ inputs.runner_label }}"]
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      CGO_ENABLED: '0'
+    steps:
+      - name: Select package targets
+        id: targets
+        env:
+          PACKAGE_TARGET: ${{ inputs.target }}
+        run: |
+          case "$PACKAGE_TARGET" in
+            all)
+              targets=(windows-amd64 windows-arm64 linux-amd64 linux-arm64)
+              if [[ "$RUNNER_OS" == macOS ]]; then
+                targets+=(darwin-amd64 darwin-arm64)
+              fi
+              ;;
+            darwin-amd64|darwin-arm64)
+              if [[ "$RUNNER_OS" != macOS ]]; then
+                echo "A macOS runner is required to package $PACKAGE_TARGET." >&2
+                exit 1
+              fi
+              targets=("$PACKAGE_TARGET")
+              ;;
+            windows-amd64|windows-arm64|linux-amd64|linux-arm64)
+              targets=("$PACKAGE_TARGET")
+              ;;
+            *)
+              echo "Unsupported package target: $PACKAGE_TARGET" >&2
+              exit 1
+              ;;
+          esac
+          printf 'targets=%s\n' "${targets[*]}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: src/viewer/package-lock.json
+      - run: npm --prefix src/viewer ci
+      - run: npm --prefix src/viewer run build
+      - run: go test -count=1 ./...
+      - run: go tool mygo vet .
+      - name: Build and archive packages
+        id: packages
+        env:
+          TARGETS: ${{ steps.targets.outputs.targets }}
+        run: |
+          read -r -a targets <<< "$TARGETS"
+          files=()
+          for target in "${targets[@]}"; do
+            node src/build/package.mjs --target "$target"
+            case "$target" in
+              windows-*) files+=("$target/GAsset.exe") ;;
+              linux-*) files+=("$target/gasset" "$target/libSqlitecore.so" "$target/libghostty-vt.so") ;;
+              darwin-*) files+=("$target/GAsset.app") ;;
+            esac
+          done
+          artifact_dir="build/ci-artifacts/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$artifact_dir"
+          archive="$artifact_dir/GAsset-$RUNNER_OS-$RUNNER_ARCH-$GITHUB_RUN_ATTEMPT.tar.gz"
+          COPYFILE_DISABLE=1 tar -czf "$archive" -C build/go-port-packages "${files[@]}"
+          printf 'archive=%s\n' "$archive" >> "$GITHUB_OUTPUT"
+      - name: Upload packages
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          path: ${{ steps.packages.outputs.archive }}
+          archive: false
+          if-no-files-found: error

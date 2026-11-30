@@ -1,0 +1,44 @@
+classDiagram
+    accTitle: File Pane State and Ownership
+    class Desktop {
+        +refreshPane(pane)
+        +setSort(spec)
+        +saveWorkspacePresentation(id, value)
+        +openFileDetails(pane)
+    }
+    class filePaneGroup
+    class browser {
+        ViewState place
+        CancelFunc cancel
+    }
+    class fileColumnView {
+        +follow(place)
+        ScrollState scroll
+    }
+    class fileColumn {
+        string directory
+        ListState list
+    }
+    class pathRequest
+    class WorkspacePaneLayout
+    class Workspaces
+    class Session
+    class Catalog
+    class Files
+    class DesktopPreferences {
+        bool FileInfoOnHover
+    }
+
+    Desktop o-- filePaneGroup : by workspace
+    Desktop --> DesktopPreferences : reads file information preference
+    filePaneGroup o-- browser : pane state
+    browser *-- fileColumnView : folder trail
+    fileColumnView *-- fileColumn : visible levels
+    fileColumn --> pathRequest : row navigation
+    filePaneGroup --> WorkspacePaneLayout : persists
+    Workspaces o-- WorkspacePaneLayout
+    browser --> Session : scoped query
+    pathRequest --> Session : resolve mounted folder
+    Session *-- Catalog
+    Desktop --> Files : file actions
+    Files --> Session : mounted source

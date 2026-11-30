@@ -1,0 +1,160 @@
+preview 1
+# Guide docs/current/settings.md
+
+screen provider-history "Document history" size=1280x850 at=0,0
+  rect background rect=0,0,1280,850 fill=role:window
+  rect sidebar rect=0,0,224,850 fill=role:sidebar
+  rect navigation.rule rect=223,0,1,850 fill=role:divider
+  text back rect=16,8,200,32 value="Back to files" fontSize=13 color=role:text
+  rect left-header.rule rect=8,48,208,1 fill=role:divider
+  rect menu-search.surface rect=8,58,208,28 fill=role:raised
+  text menu-search rect=16,58,192,28 value="Search menus" fontSize=12 color=role:text_muted
+  text category.basic rect=16,102,200,30 value="Application preferences" fontSize=12 color=role:text_muted
+  text category.resources rect=16,134,200,30 value="Files and workspaces" fontSize=12 color=role:text_muted
+  text category.documents rect=16,166,200,30 value="Documents and thumbnails" fontSize=12 color=role:text_muted
+  rect selected rect=32,198,184,32 fill=role:selected
+  text nav.history rect=48,198,164,32 value="Document history" fontSize=12 color=role:text
+  text nav.thumbnails rect=48,230,164,32 value="Image thumbnails" fontSize=12 color=role:text
+  text category.connections rect=16,262,200,30 value="Tools and connections" fontSize=12 color=role:text_muted
+  text category.maintenance rect=16,294,200,30 value="Performance and maintenance" fontSize=12 color=role:text_muted
+  text category.plugins rect=16,326,200,30 value="Plugins" fontSize=12 color=role:text_muted
+  text content.title rect=240,8,530,32 value="Documents and thumbnails / Document history" fontSize=14 color=role:text
+  rect content-search.surface rect=808,10,300,28 fill=role:raised
+  text content-search rect=818,10,280,28 value="Search settings" fontSize=12 color=role:text_muted
+  text defaults rect=1122,8,142,32 value="Restore defaults" fontSize=12 color=role:text
+  rect content-header.rule rect=240,48,1024,1 fill=role:divider
+  text summary rect=244,65,1008,42 value="Set each document type's visible history count. Save each type independently; earlier records are retained." fontSize=12 color=role:text_muted
+  text section.0 rect=244,118,1008,30 value="Recent document display counts" fontSize=13 color=role:text
+  rect section-rule.0 rect=244,148,1008,1 fill=role:divider
+  text field.1 rect=244,160,650,27 value="UI Preview history count" fontSize=13 color=role:text
+  rect editor.1 rect=1002,160,250,30 fill=role:raised
+  text value.1 rect=1012,160,230,30 value="100" fontSize=12 color=role:text
+  rect field-rule.1 rect=244,212,1008,1 fill=role:divider
+  text field.2 rect=244,225,650,27 value="Class Diagram history count" fontSize=13 color=role:text
+  rect editor.2 rect=1002,225,250,30 fill=role:raised
+  text value.2 rect=1012,225,230,30 value="100" fontSize=12 color=role:text
+  rect field-rule.2 rect=244,277,1008,1 fill=role:divider
+  text field.3 rect=244,290,650,27 value="Mind Map history count" fontSize=13 color=role:text
+  rect editor.3 rect=1002,290,250,30 fill=role:raised
+  text value.3 rect=1012,290,230,30 value="100" fontSize=12 color=role:text
+  rect field-rule.3 rect=244,342,1008,1 fill=role:divider
+  text footer rect=244,805,1008,25 value="Changes apply to the scope of this page." fontSize=11 color=role:text_muted
+
+screen provider-thumbnails "Image thumbnails" size=1280x850 at=1344,0
+  rect background rect=0,0,1280,850 fill=role:window
+  rect sidebar rect=0,0,224,850 fill=role:sidebar
+  rect navigation.rule rect=223,0,1,850 fill=role:divider
+  text back rect=16,8,200,32 value="Back to files" fontSize=13 color=role:text
+  rect left-header.rule rect=8,48,208,1 fill=role:divider
+  rect menu-search.surface rect=8,58,208,28 fill=role:raised
+  text menu-search rect=16,58,192,28 value="Search menus" fontSize=12 color=role:text_muted
+  text category.basic rect=16,102,200,30 value="Application preferences" fontSize=12 color=role:text_muted
+  text category.resources rect=16,134,200,30 value="Files and workspaces" fontSize=12 color=role:text_muted
+  text category.documents rect=16,166,200,30 value="Documents and thumbnails" fontSize=12 color=role:text_muted
+  text nav.history rect=48,198,164,32 value="Document history" fontSize=12 color=role:text
+  rect selected rect=32,230,184,32 fill=role:selected
+  text nav.thumbnails rect=48,230,164,32 value="Image thumbnails" fontSize=12 color=role:text
+  text category.connections rect=16,262,200,30 value="Tools and connections" fontSize=12 color=role:text_muted
+  text category.maintenance rect=16,294,200,30 value="Performance and maintenance" fontSize=12 color=role:text_muted
+  text category.plugins rect=16,326,200,30 value="Plugins" fontSize=12 color=role:text_muted
+  text content.title rect=240,8,530,32 value="Documents and thumbnails / Image thumbnails" fontSize=14 color=role:text
+  rect content-search.surface rect=808,10,300,28 fill=role:raised
+  text content-search rect=818,10,280,28 value="Search settings" fontSize=12 color=role:text_muted
+  text defaults rect=1122,8,142,32 value="Restore defaults" fontSize=12 color=role:text
+  rect content-header.rule rect=240,48,1024,1 fill=role:divider
+  text summary rect=244,65,1008,42 value="Choose thumbnail formats, output size, and source file limits." fontSize=12 color=role:text_muted
+  text section.0 rect=244,118,1008,30 value="Formats and size" fontSize=13 color=role:text
+  rect section-rule.0 rect=244,148,1008,1 fill=role:divider
+  text field.1 rect=244,160,650,27 value="Thumbnail formats" fontSize=13 color=role:text
+  rect editor.1 rect=1002,160,250,30 fill=role:raised
+  text value.1 rect=1012,160,230,30 value="JPEG, PNG, BMP, GIF, WEBP, TIFF, ICO, SVG" fontSize=12 color=role:text
+  rect field-rule.1 rect=244,212,1008,1 fill=role:divider
+  text field.2 rect=244,225,650,27 value="Thumbnail size" fontSize=13 color=role:text
+  rect editor.2 rect=1002,225,250,30 fill=role:raised
+  text value.2 rect=1012,225,230,30 value="Automatic" fontSize=12 color=role:text
+  rect field-rule.2 rect=244,277,1008,1 fill=role:divider
+  text section.3 rect=244,290,1008,30 value="Source file limits" fontSize=13 color=role:text
+  rect section-rule.3 rect=244,320,1008,1 fill=role:divider
+  text field.4 rect=244,332,650,27 value="Maximum source size (MiB)" fontSize=13 color=role:text
+  rect editor.4 rect=1002,332,250,30 fill=role:raised
+  text value.4 rect=1012,332,230,30 value="64" fontSize=12 color=role:text
+  rect field-rule.4 rect=244,384,1008,1 fill=role:divider
+  text field.5 rect=244,397,650,27 value="Maximum decoded megapixels" fontSize=13 color=role:text
+  rect editor.5 rect=1002,397,250,30 fill=role:raised
+  text value.5 rect=1012,397,230,30 value="32" fontSize=12 color=role:text
+  rect field-rule.5 rect=244,449,1008,1 fill=role:divider
+  text footer rect=244,805,1008,25 value="Changes apply to the scope of this page." fontSize=11 color=role:text_muted
+
+screen provider-plugin_overview "Installed plugins" size=1280x850 at=2688,0
+  rect background rect=0,0,1280,850 fill=role:window
+  rect sidebar rect=0,0,224,850 fill=role:sidebar
+  rect navigation.rule rect=223,0,1,850 fill=role:divider
+  text back rect=16,8,200,32 value="Back to files" fontSize=13 color=role:text
+  rect left-header.rule rect=8,48,208,1 fill=role:divider
+  rect menu-search.surface rect=8,58,208,28 fill=role:raised
+  text menu-search rect=16,58,192,28 value="Search menus" fontSize=12 color=role:text_muted
+  text category.basic rect=16,102,200,30 value="Application preferences" fontSize=12 color=role:text_muted
+  text category.resources rect=16,134,200,30 value="Files and workspaces" fontSize=12 color=role:text_muted
+  text category.documents rect=16,166,200,30 value="Documents and thumbnails" fontSize=12 color=role:text_muted
+  text category.connections rect=16,198,200,30 value="Tools and connections" fontSize=12 color=role:text_muted
+  text category.maintenance rect=16,230,200,30 value="Performance and maintenance" fontSize=12 color=role:text_muted
+  text category.plugins rect=16,262,200,30 value="Plugins" fontSize=12 color=role:text_muted
+  rect selected rect=32,294,184,32 fill=role:selected
+  text nav.plugin_overview rect=48,294,164,32 value="Installed plugins" fontSize=12 color=role:text
+  text nav.unity rect=48,326,164,32 value="Unity projects" fontSize=12 color=role:text
+  text content.title rect=240,8,530,32 value="Plugins / Installed plugins" fontSize=14 color=role:text
+  rect content-search.surface rect=808,10,300,28 fill=role:raised
+  text content-search rect=818,10,280,28 value="Search settings" fontSize=12 color=role:text_muted
+  text defaults rect=1122,8,142,32 value="Restore defaults" fontSize=12 color=role:text
+  rect content-header.rule rect=240,48,1024,1 fill=role:divider
+  text summary rect=244,65,1008,42 value="Install and manage packages for the selected host. Each row keeps its own actions." fontSize=12 color=role:text_muted
+  text section.0 rect=244,118,1008,30 value="Plugin management" fontSize=13 color=role:text
+  rect section-rule.0 rect=244,148,1008,1 fill=role:divider
+  text record.1 rect=252,160,984,30 value="Install Plugin..." fontSize=12 color=role:text_muted
+  text record.2 rect=252,196,984,30 value="Class Diagrams        Built-in                           Disable" fontSize=12 color=role:text_muted
+  text record.3 rect=252,232,984,30 value="Mind Maps             Built-in                           Disable" fontSize=12 color=role:text_muted
+  text record.4 rect=252,268,984,30 value="Files                 Built-in                           Disable" fontSize=12 color=role:text_muted
+  text record.5 rect=252,304,984,30 value="Git                   Built-in                           Disable     Uninstall" fontSize=12 color=role:text_muted
+  text footer rect=244,805,1008,25 value="Changes apply to the scope of this page." fontSize=11 color=role:text_muted
+
+screen provider-unity "Unity projects" size=1280x850 at=0,914
+  rect background rect=0,0,1280,850 fill=role:window
+  rect sidebar rect=0,0,224,850 fill=role:sidebar
+  rect navigation.rule rect=223,0,1,850 fill=role:divider
+  text back rect=16,8,200,32 value="Back to files" fontSize=13 color=role:text
+  rect left-header.rule rect=8,48,208,1 fill=role:divider
+  rect menu-search.surface rect=8,58,208,28 fill=role:raised
+  text menu-search rect=16,58,192,28 value="Search menus" fontSize=12 color=role:text_muted
+  text category.basic rect=16,102,200,30 value="Application preferences" fontSize=12 color=role:text_muted
+  text category.resources rect=16,134,200,30 value="Files and workspaces" fontSize=12 color=role:text_muted
+  text category.documents rect=16,166,200,30 value="Documents and thumbnails" fontSize=12 color=role:text_muted
+  text category.connections rect=16,198,200,30 value="Tools and connections" fontSize=12 color=role:text_muted
+  text category.maintenance rect=16,230,200,30 value="Performance and maintenance" fontSize=12 color=role:text_muted
+  text category.plugins rect=16,262,200,30 value="Plugins" fontSize=12 color=role:text_muted
+  text nav.plugin_overview rect=48,294,164,32 value="Installed plugins" fontSize=12 color=role:text
+  rect selected rect=32,326,184,32 fill=role:selected
+  text nav.unity rect=48,326,164,32 value="Unity projects" fontSize=12 color=role:text
+  text content.title rect=240,8,530,32 value="Plugins / Unity projects" fontSize=14 color=role:text
+  rect content-search.surface rect=808,10,300,28 fill=role:raised
+  text content-search rect=818,10,280,28 value="Search settings" fontSize=12 color=role:text_muted
+  text defaults rect=1122,8,142,32 value="Restore defaults" fontSize=12 color=role:text
+  rect content-header.rule rect=240,48,1024,1 fill=role:divider
+  text summary rect=244,65,1008,42 value="Choose project detection and ignore defaults, then apply saved rules to detected projects." fontSize=12 color=role:text_muted
+  text section.0 rect=244,118,1008,30 value="Project detection and default rules" fontSize=13 color=role:text
+  rect section-rule.0 rect=244,148,1008,1 fill=role:divider
+  text field.1 rect=244,160,650,27 value="Detect Unity projects" fontSize=13 color=role:text
+  rect editor.1 rect=1002,160,250,30 fill=role:raised
+  text value.1 rect=1012,160,230,30 value="On" fontSize=12 color=role:text
+  rect field-rule.1 rect=244,212,1008,1 fill=role:divider
+  text field.2 rect=244,225,650,27 value="Apply ignore defaults automatically" fontSize=13 color=role:text
+  rect editor.2 rect=1002,225,250,30 fill=role:raised
+  text value.2 rect=1012,225,230,30 value="On" fontSize=12 color=role:text
+  rect field-rule.2 rect=244,277,1008,1 fill=role:divider
+  text field.3 rect=244,290,650,27 value="Default ignore patterns" fontSize=13 color=role:text
+  rect editor.3 rect=1002,290,250,30 fill=role:raised
+  text value.3 rect=1012,290,230,30 value="/[Ll]ibrary/\n/[Tt]emp/\n/[Oo]bj/\n/[Ll]ogs/" fontSize=12 color=role:text
+  rect field-rule.3 rect=244,342,1008,1 fill=role:divider
+  text section.4 rect=244,355,1008,30 value="Detected Unity projects" fontSize=13 color=role:text
+  rect section-rule.4 rect=244,385,1008,1 fill=role:divider
+  text record.5 rect=252,397,984,30 value="/Projects/GameBox/UnityProject                 Apply default rules" fontSize=12 color=role:text_muted
+  text footer rect=244,805,1008,25 value="Changes apply to the scope of this page." fontSize=11 color=role:text_muted

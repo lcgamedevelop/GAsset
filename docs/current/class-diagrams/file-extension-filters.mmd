@@ -1,0 +1,74 @@
+classDiagram
+    accTitle: File Extension Filtering
+    class Desktop {
+        +refreshPane(pane)
+        +prepareWorkspaceFileFilters(id, open)
+        +workspaceFileFilterIndexChanged(id, open, batch, status)
+        +runFileFilterTask(id, open)
+        +preparedFileFilter(pane)
+    }
+    class browser
+    class sessionOpen
+    class fileFilterCache {
+        prepared options
+        pending revision and searches
+    }
+    class fileFilterAttempt {
+        preparation status and error
+        +finish(error)
+    }
+    class Registry
+    class fileFilterState {
+        selected extensions
+        search text
+        category expansion for browsing and search
+        prepared search snapshot
+    }
+    class fileFilterOptions {
+        deduplicated group choices
+        scope and revisions
+    }
+    class fileFilterRow {
+        extension choice or group heading
+        eligible matching extensions for a group
+    }
+    class Catalog {
+        +FileExtensions(context, query, registered, search, permitsPath)
+        +List(context, query)
+    }
+    class Session {
+        +BeginWork()
+        +BrowseReferences(context, query, limit)
+        +BrowsePage(context, query)
+    }
+    class Host {
+        +FileExtensionOptions(context, session, query, search, permitsPath)
+    }
+    class FileExtensionOptions {
+        provider groups and unregistered extensions
+        provider and catalog revisions
+    }
+    class Query {
+        +SetExtensionFilters(extensions)
+        DirectoriesOnly
+    }
+    class WorkspaceMCP
+    Desktop o-- browser : one per Files pane
+    Desktop o-- sessionOpen : owns each desktop session
+    sessionOpen *-- fileFilterCache
+    fileFilterCache --> fileFilterOptions : publishes validated snapshots
+    fileFilterCache *-- fileFilterAttempt : owns result and retry
+    browser *-- fileFilterState : chips and option list
+    fileFilterState --> fileFilterOptions : reads prepared options
+    fileFilterState *-- fileFilterRow : scoped visible rows
+    fileFilterAttempt --> Session : reserves one cancellable pass
+    fileFilterAttempt --> Registry : reports active work
+    fileFilterAttempt --> Host : discovers and prepares grouped choices
+    WorkspaceMCP --> Host : discover extensions
+    Host --> Catalog : scoped index snapshot
+    Host --> FileExtensionOptions : group spellings
+    Desktop --> Query : selected filters
+    WorkspaceMCP --> Query : validated extensions
+    Session *-- Catalog
+    Session --> Query : includes live entries
+    Catalog --> Query : indexed match

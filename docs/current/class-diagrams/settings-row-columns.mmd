@@ -1,0 +1,49 @@
+classDiagram
+    accTitle: Settings Row Columns
+    class Desktop {
+        pluginSettings(context)
+        workspaceSettings(context)
+        workspaceMountRow(context, layout, session, root, name, disabled)
+        pluginList(context)
+        remotePluginList(context)
+        remoteSettings(context)
+        iconSettingsRow(context, id, layout)
+        paletteSettings(context)
+        settingsPropertyRow(context, page, field, label, help, controls)
+        pluginPackageRow(context, layout, provider, actions)
+        documentHistorySettings(context, provider)
+        commonThumbnailSettings(context)
+        unityPluginSettings(context)
+    }
+    class settingsRecordLayout {
+        float32 statusWidth
+        float32 statusHeight
+        float32 actionWidth
+        float32 actionHeight
+        float32 actionInset
+        float32[] actions
+        bool compact
+        bool wrapActions
+        row(context, height, status, information, actions)
+        button(context, slot, label, icon, disabled)
+        empty(context, slot)
+    }
+    class settingsActionColumn {
+        float32 width
+        float32 iconWidth
+        string[] labels
+    }
+    class MyGoElement
+    class SettingsFieldLayout {
+        settingsFieldRow(context, label, help, controlWidth, highlighted, controls)
+        settingsFormRow(context, row, width, controlWidth, information, controls)
+        settingsRowDivider(context)
+    }
+    class Session
+
+    Desktop ..> settingsRecordLayout : measures each list from available width and labels
+    settingsRecordLayout ..> settingsActionColumn : allocates widths and measures wrapped labels
+    settingsRecordLayout ..> MyGoElement : renders fixed columns and inactive slots
+    Desktop ..> Session : reads workspace and mount availability
+    Desktop ..> SettingsFieldLayout : groups restore slot with property controls
+    SettingsFieldLayout ..> MyGoElement : aligns descriptions and property editors

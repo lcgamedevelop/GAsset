@@ -1,0 +1,70 @@
+@font-face {
+    font-family: "Inter Preview";
+    src: url("./preview-inter-regular.ttf") format("truetype");
+}
+
+:root {
+    color-scheme: light dark;
+    font: 14px system-ui, sans-serif;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background: Canvas;
+    color: CanvasText;
+}
+
+#canvas {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    cursor: grab;
+    outline: none;
+    touch-action: none;
+}
+
+#canvas:active {
+    cursor: grabbing;
+}
+
+#canvas > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none !important;
+}
+
+#find {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    border: 1px solid GrayText;
+    border-radius: 6px;
+    background: Canvas;
+}
+
+#find[hidden] {
+    display: none;
+}
+
+#find input,
+#find button {
+    min-height: 30px;
+    font: inherit;
+}
+
+#find button {
+    min-width: 30px;
+}
+
+.found-label {
+    paint-order: stroke fill;
+    stroke: Highlight;
+    stroke-width: 0.26em;
+    stroke-linejoin: round;
+}

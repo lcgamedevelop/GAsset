@@ -1,0 +1,78 @@
+classDiagram
+    accTitle: MCP Host and Git Runtime
+    class Desktop
+    class Runner {
+        +Execute(context, line, output)
+        +Close()
+    }
+    class Client {
+        +OpenWorkspace(context, id)
+        +Tools(context, workspace)
+        +CallTool(context, name, workspace, input, output)
+        +CallOwnedTool(context, name, workspace, generation, input, output)
+    }
+    class Server {
+        +WorkspaceEndpoint(id)
+        +Close()
+    }
+    class hostRoutes
+    class workspaceRoute
+    class Runtime {
+        +Session(context, id, changed)
+        +CloseWorkspace(id)
+    }
+    class Session {
+        +BeginWork()
+        +AdmitCommand(context, receipt, input)
+        +CompleteCommand(context, id, state, problem, result)
+        +CommandReceipt(context, id)
+    }
+    class ViewSessions {
+        +Open()
+        +Read(id)
+        +SelectRepository(id, repository, owner)
+        +Close(id)
+        +RetireUnavailable(current)
+    }
+    class Projects {
+        +Discover(context, after) DiscoveryPage
+        +RegisterMany(context, expected) RegistrationBatch
+    }
+    class DiscoveryPage {
+        +repositories
+        +unreadableDirectories
+        +next
+    }
+    class Host {
+        +Snapshot()
+        +CallOwned(context, owner, action, input, output, publishing)
+        +RemoveExpected(id, generation)
+        +RestoreBundled(id)
+    }
+    class Package
+    class CleanupRecord
+    class GitWorker
+    class CommandReceipt
+    class Catalog
+
+    Desktop --> Client : local or selected remote Git
+    Desktop *-- Runner : MCP terminal tab
+    Runner --> Client : captures the selected target
+    Client --> Server : authenticated Streamable HTTP
+    Server *-- hostRoutes : application lifetime
+    hostRoutes --> Runtime : opens registered workspaces
+    hostRoutes *-- workspaceRoute : one per open generation
+    Runtime *-- Session
+    Runtime *-- Host
+    workspaceRoute --> Session : mounted data and work
+    workspaceRoute *-- ViewSessions : authorized logical views
+    workspaceRoute --> Projects : Git command handlers
+    Projects --> Host : scoped worker calls
+    Projects --> Session : validates and admits Git work
+    Projects --> DiscoveryPage : returns mounted worktrees
+    Projects --> Catalog : saves the selected registrations together
+    Host o-- Package : persisted installations
+    Host o-- CleanupRecord : retires exact installation IDs
+    Host --> GitWorker : bounded MCP stdio
+    Session *-- Catalog
+    Catalog o-- CommandReceipt : durable Git outcomes

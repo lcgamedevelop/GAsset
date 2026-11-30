@@ -1,0 +1,53 @@
+classDiagram
+  class Desktop {
+    +view(context)
+    -workspaceRegion(context, width, height)
+    -workspacePage(context, width, height)
+    -startTerminal()
+    -startMCPTerminal()
+    -openTerminal(mcp)
+    -resolveTerminalMCP(context)
+    -closeTerminal(session)
+  }
+  class TerminalDock {
+    +visible bool
+    +position string
+    +belowShare float32
+    +rightShare float32
+    +sessions
+    +active
+  }
+  class TerminalSession {
+    +id uint64
+    +mcp bool
+    +cancel()
+    +terminal
+    +error
+  }
+  class TerminalPreferences {
+    +position
+    +shell
+    +directory
+    +font
+    +theme
+    +scrolling
+    +cursor
+    +scrollback
+  }
+  class MyGoTerminal {
+    +New(options)
+    +View(context, terminal)
+    +Close()
+  }
+  class Runner["mcpcli.Runner"] {
+    +ServeTerminal(context, connection)
+    +Execute(context, line, output)
+  }
+  class Target
+  Desktop *-- TerminalDock
+  TerminalDock *-- TerminalSession
+  Desktop --> TerminalPreferences : loads and applies
+  TerminalSession *-- MyGoTerminal
+  TerminalSession ..> Runner : connects MCP tabs through a stream
+  Desktop --> Target : resolves the selected connection and scope
+  Runner --> Target : captures a target for each call

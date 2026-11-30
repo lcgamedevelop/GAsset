@@ -1,0 +1,154 @@
+preview 1
+# docs/current/file-extension-filters.md
+
+screen filter-providers "Filter · Categories and Suffixes" size=1920x1080 at=0,0
+  rect window rect=0,0,1920,1080 fill=role:window
+  rect pane rect=445,160,1030,725 fill=role:surface radius=6
+  rect toolbar rect=445,160,1030,38 fill=role:surface
+  rect path rect=456,165,630,28 fill=role:window radius=4
+  icon path.folder rect=464,171,16,16 name=folder color=role:text
+  text path.name rect=487,165,130,28 value="GAsset" fontSize=13 color=role:text
+  rect search rect=1090,165,180,28 fill=role:window radius=4
+  icon search.icon rect=1099,171,16,16 name=search color=role:text_muted
+  text search.label rect=1121,165,145,28 value="Search files" fontSize=13 color=role:text_muted
+  rect filter.button rect=1273,164,30,30 fill=role:selected radius=4
+  icon filter.icon rect=1280,171,16,16 name=filter color=role:text
+  icon toolbar.list rect=1312,171,16,16 name=list color=role:text
+  icon toolbar.grid rect=1344,171,16,16 name=grid color=role:text
+  icon toolbar.tree rect=1376,171,16,16 name=tree color=role:text
+  icon toolbar.info rect=1408,171,16,16 name=info color=role:text
+  icon toolbar.panes rect=1440,171,16,16 name=split color=role:text
+  rect selected.png.border rect=456,199,66,26 fill=role:control_border radius=4
+  rect selected.png.surface rect=457,200,64,24 fill=role:raised radius=3
+  text selected.png.label rect=464,199,36,26 value=".png" fontSize=13 color=role:text
+  icon selected.png.remove rect=502,206,12,12 name=close color=role:text_muted
+  rect selected.blend.border rect=527,199,79,26 fill=role:control_border radius=4
+  rect selected.blend.surface rect=528,200,77,24 fill=role:raised radius=3
+  text selected.blend.label rect=535,199,49,26 value=".blend" fontSize=13 color=role:text
+  icon selected.blend.remove rect=586,206,12,12 name=close color=role:text_muted
+  rect selected.clear.border rect=611,199,86,26 fill=role:control_border radius=4
+  rect selected.clear.surface rect=612,200,84,24 fill=role:raised radius=3
+  text selected.clear.label rect=619,199,70,26 value="Clear all" fontSize=13 color=role:text alignment=center
+  rect table.header rect=445,229,1030,34 fill=role:raised
+  text table.name rect=456,229,370,34 value="Name" fontSize=13 color=role:text
+  text table.type rect=832,229,128,34 value="Type" fontSize=13 color=role:text
+  text table.size rect=966,229,55,34 value="Size" fontSize=13 color=role:text
+  icon row.docs.icon rect=456,270,16,16 name=folder color=role:text_muted
+  text row.docs.name rect=480,264,200,28 value="docs" fontSize=13 color=role:text
+  text row.docs.type rect=832,264,128,28 value="Folder" fontSize=13 color=role:text_muted
+  rect row.line rect=445,292,1030,1 fill=role:divider
+  icon row.image.icon rect=456,298,16,16 name=image color=role:text_muted
+  text row.image.name rect=480,292,200,28 value="cover.png" fontSize=13 color=role:text
+  text row.image.type rect=832,292,128,28 value="PNG image" fontSize=13 color=role:text_muted
+  rect filter.border rect=1163,197,300,434 fill=role:control_border radius=5
+  rect filter.surface rect=1164,198,298,432 fill=role:raised radius=4
+  rect filter.search.border rect=1174,208,278,28 fill=role:control_border radius=4
+  rect filter.search.surface rect=1175,209,276,26 fill=role:window radius=3
+  icon filter.search.icon rect=1181,215,14,14 name=search color=role:text_muted
+  text filter.search.label rect=1202,208,244,28 value="Search extensions" fontSize=13 color=role:text_muted
+  text dcc.title rect=1216,240,236,24 value="DCC File Types" fontSize=13 fontRole=medium color=role:text_muted
+  icon dcc.disclosure rect=1198,246,12,12 name=tree-disclosure-open color=role:text_muted
+  rect dcc.all.checkbox rect=1174,244,16,16 fill=role:action radius=3
+  rect dcc.all.mixed rect=1178,251,8,2 fill=role:action_text radius=1
+  rect dcc.blend.checkbox rect=1190,268,16,16 fill=role:action radius=3
+  icon dcc.blend.check rect=1192,270,12,12 name=check color=role:action_text
+  text dcc.blend.label rect=1214,264,238,24 value=".blend" fontSize=13 color=role:text
+  rect dcc.fbx.checkbox rect=1190,292,16,16 fill=role:control_border radius=3
+  rect dcc.fbx.inside rect=1191,293,14,14 fill=role:window radius=2
+  text dcc.fbx.label rect=1214,288,238,24 value=".fbx" fontSize=13 color=role:text
+  rect dcc.usd-file.checkbox rect=1190,316,16,16 fill=role:control_border radius=3
+  rect dcc.usd-file.inside rect=1191,317,14,14 fill=role:window radius=2
+  text dcc.usd-file.label rect=1214,312,238,24 value=".usd" fontSize=13 color=role:text
+  rect dcc.usda-file.checkbox rect=1190,340,16,16 fill=role:control_border radius=3
+  rect dcc.usda-file.inside rect=1191,341,14,14 fill=role:window radius=2
+  text dcc.usda-file.label rect=1214,336,238,24 value=".usda" fontSize=13 color=role:text
+  rect dcc.usdc-file.checkbox rect=1190,364,16,16 fill=role:control_border radius=3
+  rect dcc.usdc-file.inside rect=1191,365,14,14 fill=role:window radius=2
+  text dcc.usdc-file.label rect=1214,360,238,24 value=".usdc" fontSize=13 color=role:text
+  rect dcc.usdz-file.checkbox rect=1190,388,16,16 fill=role:control_border radius=3
+  rect dcc.usdz-file.inside rect=1191,389,14,14 fill=role:window radius=2
+  text dcc.usdz-file.label rect=1214,384,238,24 value=".usdz" fontSize=13 color=role:text
+  text images.title rect=1216,408,236,24 value="Common Thumbnails" fontSize=13 fontRole=medium color=role:text_muted
+  icon images.disclosure rect=1198,414,12,12 name=tree-disclosure-open color=role:text_muted
+  rect images.all.checkbox rect=1174,412,16,16 fill=role:action radius=3
+  rect images.all.mixed rect=1178,419,8,2 fill=role:action_text radius=1
+  rect images.upper.checkbox rect=1190,436,16,16 fill=role:control_border radius=3
+  rect images.upper.inside rect=1191,437,14,14 fill=role:window radius=2
+  text images.upper.label rect=1214,432,238,24 value=".PNG" fontSize=13 color=role:text
+  rect images.bmp.checkbox rect=1190,460,16,16 fill=role:control_border radius=3
+  rect images.bmp.inside rect=1191,461,14,14 fill=role:window radius=2
+  text images.bmp.label rect=1214,456,238,24 value=".bmp" fontSize=13 color=role:text
+  rect images.gif.checkbox rect=1190,484,16,16 fill=role:control_border radius=3
+  rect images.gif.inside rect=1191,485,14,14 fill=role:window radius=2
+  text images.gif.label rect=1214,480,238,24 value=".gif" fontSize=13 color=role:text
+  rect images.jpeg.checkbox rect=1190,508,16,16 fill=role:control_border radius=3
+  rect images.jpeg.inside rect=1191,509,14,14 fill=role:window radius=2
+  text images.jpeg.label rect=1214,504,238,24 value=".jpeg" fontSize=13 color=role:text
+  rect images.jpg.checkbox rect=1190,532,16,16 fill=role:control_border radius=3
+  rect images.jpg.inside rect=1191,533,14,14 fill=role:window radius=2
+  text images.jpg.label rect=1214,528,238,24 value=".jpg" fontSize=13 color=role:text
+  rect images.png.checkbox rect=1190,556,16,16 fill=role:action radius=3
+  icon images.png.check rect=1192,558,12,12 name=check color=role:action_text
+  text images.png.label rect=1214,552,238,24 value=".png" fontSize=13 color=role:text
+  rect filter.scroll rect=1452,240,3,336 fill=role:track radius=1
+  rect filter.scroll.thumb rect=1452,265,3,56 fill=role:text_muted radius=1
+  rect filter.footer.divider rect=1174,582,278,1 fill=role:divider
+  rect filter.clear.border rect=1174,590,278,30 fill=role:control_border radius=4
+  rect filter.clear.surface rect=1175,591,276,28 fill=role:raised radius=3
+  text filter.clear.label rect=1179,590,268,30 value="Clear all" fontSize=13 color=role:text alignment=center
+
+screen filter-unregistered "Filter · Unregistered Collapsed" size=1920x1080 at=1984,0
+  rect window rect=0,0,1920,1080 fill=role:window
+  rect pane rect=445,160,1030,725 fill=role:surface radius=6
+  rect toolbar rect=445,160,1030,38 fill=role:surface
+  rect path rect=456,165,630,28 fill=role:window radius=4
+  icon path.folder rect=464,171,16,16 name=folder color=role:text
+  text path.name rect=487,165,130,28 value="GAsset" fontSize=13 color=role:text
+  rect search rect=1090,165,180,28 fill=role:window radius=4
+  icon search.icon rect=1099,171,16,16 name=search color=role:text_muted
+  text search.label rect=1121,165,145,28 value="Search files" fontSize=13 color=role:text_muted
+  rect filter.button rect=1273,164,30,30 fill=role:selected radius=4
+  icon filter.icon rect=1280,171,16,16 name=filter color=role:text
+  icon toolbar.list rect=1312,171,16,16 name=list color=role:text
+  icon toolbar.grid rect=1344,171,16,16 name=grid color=role:text
+  icon toolbar.tree rect=1376,171,16,16 name=tree color=role:text
+  icon toolbar.info rect=1408,171,16,16 name=info color=role:text
+  icon toolbar.panes rect=1440,171,16,16 name=split color=role:text
+  rect table.header rect=445,199,1030,34 fill=role:raised
+  text table.name rect=456,199,370,34 value="Name" fontSize=13 color=role:text
+  text table.type rect=832,199,128,34 value="Type" fontSize=13 color=role:text
+  text table.size rect=966,199,55,34 value="Size" fontSize=13 color=role:text
+  rect filter.border rect=1163,197,300,170 fill=role:control_border radius=5
+  rect filter.surface rect=1164,198,298,168 fill=role:raised radius=4
+  rect filter.search.border rect=1174,208,278,28 fill=role:control_border radius=4
+  rect filter.search.surface rect=1175,209,276,26 fill=role:window radius=3
+  icon filter.search.icon rect=1181,215,14,14 name=search color=role:text_muted
+  text filter.search.label rect=1202,208,244,28 value="Search extensions" fontSize=13 color=role:text_muted
+  text unity.title rect=1216,240,236,24 value="Unity" fontSize=13 fontRole=medium color=role:text_muted
+  icon unity.disclosure rect=1198,246,12,12 name=tree-disclosure-open color=role:text_muted
+  rect unity.all.checkbox rect=1174,244,16,16 fill=role:control_border radius=3
+  rect unity.all.inside rect=1175,245,14,14 fill=role:window radius=2
+  rect unity.prefab.checkbox rect=1190,268,16,16 fill=role:control_border radius=3
+  rect unity.prefab.inside rect=1191,269,14,14 fill=role:window radius=2
+  text unity.prefab.label rect=1214,264,238,24 value=".prefab" fontSize=13 color=role:text
+  text unregistered.title rect=1216,288,236,24 value="Unregistered" fontSize=13 fontRole=medium color=role:text_muted
+  icon unregistered.disclosure rect=1198,294,12,12 name=tree-disclosure-closed color=role:text_muted
+  rect unregistered.all.checkbox rect=1174,292,16,16 fill=role:control_border radius=3
+  rect unregistered.all.inside rect=1175,293,14,14 fill=role:window radius=2
+  rect filter.footer.divider rect=1174,318,278,1 fill=role:divider
+  rect filter.clear.border rect=1174,326,278,30 fill=role:control_border radius=4
+  rect filter.clear.surface rect=1175,327,276,28 fill=role:raised radius=3
+  text filter.clear.label rect=1179,326,268,30 value="Clear all" fontSize=13 color=role:text_disabled alignment=center
+
+screen filter-preparation "Filter · Retry preparation" size=940x620 at=0,1160
+  rect window rect=0,0,940,620 fill=role:window
+  rect filter.border rect=590,140,300,176 fill=role:control_border radius=5
+  rect filter.surface rect=591,141,298,174 fill=role:raised radius=4
+  rect search.surface rect=601,151,278,28 fill=role:window radius=4
+  icon search.icon rect=610,158,14,14 name=search color=role:text_muted
+  text search.label rect=631,151,244,28 value="Search extensions" fontSize=13 color=role:text_muted
+  text status rect=601,190,278,24 value="Cancelled" fontSize=13 color=role:text_muted
+  rect retry.surface rect=601,225,178,30 fill=role:surface radius=4
+  text retry.label rect=601,225,178,30 value="Retry loading extensions" fontSize=13 color=role:text alignment=center
+  rect rule rect=601,266,278,1 fill=role:divider
+  text clear.label rect=601,276,278,28 value="Clear all" fontSize=13 color=role:text_disabled alignment=center

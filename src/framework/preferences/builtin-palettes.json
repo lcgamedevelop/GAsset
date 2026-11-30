@@ -1,0 +1,56 @@
+[
+  {
+    "schema_version": 1,
+    "id": "gasset.graphite.light",
+    "name": "Graphite Light",
+    "mode": "light",
+    "tone": {
+      "hue": 0,
+      "saturation": 0
+    },
+    "lightness": {
+      "window": 0.960784,
+      "sidebar": 0.941176,
+      "surface": 0.980392,
+      "raised": 1.0,
+      "text": 0.133333,
+      "text_muted": 0.376471,
+      "text_disabled": 0.54902,
+      "divider": 0.870588,
+      "control_border": 0.494118,
+      "hover": 0.945098,
+      "selected": 0.890196,
+      "focus": 0.407843,
+      "action": 0.160784,
+      "action_text": 1.0,
+      "track": 0.847059
+    }
+  },
+  {
+    "schema_version": 1,
+    "id": "gasset.graphite.dark",
+    "name": "Graphite Dark",
+    "mode": "dark",
+    "tone": {
+      "hue": 0,
+      "saturation": 0
+    },
+    "lightness": {
+      "window": 0.094118,
+      "sidebar": 0.098039,
+      "surface": 0.12549,
+      "raised": 0.14902,
+      "text": 0.894118,
+      "text_muted": 0.662745,
+      "text_disabled": 0.439216,
+      "divider": 0.207843,
+      "control_border": 0.501961,
+      "hover": 0.160784,
+      "selected": 0.203922,
+      "focus": 0.65098,
+      "action": 0.847059,
+      "action_text": 0.12549,
+      "track": 0.286275
+    }
+  }
+]

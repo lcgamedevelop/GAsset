@@ -1,0 +1,94 @@
+classDiagram
+    accTitle: Remote Workspace and MCP Scope
+    class Desktop {
+        +sidebarFooter(context, layout)
+        +hostSwitcher(context)
+        +remoteLocations(context, menu)
+    }
+    class remoteState {
+        string active
+        uint64 navigation
+    }
+    class remoteBrowser {
+        Profile profile
+        Workspace workspace
+    }
+    class Profiles {
+        +List()
+        +Save(ctx, previous, name, address, key)
+    }
+    class Client {
+        +Identity()
+        +OpenWorkspace(context, id)
+        +CallTool(context, name, workspace, input, output)
+        +RecoverableTransfers()
+        +ResumeRecoverableTransfer(context, workspace, id, progress)
+        +Close()
+    }
+    class Server {
+        Grant Grant
+        +Close()
+    }
+    class Grant {
+        string Endpoint
+        string Workspace
+    }
+    class transferBroker
+    class SFTPHost {
+        +reserve()
+        +retire(context, slot)
+        +release(context, slot)
+    }
+    class sftpEndpoint {
+        +upload(context, source, offset, size)
+        +download(context, destination, offset, size)
+    }
+    class OpenSSH
+    class CommandJournal
+    class hostRoutes
+    class transferSettings
+    class TransferPolicy
+    class syncPlanService
+    class syncPlanStore
+    class sftpRecoveryRecord
+    class sftpLocalRecovery
+    class workspaceRoute
+    class Session
+    class Files
+    class remoteUploadBatch
+    class remoteSyncReview
+    class SyncBaseline
+    class TransferDestination
+
+    Desktop --> Profiles : stores connections
+    Desktop o-- Client : active sessions
+    Desktop *-- remoteState : resolves the active host name and icon
+    remoteState o-- remoteBrowser : published workspace views
+    Desktop --> remoteUploadBatch : reviews file differences
+    Desktop --> remoteSyncReview : reviews server plans by page
+    remoteSyncReview --> Client : queries and controls a plan
+    remoteUploadBatch --> SyncBaseline : records verified common digests
+    remoteUploadBatch --> Client : inspects and transfers selected files
+    remoteUploadBatch --> TransferDestination : verifies and publishes local files
+    Client --> Server : scoped MCP over HTTP or HTTPS
+    Server *-- Grant
+    Server *-- hostRoutes : host endpoint
+    hostRoutes o-- transferSettings : saves host configuration
+    transferSettings --> TransferPolicy : supplies the current settings
+    hostRoutes *-- syncPlanService : compares and applies plans
+    hostRoutes --> Files : applies cross-workspace operations
+    syncPlanService *-- syncPlanStore : stores pages, digests, and receipts
+    syncPlanService --> Session : compares mounted folders
+    syncPlanService --> Files : publishes verified changes
+    hostRoutes *-- workspaceRoute : open workspace
+    workspaceRoute o-- transferBroker
+    workspaceRoute --> Session : mounted workspace generation
+    transferBroker --> Files : publishes guarded creations and replacements
+    transferBroker --> SFTPHost : reserves and retires transfer slots
+    transferBroker --> sftpRecoveryRecord : persists the acknowledged prefix or snapshot
+    sftpRecoveryRecord --> TransferPolicy : pins the admitted settings
+    SFTPHost ..> OpenSSH : validates tool certificate and current lease
+    Client --> sftpEndpoint : receives verified SSH identity through MCP
+    Client --> sftpLocalRecovery : persists the local wire file and offset
+    sftpEndpoint --> OpenSSH : transfers file content
+    transferBroker --> CommandJournal : records upload and move outcomes

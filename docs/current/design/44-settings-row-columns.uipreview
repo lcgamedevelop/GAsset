@@ -1,0 +1,92 @@
+preview 1
+# Guide docs/current/settings.md#aligned-settings-rows
+# Class diagram docs/current/class-diagrams/settings-row-columns.mmd
+
+screen wide-workspaces "Workspaces · Fixed Columns" size=1240x620 at=0,0
+  rect background rect=0,0,1240,620 fill=role:window
+  rect settings.nav rect=0,0,224,620 fill=role:sidebar
+  text return rect=12,12,204,24 value="Back to files" fontSize=13 color=role:text
+  text nav.title rect=12,55,204,24 value="Settings" fontSize=13 color=role:text
+  rect nav.search rect=8,86,208,28 fill=role:surface radius=4
+  text nav.search.placeholder rect=18,86,188,28 value="Search menus" fontSize=13 color=role:text_muted
+  text nav.resources rect=20,160,190,32 value="Resource management" fontSize=13 color=role:text
+  text nav.files rect=60,200,156,32 value="File browsing" fontSize=13 color=role:text_muted
+  text nav.ignore rect=60,232,156,32 value="Ignore rules" fontSize=13 color=role:text_muted
+  rect nav.active rect=8,264,208,32 fill=role:selected radius=4
+  text nav.workspaces rect=60,264,156,32 value="Workspaces" fontSize=13 color=role:text
+  text title rect=240,12,985,34 value="Resource management / Workspaces" fontSize=15 color=role:text
+  rect search.field rect=904,56,320,28 fill=role:surface radius=4
+  text search.placeholder rect=916,56,300,28 value="Search settings" fontSize=13 color=role:text_muted
+  rect heading.rule rect=240,94,984,1 fill=role:divider
+  text studio.name rect=240,110,587,36 value="Studio Assets" fontSize=14 color=role:text
+  text studio.action.0.text rect=835,112,118,32 value="Rename workspace" fontSize=13 color=role:text alignment=center
+  text studio.action.1.text rect=961,112,125,32 value="Bind another folder" fontSize=13 color=role:text alignment=center
+  text studio.action.2.text rect=1094,112,122,32 value="Remove workspace" fontSize=13 color=role:text alignment=center
+  text production.name rect=252,158,474,23 value="Production Assets" fontSize=13 color=role:text
+  text production.path rect=252,180,474,21 value="/Volumes/Studio/Projects/Production Assets" fontSize=11 color=role:text_muted
+  text production.status rect=736,160,176,37 value="Current folder · Online" fontSize=12 color=role:text_muted
+  text production.action.0.text rect=920,164,93,32 value="Open folder" fontSize=13 color=role:text alignment=center
+  text production.action.1.text rect=1021,164,105,32 value="Change path" fontSize=13 color=role:text alignment=center
+  text production.action.2.text rect=1134,164,82,32 value="Unmount" fontSize=13 color=role:text alignment=center
+  text library.name rect=252,212,474,23 value="Disconnected Archive" fontSize=13 color=role:text
+  text library.path rect=252,234,474,21 value="/Volumes/Archive/Library" fontSize=11 color=role:text_muted
+  text library.status rect=736,214,176,37 value="Offline" fontSize=12 color=role:text_muted
+  text library.action.1.text rect=1021,218,105,32 value="Change path" fontSize=13 color=role:text alignment=center
+  text library.action.2.text rect=1134,218,82,32 value="Unmount" fontSize=13 color=role:text alignment=center
+  text detached.name rect=252,266,474,23 value="Reference Mount" fontSize=13 color=role:text
+  text detached.path rect=252,288,474,21 value="" fontSize=11 color=role:text_muted
+  text detached.status rect=736,268,176,37 value="Offline" fontSize=12 color=role:text_muted
+  text detached.action.1.text rect=1021,272,105,32 value="Rebind folder" fontSize=13 color=role:text alignment=center
+  rect workspace.rule rect=240,318,976,1 fill=role:divider
+  text archive.name rect=240,329,587,36 value="Archive Workspace" fontSize=14 color=role:text
+  text archive.action.0.text rect=835,331,118,32 value="Rename workspace" fontSize=13 color=role:text alignment=center
+  text archive.action.1.text rect=961,331,125,32 value="Switch workspace" fontSize=13 color=role:text alignment=center
+  text archive.action.2.text rect=1094,331,122,32 value="Remove workspace" fontSize=13 color=role:text alignment=center
+  rect workspace.second.rule rect=240,375,976,1 fill=role:divider
+  text add.text rect=240,389,116,32 value="Add workspace" fontSize=13 color=role:text alignment=center
+
+screen compact-workspaces "Workspaces · Narrow Window and Large Text" size=800x850 at=1304,0
+  rect background rect=0,0,800,850 fill=role:window
+  rect settings.nav rect=0,0,379,850 fill=role:sidebar
+  text return rect=40,11,323,36 value="Back to files" fontSize=22 color=role:text
+  text nav.title rect=8,58,355,32 value="Settings" fontSize=22 color=role:text
+  rect nav.search rect=8,92,363,34 fill=role:surface radius=4
+  text nav.search.placeholder rect=18,93,345,34 value="Search menus" fontSize=22 color=role:text_muted
+  text nav.preferences rect=40,139,323,32 value="Preferences" fontSize=22 color=role:text_muted
+  text nav.resources rect=40,175,323,32 value="Resource management" fontSize=22 color=role:text
+  text nav.files rect=67,212,296,32 value="File browsing" fontSize=22 color=role:text_muted
+  text nav.ignore rect=67,248,296,32 value="Ignore rules" fontSize=22 color=role:text_muted
+  rect nav.active rect=34,280,336,32 fill=role:selected radius=4
+  text nav.workspaces rect=67,281,296,32 value="Workspaces" fontSize=22 color=role:text
+  text nav.system rect=40,318,323,32 value="System" fontSize=22 color=role:text_muted
+  text nav.plugins rect=40,355,323,32 value="Plugins" fontSize=22 color=role:text_muted
+  text title rect=395,20,159,34 value="Resource m…" fontSize=25 color=role:text
+  text restore rect=554,22,179,34 value="Restore defaults" fontSize=22 color=role:text alignment=center
+  rect search.field rect=464,76,320,34 fill=role:surface radius=4
+  text search.placeholder rect=478,77,294,34 value="Search settings" fontSize=22 color=role:text_muted
+  rect heading.rule rect=395,119,389,1 fill=role:divider
+  text studio.name rect=395,133,379,32 value="Studio Assets and Production…" fontSize=22 color=role:text
+  text studio.action.0.text rect=395,181,121,60 value="Rename\nworkspace" fontSize=22 color=role:text alignment=center
+  text studio.action.1.text rect=524,168,121,85 value="Bind\nanother\nfolder" fontSize=22 color=role:text alignment=center
+  text studio.action.2.text rect=653,181,121,60 value="Remove\nworkspace" fontSize=22 color=role:text alignment=center
+  text production.name rect=403,270,144,30 value="Assets" fontSize=22 color=role:text
+  text production.path rect=403,296,144,30 value="/Volumes/Stu…" fontSize=20 color=role:text_muted
+  text production.status rect=557,283,217,32 value="Current folder · Online" fontSize=22 color=role:text_muted
+  text production.action.0.text rect=395,333,121,61 value="Open\nfolder" fontSize=22 color=role:text alignment=center
+  text production.action.1.text rect=524,333,121,61 value="Change\npath" fontSize=22 color=role:text alignment=center
+  text production.action.2.text rect=653,346,121,32 value="Unmount" fontSize=22 color=role:text alignment=center
+  text library.name rect=403,402,144,30 value="Artwork archi…" fontSize=22 color=role:text
+  text library.path rect=403,428,144,30 value="/Volumes/Arc…" fontSize=20 color=role:text_muted
+  text library.status rect=557,415,217,32 value="Offline" fontSize=22 color=role:text_muted
+  text library.action.1.text rect=524,465,121,61 value="Change\npath" fontSize=22 color=role:text alignment=center
+  text library.action.2.text rect=653,478,121,32 value="Unmount" fontSize=22 color=role:text alignment=center
+  text detached.name rect=403,548,144,32 value="Reference lib…" fontSize=22 color=role:text
+  text detached.status rect=557,548,217,32 value="Offline" fontSize=22 color=role:text_muted
+  text detached.action.1.text rect=524,598,121,61 value="Rebind\nfolder" fontSize=22 color=role:text alignment=center
+  rect workspace.rule rect=395,674,379,1 fill=role:divider
+  text archive.name rect=395,680,379,32 value="Archive Workspace" fontSize=22 color=role:text
+  text archive.action.0.text rect=395,726,121,61 value="Rename\nworkspace" fontSize=22 color=role:text alignment=center
+  text archive.action.1.text rect=524,726,121,61 value="Switch\nworkspace" fontSize=22 color=role:text alignment=center
+  text archive.action.2.text rect=653,726,121,61 value="Remove\nworkspace" fontSize=22 color=role:text alignment=center
+  rect workspace.second.rule rect=395,799,379,1 fill=role:divider
+  text add.text rect=403,807,371,32 value="+ Add workspace" fontSize=22 color=role:text

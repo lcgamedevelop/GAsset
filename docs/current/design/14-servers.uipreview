@@ -1,0 +1,314 @@
+preview 1
+# GAsset artboards, 1920 × 1080. Preview appearance resolves semantic colors.
+
+screen workspace-switcher "Host Switcher · Local" size=1920x1080 at=0,0
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  text nav.plugins rect=10,10,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  rect nav.files.selection rect=4,34,193,32 fill=role:selected radius=4
+  rect nav.files.selection.indicator rect=6,38,2,24 fill=role:control_border radius=1
+  icon nav.files.icon rect=15,42,16,16 name=file color=role:text
+  text nav.files.label rect=41,41,145,24 value="Files" fontSize=13 color=role:text
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,109,145,24 value="Class Diagrams" fontSize=13 color=role:text_muted
+  icon nav.mindmap.icon rect=15,144,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,143,145,24 value="Mind Maps" fontSize=13 color=role:text_muted
+  icon nav.preview.icon rect=15,76,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,75,145,24 value="UI Preview" fontSize=13 color=role:text_muted
+  rect nav.edge rect=201,0,1,1080 fill=role:divider
+  rect nav.workspace-divider rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=7,450,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.add rect=174,452,13,13 name=plus color=role:text
+  rect nav.workspace-selection rect=4,474,165,32 fill=role:selected radius=4
+  rect nav.workspace-selection.indicator rect=6,478,2,24 fill=role:control_border radius=1
+  icon nav.workspace-icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace-name rect=40,482,112,24 value="GAsset" fontSize=13 color=role:text fontRole=medium
+  icon nav.workspace-menu rect=176,484,13,13 name=more color=role:text
+  text nav.drop-hint rect=6,1030,192,24 value="Drop a local folder here" fontSize=12 color=role:text_muted
+  icon nav.settings-icon rect=10,1057,16,16 name=settings color=role:text
+  text nav.settings rect=32,1053,52,24 value="Settings" fontSize=12 color=role:text
+  icon nav.terminal.icon rect=92,1057,16,16 name=CUI_ICON_SQUARE_TERMINAL color=role:text_muted
+  rect nav.host.surface rect=116,1051,28,28 fill=role:hover radius=4
+  icon nav.host.icon rect=122,1057,16,16 name=CUI_ICON_MONITOR color=role:text_muted
+  text local.title rect=216,18,595,24 value="GAsset / docs" fontSize=13 color=role:text fontRole=medium
+  rect local.divider rect=216,50,1692,1 fill=role:divider
+  icon local.first.icon rect=219,64,15,15 name=folder color=role:text
+  text local.first.label rect=248,58,1370,24 value="current" fontSize=13 color=role:text
+  icon local.second.icon rect=219,96,15,15 name=folder color=role:text
+  text local.second.label rect=248,90,1370,24 value="design" fontSize=13 color=role:text
+  rect hosts.border rect=116,894,247,154 fill=role:divider radius=6
+  rect hosts.popup rect=117,895,245,152 fill=role:raised radius=5
+  icon hosts.local.icon rect=149,904,14,14 name=CUI_ICON_MONITOR color=role:text
+  text hosts.local.label rect=173,901,104,24 value="Local" fontSize=13 color=role:text
+  text hosts.local.current rect=286,901,47,24 value="Current" fontSize=12 color=role:text_muted
+  icon hosts.local.arrow rect=339,904,14,14 name=CUI_ICON_CHEVRON_RIGHT color=role:text_muted
+  rect hosts.split.first rect=123,933,232,1 fill=role:divider
+  icon hosts.dev.icon rect=149,943,14,14 name=CUI_ICON_CLOUD color=role:text
+  text hosts.dev.label rect=173,939,151,24 value="Dev Server" fontSize=13 color=role:text
+  icon hosts.dev.arrow rect=339,943,14,14 name=CUI_ICON_CHEVRON_RIGHT color=role:text_muted
+  icon hosts.assets.icon rect=149,975,14,14 name=CUI_ICON_CLOUD color=role:text
+  text hosts.assets.label rect=173,971,151,24 value="Asset Server" fontSize=13 color=role:text
+  icon hosts.assets.arrow rect=339,975,14,14 name=CUI_ICON_CHEVRON_RIGHT color=role:text_muted
+  rect hosts.split.last rect=123,1003,232,1 fill=role:divider
+  text hosts.add.label rect=173,1011,165,24 value="Add Server" fontSize=13 color=role:text
+  rect hosts.local.list.border rect=366,894,155,72 fill=role:divider radius=6
+  rect hosts.local.list.surface rect=367,895,153,70 fill=role:raised radius=5
+  icon hosts.local.list.checked rect=378,904,14,14 name=check color=role:text
+  text hosts.local.list.active rect=401,901,108,24 value="GAsset" fontSize=13 color=role:text
+  text hosts.local.list.other rect=401,933,108,24 value="Studio" fontSize=13 color=role:text
+
+screen workspace-switching "Waiting for First Remote Files" size=1920x1080 at=1984,0
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  text nav.plugins rect=10,10,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  rect nav.files.selection rect=4,34,193,32 fill=role:selected radius=4
+  rect nav.files.selection.indicator rect=6,38,2,24 fill=role:control_border radius=1
+  icon nav.files.icon rect=15,42,16,16 name=file color=role:text
+  text nav.files.label rect=41,41,145,24 value="Files" fontSize=13 color=role:text
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,109,145,24 value="Class Diagrams" fontSize=13 color=role:text_muted
+  icon nav.mindmap.icon rect=15,144,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,143,145,24 value="Mind Maps" fontSize=13 color=role:text_muted
+  icon nav.preview.icon rect=15,76,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,75,145,24 value="UI Preview" fontSize=13 color=role:text_muted
+  rect nav.edge rect=201,0,1,1080 fill=role:divider
+  rect nav.workspace-divider rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=7,450,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.add rect=174,452,13,13 name=plus color=role:text
+  rect nav.workspace-selection rect=4,474,165,32 fill=role:selected radius=4
+  rect nav.workspace-selection.indicator rect=6,478,2,24 fill=role:control_border radius=1
+  icon nav.workspace-icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace-name rect=40,482,112,24 value="GAsset" fontSize=13 color=role:text fontRole=medium
+  icon nav.workspace-menu rect=176,484,13,13 name=more color=role:text
+  text nav.drop-hint rect=6,1030,192,24 value="Drop a local folder here" fontSize=12 color=role:text_muted
+  icon nav.settings-icon rect=10,1057,16,16 name=settings color=role:text
+  text nav.settings rect=32,1053,52,24 value="Settings" fontSize=12 color=role:text
+  icon nav.terminal.icon rect=92,1057,16,16 name=CUI_ICON_SQUARE_TERMINAL color=role:text_muted
+  rect nav.host.surface rect=116,1051,28,28 fill=role:hover radius=4
+  icon nav.host.icon rect=122,1057,16,16 name=CUI_ICON_MONITOR color=role:text_muted
+  text local.title rect=216,50,595,24 value="GAsset / docs" fontSize=13 color=role:text fontRole=medium
+  rect local.divider rect=216,82,1692,1 fill=role:divider
+  icon local.first.icon rect=219,96,15,15 name=folder color=role:text
+  text local.first.label rect=248,90,1370,24 value="current" fontSize=13 color=role:text
+  icon local.second.icon rect=219,128,15,15 name=folder color=role:text
+  text local.second.label rect=248,122,1370,24 value="design" fontSize=13 color=role:text
+  icon remote.spinner rect=218,13,16,16 name=CUI_ICON_LOADER_CIRCLE color=role:text_muted
+  text remote.pending rect=244,10,530,24 value="Dev Server / Engine Project" fontSize=13 color=role:text_muted
+  text remote.cancel rect=1834,10,72,24 value="Cancel" fontSize=13 color=role:text
+
+screen server-connected "Remote Workspace · Browse Folders" size=1920x1080 at=0,1152
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  text nav.plugins rect=10,10,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  rect nav.files.selection rect=4,34,193,32 fill=role:selected radius=4
+  rect nav.files.selection.indicator rect=6,38,2,24 fill=role:control_border radius=1
+  icon nav.files.icon rect=15,42,16,16 name=file color=role:text
+  text nav.files.label rect=41,41,145,24 value="Files" fontSize=13 color=role:text
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,109,145,24 value="Class Diagrams" fontSize=13 color=role:text_muted
+  icon nav.mindmap.icon rect=15,144,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,143,145,24 value="Mind Maps" fontSize=13 color=role:text_muted
+  icon nav.preview.icon rect=15,76,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,75,145,24 value="UI Preview" fontSize=13 color=role:text_muted
+  rect nav.edge rect=201,0,1,1080 fill=role:divider
+  rect nav.workspace-divider rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=7,450,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.add rect=174,452,13,13 name=plus color=role:text
+  rect nav.workspace-selection rect=4,474,165,32 fill=role:selected radius=4
+  rect nav.workspace-selection.indicator rect=6,478,2,24 fill=role:control_border radius=1
+  icon nav.workspace-icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace-name rect=40,482,112,24 value="GAsset" fontSize=13 color=role:text fontRole=medium
+  icon nav.workspace-menu rect=176,484,13,13 name=more color=role:text
+  text nav.drop-hint rect=6,1030,192,24 value="Drop a local folder here" fontSize=12 color=role:text_muted
+  icon nav.settings-icon rect=10,1057,16,16 name=settings color=role:text
+  text nav.settings rect=32,1053,52,24 value="Settings" fontSize=12 color=role:text
+  icon nav.terminal.icon rect=92,1057,16,16 name=CUI_ICON_SQUARE_TERMINAL color=role:text_muted
+  rect nav.host.surface rect=116,1051,28,28 fill=role:hover radius=4
+  icon nav.host.icon rect=122,1057,16,16 name=CUI_ICON_CLOUD color=role:text_muted
+  icon remote.up.icon rect=223,71,14,14 name=up color=role:text
+  text remote.up.label rect=242,68,51,24 value="Up" fontSize=13 color=role:text
+  text remote.path rect=303,68,1320,24 value="GAsset / docs" fontSize=13 color=role:text_muted
+  rect remote.search.border rect=1655,64,191,28 fill=role:control_border radius=4
+  rect remote.search.surface rect=1656,65,189,26 fill=role:surface radius=3
+  text remote.search.value rect=1665,69,175,23 value="Search this folder" fontSize=13 color=role:text_muted
+  text remote.search.apply.label rect=1855,68,53,24 value="Search" fontSize=13 color=role:text alignment=center
+  rect remote.divider rect=216,141,1692,1 fill=role:divider
+  icon remote.entry.0.icon rect=219,156,15,15 name=folder color=role:text
+  text remote.entry.0.name rect=248,152,1370,24 value="current" fontSize=13 color=role:text
+  icon remote.entry.1.icon rect=219,188,15,15 name=folder color=role:text
+  text remote.entry.1.name rect=248,184,1370,24 value="design" fontSize=13 color=role:text
+  icon remote.entry.2.icon rect=219,220,15,15 name=folder color=role:text
+  text remote.entry.2.name rect=248,216,1370,24 value="mindmaps" fontSize=13 color=role:text
+  icon remote.entry.3.icon rect=219,252,15,15 name=file color=role:text
+  text remote.entry.3.name rect=248,248,1370,24 value="README.md" fontSize=13 color=role:text
+  text remote.entry.3.size rect=1790,248,118,24 value="3.61 KB" fontSize=13 color=role:text_muted alignment=right
+  icon remote.entry.4.icon rect=219,284,15,15 name=file color=role:text
+  text remote.entry.4.name rect=248,280,1370,24 value="LICENSE" fontSize=13 color=role:text
+  text remote.entry.4.size rect=1790,280,118,24 value="1.04 KB" fontSize=13 color=role:text_muted alignment=right
+  text remote.partial rect=216,978,1600,24 value="The server is still enumerating this folder. Refresh for more results." fontSize=13 color=role:text_muted
+  text remote.previous.label rect=216,1011,75,24 value="Previous" fontSize=13 color=role:text alignment=center
+  text remote.range rect=303,1011,63,24 value="41–45" fontSize=13 color=role:text_muted
+  text remote.next.label rect=375,1011,65,24 value="Next" fontSize=13 color=role:text alignment=center
+  text remote.title rect=216,18,550,24 value="Dev Server / Engine Project" fontSize=13 color=role:text fontRole=medium
+  icon remote.refresh.icon rect=1853,20,14,14 name=refresh color=role:text
+  text remote.refresh.label rect=1869,17,46,24 value="Refresh" fontSize=13 color=role:text
+
+screen server-search-empty "Remote Workspace · No Results" size=1920x1080 at=1984,1152
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  text nav.plugins rect=10,10,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  rect nav.files.selection rect=4,34,193,32 fill=role:selected radius=4
+  rect nav.files.selection.indicator rect=6,38,2,24 fill=role:control_border radius=1
+  icon nav.files.icon rect=15,42,16,16 name=file color=role:text
+  text nav.files.label rect=41,41,145,24 value="Files" fontSize=13 color=role:text
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,109,145,24 value="Class Diagrams" fontSize=13 color=role:text_muted
+  icon nav.mindmap.icon rect=15,144,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,143,145,24 value="Mind Maps" fontSize=13 color=role:text_muted
+  icon nav.preview.icon rect=15,76,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,75,145,24 value="UI Preview" fontSize=13 color=role:text_muted
+  rect nav.edge rect=201,0,1,1080 fill=role:divider
+  rect nav.workspace-divider rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=7,450,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.add rect=174,452,13,13 name=plus color=role:text
+  rect nav.workspace-selection rect=4,474,165,32 fill=role:selected radius=4
+  rect nav.workspace-selection.indicator rect=6,478,2,24 fill=role:control_border radius=1
+  icon nav.workspace-icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace-name rect=40,482,112,24 value="GAsset" fontSize=13 color=role:text fontRole=medium
+  icon nav.workspace-menu rect=176,484,13,13 name=more color=role:text
+  text nav.drop-hint rect=6,1030,192,24 value="Drop a local folder here" fontSize=12 color=role:text_muted
+  icon nav.settings-icon rect=10,1057,16,16 name=settings color=role:text
+  text nav.settings rect=32,1053,52,24 value="Settings" fontSize=12 color=role:text
+  icon nav.terminal.icon rect=92,1057,16,16 name=CUI_ICON_SQUARE_TERMINAL color=role:text_muted
+  rect nav.host.surface rect=116,1051,28,28 fill=role:hover radius=4
+  icon nav.host.icon rect=122,1057,16,16 name=CUI_ICON_CLOUD color=role:text_muted
+  icon remote.up.icon rect=223,71,14,14 name=up color=role:text
+  text remote.up.label rect=242,68,51,24 value="Up" fontSize=13 color=role:text
+  text remote.path rect=303,68,1320,24 value="GAsset / docs" fontSize=13 color=role:text_muted
+  rect remote.search.border rect=1655,64,191,28 fill=role:control_border radius=4
+  rect remote.search.surface rect=1656,65,189,26 fill=role:surface radius=3
+  text remote.search.value rect=1665,69,175,23 value="xyz" fontSize=13 color=role:text
+  text remote.search.apply.label rect=1855,68,53,24 value="Search" fontSize=13 color=role:text alignment=center
+  rect remote.divider rect=216,141,1692,1 fill=role:divider
+  text remote.no-entries rect=216,152,1650,24 value="This folder has no matching items." fontSize=13 color=role:text_muted
+  text remote.title rect=216,18,550,24 value="Dev Server / Engine Project" fontSize=13 color=role:text fontRole=medium
+  icon remote.refresh.icon rect=1853,20,14,14 name=refresh color=role:text
+  text remote.refresh.label rect=1869,17,46,24 value="Refresh" fontSize=13 color=role:text
+
+screen no-visible-workspaces "Server Reachable · No Visible Workspaces" size=1920x1080 at=0,2304
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  text nav.plugins rect=10,10,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  rect nav.files.selection rect=4,34,193,32 fill=role:selected radius=4
+  rect nav.files.selection.indicator rect=6,38,2,24 fill=role:control_border radius=1
+  icon nav.files.icon rect=15,42,16,16 name=file color=role:text
+  text nav.files.label rect=41,41,145,24 value="Files" fontSize=13 color=role:text
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,109,145,24 value="Class Diagrams" fontSize=13 color=role:text_muted
+  icon nav.mindmap.icon rect=15,144,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,143,145,24 value="Mind Maps" fontSize=13 color=role:text_muted
+  icon nav.preview.icon rect=15,76,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,75,145,24 value="UI Preview" fontSize=13 color=role:text_muted
+  rect nav.edge rect=201,0,1,1080 fill=role:divider
+  rect nav.workspace-divider rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=7,450,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.add rect=174,452,13,13 name=plus color=role:text
+  rect nav.workspace-selection rect=4,474,165,32 fill=role:selected radius=4
+  rect nav.workspace-selection.indicator rect=6,478,2,24 fill=role:control_border radius=1
+  icon nav.workspace-icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace-name rect=40,482,112,24 value="GAsset" fontSize=13 color=role:text fontRole=medium
+  icon nav.workspace-menu rect=176,484,13,13 name=more color=role:text
+  text nav.drop-hint rect=6,1030,192,24 value="Drop a local folder here" fontSize=12 color=role:text_muted
+  icon nav.settings-icon rect=10,1057,16,16 name=settings color=role:text
+  text nav.settings rect=32,1053,52,24 value="Settings" fontSize=12 color=role:text
+  icon nav.terminal.icon rect=92,1057,16,16 name=CUI_ICON_SQUARE_TERMINAL color=role:text_muted
+  rect nav.host.surface rect=116,1051,28,28 fill=role:hover radius=4
+  icon nav.host.icon rect=122,1057,16,16 name=CUI_ICON_MONITOR color=role:text_muted
+  text local.title rect=216,18,595,24 value="GAsset / docs" fontSize=13 color=role:text fontRole=medium
+  rect local.divider rect=216,50,1692,1 fill=role:divider
+  icon local.first.icon rect=219,64,15,15 name=folder color=role:text
+  text local.first.label rect=248,58,1370,24 value="current" fontSize=13 color=role:text
+  icon local.second.icon rect=219,96,15,15 name=folder color=role:text
+  text local.second.label rect=248,90,1370,24 value="design" fontSize=13 color=role:text
+  rect location.border rect=4,690,311,360 fill=role:track radius=6
+  rect location.popup rect=5,691,309,358 fill=role:raised radius=5
+  rect location.search.border rect=14,703,291,28 fill=role:control_border radius=4
+  rect location.search.surface rect=15,704,289,26 fill=role:surface radius=3
+  text location.search.placeholder rect=23,707,276,24 value="Find a workspace or server" fontSize=13 color=role:text_muted
+  text location.local rect=14,741,280,27 value="Local" fontSize=13 color=role:text_muted
+  rect location.local.selected rect=14,768,291,32 fill=role:selected radius=5
+  icon location.local.icon rect=24,777,14,14 name=folder color=role:text
+  text location.local.name rect=45,773,250,24 value="GAsset" fontSize=13 color=role:text
+  rect location.split.one rect=14,810,291,1 fill=role:divider
+  text location.server.a rect=14,820,185,24 value="Dev Server" fontSize=13 color=role:text
+  text location.server.a.status rect=220,820,86,24 value="Connected" fontSize=13 color=role:text_muted alignment=right
+  text location.server.a.refresh rect=14,851,49,24 value="Refresh" fontSize=13 color=role:text
+  text location.server.a.disconnect rect=60,851,65,24 value="Disconnect" fontSize=13 color=role:text
+  text location.server.a.workspace rect=45,880,251,24 value="No open workspaces on this server." fontSize=13 color=role:text
+  rect location.split.two rect=14,911,291,1 fill=role:divider
+  text location.server.b rect=14,921,185,24 value="Asset Server" fontSize=13 color=role:text
+  text location.server.b.status rect=220,921,86,24 value="Disconnected" fontSize=13 color=role:text_muted alignment=right
+  text location.server.b.connect rect=14,954,83,24 value="Connect" fontSize=13 color=role:text
+  rect location.split.three rect=14,990,291,1 fill=role:divider
+  icon location.add.icon rect=23,1012,14,14 name=plus color=role:text
+  text location.add.label rect=44,1007,235,24 value="Add Server" fontSize=13 color=role:text
+
+screen server-connection-error "Connection Failed · Retry" size=1920x1080 at=1984,2304
+  rect background rect=0,0,1920,1080 fill=role:window
+  rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
+  text nav.plugins rect=10,10,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  rect nav.files.selection rect=4,34,193,32 fill=role:selected radius=4
+  rect nav.files.selection.indicator rect=6,38,2,24 fill=role:control_border radius=1
+  icon nav.files.icon rect=15,42,16,16 name=file color=role:text
+  text nav.files.label rect=41,41,145,24 value="Files" fontSize=13 color=role:text
+  icon nav.class.icon rect=15,110,16,16 name=box color=role:text_muted
+  text nav.class.label rect=41,109,145,24 value="Class Diagrams" fontSize=13 color=role:text_muted
+  icon nav.mindmap.icon rect=15,144,16,16 name=tree color=role:text_muted
+  text nav.mindmap.label rect=41,143,145,24 value="Mind Maps" fontSize=13 color=role:text_muted
+  icon nav.preview.icon rect=15,76,16,16 name=image color=role:text_muted
+  text nav.preview.label rect=41,75,145,24 value="UI Preview" fontSize=13 color=role:text_muted
+  rect nav.edge rect=201,0,1,1080 fill=role:divider
+  rect nav.workspace-divider rect=0,438,202,1 fill=role:divider
+  text nav.workspaces rect=7,450,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.add rect=174,452,13,13 name=plus color=role:text
+  rect nav.workspace-selection rect=4,474,165,32 fill=role:selected radius=4
+  rect nav.workspace-selection.indicator rect=6,478,2,24 fill=role:control_border radius=1
+  icon nav.workspace-icon rect=15,482,16,16 name=folder color=role:text
+  text nav.workspace-name rect=40,482,112,24 value="GAsset" fontSize=13 color=role:text fontRole=medium
+  icon nav.workspace-menu rect=176,484,13,13 name=more color=role:text
+  text nav.drop-hint rect=6,1030,192,24 value="Drop a local folder here" fontSize=12 color=role:text_muted
+  icon nav.settings-icon rect=10,1057,16,16 name=settings color=role:text
+  text nav.settings rect=32,1053,52,24 value="Settings" fontSize=12 color=role:text
+  icon nav.terminal.icon rect=92,1057,16,16 name=CUI_ICON_SQUARE_TERMINAL color=role:text_muted
+  rect nav.host.surface rect=116,1051,28,28 fill=role:hover radius=4
+  icon nav.host.icon rect=122,1057,16,16 name=CUI_ICON_MONITOR color=role:text_muted
+  text local.title rect=216,18,595,24 value="GAsset / docs" fontSize=13 color=role:text fontRole=medium
+  rect local.divider rect=216,50,1692,1 fill=role:divider
+  icon local.first.icon rect=219,64,15,15 name=folder color=role:text
+  text local.first.label rect=248,58,1370,24 value="current" fontSize=13 color=role:text
+  icon local.second.icon rect=219,96,15,15 name=folder color=role:text
+  text local.second.label rect=248,90,1370,24 value="design" fontSize=13 color=role:text
+  rect location.border rect=4,690,311,360 fill=role:track radius=6
+  rect location.popup rect=5,691,309,358 fill=role:raised radius=5
+  rect location.search.border rect=14,703,291,28 fill=role:control_border radius=4
+  rect location.search.surface rect=15,704,289,26 fill=role:surface radius=3
+  text location.search.placeholder rect=23,707,276,24 value="Find a workspace or server" fontSize=13 color=role:text_muted
+  text location.local rect=14,741,280,27 value="Local" fontSize=13 color=role:text_muted
+  rect location.local.selected rect=14,768,291,32 fill=role:selected radius=5
+  icon location.local.icon rect=24,777,14,14 name=folder color=role:text
+  text location.local.name rect=45,773,250,24 value="GAsset" fontSize=13 color=role:text
+  rect location.split.one rect=14,810,291,1 fill=role:divider
+  text location.server.a rect=14,820,185,24 value="Dev Server" fontSize=13 color=role:text
+  text location.server.a.status rect=220,820,86,24 value="Connected" fontSize=13 color=role:text_muted alignment=right
+  text location.server.a.refresh rect=14,851,49,24 value="Refresh" fontSize=13 color=role:text
+  text location.server.a.disconnect rect=60,851,65,24 value="Disconnect" fontSize=13 color=role:text
+  icon location.server.a.folder rect=24,884,14,14 name=folder color=role:text
+  text location.server.a.workspace rect=45,880,251,24 value="No open workspaces on this server." fontSize=13 color=role:text
+  rect location.split.two rect=14,911,291,1 fill=role:divider
+  text location.server.b rect=14,921,185,24 value="Asset Server" fontSize=13 color=role:text
+  text location.server.b.status rect=220,921,86,24 value="Offline" fontSize=13 color=role:text_muted alignment=right
+  text location.server.b.connect rect=14,954,83,24 value="Retry" fontSize=13 color=role:text
+  rect location.split.three rect=14,990,291,1 fill=role:divider
+  icon location.add.icon rect=23,1012,14,14 name=plus color=role:text
+  text location.add.label rect=44,1007,235,24 value="Add Server" fontSize=13 color=role:text
+  text location.server.error rect=109,954,188,24 value="Connection Timed Out" fontSize=13 color=role:text

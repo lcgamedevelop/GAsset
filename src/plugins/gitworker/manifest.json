@@ -1,0 +1,8 @@
+{
+  "id": "git",
+  "name": "Git",
+  "version": "1.1.0",
+  "protocol": 1,
+  "actions": ["status", "history", "diff", "stage", "unstage", "prepare_commit", "commit", "capture_comparison", "read_comparison_asset"],
+  "views": [{"id": "repositories", "label": "Git", "kind": "repository"}]
+}

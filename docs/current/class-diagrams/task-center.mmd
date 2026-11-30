@@ -1,0 +1,35 @@
+classDiagram
+  class Runtime
+  class Registry {
+    Start()
+    Snapshot()
+    Stop()
+  }
+  class Record {
+    ID
+    Workspace
+    Generation
+    Kind
+    Phase
+    Started
+    Done
+    Total
+  }
+  class Task {
+    Update()
+    Finish()
+  }
+  class WorkOwner
+  class TaskCenter
+  class RemoteTaskFeed
+  class HostMCP
+  Runtime --> Registry : owns
+  Registry --> Record : holds active attempts
+  WorkOwner --> Registry : admits scoped work
+  WorkOwner --> Task : reports progress and exit
+  Task --> Registry : updates and removes its record
+  Registry --> WorkOwner : requests the offered action
+  TaskCenter --> Registry : reads the local snapshot
+  TaskCenter --> RemoteTaskFeed : reads server snapshots
+  RemoteTaskFeed --> HostMCP : lists and stops attempts
+  HostMCP --> Registry : applies the grant

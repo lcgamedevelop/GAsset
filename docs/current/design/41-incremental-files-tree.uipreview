@@ -1,0 +1,188 @@
+preview 1
+# Issue 49: the same Files Tree before a move, after it, and on opening the dirty branch.
+
+screen tree-changes "Disk Changes in Files Tree" size=1254x434 at=0,0
+  rect canvas rect=0,0,1254,434 fill=role:window
+  text initial.heading rect=12,8,392,24 value="Initial Tree" fontSize=14 color=role:text fontRole=medium
+  rect initial.panel rect=12,39,402,354 fill=role:divider radius=5
+  rect initial.surface rect=13,40,400,352 fill=role:surface radius=4
+  rect initial.path rect=20,46,386,29 fill=role:raised radius=4
+  icon initial.mount rect=27,52,16,16 name=CUI_ICON_FOLDER color=role:text_muted
+  text initial.breadcrumb rect=48,49,290,22 value="GAsset  ›  Assets" fontSize=13 color=role:text
+  rect initial.header rect=20,82,386,25 fill=role:raised radius=3
+  text initial.name rect=30,84,200,22 value="Name ↑" fontSize=12 color=role:text_muted
+  text initial.type rect=236,84,72,22 value="Type" fontSize=12 color=role:text_muted
+  text initial.size rect=328,84,65,22 value="Size" fontSize=12 color=role:text_muted alignment=right
+  icon initial.row0.arrow rect=30,114,12,12 name=tree-disclosure-closed color=role:text_muted
+  icon initial.row0.icon rect=46,112,16,16 name=tree-folder-closed color=role:text_muted
+  text initial.row0.name rect=69,108,157,24 value="Archive" fontSize=13 color=role:text
+  text initial.row0.type rect=236,108,87,24 value="Folder" fontSize=12 color=role:text_muted
+  text initial.row0.size rect=328,108,65,24 value="10 KB" fontSize=12 color=role:text_muted alignment=right
+  rect initial.row0.rule rect=20,132,386,1 fill=role:divider
+  icon initial.row1.arrow rect=30,140,12,12 name=tree-disclosure-open color=role:text_muted
+  icon initial.row1.icon rect=46,138,16,16 name=tree-folder-open color=role:text_muted
+  text initial.row1.name rect=69,134,157,24 value="Characters" fontSize=13 color=role:text
+  text initial.row1.type rect=236,134,87,24 value="Folder" fontSize=12 color=role:text_muted
+  text initial.row1.size rect=328,134,65,24 value="20 KB" fontSize=12 color=role:text_muted alignment=right
+  rect initial.row1.rule rect=20,158,386,1 fill=role:divider
+  rect initial.row2.selected rect=20,159,386,26 fill=role:selected radius=3
+  icon initial.row2.icon rect=62,164,16,16 name=CUI_ICON_FILE color=role:text_muted
+  text initial.row2.name rect=85,160,141,24 value="hero.psd" fontSize=13 color=role:text
+  text initial.row2.type rect=236,160,87,24 value="Photoshop" fontSize=12 color=role:text_muted
+  text initial.row2.size rect=328,160,65,24 value="12 KB" fontSize=12 color=role:text_muted alignment=right
+  rect initial.row2.rule rect=20,184,386,1 fill=role:divider
+  icon initial.row3.icon rect=62,190,16,16 name=CUI_ICON_FILE color=role:text_muted
+  text initial.row3.name rect=85,186,141,24 value="npc.psd" fontSize=13 color=role:text
+  text initial.row3.type rect=236,186,87,24 value="Photoshop" fontSize=12 color=role:text_muted
+  text initial.row3.size rect=328,186,65,24 value="8 KB" fontSize=12 color=role:text_muted alignment=right
+  rect initial.row3.rule rect=20,210,386,1 fill=role:divider
+  icon initial.row4.arrow rect=30,218,12,12 name=tree-disclosure-closed color=role:text_muted
+  icon initial.row4.icon rect=46,216,16,16 name=tree-folder-closed color=role:text_muted
+  text initial.row4.name rect=69,212,157,24 value="Docs" fontSize=13 color=role:text
+  text initial.row4.type rect=236,212,87,24 value="Folder" fontSize=12 color=role:text_muted
+  text initial.row4.size rect=328,212,65,24 value="18 KB" fontSize=12 color=role:text_muted alignment=right
+  rect initial.row4.rule rect=20,236,386,1 fill=role:divider
+  icon initial.row5.arrow rect=30,244,12,12 name=tree-disclosure-open color=role:text_muted
+  icon initial.row5.icon rect=46,242,16,16 name=tree-folder-open color=role:text_muted
+  text initial.row5.name rect=69,238,157,24 value="Props" fontSize=13 color=role:text
+  text initial.row5.type rect=236,238,87,24 value="Folder" fontSize=12 color=role:text_muted
+  text initial.row5.size rect=328,238,65,24 value="24 KB" fontSize=12 color=role:text_muted alignment=right
+  rect initial.row5.rule rect=20,262,386,1 fill=role:divider
+  icon initial.row6.icon rect=62,268,16,16 name=CUI_ICON_FILE color=role:text_muted
+  text initial.row6.name rect=85,264,141,24 value="bench.obj" fontSize=13 color=role:text
+  text initial.row6.type rect=236,264,87,24 value="3D Model" fontSize=12 color=role:text_muted
+  text initial.row6.size rect=328,264,65,24 value="4 KB" fontSize=12 color=role:text_muted alignment=right
+  rect initial.row6.rule rect=20,288,386,1 fill=role:divider
+  icon initial.row7.icon rect=62,294,16,16 name=CUI_ICON_FILE color=role:text_muted
+  text initial.row7.name rect=85,290,141,24 value="crate.obj" fontSize=13 color=role:text
+  text initial.row7.type rect=236,290,87,24 value="3D Model" fontSize=12 color=role:text_muted
+  text initial.row7.size rect=328,290,65,24 value="12 KB" fontSize=12 color=role:text_muted alignment=right
+  rect initial.row7.rule rect=20,314,386,1 fill=role:divider
+  icon initial.row8.icon rect=62,320,16,16 name=CUI_ICON_FILE color=role:text_muted
+  text initial.row8.name rect=85,316,141,24 value="lamp.obj" fontSize=13 color=role:text
+  text initial.row8.type rect=236,316,87,24 value="3D Model" fontSize=12 color=role:text_muted
+  text initial.row8.size rect=328,316,65,24 value="8 KB" fontSize=12 color=role:text_muted alignment=right
+  rect initial.row8.rule rect=20,340,386,1 fill=role:divider
+  text initial.note rect=12,400,402,25 value="Archive is collapsed" fontSize=13 color=role:text_muted
+  text changed.heading rect=426,8,392,24 value="After Disk Changes" fontSize=14 color=role:text fontRole=medium
+  rect changed.panel rect=426,39,402,354 fill=role:divider radius=5
+  rect changed.surface rect=427,40,400,352 fill=role:surface radius=4
+  rect changed.path rect=434,46,386,29 fill=role:raised radius=4
+  icon changed.mount rect=441,52,16,16 name=CUI_ICON_FOLDER color=role:text_muted
+  text changed.breadcrumb rect=462,49,290,22 value="GAsset  ›  Assets" fontSize=13 color=role:text
+  rect changed.header rect=434,82,386,25 fill=role:raised radius=3
+  text changed.name rect=444,84,200,22 value="Name ↑" fontSize=12 color=role:text_muted
+  text changed.type rect=650,84,72,22 value="Type" fontSize=12 color=role:text_muted
+  text changed.size rect=742,84,65,22 value="Size" fontSize=12 color=role:text_muted alignment=right
+  icon changed.row0.arrow rect=444,114,12,12 name=tree-disclosure-closed color=role:text_muted
+  icon changed.row0.icon rect=460,112,16,16 name=tree-folder-closed color=role:text_muted
+  text changed.row0.name rect=483,108,157,24 value="Archive" fontSize=13 color=role:text
+  text changed.row0.type rect=650,108,87,24 value="Folder" fontSize=12 color=role:text_muted
+  text changed.row0.size rect=742,108,65,24 value="14 KB" fontSize=12 color=role:text_muted alignment=right
+  rect changed.row0.rule rect=434,132,386,1 fill=role:divider
+  icon changed.row1.arrow rect=444,140,12,12 name=tree-disclosure-open color=role:text_muted
+  icon changed.row1.icon rect=460,138,16,16 name=tree-folder-open color=role:text_muted
+  text changed.row1.name rect=483,134,157,24 value="Characters" fontSize=13 color=role:text
+  text changed.row1.type rect=650,134,87,24 value="Folder" fontSize=12 color=role:text_muted
+  text changed.row1.size rect=742,134,65,24 value="20 KB" fontSize=12 color=role:text_muted alignment=right
+  rect changed.row1.rule rect=434,158,386,1 fill=role:divider
+  rect changed.row2.selected rect=434,159,386,26 fill=role:selected radius=3
+  icon changed.row2.icon rect=476,164,16,16 name=CUI_ICON_FILE color=role:text_muted
+  text changed.row2.name rect=499,160,141,24 value="hero.psd" fontSize=13 color=role:text
+  text changed.row2.type rect=650,160,87,24 value="Photoshop" fontSize=12 color=role:text_muted
+  text changed.row2.size rect=742,160,65,24 value="12 KB" fontSize=12 color=role:text_muted alignment=right
+  rect changed.row2.rule rect=434,184,386,1 fill=role:divider
+  icon changed.row3.icon rect=476,190,16,16 name=CUI_ICON_FILE color=role:text_muted
+  text changed.row3.name rect=499,186,141,24 value="npc.psd" fontSize=13 color=role:text
+  text changed.row3.type rect=650,186,87,24 value="Photoshop" fontSize=12 color=role:text_muted
+  text changed.row3.size rect=742,186,65,24 value="8 KB" fontSize=12 color=role:text_muted alignment=right
+  rect changed.row3.rule rect=434,210,386,1 fill=role:divider
+  icon changed.row4.arrow rect=444,218,12,12 name=tree-disclosure-closed color=role:text_muted
+  icon changed.row4.icon rect=460,216,16,16 name=tree-folder-closed color=role:text_muted
+  text changed.row4.name rect=483,212,157,24 value="Docs" fontSize=13 color=role:text
+  text changed.row4.type rect=650,212,87,24 value="Folder" fontSize=12 color=role:text_muted
+  text changed.row4.size rect=742,212,65,24 value="18 KB" fontSize=12 color=role:text_muted alignment=right
+  rect changed.row4.rule rect=434,236,386,1 fill=role:divider
+  icon changed.row5.arrow rect=444,244,12,12 name=tree-disclosure-open color=role:text_muted
+  icon changed.row5.icon rect=460,242,16,16 name=tree-folder-open color=role:text_muted
+  text changed.row5.name rect=483,238,157,24 value="Props" fontSize=13 color=role:text
+  text changed.row5.type rect=650,238,87,24 value="Folder" fontSize=12 color=role:text_muted
+  text changed.row5.size rect=742,238,65,24 value="20 KB" fontSize=12 color=role:text_muted alignment=right
+  rect changed.row5.rule rect=434,262,386,1 fill=role:divider
+  icon changed.row6.icon rect=476,268,16,16 name=CUI_ICON_FILE color=role:text_muted
+  text changed.row6.name rect=499,264,141,24 value="anvil.obj" fontSize=13 color=role:text
+  text changed.row6.type rect=650,264,87,24 value="3D Model" fontSize=12 color=role:text_muted
+  text changed.row6.size rect=742,264,65,24 value="12 KB" fontSize=12 color=role:text_muted alignment=right
+  rect changed.row6.rule rect=434,288,386,1 fill=role:divider
+  icon changed.row7.icon rect=476,294,16,16 name=CUI_ICON_FILE color=role:text_muted
+  text changed.row7.name rect=499,290,141,24 value="lamp.obj" fontSize=13 color=role:text
+  text changed.row7.type rect=650,290,87,24 value="3D Model" fontSize=12 color=role:text_muted
+  text changed.row7.size rect=742,290,65,24 value="8 KB" fontSize=12 color=role:text_muted alignment=right
+  rect changed.row7.rule rect=434,314,386,1 fill=role:divider
+  text changed.note rect=426,400,402,25 value="Props is current and Archive stays collapsed" fontSize=13 color=role:text_muted
+  text open.heading rect=840,8,392,24 value="After Opening Archive" fontSize=14 color=role:text fontRole=medium
+  rect open.panel rect=840,39,402,354 fill=role:divider radius=5
+  rect open.surface rect=841,40,400,352 fill=role:surface radius=4
+  rect open.path rect=848,46,386,29 fill=role:raised radius=4
+  icon open.mount rect=855,52,16,16 name=CUI_ICON_FOLDER color=role:text_muted
+  text open.breadcrumb rect=876,49,290,22 value="GAsset  ›  Assets" fontSize=13 color=role:text
+  rect open.header rect=848,82,386,25 fill=role:raised radius=3
+  text open.name rect=858,84,200,22 value="Name ↑" fontSize=12 color=role:text_muted
+  text open.type rect=1064,84,72,22 value="Type" fontSize=12 color=role:text_muted
+  text open.size rect=1156,84,65,22 value="Size" fontSize=12 color=role:text_muted alignment=right
+  icon open.row0.arrow rect=858,114,12,12 name=tree-disclosure-open color=role:text_muted
+  icon open.row0.icon rect=874,112,16,16 name=tree-folder-open color=role:text_muted
+  text open.row0.name rect=897,108,157,24 value="Archive" fontSize=13 color=role:text
+  text open.row0.type rect=1064,108,87,24 value="Folder" fontSize=12 color=role:text_muted
+  text open.row0.size rect=1156,108,65,24 value="14 KB" fontSize=12 color=role:text_muted alignment=right
+  rect open.row0.rule rect=848,132,386,1 fill=role:divider
+  icon open.row1.icon rect=890,138,16,16 name=CUI_ICON_FILE color=role:text_muted
+  text open.row1.name rect=913,134,141,24 value="bench.obj" fontSize=13 color=role:text
+  text open.row1.type rect=1064,134,87,24 value="3D Model" fontSize=12 color=role:text_muted
+  text open.row1.size rect=1156,134,65,24 value="4 KB" fontSize=12 color=role:text_muted alignment=right
+  rect open.row1.rule rect=848,158,386,1 fill=role:divider
+  icon open.row2.icon rect=890,164,16,16 name=CUI_ICON_FILE color=role:text_muted
+  text open.row2.name rect=913,160,141,24 value="metal.obj" fontSize=13 color=role:text
+  text open.row2.type rect=1064,160,87,24 value="3D Model" fontSize=12 color=role:text_muted
+  text open.row2.size rect=1156,160,65,24 value="10 KB" fontSize=12 color=role:text_muted alignment=right
+  rect open.row2.rule rect=848,184,386,1 fill=role:divider
+  icon open.row3.arrow rect=858,192,12,12 name=tree-disclosure-open color=role:text_muted
+  icon open.row3.icon rect=874,190,16,16 name=tree-folder-open color=role:text_muted
+  text open.row3.name rect=897,186,157,24 value="Characters" fontSize=13 color=role:text
+  text open.row3.type rect=1064,186,87,24 value="Folder" fontSize=12 color=role:text_muted
+  text open.row3.size rect=1156,186,65,24 value="20 KB" fontSize=12 color=role:text_muted alignment=right
+  rect open.row3.rule rect=848,210,386,1 fill=role:divider
+  rect open.row4.selected rect=848,211,386,26 fill=role:selected radius=3
+  icon open.row4.icon rect=890,216,16,16 name=CUI_ICON_FILE color=role:text_muted
+  text open.row4.name rect=913,212,141,24 value="hero.psd" fontSize=13 color=role:text
+  text open.row4.type rect=1064,212,87,24 value="Photoshop" fontSize=12 color=role:text_muted
+  text open.row4.size rect=1156,212,65,24 value="12 KB" fontSize=12 color=role:text_muted alignment=right
+  rect open.row4.rule rect=848,236,386,1 fill=role:divider
+  icon open.row5.icon rect=890,242,16,16 name=CUI_ICON_FILE color=role:text_muted
+  text open.row5.name rect=913,238,141,24 value="npc.psd" fontSize=13 color=role:text
+  text open.row5.type rect=1064,238,87,24 value="Photoshop" fontSize=12 color=role:text_muted
+  text open.row5.size rect=1156,238,65,24 value="8 KB" fontSize=12 color=role:text_muted alignment=right
+  rect open.row5.rule rect=848,262,386,1 fill=role:divider
+  icon open.row6.arrow rect=858,270,12,12 name=tree-disclosure-closed color=role:text_muted
+  icon open.row6.icon rect=874,268,16,16 name=tree-folder-closed color=role:text_muted
+  text open.row6.name rect=897,264,157,24 value="Docs" fontSize=13 color=role:text
+  text open.row6.type rect=1064,264,87,24 value="Folder" fontSize=12 color=role:text_muted
+  text open.row6.size rect=1156,264,65,24 value="18 KB" fontSize=12 color=role:text_muted alignment=right
+  rect open.row6.rule rect=848,288,386,1 fill=role:divider
+  icon open.row7.arrow rect=858,296,12,12 name=tree-disclosure-open color=role:text_muted
+  icon open.row7.icon rect=874,294,16,16 name=tree-folder-open color=role:text_muted
+  text open.row7.name rect=897,290,157,24 value="Props" fontSize=13 color=role:text
+  text open.row7.type rect=1064,290,87,24 value="Folder" fontSize=12 color=role:text_muted
+  text open.row7.size rect=1156,290,65,24 value="20 KB" fontSize=12 color=role:text_muted alignment=right
+  rect open.row7.rule rect=848,314,386,1 fill=role:divider
+  icon open.row8.icon rect=890,320,16,16 name=CUI_ICON_FILE color=role:text_muted
+  text open.row8.name rect=913,316,141,24 value="anvil.obj" fontSize=13 color=role:text
+  text open.row8.type rect=1064,316,87,24 value="3D Model" fontSize=12 color=role:text_muted
+  text open.row8.size rect=1156,316,65,24 value="12 KB" fontSize=12 color=role:text_muted alignment=right
+  rect open.row8.rule rect=848,340,386,1 fill=role:divider
+  icon open.row9.icon rect=890,346,16,16 name=CUI_ICON_FILE color=role:text_muted
+  text open.row9.name rect=913,342,141,24 value="lamp.obj" fontSize=13 color=role:text
+  text open.row9.type rect=1064,342,87,24 value="3D Model" fontSize=12 color=role:text_muted
+  text open.row9.size rect=1156,342,65,24 value="8 KB" fontSize=12 color=role:text_muted alignment=right
+  rect open.row9.rule rect=848,366,386,1 fill=role:divider
+  text open.note rect=840,400,402,25 value="The destination shows the moved file" fontSize=13 color=role:text_muted

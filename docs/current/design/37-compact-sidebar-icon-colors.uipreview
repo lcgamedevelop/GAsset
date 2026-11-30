@@ -1,0 +1,78 @@
+preview 1
+# Guide docs/current/icons.md
+# Class diagram docs/current/class-diagrams/compact-sidebar-icon-colors.mmd
+
+screen roles "Plugin Icons in Settings" size=1100x620 at=0,0
+  rect window rect=0,0,1100,620 fill=role:window
+  rect settings-nav rect=0,0,226,620 fill=role:sidebar
+  rect settings-divider rect=225,0,1,620 fill=role:divider
+  text settings-heading rect=14,12,180,28 value="Settings" fontSize=15 color=role:text alignment=left fontRole=body
+  rect nav-active rect=8,46,208,30 fill=role:selected radius=5
+  text nav-heading rect=16,52,196,24 value="Plugins" fontSize=13 color=role:text alignment=left fontRole=body
+  text packages-heading rect=242,16,740,29 value="Settings / Plugins" fontSize=16 color=role:text alignment=left fontRole=body
+  rect header-rule rect=242,50,842,1 fill=role:divider
+  text packages-scope rect=245,63,822,22 value="Plugin switches apply to every workspace." fontSize=12 color=role:text_muted alignment=left fontRole=body
+  icon navigation.0.icon rect=33,91,16,16 name=document.class color=#9ABCF2
+  text navigation.0.label rect=61,90,148,25 value="Class Diagrams" fontSize=13 color=role:text alignment=left fontRole=body
+  icon package.0.icon rect=248,106,18,18 name=document.class color=#9ABCF2
+  text package.0.title rect=281,96,434,22 value="Class Diagrams" fontSize=13 color=role:text alignment=left fontRole=body
+  text package.0.id rect=281,120,434,20 value="class-diagrams" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text package.0.source rect=866,107,139,33 value="Built-in plugin" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text package.0.action rect=1010,107,70,33 value="Disable" fontSize=12 color=role:text alignment=center fontRole=body
+  rect package.0.divider rect=244,141,840,1 fill=role:divider
+  icon navigation.1.icon rect=33,123,16,16 name=document.mindmap color=#83CFB8
+  text navigation.1.label rect=61,122,148,25 value="Mind Maps" fontSize=13 color=role:text alignment=left fontRole=body
+  icon package.1.icon rect=248,158,18,18 name=document.mindmap color=#83CFB8
+  text package.1.title rect=281,148,434,22 value="Mind Maps" fontSize=13 color=role:text alignment=left fontRole=body
+  text package.1.id rect=281,172,434,20 value="mind-maps" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text package.1.source rect=866,159,139,33 value="Built-in plugin" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text package.1.action rect=1010,159,70,33 value="Disable" fontSize=12 color=role:text alignment=center fontRole=body
+  rect package.1.divider rect=244,193,840,1 fill=role:divider
+  icon navigation.2.icon rect=33,155,16,16 name=CUI_ICON_FILE color=#8FC4EB
+  text navigation.2.label rect=61,154,148,25 value="File Explorer" fontSize=13 color=role:text alignment=left fontRole=body
+  icon package.2.icon rect=248,210,18,18 name=CUI_ICON_FILE color=#8FC4EB
+  text package.2.title rect=281,200,434,22 value="File Explorer" fontSize=13 color=role:text alignment=left fontRole=body
+  text package.2.id rect=281,224,434,20 value="gasset.explorer" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text package.2.source rect=866,211,139,33 value="Built-in plugin" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text package.2.action rect=1010,211,70,33 value="Disable" fontSize=12 color=role:text alignment=center fontRole=body
+  rect package.2.divider rect=244,245,840,1 fill=role:divider
+  icon navigation.3.icon rect=33,187,16,16 name=CUI_ICON_GIT_BRANCH color=#EF9B87
+  text navigation.3.label rect=61,186,148,25 value="Git" fontSize=13 color=role:text alignment=left fontRole=body
+  icon package.3.icon rect=248,262,18,18 name=CUI_ICON_GIT_BRANCH color=#EF9B87
+  text package.3.title rect=281,252,434,22 value="Git" fontSize=13 color=role:text alignment=left fontRole=body
+  text package.3.id rect=281,276,434,20 value="git" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text package.3.source rect=866,263,139,33 value="Built-in plugin" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text package.3.action rect=1010,263,70,33 value="Disable" fontSize=12 color=role:text alignment=center fontRole=body
+  rect package.3.divider rect=244,297,840,1 fill=role:divider
+  icon navigation.4.icon rect=33,219,16,16 name=CUI_ICON_IMAGE color=#87CED8
+  text navigation.4.label rect=61,218,148,25 value="Image Thumbnails" fontSize=13 color=role:text alignment=left fontRole=body
+  icon package.4.icon rect=248,314,18,18 name=CUI_ICON_IMAGE color=#87CED8
+  text package.4.title rect=281,304,434,22 value="Image Thumbnails" fontSize=13 color=role:text alignment=left fontRole=body
+  text package.4.id rect=281,328,434,20 value="image-thumbnails" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text package.4.source rect=866,315,139,33 value="Built-in plugin" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text package.4.action rect=1010,315,70,33 value="Disable" fontSize=12 color=role:text alignment=center fontRole=body
+  rect package.4.divider rect=244,349,840,1 fill=role:divider
+  icon navigation.5.icon rect=33,251,16,16 name=CUI_ICON_BOX color=#E6B76B
+  text navigation.5.label rect=61,250,148,25 value="DCC Types" fontSize=13 color=role:text alignment=left fontRole=body
+  icon package.5.icon rect=248,366,18,18 name=CUI_ICON_BOX color=#E6B76B
+  text package.5.title rect=281,356,434,22 value="DCC Types" fontSize=13 color=role:text alignment=left fontRole=body
+  text package.5.id rect=281,380,434,20 value="dcc" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text package.5.source rect=866,367,139,33 value="Built-in plugin" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text package.5.action rect=1010,367,70,33 value="Disable" fontSize=12 color=role:text alignment=center fontRole=body
+  rect package.5.divider rect=244,401,840,1 fill=role:divider
+  icon navigation.6.icon rect=33,283,16,16 name=CUI_ICON_LAYERS color=#BDADF2
+  text navigation.6.label rect=61,282,148,25 value="Unity Types" fontSize=13 color=role:text alignment=left fontRole=body
+  icon package.6.icon rect=248,418,18,18 name=CUI_ICON_LAYERS color=#BDADF2
+  text package.6.title rect=281,408,434,22 value="Unity Types" fontSize=13 color=role:text alignment=left fontRole=body
+  text package.6.id rect=281,432,434,20 value="unity" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text package.6.source rect=866,419,139,33 value="Built-in plugin" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text package.6.action rect=1010,419,70,33 value="Disable" fontSize=12 color=role:text alignment=center fontRole=body
+  rect package.6.divider rect=244,453,840,1 fill=role:divider
+  icon navigation.7.icon rect=33,315,16,16 name=document.artboard color=#E7AA82
+  text navigation.7.label rect=61,314,148,25 value="UI Preview" fontSize=13 color=role:text alignment=left fontRole=body
+  icon package.7.icon rect=248,470,18,18 name=document.artboard color=#E7AA82
+  text package.7.title rect=281,460,434,22 value="UI Preview" fontSize=13 color=role:text alignment=left fontRole=body
+  text package.7.id rect=281,484,434,20 value="artboards" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text package.7.source rect=866,471,139,33 value="Built-in plugin" fontSize=12 color=role:text_muted alignment=left fontRole=body
+  text package.7.action rect=1010,471,70,33 value="Disable" fontSize=12 color=role:text alignment=center fontRole=body
+  rect package.7.divider rect=244,505,840,1 fill=role:divider

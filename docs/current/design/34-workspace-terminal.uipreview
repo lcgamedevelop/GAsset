@@ -1,0 +1,54 @@
+preview 1
+# Guide docs/current/workspace-terminal.md
+
+screen terminal-below "Terminal Below" size=1200x720 at=0,0
+  rect shell rect=0,0,1200,720 fill=role:surface
+  rect sidebar rect=0,0,190,720 fill=role:sidebar
+  text plugins rect=12,8,166,26 value="Plugins" fontSize=13 color=role:text_muted
+  text files rect=24,40,154,30 value="Files" fontSize=13 color=role:text
+  text effects rect=24,74,154,30 value="UI Preview" fontSize=13 color=role:text
+  text classes rect=24,108,154,30 value="Class Diagrams" fontSize=13 color=role:text
+  text mindmaps rect=24,142,154,30 value="Mind Maps" fontSize=13 color=role:text
+  text git rect=24,176,154,30 value="Git" fontSize=13 color=role:text
+  rect sidebar-divider rect=189,0,1,720 fill=role:divider
+  text workspace rect=12,308,162,26 value="Workspaces" fontSize=13 color=role:text_muted
+  text project rect=24,338,154,30 value="GAsset" fontSize=13 color=role:text
+  rect footer rect=0,690,189,30 fill=role:raised
+  text settings rect=12,690,95,30 value="Settings" fontSize=13 color=role:text
+  text terminal-toggle rect=115,690,34,30 value=">_" fontSize=13 color=role:text
+  rect workspace-toolbar rect=190,0,1010,36 fill=role:raised
+  text path rect=204,6,450,24 value="GAsset / docs / current" fontSize=13 color=role:text
+  text entry rect=204,70,410,24 value="architecture.md" fontSize=13 color=role:text
+  rect split rect=190,486,1010,1 fill=role:divider
+  rect panel-header rect=190,487,1010,32 fill=role:raised
+  rect active-tab rect=196,490,104,26 fill=role:selected radius=4
+  text tab rect=205,491,92,24 value="Terminal 1" fontSize=13 color=role:text
+  text actions rect=938,490,251,26 value="＋    Close Session    Right    Hide" fontSize=13 color=role:text
+  rect terminal rect=190,519,1010,201 fill=#16181C
+  text prompt rect=202,531,680,24 value="PS E:\\Test\\GAsset>" fontSize=13 color=#DBDEE5
+
+screen terminal-right "Terminal on the Right" size=1200x720 at=1248,0
+  rect shell rect=0,0,1200,720 fill=role:surface
+  rect sidebar rect=0,0,190,720 fill=role:sidebar
+  text plugins rect=12,8,166,26 value="Plugins" fontSize=13 color=role:text_muted
+  text files rect=24,40,154,30 value="Files" fontSize=13 color=role:text
+  text effects rect=24,74,154,30 value="UI Preview" fontSize=13 color=role:text
+  text classes rect=24,108,154,30 value="Class Diagrams" fontSize=13 color=role:text
+  text mindmaps rect=24,142,154,30 value="Mind Maps" fontSize=13 color=role:text
+  text git rect=24,176,154,30 value="Git" fontSize=13 color=role:text
+  rect sidebar-divider rect=189,0,1,720 fill=role:divider
+  text workspace rect=12,308,162,26 value="Workspaces" fontSize=13 color=role:text_muted
+  text project rect=24,338,154,30 value="GAsset" fontSize=13 color=role:text
+  rect footer rect=0,690,189,30 fill=role:raised
+  text settings rect=12,690,95,30 value="Settings" fontSize=13 color=role:text
+  text terminal-toggle rect=115,690,34,30 value=">_" fontSize=13 color=role:text
+  rect workspace-toolbar rect=190,0,625,36 fill=role:raised
+  text path rect=204,6,450,24 value="GAsset / docs / current" fontSize=13 color=role:text
+  text entry rect=204,70,410,24 value="architecture.md" fontSize=13 color=role:text
+  rect split rect=815,0,1,720 fill=role:divider
+  rect panel-header rect=816,0,384,32 fill=role:raised
+  rect active-tab rect=822,3,104,26 fill=role:selected radius=4
+  text tab rect=831,4,92,24 value="Terminal 1" fontSize=13 color=role:text
+  text actions rect=937,3,252,26 value="＋    Close Session    Below    Hide" fontSize=13 color=role:text
+  rect terminal rect=816,32,384,688 fill=#16181C
+  text prompt rect=828,44,352,24 value="PS E:\\Test\\GAsset>" fontSize=13 color=#DBDEE5
