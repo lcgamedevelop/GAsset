@@ -8,7 +8,7 @@ import (
 )
 
 func Run(ctx context.Context) error {
-	server := mcp.NewServer(&mcp.Implementation{Name: "git", Version: "1.1.0"}, nil)
+	server := mcp.NewServer(&mcp.Implementation{Name: "git", Version: "1.1.1"}, nil)
 	mcp.AddTool(server, &mcp.Tool{Name: "status", Description: "List working tree changes."}, gitStatus)
 	mcp.AddTool(server, &mcp.Tool{Name: "history", Description: "Read recent commits."}, gitHistory)
 	mcp.AddTool(server, &mcp.Tool{Name: "diff", Description: "Read the selected file difference."}, gitDiff)

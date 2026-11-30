@@ -18,7 +18,7 @@ The host validates declared icon paths and artwork before activation. Artwork ma
 
 The optional `compare` capability lets a type provider select the presentation for revision-bound resources. The shared registry applies the same type and activation checks as other provider capabilities. [Comparison contract](git-resource-comparison.md#type-providers-and-snapshots)
 
-Startup upgrades an installed bundled Git worker that predates snapshot comparisons. The package keeps its enabled state, and the registry retires the previous installation. Custom Git workers continue to use their declared actions.
+Startup upgrades installed bundled Git workers that predate snapshot comparisons or use version `1.1.0` before the symlink status fix. The package keeps its enabled state, and the registry retires the previous installation. Custom Git workers continue to use their declared actions.
 
 Install and update from local Settings or the administration grant. The host stages and probes the package before activation. If validation fails, the installed package remains available. The installation ID names its directory. A separate activation generation identifies active contributions and scoped worker calls. Lifecycle requests that change an installed instance check that generation.
 
