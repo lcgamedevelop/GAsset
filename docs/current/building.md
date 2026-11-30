@@ -23,6 +23,16 @@ Find the package under `build/go-port-packages/<target>/`. The Windows executabl
 
 Team members start **GAsset self-hosted build and tests** in GitHub Actions. Select the team runner label, defaulting to `gasset`, and a Windows or macOS target. The `all` selection includes Windows packages and adds macOS packages on a macOS runner. The workflow runs Go tests and MyGo vet and uploads its packages as Actions artifacts. [Testing and acceptance](testing.md) · [Versioning and releases](releasing.md)
 
+## Signed Desktop Packages
+
+Official desktop releases use the signed option in the self-hosted workflow. For a local release build, supply the team's update key pair through the environment as described in the release guide and select the Windows or macOS target.
+
+```sh
+node src/build/package.mjs --target windows-amd64 --signed-updates --release-notes build/release-notes.md
+```
+
+The notes file contains the complete entries for the release. When omitted, MyGo reads the section for the current version in `CHANGELOG.md`. The build produces the Windows executable or macOS bundle alongside `update-<target>.json`, the signed `.tar.gz` archive, and any generated deltas. Keep these assets together when publishing. The ordinary package command builds an application with the update checker disabled. [Signing configuration](releasing.md#signed-desktop-updates)
+
 ## Headless MCP
 
 Use the package executable for the `gasset` command in the examples on this page.
