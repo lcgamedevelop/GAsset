@@ -21,7 +21,7 @@ type unmountRequest struct {
 
 func registerMounts(server *mcp.Server, change func(ctx context.Context, request library.MountChange) (library.MountReceipt, func(), error)) {
 	apply := func(ctx context.Context, request library.MountChange) (*mcp.CallToolResult, library.MountReceipt, error) {
-		complete, ok := ctx.Value(mountReceiptKey{}).(*func())
+		complete, ok := ctx.Value(afterResponseKey{}).(*func())
 		if !ok {
 			return nil, library.MountReceipt{}, errors.New("mount change requires an active HTTP request")
 		}

@@ -263,5 +263,19 @@
   "settings.hint.server.comparison_max": "一次对比允许检查的最大条目数。",
   "settings.hint.server.checkpoint": "每传输这些 MiB 后保存一个可续传检查点。",
   "settings.summary.remote_plugins": "管理所选资源服务器中已安装的插件。",
-  "settings.plugin_package": "插件包"
+  "settings.plugin_package": "插件包",
+  "updates.section": "软件更新",
+  "updates.current_version": "当前版本",
+  "updates.check": "检查更新",
+  "updates.retry": "重试",
+  "updates.unavailable": "此安装当前无法在应用内更新。",
+  "updates.rename": "请将程序文件命名为 GAsset.exe 后再更新。",
+  "updates.checking": "正在检查更新…",
+  "updates.current": "GAsset 已是最新版本。",
+  "updates.available": "可更新至",
+  "updates.install": "安装并重启",
+  "updates.installing": "正在下载和安装更新…",
+  "updates.restart_required": "重启后使用版本",
+  "updates.restart": "立即重启",
+  "updates.failed": "更新未能完成。"
 }

@@ -150,6 +150,7 @@ func (d *Desktop) renderSettingsPage(c *ui.Context, id string) {
 	case "general":
 		ui.Text(c, settingsLabel(c, "settings.language_fallback")).MinWidth(0).Wrap().
 			Padding(8, settingsFormInset).FontSize(12 * settingsScale(c)).TextColor(paletteColors(c).muted)
+		d.softwareUpdateSettings(c.Key("software-updates"))
 	case "appearance":
 		d.appearanceSettingsPreview(c)
 	case "icons":

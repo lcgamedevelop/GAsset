@@ -1,0 +1,90 @@
+classDiagram
+  accTitle: Signed Desktop Updates
+  class Desktop {
+    -softwareUpdateSettings(context)
+    -requestUpdateCheck()
+    -prepareUpdateInstall(version)
+    -installCheckedUpdate(candidate, done)
+    -restartUpdatedApplication()
+    -shutdown()
+  }
+  class desktopUpdateState {
+    -status DesktopUpdateStatus
+    -candidate Update
+    -done chan
+    -installLock File
+    -restart bool
+  }
+  class Installation {
+    -executable string
+    -identity FileInfo
+    -lockDir string
+    -bundle string
+    +Executable() string
+    +Install(replace) File
+    -withEmbeddedStart(start)
+    -checkBundleStage()
+  }
+  class UpdaterModule {
+    <<MyGo>>
+    +Enabled() bool
+    +Check(context) Update
+  }
+  class Update {
+    <<MyGo>>
+    +Version string
+    +Notes string
+    +Install(context, progress) error
+  }
+  class Application {
+    <<MyGo>>
+    +Relaunch()
+  }
+  class Runtime {
+    +Installation
+  }
+  class ProviderHost {
+    +GuardEmbeddedWorkerStarts(guard)
+  }
+  class DesktopUpdater {
+    <<interface>>
+    +UpdateStatus(context) DesktopUpdateStatus
+    +CheckForUpdates(context) DesktopUpdateStatus
+    +PrepareUpdateInstall(context, version)
+  }
+  class DesktopUpdateStatus {
+    +enabled bool
+    +currentVersion string
+    +availableVersion string
+    +phase string
+    +notes string
+    +downloaded int64
+    +total int64
+    +error string
+  }
+  class Automation {
+    +registerDesktopUpdates(server, options)
+  }
+  class PackageScript {
+    <<build>>
+    +packageApp(target, signed)
+  }
+  class MyGoBuild {
+    <<CLI>>
+    +build(config, target)
+  }
+
+  Desktop *-- desktopUpdateState : owns candidate and operation
+  desktopUpdateState *-- DesktopUpdateStatus : publishes change and progress
+  Desktop --> UpdaterModule : checks the release feed
+  UpdaterModule --> Update : reads the candidate manifest
+  Desktop --> Update : verifies and installs after approval
+  Desktop --> Runtime : uses the shared installation
+  Runtime *-- Installation : records the executable identity
+  Desktop --> Installation : holds exclusive access through replacement
+  Runtime --> ProviderHost : registers a guarded embedded launch
+  ProviderHost --> Installation : shares access when starting embedded processes
+  Desktop --> Application : relaunches after draining the host
+  Automation --> DesktopUpdater : acknowledges install before starting it
+  Desktop ..|> DesktopUpdater : shares the application commands
+  PackageScript --> MyGoBuild : requests signed update assets

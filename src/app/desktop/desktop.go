@@ -49,6 +49,7 @@ type Desktop struct {
 	providers          *plugins.Host
 	runtime            *host.Runtime
 	pluginUI           pluginState
+	updates            desktopUpdateState
 	palettes           paletteState
 	git                gitState
 	files              *library.Files
@@ -210,6 +211,7 @@ func Open(stateDir string, bridge *documents.Bridge, compilers documents.Compile
 		Title: "GAsset", Width: 1420, Height: 920, UseContentSize: true, MinWidth: 800, MinHeight: 560,
 		StateKey: desktop.windowStateKey, Content: ui.View(desktop.view), Hidden: hidden,
 	})
+	desktop.initializeUpdates(executable)
 	core.DesktopSettings.OnChanged(func() { desktop.publishSettingsChange(desktop.reloadSettings) })
 	desktop.reloadSettings()
 	context.AfterFunc(ctx, mygo.Theme.OnUpdated(desktop.refreshActiveArtboardTheme))
@@ -260,6 +262,7 @@ func (d *Desktop) shutdown() {
 	workspaceChange := d.workspaceChange
 	pluginChange := d.pluginUI.change
 	settingsWrite := d.pluginUI.settings.writeDone
+	updateDone := d.updates.done
 	paletteWrite := d.palettes.writeDone
 	fileSizes := d.pluginUI.settings.pendingSizes
 	remoteWork := d.remote.done
@@ -284,6 +287,9 @@ func (d *Desktop) shutdown() {
 		if settingsWrite != nil {
 			<-settingsWrite
 		}
+		if updateDone != nil {
+			<-updateDone
+		}
 		if paletteWrite != nil {
 			<-paletteWrite
 		}
@@ -299,7 +305,11 @@ func (d *Desktop) shutdown() {
 		_ = d.runtime.Close()
 		mygo.RunOnMain(func() {
 			d.closed = true
-			mygo.App.Quit()
+			if d.updates.restart {
+				mygo.App.Relaunch()
+			} else {
+				mygo.App.Quit()
+			}
 		})
 	}()
 }

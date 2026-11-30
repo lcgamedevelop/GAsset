@@ -35,6 +35,8 @@ type Host struct {
 	workers      map[workerKey]*worker
 	closedScopes map[string]bool
 	unity        *UnityService
+
+	startEmbedded func(func() error) error
 }
 
 type workerKey struct{ scope, plugin string }
@@ -578,13 +580,18 @@ func (h *Host) acquireExpected(ctx context.Context, key workerKey, action, gener
 	}
 }
 
+// GuardEmbeddedWorkerStarts supplies the runtime's launch guard before the host is used.
+func (h *Host) GuardEmbeddedWorkerStarts(guard func(func() error) error) {
+	h.startEmbedded = guard
+}
+
 func (h *Host) startWorker(plugin Package) *worker {
 	workerCtx, stop := context.WithCancel(h.ctx)
 	entry := &worker{stop: stop, ready: make(chan struct{}), done: make(chan struct{}), generation: plugin.Generation}
 	go func() {
 		defer close(entry.done)
 		defer stop()
-		client, stopped, err := connectWorker(workerCtx, plugin)
+		client, stopped, err := h.connectWorker(workerCtx, plugin)
 		if err == nil {
 			entry.client = client
 		}
@@ -603,7 +610,7 @@ func (h *Host) startWorker(plugin Package) *worker {
 	return entry
 }
 
-func connectWorker(ctx context.Context, plugin Package) (*mcp.ClientSession, <-chan struct{}, error) {
+func (h *Host) connectWorker(ctx context.Context, plugin Package) (*mcp.ClientSession, <-chan struct{}, error) {
 	executable := plugin.Executables[platform()]
 	var args []string
 	if plugin.Source == "" {
@@ -626,7 +633,11 @@ func connectWorker(ctx context.Context, plugin Package) (*mcp.ClientSession, <-c
 		_ = input.Close()
 		return nil, nil, err
 	}
-	if err := cmd.Start(); err != nil {
+	start := cmd.Start
+	if plugin.Source == "" && h.startEmbedded != nil {
+		start = func() error { return h.startEmbedded(cmd.Start) }
+	}
+	if err := start(); err != nil {
 		_ = input.Close()
 		_ = output.Close()
 		return nil, nil, err
