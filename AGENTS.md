@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Applies throughout the repository. Follow Engine's shared engineering standards. GAsset uses Go and MyGo for the desktop and headless application. Write source, comments, logs, internal errors, repository documentation, and diagram labels in English. Put translations in separate locale resources.
+Applies throughout the repository. GAsset uses Go and MyGo for the desktop and headless application. Write source, comments, logs, internal errors, repository documentation, and diagram labels in English. Maintain the project overview in English in `README.md` and in Simplified Chinese in `README.zh-CN.md`. Put application translations in separate locale resources.
 
 ## Collaboration and Delivery
 
@@ -8,6 +8,13 @@ Applies throughout the repository. Follow Engine's shared engineering standards.
 - Use the [planning skill](.agents/skills/gasset-plan/SKILL.md) for new features and interaction or architecture changes. Review the plan and confirm class diagrams before implementation. Use the [implementation skill](.agents/skills/gasset-implement/SKILL.md) for confirmed scope.
 - Follow [Development and Maintenance](docs/current/development.md) for dependencies, Git, and documentation. Commits, pushes, merges, and remote history rewrites require explicit authorization.
 - Maintain the [feature map](docs/current/mindmaps/overview.mmd) and [documentation index](docs/README.md). Keep proposals and their artifacts in `docs/plans/`. Promote implemented contracts, diagrams, and artboards to `docs/current/`, repair links, and remove superseded plan entries. Keep pending scope in plans and raw evidence in ignored `build/`.
+
+## Versioning and Commits
+
+- Develop on a topic branch and merge through a pull request into `main`. Read the current main version before calculating the version update in the pull request.
+- Use three-component SemVer versions in `mygo.json`, starting at `0.0.1`. Every merge advances the version according to the change. Tag a formal release with the version of its verified main commit.
+- Give every commit one clear objective, a specific English subject, and a body with a **Changes** list and **Validation**. Use small, frequent commits when work has multiple objectives. Preserve these commits when merging and include every mainline commit since the previous published version in the release notes. [Versioning and releases](docs/current/releasing.md)
+- Run CI on the team's self-hosted runners. Team members control builder dispatch and release publication. Official packages target Windows and macOS. Linux is a source-build target.
 
 ## Code and Ownership
 

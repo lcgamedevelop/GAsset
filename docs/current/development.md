@@ -12,7 +12,7 @@ Use the Go version pinned in `go.mod`, Node.js, and the viewer lockfile. Build t
 
 ## Git and Dependencies
 
-- Keep linear main history with one commit per feature. Retain the feature branch until completion, rebase onto main, and merge with `--ff-only`.
+- Start a topic branch from `main` and open a pull request. Give each commit one objective and use rebase and merge to preserve the individual commits on the linear main history. Include one version update per merged pull request. [Commit and version rules](releasing.md)
 - Commits, pushes, merges, and rewrites of pushed history require explicit authorization. Use `--force-with-lease` with a verified old commit when authorized to rewrite.
 - Pin Go dependencies in `go.mod` and `go.sum`. Use the viewer lockfile for Node.js dependencies and pin CI actions to full commits.
 - Keep artifacts, generated code, credentials, machine paths, and raw results out of Git.
@@ -32,4 +32,4 @@ Promote confirmed and implemented behavior and matching artifacts to their offic
 
 ### Content Standards
 
-Write documentation and diagram text in English. Link to the owning implementation and describe inputs, results, failures, and verified limits. Describe planned work in its own proposal.
+Keep the English project overview in `README.md` and its Simplified Chinese edition in `README.zh-CN.md`. Write the remaining documentation and diagram labels in English. Link to the owning implementation and describe inputs, results, failures, and verified limits. Describe planned work in its own proposal.

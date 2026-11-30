@@ -1,6 +1,6 @@
 # Files Table Alignment
 
-Open **Settings → Files and workspaces → Browsing and display → File table alignment**. The choice applies to Details and Tree in every local Files pane and is saved per desktop profile. [Issue #50](https://github.com/lcgamedevelop/GAsset/issues/50)
+Open **Settings → Files and workspaces → Browsing and display → File table alignment**. The choice applies to Details and Tree in every local Files pane and is saved per desktop profile. [Settings directory](settings.md#settings-directory)
 
 | Choice | Headings and values |
 | --- | --- |
@@ -20,7 +20,7 @@ Tree disclosure stays at the leading edge of each row. Name has a 120 logical px
 
 ## Implementation
 
-`preferences.Desktop.FileTableAlignment` stores `start`, `center`, or `end` as `fileTableAlignment` in the desktop settings record. `DefaultDesktop` supplies Start for fresh profiles and records without the field. The existing asynchronous settings writer publishes a saved value to the desktop. [Desktop preferences](../../src/framework/preferences/desktop.go) · [Appearance settings](../../src/app/desktop/settings.go)
+`preferences.Desktop.FileTableAlignment` stores `start`, `center`, or `end` as `fileTableAlignment` in the desktop settings record. `DefaultDesktop` supplies Start. Browsing and display submits the field change through the shared desktop settings store. The window applies the committed value when the store publishes it. [Desktop preferences](../../src/framework/preferences/desktop.go) · [Desktop settings store](../../src/framework/preferences/desktop_store.go) · [Browsing settings](../../src/app/desktop/settings.go)
 
 Details and Tree share `localizedFileColumns` and `fileTableCell`. MyGo uses `TableColumn.Align` for the native heading. The cell renderer uses that value for the row content. Tree reads the Name width from the native column state in the outline Prefix callback, after header resize handling. This is a desktop presentation setting. The Files and MCP view handlers retain their existing data and commands. [File columns](../../src/app/desktop/file_columns.go) · [File cells](../../src/app/desktop/files.go) · [Tree](../../src/app/desktop/outline.go)
 
@@ -28,6 +28,6 @@ Details and Tree share `localizedFileColumns` and `fileTableCell`. MyGo uses `Ta
 
 - Check Start, Center, and End with Details and Tree, including sorting, column resizing and reordering, and retained pane state. The native tests measure heading and value placement, including the pending-size spinner and Created placeholder.
 - Narrow Name to 120 logical px with the largest font and File information on hover off. Expand a deep branch using its arrow and the keyboard, then open the inspector from its selected row.
-- Search for the setting, verify both locales, and reopen the application to check the saved value. Reset Browsing and display to restore Start. Force a settings write failure and check that the current value remains applied and Reload recovers.
+- Search for the setting, verify both locales, and reopen the application to check the saved value. Restore the default for the field or page and check Start. Force a write failure and check that Settings reports the error while the last saved alignment remains applied.
 
 [Native table tests](../../src/app/desktop/file_table_alignment_test.go) · [Settings tests](../../src/app/desktop/settings_test.go) · [Preferences tests](../../src/framework/preferences/desktop_test.go) · [Testing](testing.md)

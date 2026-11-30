@@ -9,25 +9,35 @@ npm --prefix src/viewer ci
 node src/build/package.mjs
 ```
 
-The package script uses the pinned MyGo CLI, builds the viewer and standalone Git worker archive, and verifies the SQLite and Ghostty runtimes. It builds for the current platform by default. Pass `--target windows-amd64`, `windows-arm64`, `linux-amd64`, `linux-arm64`, `darwin-amd64`, or `darwin-arm64`. Packaging Mac bundles requires a macOS host. [Package script](../../src/build/package.mjs) · [Workflow](../../.github/workflows/go-ci.yml)
+The package script uses the pinned MyGo CLI, builds the viewer and bundled Git worker, and verifies the SQLite and Ghostty runtimes. It builds for the current platform by default. Pass `--target` to select a package. [Package script](../../src/build/package.mjs)
 
-Find the package under `build/go-port-packages/<target>/`. On Windows, distribute and run `GAsset.exe` as a single file. The executable extracts its embedded SQLite runtime on startup and its Ghostty runtime on first terminal use, both to the per-user cache. The host installs the bundled Git archive into its provider store on first deployment. On macOS, open `GAsset.app` or use `GAsset.app/Contents/MacOS/GAsset` for command-line options. On Linux, run `gasset` with `libSqlitecore.so` and `libghostty-vt.so` in the same directory. Both desktop and headless use the same Go profile. Set `--state-dir` for an isolated run. [Workspace terminal](workspace-terminal.md)
+## Build Targets
 
-Start **Go port self-hosted build and tests** manually in GitHub Actions when authorized. Select the runner label, defaulting to `gasset`, and a target or `all`. The workflow runs local Go and MyGo checks and publishes target packages. [Testing and acceptance](testing.md)
+| Platform | Targets | Delivery |
+| --- | --- | --- |
+| Windows | `windows-amd64`, `windows-arm64` | Official release. Standalone `GAsset.exe`. |
+| macOS | `darwin-amd64`, `darwin-arm64` | Official release. Build `GAsset.app` on macOS. |
+| Linux | `linux-amd64`, `linux-arm64` | Self-build from source. Run `gasset` beside `libSqlitecore.so` and `libghostty-vt.so`. |
+
+Find the package under `build/go-port-packages/<target>/`. The Windows executable extracts SQLite on first startup and Ghostty on first terminal use into the per-user cache. The host installs the bundled Git worker into its provider store. On macOS, run `GAsset.app/Contents/MacOS/GAsset` for command-line options. Desktop and headless share the same Go profile. Use `--state-dir` for an isolated run. [Workspace terminal](workspace-terminal.md)
+
+Team members start **GAsset self-hosted build and tests** in GitHub Actions. Select the team runner label, defaulting to `gasset`, and a Windows or macOS target. The `all` selection includes Windows packages and adds macOS packages on a macOS runner. The workflow runs Go tests and MyGo vet and uploads its packages as Actions artifacts. [Testing and acceptance](testing.md) · [Versioning and releases](releasing.md)
 
 ## Headless MCP
 
+Use the package executable for the `gasset` command in the examples on this page.
+
 ```sh
-gasset --headless --state-dir /srv/gasset/state \
-  --mount /srv/gasset/assets --workspace Assets \
-  --listen 127.0.0.1:9080 --ready-file /srv/gasset/ready.json
+gasset --headless --state-dir ./build/headless/state \
+  --mount ./assets --workspace Assets \
+  --listen 127.0.0.1:9080 --ready-file ./build/headless/ready.json
 ```
 
 Use the workspace name or ID with `--workspace` to restrict the grant. Repeat `--mount` to register multiple roots on first startup. To start empty, omit both and pass `--allow-admin` to register the first workspace through MCP. Pass `--allow-writes` for workspace mutations and `--allow-admin` for host and provider administration. The default listener is loopback with an assigned port. For a network listener, supply `--tls-cert` and `--tls-key` for HTTPS or explicitly pass `--allow-http` for cleartext HTTP. Both schemes require the MCP Key.
 
 The readiness record contains the application MCP URL, host and startup IDs, and the scoped URL when startup opens a workspace. Read the bearer from `<state-dir>/headless-token` or the configured `--token-file`. Keep the token file accessible to the intended host account. Desktop **Settings → Tools and connections → Automation and MCP** can open a separate local MCP grant for the active workspace. [Headless entry point](../../src/main.go) · [MCP host and CLI](mcp-host.md)
 
-### Go headless transfers
+### Headless transfers
 
 Add a server's HTTP or HTTPS MCP address and key under **Settings → Tools and connections → Remote connections**. Edit the saved profile there to update its key. The host switcher in the sidebar footer shows **Local** or the active server name. Open it to connect, disconnect, or choose a granted workspace from a server. The menu marks the current host and offers **Local** to return to this computer. Browse, search, sort, and filter by exact extension in its authorized mounted directories. With a writable grant, create a folder or use the file row menu to rename or delete. Choose **Copy** or **Cut**, then **Paste** in a granted folder in either workspace on the same host. In the current connection, use **Undo** in the destination workspace to reverse a journaled same-volume move. After reconnecting, the saved token remains usable through MCP with the two current workspace generations. [Host switcher](../../src/app/desktop/host_switcher.go) · [Remote Files](../../src/app/desktop/remote.go)
 

@@ -49,7 +49,7 @@ For cross-server copy, pass the browse entry's `asset_id` and `revision` to `sft
 
 ## Transfer Settings
 
-An administrator can read `transfer_policy`, `transfer_policy_revision`, and `transfer_policy_defaults` through `gasset.framework.server.status`. Save through `gasset.framework.server.set_transfer_policy` with that revision as `revision` and the complete `policy` object. A stale revision rejects the edit. The desktop updates the Server Host page while it is open. The host persists the policy under its state directory. Optional `transfer_policy` in the SFTP provisioning JSON supplies the server defaults. Workspace clients discover the active fields and their `revision` with `gasset.framework.transfer.sftp_policy`. Send that revision as `policy_revision` to new SFTP transfer admissions and comparisons. Existing resumable leases and server sync plans retain the policy with which they were created.
+An administrator can read `transfer_policy`, `transfer_policy_revision`, and `transfer_policy_defaults` through `gasset.framework.server.status`. Save through `gasset.framework.server.set_transfer_policy` with that revision as `revision` and the complete `policy` object. A stale revision rejects the edit. The desktop updates **Settings → Tools and connections → Server settings** while the page is open. The host persists the policy under its state directory. Optional `transfer_policy` in the SFTP provisioning JSON supplies the server defaults. Workspace clients discover the active fields and their `revision` with `gasset.framework.transfer.sftp_policy`. Send that revision as `policy_revision` to new SFTP transfer admissions and comparisons. Existing resumable leases and server sync plans retain the policy with which they were created.
 
 | Field | Default | Applies to |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ For an individual copy or move between workspaces, call `gasset.framework.file.w
 
 ## Desktop and Terminal
 
-In Sites, connect to the selected host and open its workspace. Files and Git open under that connection. The Git entry follows the host's contribution catalog. If Git is disabled or uninstalled while its remote page is open, the workspace returns to Files when discovery refreshes. Settings → Plugins shows the installations on the selected host. Administration enables lifecycle actions there. [Remote Git routing](../../src/app/desktop/remote_git.go) · [Plugin lifecycle](plugin-boundaries.md#lifecycle)
+Use the host switcher to connect to a resource server and open a granted workspace. Files and Git use that connection. The Git entry follows the host's contribution catalog. If Git is disabled or removed while its page is open, the workspace returns to Files on the next discovery refresh. **Settings → Plugins → Installed plugins** shows the selected host's packages. An administration grant enables lifecycle actions there. [Remote Git routing](../../src/app/desktop/remote_git.go) · [Plugin lifecycle](plugin-boundaries.md#lifecycle)
 
 Open the terminal dock and press **MCP** to add a session. Enter `tools` in the workspace or `tools --host` for the application catalog. Call a full tool ID with `call TOOL JSON` or `call --host TOOL JSON`. Each new call captures the current site and workspace. Existing calls return to their original terminal tab with the selected target shown in the output. Local shell tabs use the configured operating system shell. [Terminal guide](workspace-terminal.md) · [Git workspace artboard](design/38-mcp-git-workspace.uipreview)
 

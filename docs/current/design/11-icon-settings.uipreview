@@ -27,9 +27,9 @@ screen icons "Custom icons" size=1920x1080 at=0,0
   icon settings.nav.shortcuts.icon rect=44,282,15,15 name=CUI_ICON_KEYBOARD color=#79521A
   text settings.nav.shortcuts.text rect=70,281,129,24 value="Keyboard shortcuts" fontSize=13 color=role:text_muted
   icon settings.group.resources.arrow rect=17,321,13,13 name=down color=#355C98
-  text settings.group.resources.name rect=44,318,152,24 value="Resource management" fontSize=13 color=role:text_muted
+  text settings.group.resources.name rect=44,318,152,24 value="Files and workspaces" fontSize=13 color=role:text_muted
   icon settings.nav.file.icon rect=44,353,15,15 name=folder color=#79521A
-  text settings.nav.file.text rect=70,352,129,24 value="File browsing" fontSize=13 color=role:text_muted
+  text settings.nav.file.text rect=70,352,129,24 value="Browsing and display" fontSize=13 color=role:text_muted
   icon settings.nav.ignored.icon rect=44,385,15,15 name=CUI_ICON_EYE_OFF color=#A84631
   text settings.nav.ignored.text rect=70,384,129,24 value="Ignore rules" fontSize=13 color=role:text_muted
   icon settings.nav.workspaces.icon rect=44,417,15,15 name=layers color=#355C98
@@ -41,9 +41,9 @@ screen icons "Custom icons" size=1920x1080 at=0,0
   icon settings.nav.tasks.icon rect=44,520,15,15 name=CUI_ICON_ACTIVITY color=#216959
   text settings.nav.tasks.text rect=70,519,129,24 value="Resource tasks" fontSize=13 color=role:text_muted
   icon settings.nav.host.icon rect=44,552,15,15 name=CUI_ICON_SERVER color=#225E85
-  text settings.nav.host.text rect=70,551,129,24 value="Server Host" fontSize=13 color=role:text_muted
+  text settings.nav.host.text rect=70,551,129,24 value="Server settings" fontSize=13 color=role:text_muted
   icon settings.nav.client.icon rect=44,584,15,15 name=link color=#275F72
-  text settings.nav.client.text rect=70,583,129,24 value="Client Connection" fontSize=13 color=role:text_muted
+  text settings.nav.client.text rect=70,583,129,24 value="Remote connections" fontSize=13 color=role:text_muted
   icon settings.nav.automation.icon rect=44,616,15,15 name=CUI_ICON_ZAP color=#79521A
   text settings.nav.automation.text rect=70,615,129,24 value="Automation" fontSize=13 color=role:text_muted
   icon settings.group.plugins.arrow rect=17,655,13,13 name=down color=#355C98
@@ -118,7 +118,7 @@ screen icons "Custom icons" size=1920x1080 at=0,0
   text icons.item.settings.shortcuts.source rect=266,644,945,24 value="Default icon" fontSize=12 color=role:text_muted
   text icons.item.settings.shortcuts.pick.label rect=1814,635,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.settings.files.image rect=228,681,22,22 name=folder color=#79521A
-  text icons.item.settings.files.title rect=266,673,975,24 value="File browsing" fontSize=13 color=role:text
+  text icons.item.settings.files.title rect=266,673,975,24 value="Browsing and display" fontSize=13 color=role:text
   text icons.item.settings.files.source rect=266,692,945,24 value="Default icon" fontSize=12 color=role:text_muted
   text icons.item.settings.files.pick.label rect=1814,683,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.settings.ignored.image rect=228,729,22,22 name=CUI_ICON_EYE_OFF color=#A84631
@@ -169,9 +169,9 @@ screen icons-custom "Custom Icons · Imported" size=1920x1080 at=1984,0
   icon settings.nav.shortcuts.icon rect=44,282,15,15 name=CUI_ICON_KEYBOARD color=#79521A
   text settings.nav.shortcuts.text rect=70,281,129,24 value="Keyboard shortcuts" fontSize=13 color=role:text_muted
   icon settings.group.resources.arrow rect=17,321,13,13 name=down color=#355C98
-  text settings.group.resources.name rect=44,318,152,24 value="Resource management" fontSize=13 color=role:text_muted
+  text settings.group.resources.name rect=44,318,152,24 value="Files and workspaces" fontSize=13 color=role:text_muted
   icon settings.nav.file.icon rect=44,353,15,15 name=folder color=#79521A
-  text settings.nav.file.text rect=70,352,129,24 value="File browsing" fontSize=13 color=role:text_muted
+  text settings.nav.file.text rect=70,352,129,24 value="Browsing and display" fontSize=13 color=role:text_muted
   icon settings.nav.ignored.icon rect=44,385,15,15 name=CUI_ICON_EYE_OFF color=#A84631
   text settings.nav.ignored.text rect=70,384,129,24 value="Ignore rules" fontSize=13 color=role:text_muted
   icon settings.nav.workspaces.icon rect=44,417,15,15 name=layers color=#355C98
@@ -183,9 +183,9 @@ screen icons-custom "Custom Icons · Imported" size=1920x1080 at=1984,0
   icon settings.nav.tasks.icon rect=44,520,15,15 name=CUI_ICON_ACTIVITY color=#216959
   text settings.nav.tasks.text rect=70,519,129,24 value="Resource tasks" fontSize=13 color=role:text_muted
   icon settings.nav.host.icon rect=44,552,15,15 name=CUI_ICON_SERVER color=#225E85
-  text settings.nav.host.text rect=70,551,129,24 value="Server Host" fontSize=13 color=role:text_muted
+  text settings.nav.host.text rect=70,551,129,24 value="Server settings" fontSize=13 color=role:text_muted
   icon settings.nav.client.icon rect=44,584,15,15 name=link color=#275F72
-  text settings.nav.client.text rect=70,583,129,24 value="Client Connection" fontSize=13 color=role:text_muted
+  text settings.nav.client.text rect=70,583,129,24 value="Remote connections" fontSize=13 color=role:text_muted
   icon settings.nav.automation.icon rect=44,616,15,15 name=CUI_ICON_ZAP color=#79521A
   text settings.nav.automation.text rect=70,615,129,24 value="Automation" fontSize=13 color=role:text_muted
   icon settings.group.plugins.arrow rect=17,655,13,13 name=down color=#355C98
@@ -261,7 +261,7 @@ screen icons-custom "Custom Icons · Imported" size=1920x1080 at=1984,0
   text icons.item.settings.shortcuts.source rect=266,644,945,24 value="Default icon" fontSize=12 color=role:text_muted
   text icons.item.settings.shortcuts.pick.label rect=1814,635,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.settings.files.image rect=228,681,22,22 name=folder color=#79521A
-  text icons.item.settings.files.title rect=266,673,975,24 value="File browsing" fontSize=13 color=role:text
+  text icons.item.settings.files.title rect=266,673,975,24 value="Browsing and display" fontSize=13 color=role:text
   text icons.item.settings.files.source rect=266,692,945,24 value="Default icon" fontSize=12 color=role:text_muted
   text icons.item.settings.files.pick.label rect=1814,683,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.settings.ignored.image rect=228,729,22,22 name=CUI_ICON_EYE_OFF color=#A84631
@@ -312,9 +312,9 @@ screen icons-toolbar "Custom Icons · Toolbar" size=1920x1080 at=0,1152
   icon settings.nav.shortcuts.icon rect=44,282,15,15 name=CUI_ICON_KEYBOARD color=#79521A
   text settings.nav.shortcuts.text rect=70,281,129,24 value="Keyboard shortcuts" fontSize=13 color=role:text_muted
   icon settings.group.resources.arrow rect=17,321,13,13 name=down color=#355C98
-  text settings.group.resources.name rect=44,318,152,24 value="Resource management" fontSize=13 color=role:text_muted
+  text settings.group.resources.name rect=44,318,152,24 value="Files and workspaces" fontSize=13 color=role:text_muted
   icon settings.nav.file.icon rect=44,353,15,15 name=folder color=#79521A
-  text settings.nav.file.text rect=70,352,129,24 value="File browsing" fontSize=13 color=role:text_muted
+  text settings.nav.file.text rect=70,352,129,24 value="Browsing and display" fontSize=13 color=role:text_muted
   icon settings.nav.ignored.icon rect=44,385,15,15 name=CUI_ICON_EYE_OFF color=#A84631
   text settings.nav.ignored.text rect=70,384,129,24 value="Ignore rules" fontSize=13 color=role:text_muted
   icon settings.nav.workspaces.icon rect=44,417,15,15 name=layers color=#355C98
@@ -326,9 +326,9 @@ screen icons-toolbar "Custom Icons · Toolbar" size=1920x1080 at=0,1152
   icon settings.nav.tasks.icon rect=44,520,15,15 name=CUI_ICON_ACTIVITY color=#216959
   text settings.nav.tasks.text rect=70,519,129,24 value="Resource tasks" fontSize=13 color=role:text_muted
   icon settings.nav.host.icon rect=44,552,15,15 name=CUI_ICON_SERVER color=#225E85
-  text settings.nav.host.text rect=70,551,129,24 value="Server Host" fontSize=13 color=role:text_muted
+  text settings.nav.host.text rect=70,551,129,24 value="Server settings" fontSize=13 color=role:text_muted
   icon settings.nav.client.icon rect=44,584,15,15 name=link color=#275F72
-  text settings.nav.client.text rect=70,583,129,24 value="Client Connection" fontSize=13 color=role:text_muted
+  text settings.nav.client.text rect=70,583,129,24 value="Remote connections" fontSize=13 color=role:text_muted
   icon settings.nav.automation.icon rect=44,616,15,15 name=CUI_ICON_ZAP color=#79521A
   text settings.nav.automation.text rect=70,615,129,24 value="Automation" fontSize=13 color=role:text_muted
   icon settings.group.plugins.arrow rect=17,655,13,13 name=down color=#355C98
@@ -451,9 +451,9 @@ screen icons-toolbar-end "Custom Icons · More Toolbar Roles" size=1920x1080 at=
   icon settings.nav.shortcuts.icon rect=44,282,15,15 name=CUI_ICON_KEYBOARD color=#79521A
   text settings.nav.shortcuts.text rect=70,281,129,24 value="Keyboard shortcuts" fontSize=13 color=role:text_muted
   icon settings.group.resources.arrow rect=17,321,13,13 name=down color=#355C98
-  text settings.group.resources.name rect=44,318,152,24 value="Resource management" fontSize=13 color=role:text_muted
+  text settings.group.resources.name rect=44,318,152,24 value="Files and workspaces" fontSize=13 color=role:text_muted
   icon settings.nav.file.icon rect=44,353,15,15 name=folder color=#79521A
-  text settings.nav.file.text rect=70,352,129,24 value="File browsing" fontSize=13 color=role:text_muted
+  text settings.nav.file.text rect=70,352,129,24 value="Browsing and display" fontSize=13 color=role:text_muted
   icon settings.nav.ignored.icon rect=44,385,15,15 name=CUI_ICON_EYE_OFF color=#A84631
   text settings.nav.ignored.text rect=70,384,129,24 value="Ignore rules" fontSize=13 color=role:text_muted
   icon settings.nav.workspaces.icon rect=44,417,15,15 name=layers color=#355C98
@@ -465,9 +465,9 @@ screen icons-toolbar-end "Custom Icons · More Toolbar Roles" size=1920x1080 at=
   icon settings.nav.tasks.icon rect=44,520,15,15 name=CUI_ICON_ACTIVITY color=#216959
   text settings.nav.tasks.text rect=70,519,129,24 value="Resource tasks" fontSize=13 color=role:text_muted
   icon settings.nav.host.icon rect=44,552,15,15 name=CUI_ICON_SERVER color=#225E85
-  text settings.nav.host.text rect=70,551,129,24 value="Server Host" fontSize=13 color=role:text_muted
+  text settings.nav.host.text rect=70,551,129,24 value="Server settings" fontSize=13 color=role:text_muted
   icon settings.nav.client.icon rect=44,584,15,15 name=link color=#275F72
-  text settings.nav.client.text rect=70,583,129,24 value="Client Connection" fontSize=13 color=role:text_muted
+  text settings.nav.client.text rect=70,583,129,24 value="Remote connections" fontSize=13 color=role:text_muted
   icon settings.nav.automation.icon rect=44,616,15,15 name=CUI_ICON_ZAP color=#79521A
   text settings.nav.automation.text rect=70,615,129,24 value="Automation" fontSize=13 color=role:text_muted
   icon settings.group.plugins.arrow rect=17,655,13,13 name=down color=#355C98

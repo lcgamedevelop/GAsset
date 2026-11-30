@@ -1,0 +1,35 @@
+# GAsset
+
+[English](README.md) · 简体中文
+
+GAsset 是面向本地和远程工作区的游戏资产管理工具，使用 Go、MyGo 和 SQLite 构建。桌面应用与无界面 MCP 服务共用同一套工作区运行时。
+
+- 在独立文件窗格中浏览、排序和筛选已挂载的文件夹，审核复制、移动和删除操作，并恢复支持撤销的改动。
+- 预览资产，打开类图、脑图和效果图，再返回原来的文件位置。
+- 浏览 Git 项目、查看改动，对比已索引的文档或图片版本。
+- 连接远程工作区，或通过 MCP 提供无界面的工作区服务。
+
+## 快速开始
+
+GAsset 正式发行版支持 Windows 和 macOS。Windows 上运行单体 `GAsset.exe`，macOS 上打开 `GAsset.app`，然后添加工作区文件夹。Linux 可从源码自行构建。[版本下载](https://github.com/lcgamedevelop/GAsset/releases) · [构建目标](docs/current/building.md#build-targets)
+
+从源码构建 Windows x64 包需要 Node.js 24 和 [go.mod](go.mod) 指定的 Go 版本。在仓库根目录运行以下命令。
+
+```sh
+npm --prefix src/viewer ci
+node src/build/package.mjs --target windows-amd64
+```
+
+打开 `build/go-port-packages/windows-amd64/GAsset.exe`。在 macOS 上构建时，Apple Silicon 使用 `--target darwin-arm64`，Intel 使用 `--target darwin-amd64`。构建指南也包含 Linux 自行构建和无界面启动方式。[构建与运行](docs/current/building.md)
+
+## 文档
+
+- [工作区和文件](docs/current/filesystem.md) · [设置](docs/current/settings.md) · [键盘快捷键](docs/current/keyboard-shortcuts.md)
+- [无界面与远程 MCP](docs/current/mcp-host.md) · [插件与 SDK](docs/current/plugin-boundaries.md)
+- [架构](docs/current/architecture.md) · [文档索引](docs/README.md)
+
+## 贡献与许可
+
+从开发分支向 `main` 提交 PR。贡献指南和发布指南包含检查、提交说明及版本升级规则。[贡献指南](CONTRIBUTING.md) · [版本与发布](docs/current/releasing.md) · [安全问题报告](SECURITY.md)
+
+GAsset 使用 MIT 许可证。随包分发的第三方组件适用各自的许可证。[许可证](LICENSE) · [第三方声明](THIRD_PARTY_NOTICES.md)

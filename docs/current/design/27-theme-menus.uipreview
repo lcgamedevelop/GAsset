@@ -27,9 +27,9 @@ screen theme-mode-menu "Appearance · Choose Mode" size=1920x1080 at=0,0
   icon settings.nav.shortcuts.icon rect=44,282,15,15 name=CUI_ICON_KEYBOARD color=role:text
   text settings.nav.shortcuts.text rect=70,281,129,24 value="Keyboard shortcuts" fontSize=13 color=role:text_muted
   icon settings.group.resources.arrow rect=17,321,13,13 name=down color=role:text_muted
-  text settings.group.resources.name rect=44,318,152,24 value="Resource management" fontSize=13 color=role:text_muted
+  text settings.group.resources.name rect=44,318,152,24 value="Files and workspaces" fontSize=13 color=role:text_muted
   icon settings.nav.file.icon rect=44,353,15,15 name=folder color=role:text
-  text settings.nav.file.text rect=70,352,129,24 value="File browsing" fontSize=13 color=role:text_muted
+  text settings.nav.file.text rect=70,352,129,24 value="Browsing and display" fontSize=13 color=role:text_muted
   icon settings.nav.ignored.icon rect=44,385,15,15 name=CUI_ICON_EYE_OFF color=role:text
   text settings.nav.ignored.text rect=70,384,129,24 value="Ignore rules" fontSize=13 color=role:text_muted
   icon settings.nav.workspaces.icon rect=44,417,15,15 name=layers color=role:text
@@ -41,9 +41,9 @@ screen theme-mode-menu "Appearance · Choose Mode" size=1920x1080 at=0,0
   icon settings.nav.tasks.icon rect=44,520,15,15 name=CUI_ICON_ACTIVITY color=role:text
   text settings.nav.tasks.text rect=70,519,129,24 value="Resource tasks" fontSize=13 color=role:text_muted
   icon settings.nav.host.icon rect=44,552,15,15 name=CUI_ICON_SERVER color=role:text_muted
-  text settings.nav.host.text rect=70,551,129,24 value="Server Host" fontSize=13 color=role:text_muted
+  text settings.nav.host.text rect=70,551,129,24 value="Server settings" fontSize=13 color=role:text_muted
   icon settings.nav.client.icon rect=44,584,15,15 name=link color=role:text_muted
-  text settings.nav.client.text rect=70,583,129,24 value="Client Connection" fontSize=13 color=role:text_muted
+  text settings.nav.client.text rect=70,583,129,24 value="Remote connections" fontSize=13 color=role:text_muted
   icon settings.nav.automation.icon rect=44,616,15,15 name=CUI_ICON_ZAP color=role:text_muted
   text settings.nav.automation.text rect=70,615,129,24 value="Automation" fontSize=13 color=role:text_muted
   icon settings.group.plugins.arrow rect=17,655,13,13 name=down color=role:text_muted
@@ -169,9 +169,9 @@ screen theme-profile-menu "Appearance · Choose a Saved Palette" size=1920x1080 
   icon settings.nav.shortcuts.icon rect=44,282,15,15 name=CUI_ICON_KEYBOARD color=role:text
   text settings.nav.shortcuts.text rect=70,281,129,24 value="Keyboard shortcuts" fontSize=13 color=role:text_muted
   icon settings.group.resources.arrow rect=17,321,13,13 name=down color=role:text_muted
-  text settings.group.resources.name rect=44,318,152,24 value="Resource management" fontSize=13 color=role:text_muted
+  text settings.group.resources.name rect=44,318,152,24 value="Files and workspaces" fontSize=13 color=role:text_muted
   icon settings.nav.file.icon rect=44,353,15,15 name=folder color=role:text
-  text settings.nav.file.text rect=70,352,129,24 value="File browsing" fontSize=13 color=role:text_muted
+  text settings.nav.file.text rect=70,352,129,24 value="Browsing and display" fontSize=13 color=role:text_muted
   icon settings.nav.ignored.icon rect=44,385,15,15 name=CUI_ICON_EYE_OFF color=role:text
   text settings.nav.ignored.text rect=70,384,129,24 value="Ignore rules" fontSize=13 color=role:text_muted
   icon settings.nav.workspaces.icon rect=44,417,15,15 name=layers color=role:text
@@ -183,9 +183,9 @@ screen theme-profile-menu "Appearance · Choose a Saved Palette" size=1920x1080 
   icon settings.nav.tasks.icon rect=44,520,15,15 name=CUI_ICON_ACTIVITY color=role:text
   text settings.nav.tasks.text rect=70,519,129,24 value="Resource tasks" fontSize=13 color=role:text_muted
   icon settings.nav.host.icon rect=44,552,15,15 name=CUI_ICON_SERVER color=role:text_muted
-  text settings.nav.host.text rect=70,551,129,24 value="Server Host" fontSize=13 color=role:text_muted
+  text settings.nav.host.text rect=70,551,129,24 value="Server settings" fontSize=13 color=role:text_muted
   icon settings.nav.client.icon rect=44,584,15,15 name=link color=role:text_muted
-  text settings.nav.client.text rect=70,583,129,24 value="Client Connection" fontSize=13 color=role:text_muted
+  text settings.nav.client.text rect=70,583,129,24 value="Remote connections" fontSize=13 color=role:text_muted
   icon settings.nav.automation.icon rect=44,616,15,15 name=CUI_ICON_ZAP color=role:text_muted
   text settings.nav.automation.text rect=70,615,129,24 value="Automation" fontSize=13 color=role:text_muted
   icon settings.group.plugins.arrow rect=17,655,13,13 name=down color=role:text_muted
@@ -310,9 +310,9 @@ screen theme-search "Settings Search · Palettes" size=1920x1080 at=0,1152
   icon settings.nav.shortcuts.icon rect=44,282,15,15 name=CUI_ICON_KEYBOARD color=role:text
   text settings.nav.shortcuts.text rect=70,281,129,24 value="Keyboard shortcuts" fontSize=13 color=role:text_muted
   icon settings.group.resources.arrow rect=17,321,13,13 name=down color=role:text_muted
-  text settings.group.resources.name rect=44,318,152,24 value="Resource management" fontSize=13 color=role:text_muted
+  text settings.group.resources.name rect=44,318,152,24 value="Files and workspaces" fontSize=13 color=role:text_muted
   icon settings.nav.file.icon rect=44,353,15,15 name=folder color=role:text
-  text settings.nav.file.text rect=70,352,129,24 value="File browsing" fontSize=13 color=role:text_muted
+  text settings.nav.file.text rect=70,352,129,24 value="Browsing and display" fontSize=13 color=role:text_muted
   icon settings.nav.ignored.icon rect=44,385,15,15 name=CUI_ICON_EYE_OFF color=role:text
   text settings.nav.ignored.text rect=70,384,129,24 value="Ignore rules" fontSize=13 color=role:text_muted
   icon settings.nav.workspaces.icon rect=44,417,15,15 name=layers color=role:text
@@ -324,9 +324,9 @@ screen theme-search "Settings Search · Palettes" size=1920x1080 at=0,1152
   icon settings.nav.tasks.icon rect=44,520,15,15 name=CUI_ICON_ACTIVITY color=role:text
   text settings.nav.tasks.text rect=70,519,129,24 value="Resource tasks" fontSize=13 color=role:text_muted
   icon settings.nav.host.icon rect=44,552,15,15 name=CUI_ICON_SERVER color=role:text_muted
-  text settings.nav.host.text rect=70,551,129,24 value="Server Host" fontSize=13 color=role:text_muted
+  text settings.nav.host.text rect=70,551,129,24 value="Server settings" fontSize=13 color=role:text_muted
   icon settings.nav.client.icon rect=44,584,15,15 name=link color=role:text_muted
-  text settings.nav.client.text rect=70,583,129,24 value="Client Connection" fontSize=13 color=role:text_muted
+  text settings.nav.client.text rect=70,583,129,24 value="Remote connections" fontSize=13 color=role:text_muted
   icon settings.nav.automation.icon rect=44,616,15,15 name=CUI_ICON_ZAP color=role:text_muted
   text settings.nav.automation.text rect=70,615,129,24 value="Automation" fontSize=13 color=role:text_muted
   icon settings.group.plugins.arrow rect=17,655,13,13 name=down color=role:text_muted
@@ -449,9 +449,9 @@ screen theme-restore "Appearance · Reset This Page" size=1920x1080 at=1984,1152
   icon settings.nav.shortcuts.icon rect=44,282,15,15 name=CUI_ICON_KEYBOARD color=#1F2125
   text settings.nav.shortcuts.text rect=70,281,129,24 value="Keyboard shortcuts" fontSize=13 color=#585D68
   icon settings.group.resources.arrow rect=17,321,13,13 name=down color=#585D68
-  text settings.group.resources.name rect=44,318,152,24 value="Resource management" fontSize=13 color=#585D68
+  text settings.group.resources.name rect=44,318,152,24 value="Files and workspaces" fontSize=13 color=#585D68
   icon settings.nav.file.icon rect=44,353,15,15 name=folder color=#1F2125
-  text settings.nav.file.text rect=70,352,129,24 value="File browsing" fontSize=13 color=#585D68
+  text settings.nav.file.text rect=70,352,129,24 value="Browsing and display" fontSize=13 color=#585D68
   icon settings.nav.ignored.icon rect=44,385,15,15 name=CUI_ICON_EYE_OFF color=#1F2125
   text settings.nav.ignored.text rect=70,384,129,24 value="Ignore rules" fontSize=13 color=#585D68
   icon settings.nav.workspaces.icon rect=44,417,15,15 name=layers color=#1F2125
@@ -463,9 +463,9 @@ screen theme-restore "Appearance · Reset This Page" size=1920x1080 at=1984,1152
   icon settings.nav.tasks.icon rect=44,520,15,15 name=CUI_ICON_ACTIVITY color=#1F2125
   text settings.nav.tasks.text rect=70,519,129,24 value="Resource tasks" fontSize=13 color=#585D68
   icon settings.nav.host.icon rect=44,552,15,15 name=CUI_ICON_SERVER color=#585D68
-  text settings.nav.host.text rect=70,551,129,24 value="Server Host" fontSize=13 color=#585D68
+  text settings.nav.host.text rect=70,551,129,24 value="Server settings" fontSize=13 color=#585D68
   icon settings.nav.client.icon rect=44,584,15,15 name=link color=#585D68
-  text settings.nav.client.text rect=70,583,129,24 value="Client Connection" fontSize=13 color=#585D68
+  text settings.nav.client.text rect=70,583,129,24 value="Remote connections" fontSize=13 color=#585D68
   icon settings.nav.automation.icon rect=44,616,15,15 name=CUI_ICON_ZAP color=#585D68
   text settings.nav.automation.text rect=70,615,129,24 value="Automation" fontSize=13 color=#585D68
   icon settings.group.plugins.arrow rect=17,655,13,13 name=down color=#585D68
