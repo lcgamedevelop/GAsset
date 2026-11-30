@@ -1,6 +1,7 @@
 package tasks
 
 import (
+	"slices"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -29,8 +30,11 @@ func TestAttemptScopedStopAndCompletion(t *testing.T) {
 		})
 	}
 	requests.Wait()
-	if rows := registry.Snapshot(); len(rows) != 2 || rows[0].ID != first.id || !rows[0].Stopping ||
-		rows[0].Done != 3 || stops.Load() != 1 {
+	rows := registry.Snapshot()
+	firstRow := slices.IndexFunc(rows, func(row Record) bool { return row.ID == first.id })
+	secondRow := slices.IndexFunc(rows, func(row Record) bool { return row.ID == second.id })
+	if len(rows) != 2 || firstRow < 0 || secondRow < 0 || !rows[firstRow].Stopping ||
+		rows[secondRow].Stopping || rows[firstRow].Done != 3 || stops.Load() != 1 {
 		t.Fatalf("stop changed the lifecycle of active attempts: %+v", rows)
 	}
 	first.Finish()
