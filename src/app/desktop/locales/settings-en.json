@@ -263,5 +263,19 @@
   "settings.hint.server.comparison_max": "Maximum entries in one comparison.",
   "settings.hint.server.checkpoint": "Write a resumable checkpoint after this many MiB.",
   "settings.summary.remote_plugins": "Manage the plugins installed on the selected resource server.",
-  "settings.plugin_package": "Plugin package"
+  "settings.plugin_package": "Plugin package",
+  "updates.section": "Software updates",
+  "updates.current_version": "Current version",
+  "updates.check": "Check for updates",
+  "updates.retry": "Retry",
+  "updates.unavailable": "Updates are unavailable for this installation.",
+  "updates.rename": "Use the name GAsset.exe to update this installation.",
+  "updates.checking": "Checking for updates…",
+  "updates.current": "GAsset is up to date.",
+  "updates.available": "Available version",
+  "updates.install": "Install and restart",
+  "updates.installing": "Downloading and installing update…",
+  "updates.restart_required": "Restart to use version",
+  "updates.restart": "Restart now",
+  "updates.failed": "The update could not complete."
 }

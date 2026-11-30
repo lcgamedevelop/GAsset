@@ -6,7 +6,7 @@ Settings opens over the current workspace with six categories and eighteen pages
 
 | Category | Pages and contents |
 | --- | --- |
-| Application preferences | **General:** startup page, window close behavior, language. **Appearance and colors:** theme, font size, number format, palettes, text and control preview. **Custom icons:** colored defaults and artwork replacements. **Keyboard shortcuts:** editable platform bindings and conflict checks. |
+| Application preferences | **General:** startup page, window close behavior, language, and software updates. **Appearance and colors:** theme, font size, number format, palettes, text and control preview. **Custom icons:** colored defaults and artwork replacements. **Keyboard shortcuts:** editable platform bindings and conflict checks. |
 | Files and workspaces | **Browsing and display:** layout, double-click action, path completion, hover information, folders first, hidden files, row height, thumbnail size, table alignment. **File operations:** delete confirmation, name conflicts, internal drag behavior. **Workspaces and folders:** registrations and bound directories. **Ignore rules:** global, workspace, directory, and explicit path rules. |
 | Documents and thumbnails | **Document history:** independent history counts for UI Preview, Class Diagrams, and Mind Maps. **Image thumbnails:** enabled formats, output size, source file and decoded pixel limits. |
 | Tools and connections | **Remote connections:** saved server profiles and add/edit dialogs. **Server settings:** current resource server, transfer policy, and expandable advanced status. **Automation and MCP:** current local-workspace permissions, endpoint, configuration, and revocation. **Terminal:** session startup, appearance, input, and output history. |
@@ -56,6 +56,10 @@ The existing administration tools `gasset.framework.application.settings` and `g
 ## Local Automation
 
 Open **Tools and connections → Automation and MCP** with a local workspace selected. Choose permissions and enable local MCP. Permission drafts belong to individual workspaces. An enabled workspace shows its own endpoint, client configuration, and confirmed revocation action. Without a local workspace, the page prompts for one; a selected remote host shows an explanation instead of the retained local grant. [Automation implementation](../../src/app/desktop/automation.go)
+
+## Software Updates
+
+Open **Application preferences → General → Software updates** for the running version. Official signed Windows and macOS builds can check for a newer release, show its notes, and install it before restarting. The update acts on the desktop application running this Settings window. [Update states and MCP commands](desktop-updates.md)
 
 ## Acceptance
 

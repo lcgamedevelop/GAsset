@@ -76,6 +76,7 @@ type settingsSearchEntry struct {
 }
 
 var settingsSearchEntries = map[string][]settingsSearchEntry{
+	"general":    {{"software_updates", "updates.section"}},
 	"appearance": {{"palettes", "theme.title"}},
 	"icons":      {{"custom_icons", "settings.icons"}, {"replace_icon", "icons.replace"}},
 	"ignored": {
@@ -167,6 +168,9 @@ func (d *Desktop) searchEntries(page settingsPage) []settingsSearchEntry {
 		return nil
 	}
 	entries := settingsSearchEntries[page.id]
+	if page.id == "general" && d.updates.status.Phase == "" {
+		return nil
+	}
 	if page.id == "plugin_overview" && d.remote.active != "" {
 		entries = slices.DeleteFunc(slices.Clone(entries), func(entry settingsSearchEntry) bool { return entry.field == "install_plugin" })
 	}

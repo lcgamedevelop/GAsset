@@ -79,6 +79,7 @@ func startDesktopMCP(core *host.Runtime, desktop *Desktop) (*automation.Server, 
 		return nil, err
 	}
 	options := desktopAutomationOptions(core, desktop)
+	options.DesktopUpdater = desktop
 	options.Token, options.Administration = token, true
 	options.WorkspaceTools = builtin.WorkspaceTools(core.Renderer, core.Documents)
 	options.Remote = &automation.RemoteHost{

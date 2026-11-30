@@ -3,7 +3,10 @@ package host
 import (
 	"context"
 	"errors"
+	"fmt"
 	"os"
+	"path/filepath"
+	"runtime"
 	"sync"
 
 	"github.com/lcgamedevelop/GAsset/src/framework/documents"
@@ -28,6 +31,7 @@ type Runtime struct {
 	Thumbnails      *thumbnails.Service
 	Icons           *preferences.IconStore
 	DesktopSettings *preferences.DesktopStore
+	Installation    *Installation
 	Tasks           *tasks.Registry
 	cancel          context.CancelFunc
 	mu              sync.Mutex
@@ -38,6 +42,18 @@ type Runtime struct {
 }
 
 func Open(parent context.Context, stateDir, executable string, compilers documents.Compilers) (*Runtime, error) {
+	var installation *Installation
+	if (runtime.GOOS == "windows" || runtime.GOOS == "darwin") && filepath.IsAbs(executable) {
+		cache, err := os.UserCacheDir()
+		if err != nil {
+			return nil, err
+		}
+		installation, err = inspectInstallation(executable, cache)
+		if err != nil {
+			return nil, fmt.Errorf("identify the GAsset installation before opening the host: %w", err)
+		}
+		executable = installation.Executable()
+	}
 	ownership, err := AcquireOwnership(stateDir)
 	if err != nil {
 		return nil, err
@@ -61,6 +77,9 @@ func Open(parent context.Context, stateDir, executable string, compilers documen
 		_ = ownership.Close()
 		return nil, err
 	}
+	if installation != nil {
+		providers.GuardEmbeddedWorkerStarts(installation.withEmbeddedStart)
+	}
 	renderer := rendering.New(ctx)
 	return &Runtime{
 		Context: ctx, Store: store, Ignores: ignores, Providers: providers, Files: files,
@@ -69,6 +88,7 @@ func Open(parent context.Context, stateDir, executable string, compilers documen
 		History:         documents.OpenHistorySettings(stateDir),
 		Icons:           preferences.OpenIcons(stateDir),
 		DesktopSettings: preferences.OpenDesktop(stateDir),
+		Installation:    installation,
 		Tasks:           live,
 		ownership:       ownership,
 	}, nil

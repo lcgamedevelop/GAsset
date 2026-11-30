@@ -45,13 +45,14 @@ type Server struct {
 }
 
 type stopRequestKey struct{}
-type mountReceiptKey struct{}
+type afterResponseKey struct{}
 
 type Options struct {
 	Remote                 *RemoteHost
 	Icons                  *preferences.IconStore
 	IconsChanged           func()
 	DesktopSettings        *preferences.DesktopStore
+	DesktopUpdater         DesktopUpdater
 	SettingsChanged        func()
 	WorkspacePolicyChanged func(*library.Session)
 	Listen                 string
@@ -233,14 +234,14 @@ func startMCP(ctx context.Context, workspace string, options Options, routes fun
 			var stopRequested atomic.Bool
 			requestContext := library.WithCommandCaller(r.Context(), account, server.StartupID)
 			r = r.WithContext(context.WithValue(requestContext, stopRequestKey{}, &stopRequested))
-			var mountChanged func()
-			r = r.WithContext(context.WithValue(r.Context(), mountReceiptKey{}, &mountChanged))
+			var afterResponse func()
+			r = r.WithContext(context.WithValue(r.Context(), afterResponseKey{}, &afterResponse))
 			handler.ServeHTTP(w, r)
-			if mountChanged != nil {
+			if afterResponse != nil {
 				if flush, ok := w.(http.Flusher); ok {
 					flush.Flush()
 				}
-				go mountChanged()
+				go afterResponse()
 			}
 			if stopRequested.Load() && options.OnStop != nil && stopQueued.CompareAndSwap(false, true) {
 				if flush, ok := w.(http.Flusher); ok {
