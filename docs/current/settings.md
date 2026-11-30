@@ -59,7 +59,7 @@ Open **Tools and connections → Automation and MCP** with a local workspace sel
 
 ## Software Updates
 
-Open **Application preferences → General → Software updates** for the running version. Official signed Windows and macOS builds can check for a newer release, show its notes, and install it before restarting. The update acts on the desktop application running this Settings window. [Update states and MCP commands](desktop-updates.md)
+Open **Application preferences → General → Software updates** for the running version. Signed Windows, macOS, and Linux builds check their fixed stable or development feed, show release notes, and can install the update before restarting. The update acts on the application running this Settings window. [Update states and MCP commands](desktop-updates.md)
 
 ## Acceptance
 

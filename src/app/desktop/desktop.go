@@ -208,7 +208,7 @@ func Open(stateDir string, bridge *documents.Bridge, compilers documents.Compile
 	}
 	mygo.App.SetWindowStateStore(desktop.windowState)
 	desktop.window = mygo.NewWindow(mygo.WindowOptions{
-		Title: "GAsset", Width: 1420, Height: 920, UseContentSize: true, MinWidth: 800, MinHeight: 560,
+		Title: desktopApplicationName(), Width: 1420, Height: 920, UseContentSize: true, MinWidth: 800, MinHeight: 560,
 		StateKey: desktop.windowStateKey, Content: ui.View(desktop.view), Hidden: hidden,
 	})
 	desktop.initializeUpdates(executable)

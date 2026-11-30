@@ -1,6 +1,7 @@
 classDiagram
   accTitle: Signed Desktop Updates
   class Desktop {
+    -initializeUpdates(executable)
     -softwareUpdateSettings(context)
     -requestUpdateCheck()
     -prepareUpdateInstall(version)
@@ -29,6 +30,7 @@ classDiagram
     <<MyGo>>
     +Enabled() bool
     +Check(context) Update
+    +SetPrereleases(enabled)
   }
   class Update {
     <<MyGo>>
@@ -38,6 +40,8 @@ classDiagram
   }
   class Application {
     <<MyGo>>
+    +Name() string
+    +Path(name) string
     +Relaunch()
   }
   class Runtime {
@@ -67,7 +71,15 @@ classDiagram
   }
   class PackageScript {
     <<build>>
-    +packageApp(target, signed)
+    +packageApp(target, channel, signed)
+  }
+  class ReleaseProfile {
+    <<build>>
+    +name string
+    +identifier string
+    +version string
+    +tagPrefix string
+    +slug string
   }
   class MyGoBuild {
     <<CLI>>
@@ -76,6 +88,7 @@ classDiagram
 
   Desktop *-- desktopUpdateState : owns candidate and operation
   desktopUpdateState *-- DesktopUpdateStatus : publishes change and progress
+  Desktop --> Application : reads packaged identity and profile
   Desktop --> UpdaterModule : checks the release feed
   UpdaterModule --> Update : reads the candidate manifest
   Desktop --> Update : verifies and installs after approval
@@ -87,4 +100,5 @@ classDiagram
   Desktop --> Application : relaunches after draining the host
   Automation --> DesktopUpdater : acknowledges install before starting it
   Desktop ..|> DesktopUpdater : shares the application commands
+  PackageScript --> ReleaseProfile : derives the fixed application and feed
   PackageScript --> MyGoBuild : requests signed update assets

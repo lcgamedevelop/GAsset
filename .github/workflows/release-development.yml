@@ -1,0 +1,27 @@
+name: GAsset Development Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      signed_updates:
+        description: Include signed development updates
+        type: boolean
+        default: false
+      publish:
+        description: Publish the verified packages as a GitHub Pre-release
+        type: boolean
+        default: false
+
+jobs:
+  release:
+    uses: ./.github/workflows/go-ci.yml
+    permissions:
+      contents: write
+    with:
+      channel: development
+      signed_updates: ${{ inputs.signed_updates }}
+      public_key: ${{ vars.GASSET_DEV_UPDATE_PUBLIC_KEY }}
+      publish: ${{ inputs.publish }}
+    secrets:
+      update_signing_key: ${{ secrets.MYGO_DEV_UPDATER_PRIVATE_KEY }}
+      release_token: ${{ inputs.publish && secrets.GASSET_RELEASE_TOKEN || '' }}

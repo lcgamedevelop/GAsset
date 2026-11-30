@@ -11,7 +11,7 @@ GAsset 是面向本地和远程工作区的游戏资产管理工具，使用 Go�
 
 ## 快速开始
 
-GAsset 正式发行版支持 Windows 和 macOS。Windows 上运行单体 `GAsset.exe`，macOS 上打开 `GAsset.app`，然后添加工作区文件夹。Linux 可从源码自行构建。[版本下载](https://github.com/lcgamedevelop/GAsset/releases) · [构建目标](docs/current/building.md#build-targets)
+GAsset 发行版支持 Windows、macOS 和 Linux 的 x64 与 ARM64。Windows 解压后运行 `GAsset.exe`，macOS 打开 `GAsset.app`，Linux 用 `install.sh` 安装下载的压缩包。正式版和 `GAsset Dev` 可以同时安装。[版本下载](https://github.com/lcgamedevelop/GAsset/releases) · [构建目标](docs/current/building.md#build-targets)
 
 从源码构建 Windows x64 包需要 Node.js 24 和 [go.mod](go.mod) 指定的 Go 版本。在仓库根目录运行以下命令。
 
@@ -20,7 +20,7 @@ npm --prefix src/viewer ci
 node src/build/package.mjs --target windows-amd64
 ```
 
-打开 `build/go-port-packages/windows-amd64/GAsset.exe`。在 macOS 上构建时，Apple Silicon 使用 `--target darwin-arm64`，Intel 使用 `--target darwin-amd64`。构建指南也包含 Linux 自行构建和无界面启动方式。[构建与运行](docs/current/building.md)
+打开 `build/go-port-packages/windows-amd64/GAsset.exe`。Apple Silicon 使用 `--target darwin-arm64`，Intel Mac 使用 `--target darwin-amd64`。Linux 按架构选择对应的构建目标。[构建与运行](docs/current/building.md)
 
 ## 文档
 
