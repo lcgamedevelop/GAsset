@@ -8,7 +8,7 @@ import (
 )
 
 func Run(ctx context.Context) error {
-	server := mcp.NewServer(&mcp.Implementation{Name: "git", Version: "1.2.0"}, nil)
+	server := mcp.NewServer(&mcp.Implementation{Name: "git", Version: "1.3.0"}, nil)
 	mcp.AddTool(server, &mcp.Tool{Name: "status", Description: "List working tree changes."}, gitStatus)
 	mcp.AddTool(server, &mcp.Tool{Name: "history", Description: "Read recent commits."}, gitHistory)
 	mcp.AddTool(server, &mcp.Tool{Name: sdk.GitBranchesAction, Description: "Read local and remote-tracking branch references."}, gitBranches)

@@ -64,6 +64,7 @@ func TestBundledGitUpgradeKeepsEnabledStateAndRetiresOldInstallation(t *testing.
 	}{
 		{name: "snapshot comparisons", version: "1.0.0", actions: sdk.GitWorkerActions()},
 		{name: "symlink status", version: "1.1.0", enabled: true},
+		{name: "direct Git operations", version: "1.2.0", enabled: true},
 		{name: "branch history", version: "1.1.1", enabled: true,
 			actions: append(sdk.GitWorkerActions(), sdk.GitCaptureComparison, sdk.GitReadComparisonAsset)},
 	} {

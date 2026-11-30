@@ -37,16 +37,33 @@ func (d *Desktop) setGitStaged(change sdk.Change) {
 	sameFile := d.git.file == change.Path
 	selectedVersion := d.git.staged
 	state.running, state.problem = true, ""
+	d.git.fileChanges.indexNotice, d.git.fileChanges.indexProblem, d.git.fileChanges.indexPath = "", "", ""
 	d.runGit(30*time.Second, func(ctx context.Context, projects gitproject.Client) func() {
 		status, err := projects.SetStaged(ctx, id, change.Path, !change.Staged)
 		var stagedProblem string
-		if err == nil {
+		if err == nil && status.StatusProblem == "" {
 			status, stagedProblem = completeGitFileStatus(ctx, projects, id, status, true)
 		}
 		return func() {
 			state.running = false
 			if err != nil {
 				state.problem = err.Error()
+				d.refreshGit(false)
+				return
+			}
+			if status.StatusProblem != "" {
+				d.git.fileChanges.indexNotice = "stage_succeeded"
+				if change.Staged {
+					d.git.fileChanges.indexNotice = "unstage_succeeded"
+				}
+				d.git.fileChanges.indexProblem = status.StatusProblem
+				if sameFile {
+					d.git.fileChanges.indexPath = change.Path
+					d.git.fileChanges.indexStaged = selectedVersion
+					if selectedVersion == change.Staged {
+						d.git.fileChanges.indexStaged = !selectedVersion
+					}
+				}
 				d.refreshGit(false)
 				return
 			}
@@ -57,10 +74,8 @@ func (d *Desktop) setGitStaged(change sdk.Change) {
 				if selectedVersion == change.Staged {
 					target = !change.Staged
 				}
-				i := gitChangeIndex(d.git.changes, change.Path, target)
-				if i < 0 {
-					i = gitChangeIndex(d.git.changes, change.Path, !target)
-				}
+				staged := gitStageSelectionAfterWrite(d.git.changes, change.Path, target)
+				i := gitChangeIndex(d.git.changes, change.Path, staged)
 				if i >= 0 {
 					d.git.selected = i
 					d.loadGitDiff(d.git.changes[i])
@@ -75,6 +90,13 @@ func (d *Desktop) setGitStaged(change sdk.Change) {
 			d.scheduleGitRefresh()
 		}
 	}, func(err error) { state.problem = err.Error() })
+}
+
+func gitStageSelectionAfterWrite(changes []sdk.Change, path string, preferred bool) bool {
+	if gitChangeIndex(changes, path, preferred) >= 0 {
+		return preferred
+	}
+	return !preferred
 }
 
 func gitChangeIndex(changes []sdk.Change, path string, staged bool) int {
@@ -126,7 +148,7 @@ func (d *Desktop) confirmGitCommit() {
 		return
 	}
 	id, revision, message := d.git.repository.ID, state.review.Revision, state.message
-	if state.requestID == "" {
+	if state.requestID == "" || state.outcome.Effects == "failed" {
 		state.requestID = rand.Text()
 	}
 	requestID := state.requestID
@@ -194,6 +216,9 @@ func (s *gitWriteState) acceptCommitReceipt(receipt sdk.CommitReceipt, checked b
 		s.pending = true
 	case "failed":
 		s.pending = false
+		if receipt.Diagnostic != "" {
+			s.problem = receipt.Diagnostic
+		}
 	}
 	return false
 }

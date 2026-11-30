@@ -11,10 +11,14 @@ import (
 )
 
 type gitFileChangesView struct {
+	indexPath     string
+	indexStaged   bool
 	lists         [2]ui.ListState
 	cursors       [2]int
-	focusDraft    bool
 	stagedProblem string
+	indexNotice   string
+	indexProblem  string
+	truncated     bool
 }
 
 const gitStatusLimit = 500
@@ -29,7 +33,7 @@ func readGitFileStatus(ctx context.Context, client gitproject.Client, id string,
 }
 
 func completeGitFileStatus(ctx context.Context, client gitproject.Client, id string, status sdk.RepositoryStatus, canWrite bool) (sdk.RepositoryStatus, string) {
-	if !canWrite || len(status.Changes) < gitStatusLimit {
+	if !canWrite || !status.Truncated && len(status.Changes) < gitStatusLimit {
 		return status, ""
 	}
 	review, err := client.PrepareCommit(ctx, id)
@@ -51,17 +55,8 @@ func hasGitStagedChanges(changes []sdk.Change) bool {
 func (d *Desktop) publishGitFileStatus(status sdk.RepositoryStatus, stagedProblem string) {
 	d.git.branch, d.git.changes = status.Branch, status.Changes
 	d.git.fileChanges.stagedProblem = stagedProblem
-}
-
-func (d *Desktop) focusGitCommitDraft() {
-	if d.git.scope.ReadOnly {
-		return
-	}
-	d.git.fileChanges.focusDraft = true
-	if d.git.view != 0 {
-		d.git.view = 0
-		d.switchGitRepositoryTab()
-	}
+	d.git.fileChanges.truncated = status.Truncated
+	d.git.fileChanges.indexNotice, d.git.fileChanges.indexProblem, d.git.fileChanges.indexPath = "", "", ""
 }
 
 func (d *Desktop) gitFileChangesPane(c *ui.Context, headerHeight float32, compact, scroll bool) {
@@ -69,13 +64,19 @@ func (d *Desktop) gitFileChangesPane(c *ui.Context, headerHeight float32, compac
 	if scroll {
 		container = ui.Scroll(c.Key("git-file-changes-scroll")).Fill().MinHeight(0)
 	}
-	// Build the body inside its scroll container so the editor can reveal itself.
 	container.Children(func() {
 		content := ui.Column(c.Key("git-file-changes-content")).FillWidth().Grow(1).MinHeight(0).Gap(4)
 		if scroll {
 			content.MinHeight(270).Shrink(0)
 		}
 		content.Children(func() {
+			if problem := d.git.fileChanges.indexProblem; problem != "" {
+				ui.Text(c, gitLabel(c, d.git.fileChanges.indexNotice)).SingleLine().Padding(2, 6)
+				text := gitLabel(c, "status_read_failed") + " " + gitError(c, problem, false)
+				ui.Text(c, text).SingleLine().MinWidth(0).Padding(2, 6).Tooltip(text)
+			} else if d.git.fileChanges.truncated {
+				ui.Text(c, gitLabel(c, "paths_truncated")).SingleLine().MinWidth(0).Padding(2, 6)
+			}
 			compactRows := compact || d.git.split > 0 && d.git.split < 285
 			d.gitChangeSection(c, headerHeight, false, compactRows)
 			d.gitChangeSection(c, headerHeight, true, compactRows)
@@ -197,13 +198,9 @@ func (d *Desktop) gitCommitForm(c *ui.Context, compact bool) {
 		if compact {
 			height = 42
 		}
-		editor := ui.TextArea(c.Key("git-inline-message"), &state.message).
+		ui.TextArea(c.Key("git-inline-message"), &state.message).
 			FillWidth().Height(height).Label(label).Placeholder(label).
 			Disabled(state.running || state.open || state.pending)
-		if d.git.fileChanges.focusDraft {
-			d.git.fileChanges.focusDraft = false
-			editor.ScrollIntoView().Focus()
-		}
 		ui.Row(c).FillWidth().AlignItems(ui.Center).Gap(6).Children(func() {
 			branch := gitCommitTarget(c, d.git.branch)
 			ui.Text(c, branch).MinWidth(0).Grow(1).SingleLine().Tooltip(branch).TextColor(colors.muted)

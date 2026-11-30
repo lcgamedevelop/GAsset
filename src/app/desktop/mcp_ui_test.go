@@ -67,8 +67,8 @@ func TestRemoteGitAndMCPTerminalUseTheSelectedSite(t *testing.T) {
 		d.remote.views[key] = view
 		tester := ui.NewTester(d.view, 980, 650)
 		tester.SetLocale(locale)
-		commit, exists := tester.Access(surfaceLabel(locale, "gasset.git.commit_dialog"))
-		if !exists || !commit.Disabled {
+		commit, exists := tester.Access(surfaceLabel(locale, "gasset.git.commit_review"))
+		if exists {
 			t.Fatalf("%s remote read-only writable action: %+v", locale, commit)
 		}
 		mcp, exists := tester.Access(surfaceLabel(locale, "gasset.app.terminal.new_mcp"))

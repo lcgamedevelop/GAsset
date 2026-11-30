@@ -332,9 +332,6 @@ screen git-changes "Git · File changes" size=1440x844 at=0,894
   icon repo.glyph rect=339,44,16,16 name=CUI_ICON_GIT_BRANCH color=role:text_muted
   text repo.name rect=363,42,66,21 value="GAsset" fontSize=15 color=role:text alignment=left fontRole=medium
   text repo.branch rect=434,43,220,21 value="main" fontSize=13 color=role:text_muted alignment=left fontRole=body
-  icon repo.refresh.icon rect=1320,44,16,16 name=refresh color=role:text
-  rect repo.commit.surface rect=1350,38,82,28 fill=role:action radius=4
-  text repo.commit.label rect=1354,43,73,21 value="Commit" fontSize=13 color=role:action_text alignment=center fontRole=body
   rect repo.changes.tab.surface rect=210,75,104,28 fill=role:selected radius=4
   text repo.changes.tab.label rect=214,80,95,21 value="File changes" fontSize=13 color=role:text alignment=center fontRole=body
   text repo.history.tab.label rect=323,80,103,21 value="Commit history" fontSize=13 color=role:text alignment=center fontRole=body
@@ -367,10 +364,12 @@ screen git-changes "Git · File changes" size=1440x844 at=0,894
   text repo.staged.1.path rect=243,326,277,21 value="src/app/desktop/surface_locale_test.go" fontSize=13 color=role:text alignment=left fontRole=body
   text repo.staged.1.status rect=524,326,84,21 value="Modified" fontSize=12 color=role:text_muted alignment=left fontRole=body
   rect repo.staged.1.rule rect=211,349,406,1 fill=role:divider
-  rect repo.stage.rule rect=211,797,406,1 fill=role:divider
-  rect repo.stage.edge rect=221,802,96,28 fill=role:control_border radius=4
-  rect repo.stage.surface rect=222,803,94,26 fill=role:surface radius=3
-  text repo.stage.label rect=225,807,87,21 value="Stage file" fontSize=13 color=role:text alignment=center fontRole=body
+  rect repo.draft.rule rect=211,732,406,1 fill=role:divider
+  rect repo.draft.field rect=220,741,388,58 fill=role:raised radius=4
+  text repo.draft.placeholder rect=229,745,366,21 value="Commit message" fontSize=13 color=role:text_muted
+  text repo.draft.target rect=222,807,217,21 value="Commit to main" fontSize=12 color=role:text_muted
+  rect repo.draft.review rect=463,803,145,27 fill=role:raised radius=4
+  text repo.draft.review.label rect=467,807,137,21 value="Review and commit" fontSize=13 color=role:text_muted alignment=center
   rect repo.diff.edge rect=626,111,806,725 fill=role:divider radius=4
   rect repo.diff.body rect=627,112,804,723 fill=role:surface radius=3
   rect repo.diff.heading rect=627,112,804,31 fill=role:raised radius=3
@@ -474,9 +473,6 @@ screen git-history "Git · Commit history" size=1440x844 at=1490,894
   icon repo.glyph rect=339,44,16,16 name=CUI_ICON_GIT_BRANCH color=role:text_muted
   text repo.name rect=363,42,66,21 value="GAsset" fontSize=15 color=role:text alignment=left fontRole=medium
   text repo.branch rect=434,43,220,21 value="main" fontSize=13 color=role:text_muted alignment=left fontRole=body
-  icon repo.refresh.icon rect=1320,44,16,16 name=refresh color=role:text
-  rect repo.commit.surface rect=1350,38,82,28 fill=role:action radius=4
-  text repo.commit.label rect=1354,43,73,21 value="Commit" fontSize=13 color=role:action_text alignment=center fontRole=body
   text repo.changes.tab.label rect=214,80,95,21 value="File changes" fontSize=13 color=role:text alignment=center fontRole=body
   rect repo.history.tab.surface rect=319,75,112,28 fill=role:selected radius=4
   text repo.history.tab.label rect=323,80,103,21 value="Commit history" fontSize=13 color=role:text alignment=center fontRole=body

@@ -117,7 +117,20 @@ func (p Projects) compare(ctx context.Context, in compareInput) (sdk.ComparisonR
 	} else if in.Baseline == "commit" {
 		beforeKind, afterKind = "commit", "commit"
 	}
-	if pair.Before.Path != in.Path || pair.After.Path != in.Path ||
+	expectedBefore := in.Path
+	if in.OID != "" && pair.Before.Path != in.Path {
+		var status sdk.RepositoryStatus
+		if err := p.call(capture, in.RepositoryID, "status", sdk.RepositoryRequest{Revision: in.OID, File: in.Path}, &status); err != nil {
+			return sdk.ComparisonResult{}, err
+		}
+		for _, row := range status.Changes {
+			if row.Path == in.Path && row.PreviousPath == pair.Before.Path {
+				expectedBefore = row.PreviousPath
+				break
+			}
+		}
+	}
+	if pair.Before.Path != expectedBefore || pair.After.Path != in.Path ||
 		pair.Before.Version.Kind != beforeKind || pair.After.Version.Kind != afterKind ||
 		in.OID != "" && !strings.EqualFold(in.OID, pair.After.Version.Revision) {
 		return sdk.ComparisonResult{}, ErrVersionConflict

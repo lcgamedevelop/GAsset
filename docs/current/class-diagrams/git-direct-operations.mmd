@@ -1,0 +1,39 @@
+classDiagram
+    class Desktop {
+        +refreshSelectedRepository()
+        +stageSelectedPath()
+        +reviewCommit()
+    }
+    class gitState {
+        +repository
+        +tab
+        +backgroundRead
+        +foregroundWork
+    }
+    class Client
+    class Projects {
+        +CommitFiles()
+        +SetStaged()
+        +CommitCommand()
+    }
+    class GitWorker {
+        +readChangedPaths()
+        +writeIndex()
+        +commitReviewedIndex()
+    }
+    class GitChange {
+        +path
+        +previousPath
+        +status
+    }
+    class CommandReceipt {
+        +requestID
+        +effects
+        +diagnostic
+    }
+    Desktop *-- gitState : active repository
+    Desktop --> Client : cancellable reads and writes
+    Client --> Projects : workspace MCP
+    Projects --> GitWorker : scoped Git commands
+    GitWorker --> GitChange : exact paths from Git
+    Projects --> CommandReceipt : durable commit result

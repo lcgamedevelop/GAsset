@@ -43,7 +43,7 @@ screen addition "Git · Added image" size=940x440 at=1130,0
   rect diff rect=14,14,912,412 fill=role:surface radius=4
   rect heading rect=15,15,910,41 fill=role:raised
   text path rect=28,15,700,41 value="assets/cover.png" fontSize=13 color=role:text
-  text linked rect=28,57,690,33 value="Linked views · Refresh to capture current versions" fontSize=13 color=role:text_muted
+  text linked rect=28,57,690,33 value="Linked views" fontSize=13 color=role:text_muted
   rect sides rect=15,92,910,34 fill=role:raised
   text before rect=28,92,429,34 value="Index" fontSize=13 color=role:text
   text after rect=484,92,429,34 value="Worktree" fontSize=13 color=role:text
