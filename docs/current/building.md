@@ -23,11 +23,11 @@ Find local stable packages under `build/go-port-packages/<target>/`. A local dev
 
 Install the Windows ZIPs into their separate `GAsset` and `GAsset Dev` folders. On macOS, keep `GAsset.app` and `GAsset Dev.app` as separate bundles. The Linux installers register `gasset` and `gasset-dev` as separate user commands and desktop entries. Linux desktop use requires GTK 3 and WebKitGTK 4.1 or 4.0. [MyGo platform requirements](https://github.com/egoist/mygo/tree/v0.10.0#supported-platforms)
 
-**GAsset Stable Release** and **GAsset Development Release** each test and build the six targets on the team's Linux self-hosted runner. The Debian job container supplies Pango/Cairo for the MyGo native tests and Chromium for document rendering. The runner requires Docker. The macOS cross-build produces an app bundle. Developer ID signing and notarization would require separate configured credentials and tooling. [Headless document thumbnails](#headless-document-thumbnails) · [Release workflows](releasing.md#build-and-publish)
+**GAsset Development Release** builds previews on demand from `dev`. **GAsset Stable Release** runs after a verified `dev` promotion into `main` and accepts a manual dispatch from `main` for a retry or hotfix. Both build six targets on the team's Linux self-hosted runner. The Debian job container supplies Pango/Cairo for native tests and Chromium for document rendering. The runner requires Docker. Developer ID signing and notarization for macOS bundles require their own credentials and tooling. [Headless document thumbnails](#headless-document-thumbnails) · [Release workflows](releasing.md#build-and-publish)
 
 ## Signed Desktop Packages
 
-Enable `signed_updates` in the corresponding self-hosted workflow to include MyGo update assets. The local package command accepts the same channel configuration for development and source-build checks.
+Enable `signed_updates` for manual runs or `GASSET_STABLE_SIGNED_UPDATES` for automatic stable publishing to include MyGo update assets. The local package command accepts the same channel configuration for source-build checks. [Signing configuration](releasing.md#signed-desktop-updates)
 
 ```sh
 node src/build/package.mjs --target windows-amd64 --signed-updates --release-notes build/release-notes.md

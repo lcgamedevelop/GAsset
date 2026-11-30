@@ -1,0 +1,58 @@
+classDiagram
+  accTitle: Dev and Main Release Workflow
+  class PullRequestTests {
+    <<Workflow>>
+    +checkMerge(head, base) Result
+    +checkReleaseVersion(candidate) Result
+    +recordTestedTree(pullRequest, head, base, tree, run)
+  }
+  class Maintainer {
+    <<Role>>
+    +mergeVerifiedTopic(pullRequest)
+    +promoteDev(pullRequest)
+    +syncMainToDev()
+  }
+  class PreviewRelease {
+    <<Workflow>>
+    +dispatchFromDev(publish)
+  }
+  class StableRelease {
+    <<Workflow>>
+    +onMergedPromotion(mergeCommit)
+    +dispatchFromMain(revision)
+  }
+  class SelfHostedRelease {
+    <<Reusable workflow>>
+    +buildAndVerify(channel, revision)
+    +verifyPromotion(tree, testRun)
+    +publishVerifiedPackages(channel, revision)
+  }
+  class DesktopTests {
+    <<Composite action>>
+    +run(source) Result
+  }
+  class ReleaseScript {
+    <<Build script>>
+    +assemble(revision, directory)
+    +verify(directory)
+    +publish(directory)
+  }
+  class RunnerStorage {
+    <<Self-hosted filesystem>>
+    +cacheDirectory
+    +releaseDirectory
+    +pullRequestTests
+  }
+
+  Maintainer --> PullRequestTests : verifies the candidate before merging
+  Maintainer --> PreviewRelease : selects a dev snapshot
+  Maintainer --> StableRelease : merges a verified promotion or retries it
+  PullRequestTests --> DesktopTests : tests the prospective merge
+  PullRequestTests --> RunnerStorage : records the tested promotion tree
+  PreviewRelease --> SelfHostedRelease : selects the development channel
+  StableRelease --> SelfHostedRelease : selects the stable channel
+  SelfHostedRelease --> DesktopTests : retests the selected revision
+  SelfHostedRelease --> RunnerStorage : verifies the recorded tree and reuses checked packages
+  SelfHostedRelease --> ReleaseScript : assembles and publishes the verified set
+  DesktopTests --> RunnerStorage : uses local dependency caches
+  ReleaseScript --> RunnerStorage : stages and verifies the release set

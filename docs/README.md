@@ -35,6 +35,7 @@ The project overview explains installation and the desktop and headless modes. [
 - [Settings field and record layouts](current/class-diagrams/settings-row-columns.mmd) · [Plugin settings artboard](current/design/49-settings-plugin-layouts.uipreview)
 - [Settings headers, scoped defaults, and live updates](current/class-diagrams/settings-defaults.mmd)
 - [Signed desktop updates](current/class-diagrams/desktop-updates.mmd)
+- [Dev and main release workflow](current/class-diagrams/dev-main-release-flow.mmd)
 - [Desktop shortcut editing and dispatch](current/class-diagrams/desktop-shortcuts.mmd)
 - [Provider packages and workers](current/class-diagrams/plugin-boundaries.mmd)
 - [Remote MCP](current/class-diagrams/remote-mcp.mmd)
@@ -44,3 +45,5 @@ The project overview explains installation and the desktop and headless modes. [
 ## Plans
 
 Proposals enter this index during review. [Planning workflow](../.agents/skills/gasset-plan/SKILL.md)
+
+- [Dev and main release workflow rollout](plans/dev-main-release-rollout.md)

@@ -1,13 +1,16 @@
 name: GAsset Stable Release
 
 on:
+  pull_request:
+    branches: [main]
+    types: [closed]
   workflow_dispatch:
     inputs:
       revision:
         description: Full SHA on main (empty uses the selected main commit)
         type: string
       previous_release:
-        description: Previous published stable tag for release notes (empty for the first release)
+        description: Previous published stable tag for release notes (empty selects it automatically)
         type: string
       signed_updates:
         description: Include signed stable updates
@@ -18,22 +21,29 @@ on:
         type: boolean
         default: false
 
-concurrency:
-  group: gasset-stable-release
-  cancel-in-progress: false
-
 jobs:
   release:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.pull_request.merged == true &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        github.event.pull_request.head.ref == 'dev' &&
+        github.event.pull_request.base.ref == 'main'))
+    concurrency:
+      group: gasset-stable-release
+      queue: max
     uses: ./.github/workflows/go-ci.yml
     permissions:
       contents: write
+      actions: read
     with:
       channel: stable
-      revision: ${{ inputs.revision }}
-      previous_release: ${{ inputs.previous_release }}
-      signed_updates: ${{ inputs.signed_updates }}
+      revision: ${{ github.event_name == 'pull_request' && github.event.pull_request.merge_commit_sha || inputs.revision || '' }}
+      previous_release: ${{ inputs.previous_release || '' }}
+      signed_updates: ${{ (github.event_name == 'pull_request' && vars.GASSET_STABLE_SIGNED_UPDATES == 'true') || inputs.signed_updates == true }}
       public_key: ${{ vars.GASSET_UPDATE_PUBLIC_KEY }}
-      publish: ${{ inputs.publish }}
+      publish: ${{ github.event_name == 'pull_request' || inputs.publish == true }}
     secrets:
       update_signing_key: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
-      release_token: ${{ inputs.publish && secrets.GASSET_RELEASE_TOKEN || '' }}
+      release_token: ${{ (github.event_name == 'pull_request' || inputs.publish == true) && secrets.GASSET_RELEASE_TOKEN || '' }}

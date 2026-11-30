@@ -36,7 +36,7 @@ runs:
         package-manager-cache: false
     - name: Test the release contract
       shell: bash
-      run: node --test src/build/release.test.mjs
+      run: node --test src/build/release.test.mjs src/build/release-flow.test.mjs
     - name: Build the viewer and run the consolidated Go checks
       shell: bash
       working-directory: ${{ inputs.project }}

@@ -11,9 +11,9 @@ Applies throughout the repository. GAsset uses Go and MyGo for the desktop and h
 
 ## Versioning and Commits
 
-- Develop on a topic branch and merge through a pull request into `main`. Read the current main version before calculating the version update in the pull request.
-- Use three-component SemVer versions in `mygo.json`, starting at `0.0.1`. Every merge advances the version according to the change. Tag a formal release with the version of its verified main commit.
-- Give every commit one clear objective, a specific English subject, and a body with a **Changes** list and **Validation**. Use small, frequent commits when work has multiple objectives. Preserve these commits when merging and include every mainline commit since the previous published version in the release notes. [Versioning and releases](docs/current/releasing.md)
+- Start ordinary topic branches from `dev` and open pull requests into `dev`. Run the self-hosted **Linux full suite** on the current merge candidate. Rebase and merge topics, and use a merge commit for a verified `dev` promotion into `main`. Use the setup or hotfix procedure when it applies. [Development workflow](docs/current/development.md#git-and-dependencies)
+- Use three-component SemVer versions in `mygo.json`, starting at `0.0.1`. Advance the version for a stable promotion or hotfix. Tag the formal release with the version of its verified main commit. Development previews add an independent run number.
+- Give every commit one clear objective, a specific English subject, and a body with a **Changes** list and **Validation**. Use small, frequent commits when work has multiple objectives. Preserve these commits when merging and include each newly released commit since the previous published stable version in the release notes. [Versioning and releases](docs/current/releasing.md)
 - Run CI on the team's self-hosted runners. Team members control builder dispatch and release publication. Stable and development releases each target Windows, macOS, and Linux on x64 and ARM64.
 
 ## Code and Ownership

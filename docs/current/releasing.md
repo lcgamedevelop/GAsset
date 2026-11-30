@@ -4,7 +4,7 @@
 
 GAsset starts at `0.0.1` and uses the three numeric components `MAJOR.MINOR.PATCH`. The `version` field in [mygo.json](../../mygo.json) is the source of the package version. Public API changes refer to the documented MCP tool contracts and the provider SDK protocol. [Semantic Versioning 2.0.0](https://semver.org/) · [MCP](mcp-host.md) · [Provider SDK](plugin-boundaries.md)
 
-| Change to `main` | Version update | Example |
+| Changes in the stable promotion or hotfix | Version update | Example |
 | --- | --- | --- |
 | Compatible fixes | Increment PATCH | `0.0.1` to `0.0.2` |
 | Compatible features or public API deprecations | Increment MINOR and reset PATCH | `1.2.3` to `1.3.0` |
@@ -12,7 +12,7 @@ GAsset starts at `0.0.1` and uses the three numeric components `MAJOR.MINOR.PATC
 
 During `0.y.z` development, record API changes in the commit body and use a MINOR increment for deliberate incompatible changes. The team selects `1.0.0` when the public API is ready to stabilize.
 
-Advance the version once for every merge. Include the version update in the pull request and use the highest applicable change level. Refresh it against the current `main` if another pull request merges first. Use PATCH for documentation and maintenance changes that leave the public API and features unchanged. A formal release uses the version already recorded in the selected main commit.
+Advance `mygo.json` and update `CHANGELOG.md` while preparing a stable promotion or hotfix. Use the highest applicable change level since the previous published stable release. The new version must exceed the current `main` version and have an unused stable tag. Ordinary topic merges into `dev` keep the base version. Preview tags add the workflow run number to that base, for example `dev-v0.1.2-dev.17`. A formal tag uses the version in the selected `main` commit.
 
 ## Commit Messages
 
@@ -20,33 +20,47 @@ Each commit serves one clear objective. Use separate commits for separate object
 
 ## Build and Publish
 
-| Actions entry | Source revision | GitHub publication | Application |
-| --- | --- | --- | --- |
-| [GAsset Stable Release](../../.github/workflows/release-stable.yml) | Selected `main` commit or an explicit full SHA reachable from it | Release tagged `v<version>`. The newest stable version is marked Latest. | GAsset |
-| [GAsset Development Release](../../.github/workflows/release-development.yml) | Commit at the selected dispatch ref | Pre-release tagged `dev-v<version>-dev.<run number>` | GAsset Dev |
+| Team action | Trigger and selected revision | Publication |
+| --- | --- | --- |
+| Open or update a topic PR into `dev` | **Linux full suite** checks the prospective merge. Merge a verified topic with **Rebase and merge**. | Source integration after tests. |
+| Request a preview | Dispatch [GAsset Development Release](../../.github/workflows/release-development.yml) on `dev`. It uses the selected `dev` commit. | GAsset Dev packages on the runner. Select `publish` for a `dev-v<version>-dev.<run number>` Pre-release. |
+| Promote `dev` into `main` | Review the whole `dev` snapshot and wait for **Linux full suite**. Use **Create a merge commit**. [GAsset Stable Release](../../.github/workflows/release-stable.yml) selects this PR's actual merge SHA. | Automatically publish the verified GAsset packages as `v<version>`. The newest stable version is marked Latest. |
+| Retry or publish a production hotfix | Dispatch **GAsset Stable Release** on `main`. Select the verified full SHA for a retry. | Select `publish` to complete the stable release. |
 
-Each entry independently builds the six Windows, macOS, and Linux targets on the team's Linux self-hosted runner. Each run repeats the pull request checks on the selected source revision, verifies the platform and source recorded by every executable, and writes the downloads with SHA-256 checksums, release notes, and licensing information to disk. A build-only dispatch on a topic branch can use either entry to validate its packaging. [Pull request validation](testing.md#pull-request-validation) · [Shared workflow](../../.github/workflows/go-ci.yml) · [Build targets](building.md#build-targets) · [Third-party notices](../../THIRD_PARTY_NOTICES.md)
+```mermaid
+flowchart LR
+    dev[dev] --> topic[Topic branch]
+    topic --> topicCheck[Linux full suite]
+    topicCheck -->|Rebase and merge| dev
+    dev -->|Manual dispatch| preview[GAsset Dev preview]
+    dev -->|Stable promotion PR| stableCheck[Linux full suite]
+    stableCheck -->|Create a merge commit| main[main]
+    main --> verified[Verify merged tree and test run]
+    verified --> stable[GAsset stable release]
+```
 
-The self-hosted runner retains packages at `$RUNNER_TOOL_CACHE/gasset-ci/releases/<channel>/<run-id>-<attempt>` and caches under `$RUNNER_TOOL_CACHE/gasset-ci/cache`. The run summary reports the package path. Build-only runs keep their packages on the runner. The workflow uses runner storage for package handoff and caching.
+The automatic stable job accepts a merged `dev` PR from this repository into `main`. It compares the actual merge tree with the runner-local records for the PR's head and base and requires a successful Actions attempt for that tree. A rerun preserves earlier test records. The stable queue runs one publication at a time and retains pending promotions. Both entries repeat the source checks, build all six targets on the Linux self-hosted runner, and verify the platform and source revision in each executable. [Pull request validation](testing.md#pull-request-validation) · [Workflow component diagram](class-diagrams/dev-main-release-flow.mmd) · [Shared workflow](../../.github/workflows/go-ci.yml) · [Build targets](building.md#build-targets)
 
-Select `publish` to have the same runner read its verified packages directly from disk. The publish step checks the checksum list and the candidate revision again, uploads the full set to a GitHub Release draft, and verifies the uploaded assets before making the Release or Pre-release visible. It verifies any existing tag against the selected commit. A failed upload leaves a draft eligible for retry with the same revision. Published releases retain their original assets and tag.
+The self-hosted runner retains packages at `$RUNNER_TOOL_CACHE/gasset-ci/releases/<channel>/<run-id>-<attempt>` and caches under `$RUNNER_TOOL_CACHE/gasset-ci/cache`. The run summary reports the package path. A retry of the same run can reuse an earlier attempt's verified files. Build-only runs keep their downloads, notes, licensing information, and SHA-256 checksums on the runner. [Third-party notices](../../THIRD_PARTY_NOTICES.md)
+
+Publication reads the verified files directly from runner disk. It checks the checksum list and candidate revision, uploads the complete set to a draft, and verifies the uploaded assets before publishing. Rerun the original job to resume a failed publication. If dispatching a recovery manually, select the same SHA and signing settings as the original run. A completed release for the same tag and revision reports its existing URL. A tag pointing to another revision fails validation.
 
 The publish step uses the repository's `GASSET_RELEASE_TOKEN` secret when configured and otherwise uses the built-in Actions token. GitHub requires a repository-scoped token with Contents and Workflows write access when the selected candidate has different workflow files from the default branch. Build-only dispatches need no release token. [GitHub release permissions](https://docs.github.com/en/rest/releases/releases#create-a-release)
 
-For the initial `v0.0.1` draft, enter its original full main SHA as `revision` and leave `previous_release` empty. The workflow uses its own checkout for the release tooling and the selected historical checkout for tests and application binaries. Signed updates are optional. Unsigned downloads support manual installation.
+A manual dispatch can select a full historical SHA reachable from `main`. The workflow uses the selected source checkout for its tests and binaries. For a production hotfix, prepare a new version on a `hotfix/` branch from `main`, merge after the PR check, dispatch the formal release, and synchronize `main` back to `dev`. [Development workflow](development.md#git-and-dependencies)
 
 ## Release Notes
 
-Use every commit on the first-parent history of `main` after the previous published tag through the new tag, in chronological order. Include each subject, body, and SHA. For the first release, start at the root commit. Use the last published tag as the base, since intermediate merges also advance the package version.
+Stable notes cover the full commit range from the highest earlier published stable tag reachable from the selected revision. This includes individual topic commits introduced through the promotion's second parent. Each entry carries the subject, body, and SHA. The first release starts at the root.
 
-On the stable entry, enter the last published stable tag as `previous_release`. Leave it empty for the first release. The development entry uses the selected commit's notes by default. The release directory includes `release-notes.md`, which becomes the Release body. Signed update manifests carry the same entries.
+The stable job selects the earlier published tag automatically. A manual dispatch can override it with a published stable ancestor through `previous_release`. Development previews use the selected commit's notes. The release directory includes `release-notes.md`, which becomes the Release body. Signed update manifests carry the same entries.
 
 To generate the file locally, use the previous published tag and the revision to release. The upper end can be the candidate commit before it receives its tag.
 
 ```sh
 mkdir -p build
-git log --reverse --first-parent --format='### %s%n%nCommit `%H`%n%n%b' \
-  v0.0.1..v0.0.2 > build/release-notes.md
+git log --reverse --topo-order --format='### %s%n%nCommit `%H`%n%n%b' \
+  v0.1.1..v0.1.2 > build/release-notes.md
 ```
 
 For the first release, pass only the candidate revision as the revision argument. Verify that the notes cover the complete commit range and use the resulting file as the GitHub Release body. Record the release in the [changelog](../../CHANGELOG.md).
@@ -58,4 +72,4 @@ For the first release, pass only the candidate revision as the revision argument
 | Stable | `GASSET_UPDATE_PUBLIC_KEY` | `MYGO_UPDATER_PRIVATE_KEY` |
 | Development | `GASSET_DEV_UPDATE_PUBLIC_KEY` | `MYGO_DEV_UPDATER_PRIVATE_KEY` |
 
-Use a MyGo key pair per channel and keep it consistent across that channel's signed releases. Enable `signed_updates` to build all six update manifests, their signed archives, and any deltas. The updater needs access to public feed assets. A private repository supports manual downloads by authorized users. An unsigned release at the head of a channel provides manual downloads until a newer signed release supplies update manifests. [MyGo signing keys](https://github.com/egoist/mygo/blob/v0.10.0/docs/updates.md#set-up) · [Desktop updates](desktop-updates.md) · [Local package command](building.md#signed-desktop-packages)
+Use a MyGo key pair per channel and keep it consistent across that channel's signed releases. Enable `signed_updates` for a manual run. Set the repository variable `GASSET_STABLE_SIGNED_UPDATES` to `true` to sign automatic stable publications. Each signed run produces six update manifests, their signed archives, and any deltas. The updater needs access to public feed assets. A private repository supports manual downloads by authorized users. An unsigned release at the head of a channel provides manual downloads until a newer signed release supplies update manifests. [MyGo signing keys](https://github.com/egoist/mygo/blob/v0.10.0/docs/updates.md#set-up) · [Desktop updates](desktop-updates.md) · [Local package command](building.md#signed-desktop-packages)

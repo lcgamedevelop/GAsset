@@ -30,6 +30,6 @@ Open `build/go-port-packages/windows-amd64/GAsset.exe`. Choose `--target darwin-
 
 ## Contributing and License
 
-Use a topic branch and open a pull request against `main`. The contribution and release guides cover checks, commit messages, and version updates. [Contributing](CONTRIBUTING.md) · [Versioning and releases](docs/current/releasing.md) · [Security](SECURITY.md)
+Start a topic branch from `dev` and open a pull request into `dev`. The contribution and release guides cover pre-merge checks, on-demand previews, and stable releases from `main`. [Contributing](CONTRIBUTING.md) · [Versioning and releases](docs/current/releasing.md) · [Security](SECURITY.md)
 
 GAsset is licensed under MIT. Bundled components carry their own licenses. [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
