@@ -56,37 +56,51 @@ func TestIncompleteGitContractKeepsInstalledPackage(t *testing.T) {
 	}
 }
 
-func TestBundledGitSnapshotUpgradeKeepsEnabledStateAndRetiresOldInstallation(t *testing.T) {
-	state := t.TempDir()
-	host, err := OpenHost(t.Context(), state, "unused")
-	if err != nil {
-		t.Fatal(err)
-	}
-	packages := host.Packages()
-	index := packageIndex(packages, "git")
-	if index < 0 || !sdk.SupportsGitComparison(packages[index].Actions) {
-		t.Skip("build the Git bundle before testing the snapshot upgrade")
-	}
-	packages[index].Actions = sdk.GitWorkerActions()
-	packages[index].Version, packages[index].Enabled = "1.0.0", false
-	old := packages[index]
-	if err := host.save(packages, host.Revision(), nil); err != nil {
-		t.Fatal(err)
-	}
-	host.CloseScope("")
-	upgraded, err := OpenHost(t.Context(), state, "unused")
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer upgraded.CloseScope("")
-	packages = upgraded.Packages()
-	current := packages[packageIndex(packages, "git")]
-	if current.Enabled || !sdk.SupportsGitComparison(current.Actions) ||
-		current.Generation == old.Generation || current.Source == old.Source {
-		t.Fatalf("invalid bundled worker migration: %+v", current)
-	}
-	if _, err := os.Stat(old.Source); !os.IsNotExist(err) {
-		t.Fatalf("old bundled worker directory remains: %v", err)
+func TestBundledGitUpgradeKeepsEnabledStateAndRetiresOldInstallation(t *testing.T) {
+	for _, fixture := range []struct {
+		name, version string
+		actions       []string
+		enabled       bool
+	}{
+		{name: "snapshot comparisons", version: "1.0.0", actions: sdk.GitWorkerActions()},
+		{name: "symlink status", version: "1.1.0", enabled: true},
+	} {
+		t.Run(fixture.name, func(t *testing.T) {
+			state := t.TempDir()
+			host, err := OpenHost(t.Context(), state, "unused")
+			if err != nil {
+				t.Fatal(err)
+			}
+			packages := host.Packages()
+			index := packageIndex(packages, "git")
+			if index < 0 || !sdk.SupportsGitComparison(packages[index].Actions) {
+				t.Skip("build the Git bundle before testing the upgrade")
+			}
+			bundledVersion := packages[index].Version
+			packages[index].Version, packages[index].Enabled = fixture.version, fixture.enabled
+			if fixture.actions != nil {
+				packages[index].Actions = fixture.actions
+			}
+			old := packages[index]
+			if err := host.save(packages, host.Revision(), nil); err != nil {
+				t.Fatal(err)
+			}
+			host.CloseScope("")
+			upgraded, err := OpenHost(t.Context(), state, "unused")
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer upgraded.CloseScope("")
+			packages = upgraded.Packages()
+			current := packages[packageIndex(packages, "git")]
+			if current.Version != bundledVersion || current.Enabled != fixture.enabled ||
+				!sdk.SupportsGitComparison(current.Actions) || current.Generation == old.Generation || current.Source == old.Source {
+				t.Fatalf("invalid bundled worker migration: %+v", current)
+			}
+			if _, err := os.Stat(old.Source); !os.IsNotExist(err) {
+				t.Fatalf("old bundled worker directory remains: %v", err)
+			}
+		})
 	}
 }
 

@@ -15,9 +15,19 @@ import (
 	"github.com/go-git/go-git/v5/plumbing"
 	"github.com/go-git/go-git/v5/plumbing/format/index"
 	"github.com/go-git/go-git/v5/plumbing/object"
+	"github.com/go-git/go-git/v5/storage"
 	"github.com/lcgamedevelop/GAsset/src/sdk"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
+
+type statusStore struct {
+	storage.Storer
+	staged *index.Index
+}
+
+func (s statusStore) Index() (*index.Index, error) {
+	return s.staged, nil
+}
 
 func gitStatus(ctx context.Context, _ *mcp.CallToolRequest, req sdk.RepositoryRequest) (*mcp.CallToolResult, sdk.RepositoryStatus, error) {
 	result := sdk.RepositoryStatus{Changes: []sdk.Change{}}
@@ -54,10 +64,17 @@ func gitStatus(ctx context.Context, _ *mcp.CallToolRequest, req sdk.RepositoryRe
 	} else if head, err := repo.Storer.Reference(plumbing.HEAD); err == nil {
 		result.Branch = head.Target().Short()
 	}
+	staged, err := repo.Storer.Index()
+	if err != nil {
+		return nil, result, err
+	}
+	// Both status comparisons and placeholder checks use one index snapshot.
+	repo.Storer = statusStore{Storer: repo.Storer, staged: staged}
 	status, err := worktree.Status()
 	if err != nil {
 		return nil, result, err
 	}
+	normalizeSymlinkPlaceholders(ctx, repo, req.Root, staged, status)
 	for file, change := range status {
 		if change.Worktree != git.Unmodified {
 			result.Changes = append(result.Changes, sdk.Change{

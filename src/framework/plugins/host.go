@@ -118,7 +118,7 @@ func OpenHost(ctx context.Context, stateDir, executable string) (*Host, error) {
 	for index := range installed {
 		if installed[index].Builtin {
 			prior := installed[index]
-			if bundle, ok := host.bundle(prior.ID); ok && (prior.Source == "" || gitComparisonBundleUpgrade(prior, bundle.manifest)) {
+			if bundle, ok := host.bundle(prior.ID); ok && (prior.Source == "" || gitBundleUpgrade(prior, bundle.manifest)) {
 				pkg, err := host.stagePackage(bundle.archive, bundle.manifest, true)
 				if err != nil {
 					return nil, err
@@ -162,8 +162,9 @@ func OpenHost(ctx context.Context, stateDir, executable string) (*Host, error) {
 	return host, nil
 }
 
-func gitComparisonBundleUpgrade(current Package, bundled sdk.Manifest) bool {
-	return current.ID == "git" && sdk.SupportsGitComparison(bundled.Actions) && !sdk.SupportsGitComparison(current.Actions)
+func gitBundleUpgrade(current Package, bundled sdk.Manifest) bool {
+	return current.ID == "git" && sdk.SupportsGitComparison(bundled.Actions) &&
+		(!sdk.SupportsGitComparison(current.Actions) || current.Version == "1.1.0" && bundled.Version != current.Version)
 }
 
 func (h *Host) Packages() []Package {
