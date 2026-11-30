@@ -5,7 +5,7 @@ screen ignore-workspace "Resources / Ignore Rules" size=1920x1080 at=0,0
   rect background rect=0,0,1920,1080 fill=role:window
   rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
   icon settings.back.icon rect=19,14,15,15 name=back color=role:text
-  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=role:text
+  text settings.back.text rect=39,10,80,23 value="Back to files" fontSize=13 color=role:text
   rect settings.sidebar-top rect=7,47,192,1 fill=role:divider
   text settings.pane-heading rect=8,55,120,24 value="Settings" fontSize=13 color=role:text fontRole=medium
   rect settings.search.outline rect=8,78,191,28 fill=role:control_border radius=4
@@ -120,7 +120,7 @@ screen ignore-workspace "Resources / Ignore Rules" size=1920x1080 at=0,0
   icon paths.file.icon rect=1637,650,14,14 name=file color=role:text
   text paths.file.label rect=1656,647,90,24 value="Choose file" fontSize=13 color=role:text
   icon paths.directory.icon rect=1767,650,14,14 name=folder color=role:text
-  text paths.directory.label rect=1786,647,110,24 value="Choose a directory" fontSize=13 color=role:text
+  text paths.directory.label rect=1786,647,118,24 value="Choose a directory" fontSize=13 color=role:text
   rect paths.drop-zone rect=230,682,1666,34 fill=role:hover radius=4
   text paths.drop-hint rect=243,689,1640,24 value="Drop a file or directory from this workspace here." fontSize=13 color=role:text_muted
   text workspace.status rect=1632,733,86,24 value="Saved" fontSize=13 color=role:text_muted
@@ -131,7 +131,7 @@ screen ignore-directory "Ignore Rules · Folder Rules" size=1920x1080 at=1984,0
   rect background rect=0,0,1920,1080 fill=role:window
   rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
   icon settings.back.icon rect=19,14,15,15 name=back color=role:text
-  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=role:text
+  text settings.back.text rect=39,10,80,23 value="Back to files" fontSize=13 color=role:text
   rect settings.sidebar-top rect=7,47,192,1 fill=role:divider
   text settings.pane-heading rect=8,55,120,24 value="Settings" fontSize=13 color=role:text fontRole=medium
   rect settings.search.outline rect=8,78,191,28 fill=role:control_border radius=4
@@ -240,7 +240,7 @@ screen ignore-directory "Ignore Rules · Folder Rules" size=1920x1080 at=1984,0
   icon paths.file.icon rect=1637,479,14,14 name=file color=role:text
   text paths.file.label rect=1656,476,90,24 value="Choose file" fontSize=13 color=role:text
   icon paths.directory.icon rect=1767,479,14,14 name=folder color=role:text
-  text paths.directory.label rect=1786,476,110,24 value="Choose a directory" fontSize=13 color=role:text
+  text paths.directory.label rect=1786,476,118,24 value="Choose a directory" fontSize=13 color=role:text
   rect paths.drop-zone rect=230,511,1666,34 fill=role:hover radius=4
   text paths.drop-hint rect=243,518,1640,24 value="Drop a file or directory from this workspace here." fontSize=13 color=role:text_muted
   text directory.status rect=1598,552,110,24 value="Unsaved changes" fontSize=13 color=role:text_muted
@@ -251,7 +251,7 @@ screen settings-find "Settings Search Results" size=1920x1080 at=0,1152
   rect background rect=0,0,1920,1080 fill=role:window
   rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
   icon settings.back.icon rect=19,14,15,15 name=back color=role:text
-  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=role:text
+  text settings.back.text rect=39,10,80,23 value="Back to files" fontSize=13 color=role:text
   rect settings.sidebar-top rect=7,47,192,1 fill=role:divider
   text settings.pane-heading rect=8,55,120,24 value="Settings" fontSize=13 color=role:text fontRole=medium
   rect settings.search.outline rect=8,78,191,28 fill=role:control_border radius=4
@@ -325,7 +325,7 @@ screen settings-find-empty "No Matching Settings" size=1920x1080 at=1984,1152
   rect background rect=0,0,1920,1080 fill=role:window
   rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
   icon settings.back.icon rect=19,14,15,15 name=back color=role:text
-  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=role:text
+  text settings.back.text rect=39,10,80,23 value="Back to files" fontSize=13 color=role:text
   rect settings.sidebar-top rect=7,47,192,1 fill=role:divider
   text settings.pane-heading rect=8,55,120,24 value="Settings" fontSize=13 color=role:text fontRole=medium
   rect settings.search.outline rect=8,78,191,28 fill=role:control_border radius=4

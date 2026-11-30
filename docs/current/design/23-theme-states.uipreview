@@ -5,7 +5,7 @@ screen theme-saving "Palette Editor · Saving" size=1920x1080 at=0,0
   rect background rect=0,0,1920,1080 fill=role:window
   rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
   icon settings.back.icon rect=19,14,15,15 name=back color=role:text
-  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=role:text
+  text settings.back.text rect=39,10,80,23 value="Back to files" fontSize=13 color=role:text
   rect settings.sidebar-top rect=7,47,192,1 fill=role:divider
   text settings.pane-heading rect=8,55,120,24 value="Settings" fontSize=13 color=role:text fontRole=medium
   rect settings.search.outline rect=8,78,191,28 fill=role:control_border radius=4
@@ -266,7 +266,7 @@ screen theme-discard "Palette Editor · Discard Draft" size=1920x1080 at=1984,0
   rect background rect=0,0,1920,1080 fill=role:window
   rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
   icon settings.back.icon rect=19,14,15,15 name=back color=role:text
-  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=role:text
+  text settings.back.text rect=39,10,80,23 value="Back to files" fontSize=13 color=role:text
   rect settings.sidebar-top rect=7,47,192,1 fill=role:divider
   text settings.pane-heading rect=8,55,120,24 value="Settings" fontSize=13 color=role:text fontRole=medium
   rect settings.search.outline rect=8,78,191,28 fill=role:control_border radius=4
@@ -535,13 +535,13 @@ screen theme-discard "Palette Editor · Discard Draft" size=1920x1080 at=1984,0
   rect confirm.keep.inside rect=950,560,108,28 fill=role:surface radius=3
   text confirm.keep.label rect=961,562,86,24 value="Keep editing" fontSize=13 color=role:text alignment=center
   rect confirm.submit.inside rect=1067,559,119,30 fill=role:action radius=4
-  text confirm.submit.label rect=1079,562,95,24 value="Discard changes" fontSize=13 color=role:action_text alignment=center
+  text confirm.submit.label rect=1071,562,111,24 value="Discard changes" fontSize=13 color=role:action_text alignment=center
 
 screen theme-delete "Palette · Confirm Deletion" size=1920x1080 at=0,1152
   rect background rect=0,0,1920,1080 fill=#F4F5F6
   rect theme.sidebar rect=0,0,202,1080 fill=#EFF0F1
   icon settings.back.icon rect=19,14,15,15 name=back color=#1F2125
-  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=#1F2125
+  text settings.back.text rect=39,10,80,23 value="Back to files" fontSize=13 color=#1F2125
   rect settings.sidebar-top rect=7,47,192,1 fill=#DBDDE1
   text settings.pane-heading rect=8,55,120,24 value="Settings" fontSize=13 color=#1F2125 fontRole=medium
   rect settings.search.outline rect=8,78,191,28 fill=#747B88 radius=4
@@ -692,7 +692,7 @@ screen theme-conflict "Palette Editor · Save Conflict" size=1920x1080 at=1984,1
   rect background rect=0,0,1920,1080 fill=role:window
   rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
   icon settings.back.icon rect=19,14,15,15 name=back color=role:text
-  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=role:text
+  text settings.back.text rect=39,10,80,23 value="Back to files" fontSize=13 color=role:text
   rect settings.sidebar-top rect=7,47,192,1 fill=role:divider
   text settings.pane-heading rect=8,55,120,24 value="Settings" fontSize=13 color=role:text fontRole=medium
   rect settings.search.outline rect=8,78,191,28 fill=role:control_border radius=4

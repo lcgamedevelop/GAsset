@@ -24,7 +24,8 @@ screen pause "Pause" size=1920x1080 at=1984,0
 
 - Resolve images, backgrounds, and fonts by workspace-relative path. Default to the canvas mount, with `root` for image override and `fontRoot` for font override. Validate through framework reads.
 - Icon names include `folder` and bundled icon aliases such as `CUI_ICON_GLOBE`. Use `color` as needed. Text uses `fontRole=body|medium|mono` or `font="mount-relative/font.ttf"` and optional `fontRoot`. Explicit newlines lay out separate lines.
-- `fill` accepts RGB/RGBA hex. Default `opacity` is 1 and `radius` is 0. Images default to `fit=contain`. Text defaults to white and left alignment. `fill` and `color` accept roles such as `role:surface`. Choose active, light, or dark for role-based boards. Exports pin palette and revision. Literal colors and media keep original values. [Theme roles](../ui-theme.md)
+- Text centers vertically in its `rect`. Explicit lines that fit are centered as one block. A short rectangle keeps at least the first line and clips at its bounds. Horizontal `alignment` accepts `left`, `center`, and `right` and defaults to `left`.
+- `fill` accepts RGB/RGBA hex. Default `opacity` is 1 and `radius` is 0. Images default to `fit=contain`. Text defaults to white. `fill` and `color` accept roles such as `role:surface`. Choose active, light, or dark for role-based boards. Exports pin palette and revision. Literal colors and media keep original values. [Theme roles](../ui-theme.md)
 - Assets are PNG, JPEG, BMP, GIF stills, and single TTF or OTF fonts. Limit 16 MiB per asset, 8,847,360 source pixels per bitmap, and 2048 px on the longest preview texture side. Missing, inaccessible, or failed assets display their relative path.
 
 The Go parser resolves assets within mounted roots. The WebView renders the prepared scene and shares its font, icon, and layout definitions with export.

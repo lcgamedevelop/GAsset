@@ -36,8 +36,8 @@ screen files "Files · Details" size=1440x844 at=0,0
   icon sidebar.settings.icon rect=11,821,16,16 name=settings color=role:text_muted
   text sidebar.settings.label rect=31,820,65,21 value="Settings" fontSize=12 color=role:text alignment=left fontRole=body
   icon sidebar.terminal rect=105,821,16,16 name=CUI_ICON_SQUARE_TERMINAL color=role:text_muted
-  icon sidebar.locations.icon rect=138,821,16,16 name=folder color=role:text_muted
-  text sidebar.locations.label rect=158,820,42,21 value="Locations" fontSize=12 color=role:text alignment=left fontRole=body
+  icon sidebar.locations.icon rect=123,821,16,16 name=folder color=role:text_muted
+  text sidebar.locations.label rect=143,820,57,21 value="Locations" fontSize=12 color=role:text alignment=left fontRole=body
   icon files.back.icon rect=218,44,16,16 name=back color=role:text
   icon files.forward.icon rect=250,44,16,16 name=forward color=role:text_disabled
   icon files.up.icon rect=282,44,16,16 name=up color=role:text
@@ -256,8 +256,8 @@ screen git-projects "Git · Projects" size=1440x844 at=1490,0
   icon sidebar.settings.icon rect=11,821,16,16 name=settings color=role:text_muted
   text sidebar.settings.label rect=31,820,65,21 value="Settings" fontSize=12 color=role:text alignment=left fontRole=body
   icon sidebar.terminal rect=105,821,16,16 name=CUI_ICON_SQUARE_TERMINAL color=role:text_muted
-  icon sidebar.locations.icon rect=138,821,16,16 name=folder color=role:text_muted
-  text sidebar.locations.label rect=158,820,42,21 value="Locations" fontSize=12 color=role:text alignment=left fontRole=body
+  icon sidebar.locations.icon rect=123,821,16,16 name=folder color=role:text_muted
+  text sidebar.locations.label rect=143,820,57,21 value="Locations" fontSize=12 color=role:text alignment=left fontRole=body
   icon page.icon rect=216,43,18,18 name=CUI_ICON_GIT_BRANCH color=role:text_muted
   text page.title rect=242,42,85,21 value="Git" fontSize=15 color=role:text alignment=left fontRole=medium
   text page.context rect=276,43,432,21 value="Projects · GAsset" fontSize=13 color=role:text_muted alignment=left fontRole=body
@@ -324,8 +324,8 @@ screen git-changes "Git · File changes" size=1440x844 at=0,894
   icon sidebar.settings.icon rect=11,821,16,16 name=settings color=role:text_muted
   text sidebar.settings.label rect=31,820,65,21 value="Settings" fontSize=12 color=role:text alignment=left fontRole=body
   icon sidebar.terminal rect=105,821,16,16 name=CUI_ICON_SQUARE_TERMINAL color=role:text_muted
-  icon sidebar.locations.icon rect=138,821,16,16 name=folder color=role:text_muted
-  text sidebar.locations.label rect=158,820,42,21 value="Locations" fontSize=12 color=role:text alignment=left fontRole=body
+  icon sidebar.locations.icon rect=123,821,16,16 name=folder color=role:text_muted
+  text sidebar.locations.label rect=143,820,57,21 value="Locations" fontSize=12 color=role:text alignment=left fontRole=body
   icon repo.back.icon rect=218,44,16,16 name=CUI_ICON_CHEVRON_LEFT color=role:text
   text repo.back.label rect=234,43,82,21 value="Git Projects" fontSize=13 color=role:text alignment=center fontRole=body
   rect repo.header.divider rect=327,40,1,24 fill=role:divider
@@ -465,8 +465,8 @@ screen git-history "Git · Commit history" size=1440x844 at=1490,894
   icon sidebar.settings.icon rect=11,821,16,16 name=settings color=role:text_muted
   text sidebar.settings.label rect=31,820,65,21 value="Settings" fontSize=12 color=role:text alignment=left fontRole=body
   icon sidebar.terminal rect=105,821,16,16 name=CUI_ICON_SQUARE_TERMINAL color=role:text_muted
-  icon sidebar.locations.icon rect=138,821,16,16 name=folder color=role:text_muted
-  text sidebar.locations.label rect=158,820,42,21 value="Locations" fontSize=12 color=role:text alignment=left fontRole=body
+  icon sidebar.locations.icon rect=123,821,16,16 name=folder color=role:text_muted
+  text sidebar.locations.label rect=143,820,57,21 value="Locations" fontSize=12 color=role:text alignment=left fontRole=body
   icon repo.back.icon rect=218,44,16,16 name=CUI_ICON_CHEVRON_LEFT color=role:text
   text repo.back.label rect=234,43,82,21 value="Git Projects" fontSize=13 color=role:text alignment=center fontRole=body
   rect repo.header.divider rect=327,40,1,24 fill=role:divider

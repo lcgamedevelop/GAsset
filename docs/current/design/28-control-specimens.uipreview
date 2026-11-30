@@ -25,7 +25,7 @@ screen controls "UI and Control Specimens" size=1920x1080 at=0,0
   rect choice.checkbox.frame rect=233,239,16,16 fill=role:control_border radius=4
   rect choice.checkbox.fill rect=234,240,14,14 fill=role:action radius=3
   icon choice.checkbox.mark rect=235,241,12,12 name=CUI_ICON_CHECK color=role:action_text
-  text choice.checkbox.label rect=257,237,123,20 value="Keep folder structure" fontSize=13 color=role:text
+  text choice.checkbox.label rect=257,237,136,20 value="Keep folder structure" fontSize=13 color=role:text
   text toggle.title rect=32,304,350,22 value="Switches and Progress" fontSize=15 color=role:text fontRole=medium
   rect toggle.on.track rect=32,348,36,20 fill=role:action radius=10
   rect toggle.on.knob rect=50,350,16,16 fill=role:raised radius=8
@@ -116,7 +116,7 @@ screen controls "UI and Control Specimens" size=1920x1080 at=0,0
   text sample.switch.label rect=1342,448,105,20 value="Show Info Panel" fontSize=13 color=role:text
   rect sample.progress.track rect=1455,456,140,4 fill=role:track radius=2
   rect sample.progress.value rect=1455,456,84,4 fill=role:action radius=2
-  text sample.progress.label rect=1603,449,159,18 value="Generating thumbnails · 60%" fontSize=12 color=role:text_muted
+  text sample.progress.label rect=1603,449,170,18 value="Generating thumbnails · 60%" fontSize=12 color=role:text_muted
   rect specimen.split rect=32,576,1856,1 fill=role:divider
   text typography rect=32,598,620,22 value="Type and Line Height" fontSize=15 color=role:text fontRole=medium
   text typography.0.caption rect=32,642,225,22 value="Page Title" fontSize=15 color=role:text fontRole=medium

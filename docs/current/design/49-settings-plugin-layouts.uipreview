@@ -66,8 +66,8 @@ screen provider-thumbnails "Image thumbnails" size=1280x850 at=1344,0
   text section.0 rect=244,118,1008,30 value="Formats and size" fontSize=13 color=role:text
   rect section-rule.0 rect=244,148,1008,1 fill=role:divider
   text field.1 rect=244,160,650,27 value="Thumbnail formats" fontSize=13 color=role:text
-  rect editor.1 rect=1002,160,250,30 fill=role:raised
-  text value.1 rect=1012,160,230,30 value="JPEG, PNG, BMP, GIF, WEBP, TIFF, ICO, SVG" fontSize=12 color=role:text
+  rect editor.1 rect=976,160,276,30 fill=role:raised
+  text value.1 rect=986,160,256,30 value="JPEG, PNG, BMP, GIF, WEBP, TIFF, ICO, SVG" fontSize=12 color=role:text
   rect field-rule.1 rect=244,212,1008,1 fill=role:divider
   text field.2 rect=244,225,650,27 value="Thumbnail size" fontSize=13 color=role:text
   rect editor.2 rect=1002,225,250,30 fill=role:raised
@@ -150,11 +150,11 @@ screen provider-unity "Unity projects" size=1280x850 at=0,914
   rect editor.2 rect=1002,225,250,30 fill=role:raised
   text value.2 rect=1012,225,230,30 value="On" fontSize=12 color=role:text
   rect field-rule.2 rect=244,277,1008,1 fill=role:divider
-  text field.3 rect=244,290,650,27 value="Default ignore patterns" fontSize=13 color=role:text
-  rect editor.3 rect=1002,290,250,30 fill=role:raised
-  text value.3 rect=1012,290,230,30 value="/[Ll]ibrary/\n/[Tt]emp/\n/[Oo]bj/\n/[Ll]ogs/" fontSize=12 color=role:text
-  rect field-rule.3 rect=244,342,1008,1 fill=role:divider
-  text section.4 rect=244,355,1008,30 value="Detected Unity projects" fontSize=13 color=role:text
-  rect section-rule.4 rect=244,385,1008,1 fill=role:divider
-  text record.5 rect=252,397,984,30 value="/Projects/GameBox/UnityProject                 Apply default rules" fontSize=12 color=role:text_muted
+  text field.3 rect=244,308,650,28 value="Default ignore patterns" fontSize=13 color=role:text
+  rect editor.3 rect=1002,290,250,64 fill=role:raised
+  text value.3 rect=1012,294,230,56 value="/[Ll]ibrary/\n/[Tt]emp/\n/[Oo]bj/\n/[Ll]ogs/" fontSize=12 color=role:text
+  rect field-rule.3 rect=244,366,1008,1 fill=role:divider
+  text section.4 rect=244,379,1008,30 value="Detected Unity projects" fontSize=13 color=role:text
+  rect section-rule.4 rect=244,409,1008,1 fill=role:divider
+  text record.5 rect=252,421,984,30 value="/Projects/GameBox/UnityProject                 Apply default rules" fontSize=12 color=role:text_muted
   text footer rect=244,805,1008,25 value="Changes apply to the scope of this page." fontSize=11 color=role:text_muted

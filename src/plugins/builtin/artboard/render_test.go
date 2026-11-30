@@ -2,7 +2,9 @@ package artboard
 
 import (
 	"bytes"
+	"context"
 	"encoding/xml"
+	"fmt"
 	"io"
 	"os"
 	"path/filepath"
@@ -12,6 +14,7 @@ import (
 	"github.com/lcgamedevelop/GAsset/src/framework/documents"
 	"github.com/lcgamedevelop/GAsset/src/framework/library"
 	"github.com/lcgamedevelop/GAsset/src/framework/preferences"
+	"golang.org/x/image/font/gofont/goregular"
 )
 
 func TestCommittedArtboards(t *testing.T) {
@@ -31,7 +34,7 @@ func TestCommittedArtboards(t *testing.T) {
 				t.Fatalf("cannot read artboard: %v", err)
 			}
 			for _, dark := range []bool{false, true} {
-				svg, err := Compile(t.Context(), documents.CompileInput{Body: string(body), CompileOptions: documents.CompileOptions{Dark: dark}})
+				svg, err := Compile(t.Context(), documents.CompileInput{Body: string(body), CompileOptions: documents.CompileOptions{Dark: dark, AllScreens: true}})
 				if err != nil {
 					t.Fatal(err)
 				}
@@ -57,6 +60,87 @@ func TestCommittedArtboards(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+func TestTextLayersCenterVisibleLinesInTheirRectangles(t *testing.T) {
+	const source = `preview 1
+screen layout "Text placement" size=240x220 at=0,0
+  text single rect=10,10,200,60 value="Apply" fontSize=20 alignment=center
+  text lines rect=10,80,200,68 value="First\n\nThird" fontSize=20 alignment=right
+  text tight rect=10,160,200,18 value="Visible\nClipped" fontSize=20
+`
+	result, err := Compile(t.Context(), documents.CompileInput{Body: source})
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []struct{ position, content string }{
+		{`x="110" y="40" text-anchor="middle"`, "Apply"},
+		{`x="210" y="90" text-anchor="end"`, "First"},
+		{`x="210" y="114" text-anchor="end"`, ""},
+		{`x="210" y="138" text-anchor="end"`, "Third"},
+		{`x="10" y="169" text-anchor="start"`, "Visible"},
+	}
+	var text struct {
+		Lines []string `xml:"g>g>text"`
+	}
+	if err := xml.Unmarshal([]byte(result.Body), &text); err != nil {
+		t.Fatal(err)
+	}
+	if len(text.Lines) != len(want) {
+		t.Fatalf("got %q, want %d visible lines", text.Lines, len(want))
+	}
+	for i, line := range want {
+		if text.Lines[i] != line.content ||
+			!strings.Contains(result.Body, line.position+` alignment-baseline="central"`) {
+			t.Fatalf("wrong text block geometry or line order: %s", result.Body)
+		}
+	}
+}
+
+func TestMountedFontUsesTheTextRectangleCenter(t *testing.T) {
+	const source = `preview 1
+screen layout "Mounted font" size=240x200 at=0,0
+  text short rect=20,10,200,40 value="Apply" font="fixture.ttf" fontSize=20
+  text tall rect=20,10,200,100 value="Apply" font="fixture.ttf" fontSize=20
+  text fallback rect=20,110,200,60 value="中" font="fixture.ttf" fontSize=20
+`
+	result, err := Compile(t.Context(), documents.CompileInput{Body: source,
+		ReadAsset: func(context.Context, string, string, int) ([]byte, error) { return goregular.TTF, nil }})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var drawing struct {
+		Paths []struct {
+			Data string `xml:"d,attr"`
+		} `xml:"g>g>path"`
+	}
+	if err := xml.Unmarshal([]byte(result.Body), &drawing); err != nil || len(drawing.Paths) != 2 {
+		t.Fatalf("expected two outlined labels: %+v, %v", drawing, err)
+	}
+	var points [2][2]float64
+	for i, path := range drawing.Paths {
+		if _, err := fmt.Sscanf(path.Data, "M%f %f", &points[i][0], &points[i][1]); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if points[0][0] != points[1][0] || points[1][1]-points[0][1] != 30 {
+		t.Fatalf("mounted font did not move with the rectangle center: %v", points)
+	}
+	if !strings.Contains(result.Body, `x="20" y="140" text-anchor="start" alignment-baseline="central"`) ||
+		!strings.Contains(result.Body, `>中</text>`) {
+		t.Fatalf("missing glyph did not fall back at the rectangle center: %s", result.Body)
+	}
+}
+
+func TestTextLinesFitAtAnExactFractionalHeight(t *testing.T) {
+	const source = `preview 1
+screen layout "Fractional text height" size=240x90 at=0,0
+  text label rect=10,10,100,27.06 value="First\nSecond" fontSize=12.3
+`
+	result, err := Compile(t.Context(), documents.CompileInput{Body: source})
+	if err != nil || !strings.Contains(result.Body, ">Second</text>") {
+		t.Fatalf("two lines fit in the rectangle: %v, %s", err, result.Body)
 	}
 }
 

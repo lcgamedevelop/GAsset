@@ -5,7 +5,7 @@ screen icons "Custom icons" size=1920x1080 at=0,0
   rect background rect=0,0,1920,1080 fill=role:window
   rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
   icon settings.back.icon rect=19,14,15,15 name=back color=#225E85
-  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=role:text
+  text settings.back.text rect=39,10,80,23 value="Back to files" fontSize=13 color=role:text
   rect settings.sidebar-top rect=7,47,192,1 fill=role:divider
   text settings.pane-heading rect=8,55,120,24 value="Settings" fontSize=13 color=role:text fontRole=medium
   rect settings.search.outline rect=8,78,191,28 fill=role:control_border radius=4
@@ -75,79 +75,79 @@ screen icons "Custom icons" size=1920x1080 at=0,0
   icon icons.item.folder.image rect=228,127,22,22 name=folder color=#79521A
   text icons.item.folder.title rect=266,119,975,24 value="Folder" fontSize=13 color=role:text
   text icons.item.folder.source rect=266,138,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.folder.pick.label rect=1814,129,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.folder.pick.label rect=1810.5,129,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.file.image rect=228,175,22,22 name=file color=#225E85
   text icons.item.file.title rect=266,167,975,24 value="Files" fontSize=13 color=role:text
   text icons.item.file.source rect=266,186,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.file.pick.label rect=1814,177,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.file.pick.label rect=1810.5,177,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.image.image rect=228,223,22,22 name=image color=#275F72
   text icons.item.image.title rect=266,215,975,24 value="Image" fontSize=13 color=role:text
   text icons.item.image.source rect=266,234,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.image.pick.label rect=1814,225,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.image.pick.label rect=1810.5,225,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.box.image rect=228,271,22,22 name=box color=#79521A
   text icons.item.box.title rect=266,263,975,24 value="Model" fontSize=13 color=role:text
   text icons.item.box.source rect=266,282,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.box.pick.label rect=1814,273,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.box.pick.label rect=1810.5,273,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.audio.image rect=228,319,22,22 name=audio color=#A84631
   text icons.item.audio.title rect=266,311,975,24 value="Audio" fontSize=13 color=role:text
   text icons.item.audio.source rect=266,330,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.audio.pick.label rect=1814,321,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.audio.pick.label rect=1810.5,321,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.animation.image rect=228,367,22,22 name=animation color=#574187
   text icons.item.animation.title rect=266,359,975,24 value="Animation" fontSize=13 color=role:text
   text icons.item.animation.source rect=266,378,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.animation.pick.label rect=1814,369,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.animation.pick.label rect=1810.5,369,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   text icons.group.settings rect=226,405,1630,24 value="Settings" fontSize=13 color=role:text fontRole=medium
   icon icons.item.settings.image rect=228,441,22,22 name=settings color=#574187
   text icons.item.settings.title rect=266,433,975,24 value="Settings entry" fontSize=13 color=role:text
   text icons.item.settings.source rect=266,452,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.settings.pick.label rect=1814,443,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.settings.pick.label rect=1810.5,443,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.settings.general.image rect=228,489,22,22 name=CUI_ICON_SLIDERS_HORIZONTAL color=#225E85
   text icons.item.settings.general.title rect=266,481,975,24 value="General" fontSize=13 color=role:text
   text icons.item.settings.general.source rect=266,500,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.settings.general.pick.label rect=1814,491,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.settings.general.pick.label rect=1810.5,491,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.settings.localization.image rect=228,537,22,22 name=CUI_ICON_GLOBE color=#216959
   text icons.item.settings.localization.title rect=266,529,975,24 value="Language & localization" fontSize=13 color=role:text
   text icons.item.settings.localization.source rect=266,548,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.settings.localization.pick.label rect=1814,539,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.settings.localization.pick.label rect=1810.5,539,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.settings.appearance.image rect=228,585,22,22 name=CUI_ICON_PALETTE color=#574187
   text icons.item.settings.appearance.title rect=266,577,975,24 value="Appearance" fontSize=13 color=role:text
   text icons.item.settings.appearance.source rect=266,596,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.settings.appearance.pick.label rect=1814,587,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.settings.appearance.pick.label rect=1810.5,587,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.settings.shortcuts.image rect=228,633,22,22 name=CUI_ICON_KEYBOARD color=#79521A
   text icons.item.settings.shortcuts.title rect=266,625,975,24 value="Keyboard shortcuts" fontSize=13 color=role:text
   text icons.item.settings.shortcuts.source rect=266,644,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.settings.shortcuts.pick.label rect=1814,635,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.settings.shortcuts.pick.label rect=1810.5,635,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.settings.files.image rect=228,681,22,22 name=folder color=#79521A
   text icons.item.settings.files.title rect=266,673,975,24 value="Browsing and display" fontSize=13 color=role:text
   text icons.item.settings.files.source rect=266,692,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.settings.files.pick.label rect=1814,683,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.settings.files.pick.label rect=1810.5,683,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.settings.ignored.image rect=228,729,22,22 name=CUI_ICON_EYE_OFF color=#A84631
   text icons.item.settings.ignored.title rect=266,721,975,24 value="Ignore rules" fontSize=13 color=role:text
   text icons.item.settings.ignored.source rect=266,740,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.settings.ignored.pick.label rect=1814,731,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.settings.ignored.pick.label rect=1810.5,731,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.settings.workspaces.image rect=228,777,22,22 name=layers color=#355C98
   text icons.item.settings.workspaces.title rect=266,769,975,24 value="Workspace" fontSize=13 color=role:text
   text icons.item.settings.workspaces.source rect=266,788,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.settings.workspaces.pick.label rect=1814,779,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.settings.workspaces.pick.label rect=1810.5,779,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.settings.cache.image rect=228,825,22,22 name=CUI_ICON_DATABASE color=#925331
   text icons.item.settings.cache.title rect=266,817,975,24 value="Cache" fontSize=13 color=role:text
   text icons.item.settings.cache.source rect=266,836,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.settings.cache.pick.label rect=1814,827,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.settings.cache.pick.label rect=1810.5,827,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.settings.tasks.image rect=228,873,22,22 name=CUI_ICON_ACTIVITY color=#216959
   text icons.item.settings.tasks.title rect=266,865,975,24 value="Resource tasks" fontSize=13 color=role:text
   text icons.item.settings.tasks.source rect=266,884,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.settings.tasks.pick.label rect=1814,875,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.settings.tasks.pick.label rect=1810.5,875,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.settings.plugins.image rect=228,921,22,22 name=box color=#574187
   text icons.item.settings.plugins.title rect=266,913,975,24 value="Plugins" fontSize=13 color=role:text
   text icons.item.settings.plugins.source rect=266,932,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.settings.plugins.pick.label rect=1814,923,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.settings.plugins.pick.label rect=1810.5,923,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   text icons.group.toolbar rect=226,959,1550,24 value="File manager and toolbar" fontSize=13 color=role:text fontRole=medium
 
 screen icons-custom "Custom Icons · Imported" size=1920x1080 at=1984,0
   rect background rect=0,0,1920,1080 fill=role:window
   rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
   icon settings.back.icon rect=19,14,15,15 name=back color=#225E85
-  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=role:text
+  text settings.back.text rect=39,10,80,23 value="Back to files" fontSize=13 color=role:text
   rect settings.sidebar-top rect=7,47,192,1 fill=role:divider
   text settings.pane-heading rect=8,55,120,24 value="Settings" fontSize=13 color=role:text fontRole=medium
   rect settings.search.outline rect=8,78,191,28 fill=role:control_border radius=4
@@ -217,80 +217,80 @@ screen icons-custom "Custom Icons · Imported" size=1920x1080 at=1984,0
   icon icons.item.folder.image rect=228,127,22,22 name=CUI_ICON_FOLDER_OPEN color=#8C386B
   text icons.item.folder.title rect=266,119,975,24 value="Folder" fontSize=13 color=role:text
   text icons.item.folder.source rect=266,138,945,24 value="folder.svg" fontSize=12 color=role:text_muted
-  text icons.item.folder.pick.label rect=1814,129,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.folder.pick.label rect=1810.5,129,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   text icons.item.folder.reset.icon rect=1780,129,26,24 value="↶" fontSize=15 color=role:text alignment=center
   icon icons.item.file.image rect=228,175,22,22 name=file color=#225E85
   text icons.item.file.title rect=266,167,975,24 value="Files" fontSize=13 color=role:text
   text icons.item.file.source rect=266,186,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.file.pick.label rect=1814,177,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.file.pick.label rect=1810.5,177,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.image.image rect=228,223,22,22 name=image color=#275F72
   text icons.item.image.title rect=266,215,975,24 value="Image" fontSize=13 color=role:text
   text icons.item.image.source rect=266,234,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.image.pick.label rect=1814,225,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.image.pick.label rect=1810.5,225,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.box.image rect=228,271,22,22 name=box color=#79521A
   text icons.item.box.title rect=266,263,975,24 value="Model" fontSize=13 color=role:text
   text icons.item.box.source rect=266,282,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.box.pick.label rect=1814,273,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.box.pick.label rect=1810.5,273,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.audio.image rect=228,319,22,22 name=audio color=#A84631
   text icons.item.audio.title rect=266,311,975,24 value="Audio" fontSize=13 color=role:text
   text icons.item.audio.source rect=266,330,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.audio.pick.label rect=1814,321,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.audio.pick.label rect=1810.5,321,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.animation.image rect=228,367,22,22 name=animation color=#574187
   text icons.item.animation.title rect=266,359,975,24 value="Animation" fontSize=13 color=role:text
   text icons.item.animation.source rect=266,378,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.animation.pick.label rect=1814,369,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.animation.pick.label rect=1810.5,369,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   text icons.group.settings rect=226,405,1630,24 value="Settings" fontSize=13 color=role:text fontRole=medium
   icon icons.item.settings.image rect=228,441,22,22 name=settings color=#574187
   text icons.item.settings.title rect=266,433,975,24 value="Settings entry" fontSize=13 color=role:text
   text icons.item.settings.source rect=266,452,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.settings.pick.label rect=1814,443,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.settings.pick.label rect=1810.5,443,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.settings.general.image rect=228,489,22,22 name=CUI_ICON_SLIDERS_HORIZONTAL color=#225E85
   text icons.item.settings.general.title rect=266,481,975,24 value="General" fontSize=13 color=role:text
   text icons.item.settings.general.source rect=266,500,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.settings.general.pick.label rect=1814,491,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.settings.general.pick.label rect=1810.5,491,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.settings.localization.image rect=228,537,22,22 name=CUI_ICON_GLOBE color=#216959
   text icons.item.settings.localization.title rect=266,529,975,24 value="Language & localization" fontSize=13 color=role:text
   text icons.item.settings.localization.source rect=266,548,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.settings.localization.pick.label rect=1814,539,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.settings.localization.pick.label rect=1810.5,539,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.settings.appearance.image rect=228,585,22,22 name=CUI_ICON_PALETTE color=#574187
   text icons.item.settings.appearance.title rect=266,577,975,24 value="Appearance" fontSize=13 color=role:text
   text icons.item.settings.appearance.source rect=266,596,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.settings.appearance.pick.label rect=1814,587,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.settings.appearance.pick.label rect=1810.5,587,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.settings.shortcuts.image rect=228,633,22,22 name=CUI_ICON_KEYBOARD color=#79521A
   text icons.item.settings.shortcuts.title rect=266,625,975,24 value="Keyboard shortcuts" fontSize=13 color=role:text
   text icons.item.settings.shortcuts.source rect=266,644,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.settings.shortcuts.pick.label rect=1814,635,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.settings.shortcuts.pick.label rect=1810.5,635,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.settings.files.image rect=228,681,22,22 name=folder color=#79521A
   text icons.item.settings.files.title rect=266,673,975,24 value="Browsing and display" fontSize=13 color=role:text
   text icons.item.settings.files.source rect=266,692,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.settings.files.pick.label rect=1814,683,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.settings.files.pick.label rect=1810.5,683,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.settings.ignored.image rect=228,729,22,22 name=CUI_ICON_EYE_OFF color=#A84631
   text icons.item.settings.ignored.title rect=266,721,975,24 value="Ignore rules" fontSize=13 color=role:text
   text icons.item.settings.ignored.source rect=266,740,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.settings.ignored.pick.label rect=1814,731,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.settings.ignored.pick.label rect=1810.5,731,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.settings.workspaces.image rect=228,777,22,22 name=layers color=#355C98
   text icons.item.settings.workspaces.title rect=266,769,975,24 value="Workspace" fontSize=13 color=role:text
   text icons.item.settings.workspaces.source rect=266,788,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.settings.workspaces.pick.label rect=1814,779,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.settings.workspaces.pick.label rect=1810.5,779,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.settings.cache.image rect=228,825,22,22 name=CUI_ICON_DATABASE color=#925331
   text icons.item.settings.cache.title rect=266,817,975,24 value="Cache" fontSize=13 color=role:text
   text icons.item.settings.cache.source rect=266,836,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.settings.cache.pick.label rect=1814,827,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.settings.cache.pick.label rect=1810.5,827,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.settings.tasks.image rect=228,873,22,22 name=CUI_ICON_ACTIVITY color=#216959
   text icons.item.settings.tasks.title rect=266,865,975,24 value="Resource tasks" fontSize=13 color=role:text
   text icons.item.settings.tasks.source rect=266,884,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.settings.tasks.pick.label rect=1814,875,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.settings.tasks.pick.label rect=1810.5,875,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon icons.item.settings.plugins.image rect=228,921,22,22 name=box color=#574187
   text icons.item.settings.plugins.title rect=266,913,975,24 value="Plugins" fontSize=13 color=role:text
   text icons.item.settings.plugins.source rect=266,932,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text icons.item.settings.plugins.pick.label rect=1814,923,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text icons.item.settings.plugins.pick.label rect=1810.5,923,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   text icons.group.toolbar rect=226,959,1550,24 value="File manager and toolbar" fontSize=13 color=role:text fontRole=medium
 
 screen icons-toolbar "Custom Icons · Toolbar" size=1920x1080 at=0,1152
   rect background rect=0,0,1920,1080 fill=role:window
   rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
   icon settings.back.icon rect=19,14,15,15 name=back color=#225E85
-  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=role:text
+  text settings.back.text rect=39,10,80,23 value="Back to files" fontSize=13 color=role:text
   rect settings.sidebar-top rect=7,47,192,1 fill=role:divider
   text settings.pane-heading rect=8,55,120,24 value="Settings" fontSize=13 color=role:text fontRole=medium
   rect settings.search.outline rect=8,78,191,28 fill=role:control_border radius=4
@@ -359,77 +359,77 @@ screen icons-toolbar "Custom Icons · Toolbar" size=1920x1080 at=0,1152
   icon toolbar.back.image rect=228,102,22,22 name=back color=role:text
   text toolbar.back.title rect=266,94,975,24 value="Back" fontSize=13 color=role:text
   text toolbar.back.source rect=266,113,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.back.pick.label rect=1814,104,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.back.pick.label rect=1810.5,104,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.forward.image rect=228,150,22,22 name=forward color=role:text
   text toolbar.forward.title rect=266,142,975,24 value="Forward" fontSize=13 color=role:text
   text toolbar.forward.source rect=266,161,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.forward.pick.label rect=1814,152,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.forward.pick.label rect=1810.5,152,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.up.image rect=228,198,22,22 name=up color=role:text
   text toolbar.up.title rect=266,190,975,24 value="Parent directory" fontSize=13 color=role:text
   text toolbar.up.source rect=266,209,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.up.pick.label rect=1814,200,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.up.pick.label rect=1810.5,200,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.refresh.image rect=228,246,22,22 name=refresh color=role:text
   text toolbar.refresh.title rect=266,238,975,24 value="Refresh" fontSize=13 color=role:text
   text toolbar.refresh.source rect=266,257,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.refresh.pick.label rect=1814,248,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.refresh.pick.label rect=1810.5,248,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.search.image rect=228,294,22,22 name=search color=role:text
   text toolbar.search.title rect=266,286,975,24 value="Search" fontSize=13 color=role:text
   text toolbar.search.source rect=266,305,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.search.pick.label rect=1814,296,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.search.pick.label rect=1810.5,296,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.filter.image rect=228,342,22,22 name=filter color=role:text
   text toolbar.filter.title rect=266,334,975,24 value="Filter" fontSize=13 color=role:text
   text toolbar.filter.source rect=266,353,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.filter.pick.label rect=1814,344,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.filter.pick.label rect=1810.5,344,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.list.image rect=228,390,22,22 name=list color=role:text
   text toolbar.list.title rect=266,382,975,24 value="List" fontSize=13 color=role:text
   text toolbar.list.source rect=266,401,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.list.pick.label rect=1814,392,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.list.pick.label rect=1810.5,392,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.grid.image rect=228,438,22,22 name=grid color=role:text
   text toolbar.grid.title rect=266,430,975,24 value="Icons" fontSize=13 color=role:text
   text toolbar.grid.source rect=266,449,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.grid.pick.label rect=1814,440,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.grid.pick.label rect=1810.5,440,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.tree.image rect=228,486,22,22 name=tree color=role:text
   text toolbar.tree.title rect=266,478,975,24 value="Tree" fontSize=13 color=role:text
   text toolbar.tree.source rect=266,497,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.tree.pick.label rect=1814,488,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.tree.pick.label rect=1810.5,488,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.split.image rect=228,534,22,22 name=split color=role:text
   text toolbar.split.title rect=266,526,975,24 value="Split horizontally" fontSize=13 color=role:text
   text toolbar.split.source rect=266,545,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.split.pick.label rect=1814,536,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.split.pick.label rect=1810.5,536,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.horizontal.image rect=228,582,22,22 name=horizontal color=role:text
   text toolbar.horizontal.title rect=266,574,975,24 value="Split vertically" fontSize=13 color=role:text
   text toolbar.horizontal.source rect=266,593,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.horizontal.pick.label rect=1814,584,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.horizontal.pick.label rect=1810.5,584,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.expand.image rect=228,630,22,22 name=expand color=role:text
   text toolbar.expand.title rect=266,622,975,24 value="Expand" fontSize=13 color=role:text
   text toolbar.expand.source rect=266,641,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.expand.pick.label rect=1814,632,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.expand.pick.label rect=1810.5,632,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.plus.image rect=228,678,22,22 name=plus color=role:text
   text toolbar.plus.title rect=266,670,975,24 value="Add" fontSize=13 color=role:text
   text toolbar.plus.source rect=266,689,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.plus.pick.label rect=1814,680,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.plus.pick.label rect=1810.5,680,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.close.image rect=228,726,22,22 name=close color=role:text
   text toolbar.close.title rect=266,718,975,24 value="Close" fontSize=13 color=role:text
   text toolbar.close.source rect=266,737,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.close.pick.label rect=1814,728,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.close.pick.label rect=1810.5,728,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.more.image rect=228,774,22,22 name=more color=role:text
   text toolbar.more.title rect=266,766,975,24 value="More" fontSize=13 color=role:text
   text toolbar.more.source rect=266,785,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.more.pick.label rect=1814,776,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.more.pick.label rect=1810.5,776,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.info.image rect=228,822,22,22 name=info color=role:text
   text toolbar.info.title rect=266,814,975,24 value="Information" fontSize=13 color=role:text
   text toolbar.info.source rect=266,833,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.info.pick.label rect=1814,824,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.info.pick.label rect=1810.5,824,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.edit.image rect=228,870,22,22 name=edit color=role:text
   text toolbar.edit.title rect=266,862,975,24 value="Edit" fontSize=13 color=role:text
   text toolbar.edit.source rect=266,881,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.edit.pick.label rect=1814,872,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.edit.pick.label rect=1810.5,872,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
 
 screen icons-toolbar-end "Custom Icons · More Toolbar Roles" size=1920x1080 at=1984,1152
   rect background rect=0,0,1920,1080 fill=role:window
   rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
   icon settings.back.icon rect=19,14,15,15 name=back color=#225E85
-  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=role:text
+  text settings.back.text rect=39,10,80,23 value="Back to files" fontSize=13 color=role:text
   rect settings.sidebar-top rect=7,47,192,1 fill=role:divider
   text settings.pane-heading rect=8,55,120,24 value="Settings" fontSize=13 color=role:text fontRole=medium
   rect settings.search.outline rect=8,78,191,28 fill=role:control_border radius=4
@@ -497,55 +497,55 @@ screen icons-toolbar-end "Custom Icons · More Toolbar Roles" size=1920x1080 at=
   icon toolbar.trash.image rect=228,71,22,22 name=trash color=role:text
   text toolbar.trash.title rect=266,63,975,24 value="Delete" fontSize=13 color=role:text
   text toolbar.trash.source rect=266,82,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.trash.pick.label rect=1814,73,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.trash.pick.label rect=1810.5,73,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.copy.image rect=228,119,22,22 name=copy color=role:text
   text toolbar.copy.title rect=266,111,975,24 value="Copy" fontSize=13 color=role:text
   text toolbar.copy.source rect=266,130,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.copy.pick.label rect=1814,121,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.copy.pick.label rect=1810.5,121,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.move.image rect=228,167,22,22 name=move color=role:text
   text toolbar.move.title rect=266,159,975,24 value="Move" fontSize=13 color=role:text
   text toolbar.move.source rect=266,178,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.move.pick.label rect=1814,169,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.move.pick.label rect=1810.5,169,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.link.image rect=228,215,22,22 name=link color=role:text
   text toolbar.link.title rect=266,207,975,24 value="Path link" fontSize=13 color=role:text
   text toolbar.link.source rect=266,226,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.link.pick.label rect=1814,217,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.link.pick.label rect=1810.5,217,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.check.image rect=228,263,22,22 name=check color=role:text
   text toolbar.check.title rect=266,255,975,24 value="Confirm" fontSize=13 color=role:text
   text toolbar.check.source rect=266,274,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.check.pick.label rect=1814,265,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.check.pick.label rect=1810.5,265,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.layers.image rect=228,311,22,22 name=layers color=role:text
   text toolbar.layers.title rect=266,303,975,24 value="Layers" fontSize=13 color=role:text
   text toolbar.layers.source rect=266,322,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.layers.pick.label rect=1814,313,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.layers.pick.label rect=1810.5,313,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.pin.image rect=228,359,22,22 name=pin color=role:text
   text toolbar.pin.title rect=266,351,975,24 value="Locate" fontSize=13 color=role:text
   text toolbar.pin.source rect=266,370,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.pin.pick.label rect=1814,361,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.pin.pick.label rect=1810.5,361,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.down.image rect=228,407,22,22 name=down color=role:text
   text toolbar.down.title rect=266,399,975,24 value="Down arrow" fontSize=13 color=role:text
   text toolbar.down.source rect=266,418,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.down.pick.label rect=1814,409,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.down.pick.label rect=1810.5,409,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.right.image rect=228,455,22,22 name=right color=role:text
   text toolbar.right.title rect=266,447,975,24 value="Right arrow" fontSize=13 color=role:text
   text toolbar.right.source rect=266,466,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.right.pick.label rect=1814,457,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.right.pick.label rect=1810.5,457,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.visible.image rect=228,503,22,22 name=visible color=role:text
   text toolbar.visible.title rect=266,495,975,24 value="Show" fontSize=13 color=role:text
   text toolbar.visible.source rect=266,514,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.visible.pick.label rect=1814,505,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.visible.pick.label rect=1810.5,505,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.hidden.image rect=228,551,22,22 name=hidden color=role:text
   text toolbar.hidden.title rect=266,543,975,24 value="Hide" fontSize=13 color=role:text
   text toolbar.hidden.source rect=266,562,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.hidden.pick.label rect=1814,553,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.hidden.pick.label rect=1810.5,553,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.undo.image rect=228,599,22,22 name=undo color=role:text
   text toolbar.undo.title rect=266,591,975,24 value="Undo" fontSize=13 color=role:text
   text toolbar.undo.source rect=266,610,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.undo.pick.label rect=1814,601,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.undo.pick.label rect=1810.5,601,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
   icon toolbar.save.image rect=228,647,22,22 name=save color=role:text
   text toolbar.save.title rect=266,639,975,24 value="Save" fontSize=13 color=role:text
   text toolbar.save.source rect=266,658,945,24 value="Default icon" fontSize=12 color=role:text_muted
-  text toolbar.save.pick.label rect=1814,649,83,24 value="Choose image" fontSize=13 color=role:text alignment=center
+  text toolbar.save.pick.label rect=1810.5,649,90,24 value="Choose image" fontSize=13 color=role:text alignment=center
 
 screen icons-accent-light "Settings and Default Icons · Light" size=940x460 at=0,2304
   rect window rect=0,0,940,460 fill=#F5F5F5

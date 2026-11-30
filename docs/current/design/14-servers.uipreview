@@ -243,7 +243,7 @@ screen no-visible-workspaces "Server Reachable · No Visible Workspaces" size=19
   text location.server.a rect=14,820,185,24 value="Dev Server" fontSize=13 color=role:text
   text location.server.a.status rect=220,820,86,24 value="Connected" fontSize=13 color=role:text_muted alignment=right
   text location.server.a.refresh rect=14,851,49,24 value="Refresh" fontSize=13 color=role:text
-  text location.server.a.disconnect rect=60,851,65,24 value="Disconnect" fontSize=13 color=role:text
+  text location.server.a.disconnect rect=60,851,74,24 value="Disconnect" fontSize=13 color=role:text
   text location.server.a.workspace rect=45,880,251,24 value="No open workspaces on this server." fontSize=13 color=role:text
   rect location.split.two rect=14,911,291,1 fill=role:divider
   text location.server.b rect=14,921,185,24 value="Asset Server" fontSize=13 color=role:text
@@ -301,7 +301,7 @@ screen server-connection-error "Connection Failed · Retry" size=1920x1080 at=19
   text location.server.a rect=14,820,185,24 value="Dev Server" fontSize=13 color=role:text
   text location.server.a.status rect=220,820,86,24 value="Connected" fontSize=13 color=role:text_muted alignment=right
   text location.server.a.refresh rect=14,851,49,24 value="Refresh" fontSize=13 color=role:text
-  text location.server.a.disconnect rect=60,851,65,24 value="Disconnect" fontSize=13 color=role:text
+  text location.server.a.disconnect rect=60,851,74,24 value="Disconnect" fontSize=13 color=role:text
   icon location.server.a.folder rect=24,884,14,14 name=folder color=role:text
   text location.server.a.workspace rect=45,880,251,24 value="No open workspaces on this server." fontSize=13 color=role:text
   rect location.split.two rect=14,911,291,1 fill=role:divider

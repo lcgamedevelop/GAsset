@@ -425,9 +425,9 @@ screen file-navigation-retain "Side-by-Side Panes · Navigation Failed" size=192
   text polish.navigation.cause rect=1078,173,720,24 value="The folder is missing or offline. Previous contents are shown." color=role:text_muted fontSize=13
   rect polish.navigation.return.outline rect=1628,204,102,30 fill=role:control_border radius=4
   rect polish.navigation.return.inside rect=1629,205,100,28 fill=role:surface radius=3
-  text polish.navigation.return.value rect=1634,211,90,24 value="Return to folder" color=role:text fontSize=13 alignment=center
+  text polish.navigation.return.value rect=1630,207,98,24 value="Return to folder" color=role:text fontSize=13 alignment=center
   rect polish.navigation.retry.outline rect=1738,204,126,30 fill=role:action radius=4
-  text polish.navigation.retry.value rect=1741,211,120,24 value="Retry opening folder" color=role:action_text fontSize=13 alignment=center
+  text polish.navigation.retry.value rect=1738,207,126,24 value="Retry opening folder" color=role:action_text fontSize=13 alignment=center
 
 screen file-original-replaced "Delete Confirmation · File Replaced" size=1920x1080 at=0,1152
   rect background rect=0,0,1920,1080 fill=role:window
