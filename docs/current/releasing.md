@@ -20,15 +20,24 @@ Each commit serves one clear objective. Use separate commits for separate object
 
 ## Build and Publish
 
-The team runs CI on its self-hosted runners. After each merge, a team member dispatches the workflow for the accepted main revision. The workflow verifies it and uploads the packages as Actions artifacts. For a formal release, enable signed updates and tag the verified main commit `v<version>`. Attach its packages, update files, SHA-256 checksums, and license notices to the GitHub Release. Publish later changes with a new version, tag, and release. [CI workflow](../../.github/workflows/go-ci.yml) · [Build targets](building.md) · [Third-party notices](../../THIRD_PARTY_NOTICES.md)
+| Actions entry | Source revision | GitHub publication | Application |
+| --- | --- | --- | --- |
+| [GAsset Stable Release](../../.github/workflows/release-stable.yml) | Selected `main` commit or an explicit full SHA reachable from it | Release tagged `v<version>`. The newest stable version is marked Latest. | GAsset |
+| [GAsset Development Release](../../.github/workflows/release-development.yml) | Commit at the selected dispatch ref | Pre-release tagged `dev-v<version>-dev.<run number>` | GAsset Dev |
 
-Official releases cover Windows and macOS. Build macOS packages on a macOS runner and verify packages on their target platforms. Linux users build from source using the Linux targets in the build guide. [Platform and target matrix](building.md#build-targets)
+Each entry independently builds the six Windows, macOS, and Linux targets on the team's Linux self-hosted runner. Each run tests one source revision, verifies the platform and source recorded by every executable, and uploads the downloads with SHA-256 checksums, release notes, and licensing information. A build-only dispatch on a topic branch can use either entry to validate its packaging. [Shared workflow](../../.github/workflows/go-ci.yml) · [Build targets](building.md#build-targets) · [Third-party notices](../../THIRD_PARTY_NOTICES.md)
+
+Select `publish` to have the same workflow publish the verified artifact. The publish job checks the checksum list and the candidate revision again, uploads the full set to a draft, and verifies the uploaded assets before making the Release or Pre-release visible. It verifies any existing tag against the selected commit. A failed upload leaves a draft eligible for retry with the same revision. Published releases retain their original assets and tag.
+
+The publish job uses the repository's `GASSET_RELEASE_TOKEN` secret when configured and otherwise uses the built-in Actions token. GitHub requires a repository-scoped token with Contents and Workflows write access when the selected candidate has different workflow files from the default branch. Build-only dispatches need no release token. [GitHub release permissions](https://docs.github.com/en/rest/releases/releases#create-a-release)
+
+For the initial `v0.0.1` draft, enter its original full main SHA as `revision` and leave `previous_release` empty. The workflow uses its own checkout for the release tooling and the selected historical checkout for tests and application binaries. Signed updates are optional. Unsigned downloads support manual installation.
 
 ## Release Notes
 
 Use every commit on the first-parent history of `main` after the previous published tag through the new tag, in chronological order. Include each subject, body, and SHA. For the first release, start at the root commit. Use the last published tag as the base, since intermediate merges also advance the package version.
 
-The signed workflow builds the notes for the selected revision. Enter the last published tag as `previous_release`. Leave it empty for the first release. The Actions archive includes the generated `release-notes.md` and the update manifests carry the same entries.
+On the stable entry, enter the last published stable tag as `previous_release`. Leave it empty for the first release. The development entry uses the selected commit's notes by default. `release-notes.md` is included with the Actions artifact and uploaded as the Release body. Signed update manifests carry the same entries.
 
 To generate the file locally, use the previous published tag and the revision to release. The upper end can be the candidate commit before it receives its tag.
 
@@ -42,8 +51,9 @@ For the first release, pass only the candidate revision as the revision argument
 
 ## Signed Desktop Updates
 
-Create a stable MyGo signing key pair for the project and store the private key in the team's secret store. Configure `GASSET_UPDATE_PUBLIC_KEY` as a GitHub Actions variable and `MYGO_UPDATER_PRIVATE_KEY` as an Actions secret. Keep the same key pair across releases so installed applications can verify later packages. [MyGo signing keys](https://github.com/egoist/mygo/blob/v0.10.0/docs/updates.md#set-up)
+| Channel | GitHub Actions public-key variable | GitHub Actions private-key secret |
+| --- | --- | --- |
+| Stable | `GASSET_UPDATE_PUBLIC_KEY` | `MYGO_UPDATER_PRIVATE_KEY` |
+| Development | `GASSET_DEV_UPDATE_PUBLIC_KEY` | `MYGO_DEV_UPDATER_PRIVATE_KEY` |
 
-Dispatch the self-hosted workflow on the release candidate with `signed_updates` enabled and select the required platforms. A macOS runner can build all four targets. For each published target, attach `update-<target>.json`, its signed archive, and any deltas listed in the manifest with their original names. Use `release-notes.md` from the same run. Mark the matching `v<version>` release as the latest stable release after uploading all files. The update feed needs public access to those assets. Windows installations use the executable name `GAsset.exe`. Preserve it inside any platform-labeled download archive. [Desktop updates](desktop-updates.md) · [Local package command](building.md#signed-desktop-packages)
-
-Generate `SHA256SUMS` after assembling the final release downloads. Hash the exact files to upload and use their published filenames in the checksum file.
+Use a MyGo key pair per channel and keep it consistent across that channel's signed releases. Enable `signed_updates` to build all six update manifests, their signed archives, and any deltas. The updater needs access to public feed assets. A private repository supports manual downloads by authorized users. An unsigned release at the head of a channel provides manual downloads until a newer signed release supplies update manifests. [MyGo signing keys](https://github.com/egoist/mygo/blob/v0.10.0/docs/updates.md#set-up) · [Desktop updates](desktop-updates.md) · [Local package command](building.md#signed-desktop-packages)

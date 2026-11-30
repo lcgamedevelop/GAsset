@@ -15,23 +15,25 @@ The package script uses the pinned MyGo CLI, builds the viewer and bundled Git w
 
 | Platform | Targets | Delivery |
 | --- | --- | --- |
-| Windows | `windows-amd64`, `windows-arm64` | Official release. Standalone `GAsset.exe`. |
-| macOS | `darwin-amd64`, `darwin-arm64` | Official release. Build `GAsset.app` on macOS. |
-| Linux | `linux-amd64`, `linux-arm64` | Self-build from source. Run `gasset` beside `libSqlitecore.so` and `libghostty-vt.so`. |
+| Windows | `windows-amd64`, `windows-arm64` | ZIP with a standalone executable inside its channel's installation directory. |
+| macOS | `darwin-amd64`, `darwin-arm64` | TAR.GZ with the channel's `.app` bundle. |
+| Linux | `linux-amd64`, `linux-arm64` | TAR.GZ with the application and its native libraries. Install it with `sh install.sh ./<download>.tar.gz`. |
 
-Find the package under `build/go-port-packages/<target>/`. The Windows executable extracts SQLite on first startup and Ghostty on first terminal use into the per-user cache. The host installs the bundled Git worker into its provider store. On macOS, run `GAsset.app/Contents/MacOS/GAsset` for command-line options. Desktop and headless share the same Go profile. Use `--state-dir` for an isolated run. [Workspace terminal](workspace-terminal.md)
+Find local stable packages under `build/go-port-packages/<target>/`. A local development package uses `--channel development --dev-build <number>` and writes to `build/go-port-packages/dev/<target>/`. The Windows executable extracts SQLite and Ghostty into a per-user native cache. The host installs the bundled Git worker into its provider store. Desktop and headless share the selected application's Go profile. Use `--state-dir` for an isolated run. [Workspace terminal](workspace-terminal.md)
 
-Team members start **GAsset self-hosted build and tests** in GitHub Actions. Select the team runner label, defaulting to `gasset`, and a Windows or macOS target. The `all` selection includes Windows packages and adds macOS packages on a macOS runner. The workflow runs Go tests and MyGo vet and uploads its packages as Actions artifacts. [Testing and acceptance](testing.md) · [Versioning and releases](releasing.md)
+Install the Windows ZIPs into their separate `GAsset` and `GAsset Dev` folders. On macOS, keep `GAsset.app` and `GAsset Dev.app` as separate bundles. The Linux installers register `gasset` and `gasset-dev` as separate user commands and desktop entries. Linux desktop use requires GTK 3 and WebKitGTK 4.1 or 4.0. [MyGo platform requirements](https://github.com/egoist/mygo/tree/v0.10.0#supported-platforms)
+
+**GAsset Stable Release** and **GAsset Development Release** each test and build the six targets on the team's Linux self-hosted runner. The Debian job container supplies Pango/Cairo for the MyGo native tests and Chromium for document rendering. The runner requires Docker. The macOS cross-build produces an app bundle. Developer ID signing and notarization would require separate configured credentials and tooling. [Headless document thumbnails](#headless-document-thumbnails) · [Release workflows](releasing.md#build-and-publish)
 
 ## Signed Desktop Packages
 
-Official desktop releases use the signed option in the self-hosted workflow. For a local release build, supply the team's update key pair through the environment as described in the release guide and select the Windows or macOS target.
+Enable `signed_updates` in the corresponding self-hosted workflow to include MyGo update assets. The local package command accepts the same channel configuration for development and source-build checks.
 
 ```sh
 node src/build/package.mjs --target windows-amd64 --signed-updates --release-notes build/release-notes.md
 ```
 
-The notes file contains the complete entries for the release. When omitted, MyGo reads the section for the current version in `CHANGELOG.md`. The build produces the Windows executable or macOS bundle alongside `update-<target>.json`, the signed `.tar.gz` archive, and any generated deltas. Keep these assets together when publishing. The ordinary package command builds an application with the update checker disabled. [Signing configuration](releasing.md#signed-desktop-updates)
+The supplied notes file provides the release's complete entries. A signed stable package can also use the matching section of `CHANGELOG.md`. A signed development package needs `--release-notes`. Signed packages produce `update-<target>.json`, a signed `.tar.gz` archive, and any available deltas in addition to the application. [Signing configuration](releasing.md#signed-desktop-updates)
 
 ## Headless MCP
 

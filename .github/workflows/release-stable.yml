@@ -1,0 +1,39 @@
+name: GAsset Stable Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Full SHA on main (empty uses the selected main commit)
+        type: string
+      previous_release:
+        description: Previous published stable tag for release notes (empty for the first release)
+        type: string
+      signed_updates:
+        description: Include signed stable updates
+        type: boolean
+        default: false
+      publish:
+        description: Publish the verified packages as a stable GitHub Release
+        type: boolean
+        default: false
+
+concurrency:
+  group: gasset-stable-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    uses: ./.github/workflows/go-ci.yml
+    permissions:
+      contents: write
+    with:
+      channel: stable
+      revision: ${{ inputs.revision }}
+      previous_release: ${{ inputs.previous_release }}
+      signed_updates: ${{ inputs.signed_updates }}
+      public_key: ${{ vars.GASSET_UPDATE_PUBLIC_KEY }}
+      publish: ${{ inputs.publish }}
+    secrets:
+      update_signing_key: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
+      release_token: ${{ inputs.publish && secrets.GASSET_RELEASE_TOKEN || '' }}

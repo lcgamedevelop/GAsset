@@ -3,6 +3,7 @@ package desktop
 import (
 	"context"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -26,7 +27,7 @@ const (
 	updateFailed      = "failed"
 )
 
-var errUpdateExecutableName = errors.New("use the name GAsset.exe to update this installation")
+var errUpdateExecutableName = errors.New("the executable must retain its packaged name")
 
 type desktopUpdateState struct {
 	status      automation.DesktopUpdateStatus
@@ -37,7 +38,15 @@ type desktopUpdateState struct {
 	rename      bool
 }
 
+func desktopApplicationName() string {
+	if mygo.App.IsPackaged() {
+		return mygo.App.Name()
+	}
+	return "GAsset"
+}
+
 func (d *Desktop) initializeUpdates(executable string) {
+	mygo.Updater.SetPrereleases(desktopApplicationName() == "GAsset Dev")
 	d.updates.status = automation.DesktopUpdateStatus{CurrentVersion: mygo.App.Version(), Phase: updateUnavailable}
 	go func() {
 		err := desktopUpdateAvailability(executable, d.runtime.Installation)
@@ -60,9 +69,11 @@ func desktopUpdateAvailability(executable string, installation *host.Installatio
 	if installation == nil || !mygo.Updater.Enabled() {
 		return mygo.ErrUpdatesDisabled
 	}
-	if runtime.GOOS == "windows" && (!strings.EqualFold(filepath.Base(executable), "GAsset.exe") ||
-		!strings.EqualFold(filepath.Base(installation.Executable()), "GAsset.exe")) {
-		return errUpdateExecutableName
+	if runtime.GOOS == "windows" {
+		name := desktopApplicationName() + ".exe"
+		if !strings.EqualFold(filepath.Base(executable), name) || !strings.EqualFold(filepath.Base(installation.Executable()), name) {
+			return fmt.Errorf("%w: use %s", errUpdateExecutableName, name)
+		}
 	}
 	return nil
 }
@@ -246,6 +257,8 @@ func (d *Desktop) softwareUpdateSettings(c *ui.Context) {
 		if phase != updateIdle {
 			message := label(phase)
 			switch phase {
+			case "rename":
+				message = fmt.Sprintf(message, desktopApplicationName()+".exe")
 			case updateAvailable, updateRestart:
 				message += " " + status.AvailableVersion
 			case updateInstalling:

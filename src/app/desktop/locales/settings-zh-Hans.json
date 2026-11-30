@@ -269,7 +269,7 @@
   "updates.check": "检查更新",
   "updates.retry": "重试",
   "updates.unavailable": "此安装当前无法在应用内更新。",
-  "updates.rename": "请将程序文件命名为 GAsset.exe 后再更新。",
+  "updates.rename": "请将程序文件命名为 %s 后再更新。",
   "updates.checking": "正在检查更新…",
   "updates.current": "GAsset 已是最新版本。",
   "updates.available": "可更新至",
