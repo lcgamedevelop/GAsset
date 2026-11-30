@@ -1,0 +1,80 @@
+classDiagram
+    accTitle: Git Commit History Across Branches
+    class Desktop {
+        +selectGitHistoryRef(ref)
+        +refreshGit(refreshComparison)
+        +moreGitHistory()
+    }
+    class gitHistoryView {
+        +ref
+        +branchRevision
+        +historyRevision
+        +commits
+        +selectedOID
+        +appendPage(history)
+    }
+    class gitHistoryGraph {
+        +appendRows(commits)
+        +drawRow(index, painter)
+    }
+    class Client {
+        +Branches(context, repository, cursor, limit) GitBranches
+        +History(context, repository, cursor, limit, ref) History
+    }
+    class Projects {
+        +Branches(context, repository, cursor, limit) GitBranches
+        +History(context, repository, cursor, limit, ref) History
+    }
+    class PluginHost {
+        +upgradeBundledGit()
+        +callOwned(context, owner, action, request)
+    }
+    class GitWorker {
+        +readBranches(context, request) GitBranches
+        +readHistory(context, request) History
+    }
+    class historySnapshot {
+        +revision
+        +refs
+        +shallowBoundaries
+        +resolve(ref)
+    }
+    class historyOrder {
+        +page(context, offset, limit) History
+    }
+    class GitBranches {
+        +revision
+        +headState
+        +checkedOutRef
+        +headOID
+        +cursor
+        +branches
+    }
+    class History {
+        +head
+        +revision
+        +branchRevision
+        +cursor
+        +commits
+    }
+    class Commit {
+        +oid
+        +parentOIDs
+        +subject
+    }
+
+    Desktop *-- gitHistoryView : current repository and window
+    gitHistoryView *-- gitHistoryGraph : row spans and active lanes
+    Desktop --> Client : cancellable local or remote MCP
+    Client --> Projects : same branch and history commands
+    Projects --> PluginHost : mounted identity and expected owner
+    PluginHost --> GitWorker : installed action and generation
+    GitWorker --> historySnapshot : capture branch refs and HEAD
+    GitWorker --> historyOrder : bounded topological index
+    historyOrder --> historySnapshot : pinned roots and revision
+    GitWorker --> GitBranches : branch ref pages
+    GitWorker --> History : selected history pages
+    History *-- Commit
+    gitHistoryView --> GitBranches : decorate loaded commit IDs
+    gitHistoryView --> History : append matching pages
+    gitHistoryGraph --> Commit : connect parents by object ID

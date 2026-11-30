@@ -54,6 +54,7 @@ The canvases contain editable artboards with sample data. Choose Current, Light,
 | [48 Git Resource Comparison](design/48-git-resource-comparison.uipreview) | 2 | Linked visual panes and a missing version |
 | [49 Settings Plugin Layouts](design/49-settings-plugin-layouts.uipreview) | 4 | Independent history saves, thumbnail groups, Unity rules, and plugin management |
 | [50 Software Updates](design/50-desktop-updates.uipreview) | 3 | Available release, installation progress, and retry in General |
+| [51 Git Branch History](design/51-git-history-branches.uipreview) | 4 | Branch selector, graph, branch labels, and compact history |
 
 Use canvas 32 for current toolbar widths, canvas 35 for Files and Git page layout, canvas 02 for default close settings and host status, and canvas 43 for current Settings navigation. File and folder dialogs and PNG save use native pickers. Artboards show their application entry points. [File pane toolbar](ui-bindings.md#file-pane-toolbar) · [Workspace layout](workspace-ui-style.md) · [Startup](architecture.md#go-desktop-and-headless)
 

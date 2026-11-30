@@ -40,6 +40,7 @@ The project overview explains installation and the desktop and headless modes. [
 - [Provider packages and workers](current/class-diagrams/plugin-boundaries.mmd)
 - [Remote MCP](current/class-diagrams/remote-mcp.mmd)
 - [MCP host and Git runtime](current/class-diagrams/mcp-host-git.mmd)
+- [Git branch history](current/class-diagrams/git-history-branches.mmd) · [Commit history artboards](current/design/51-git-history-branches.uipreview)
 - [MCP Files views and reviewed paste](current/class-diagrams/mcp-files-view.mmd)
 
 ## Plans

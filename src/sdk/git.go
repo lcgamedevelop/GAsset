@@ -16,6 +16,28 @@ const (
 	GitStaleOwner      GitError = "stale_owner"
 )
 
+const (
+	GitBranchesAction          = "branches"
+	GitHistoryLimit   GitError = "history_limit"
+	GitBranchMissing  GitError = "branch_missing"
+)
+
+type GitBranch struct {
+	Ref    string `json:"ref"`
+	Name   string `json:"name"`
+	Kind   string `json:"kind"`
+	TipOID string `json:"tip_oid"`
+}
+
+type GitBranches struct {
+	Revision      string      `json:"revision"`
+	Cursor        string      `json:"cursor"`
+	HeadState     string      `json:"head_state"`
+	CheckedOutRef string      `json:"checked_out_ref,omitempty"`
+	HeadOID       string      `json:"head_oid,omitempty"`
+	Branches      []GitBranch `json:"branches"`
+}
+
 const ProviderGenerationMeta = "gasset.framework/provider_generation"
 
 func GitWorkerActions() []string {

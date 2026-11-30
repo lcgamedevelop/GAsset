@@ -15,6 +15,7 @@ type remoteGitCapability struct {
 	writes            bool
 	batchRegistration bool
 	comparison        bool
+	branchHistory     bool
 }
 
 func readRemoteGit(ctx context.Context, client *remote.Client, workspace remote.Workspace) (remoteGitCapability, []automation.ProviderRequest, error) {
@@ -39,6 +40,7 @@ func readRemoteGit(ctx context.Context, client *remote.Client, workspace remote.
 	var hasStatus, discovers, registers, compares, readsComparison bool
 	for _, tool := range tools {
 		hasStatus = hasStatus || tool.Name == "gasset.git.status"
+		capability.branchHistory = capability.branchHistory || tool.Name == gitproject.BranchesTool
 		capability.writes = capability.writes || tool.Name == "gasset.git.commit"
 		discovers = discovers || tool.Name == gitproject.DiscoverRepositoriesTool
 		registers = registers || tool.Name == gitproject.RegisterRepositoriesTool
@@ -85,6 +87,7 @@ func (d *Desktop) remoteGitScope(view remoteBrowser) gitScope {
 		Generation: view.git.generation, ReadOnly: !view.git.writes, Site: view.profile.Name,
 		BatchRegistration: view.git.batchRegistration,
 		Comparison:        view.git.comparison,
+		BranchHistory:     view.git.branchHistory,
 	}
 }
 

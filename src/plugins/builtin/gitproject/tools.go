@@ -22,7 +22,10 @@ const RegisterRepositoriesTool = toolPrefix + "register_repositories"
 const registrationBatchBytes = 192 << 10
 const ErrSelectionTooLarge = sdk.GitError("selection_too_large")
 
+const BranchesTool = toolPrefix + sdk.GitBranchesAction
+
 var tools = []string{
+	BranchesTool,
 	toolPrefix + "inspect_directory", toolPrefix + "list_repositories", toolPrefix + "locate_repository",
 	toolPrefix + "register_repository", toolPrefix + "unregister_repository", toolPrefix + "select_repository",
 	DiscoverRepositoriesTool, RegisterRepositoriesTool,
@@ -73,8 +76,15 @@ type repositoryInput struct {
 }
 
 type historyInput struct {
+	Ref string `json:"ref,omitempty" jsonschema:"HEAD, all, or an exact ref from gasset.git.branches"`
 	repositoryInput
 	Cursor string `json:"cursor,omitempty" jsonschema:"continuation from the previous history response"`
+	Limit  *int   `json:"limit,omitempty" jsonschema:"page size from 1 to 100, defaults to 40"`
+}
+
+type branchesInput struct {
+	repositoryInput
+	Cursor string `json:"cursor,omitempty" jsonschema:"continuation from the previous branch page"`
 	Limit  *int   `json:"limit,omitempty" jsonschema:"page size from 1 to 100, defaults to 40"`
 }
 
@@ -148,6 +158,15 @@ func RegisterTools(server *mcp.Server, session *library.Session, files *library.
 			generation = provider.Generation
 			projects := Projects{Session: session, Providers: providers, Generation: generation, Files: files}
 			register(server, projects, writes)
+			if slices.Contains(provider.Actions, sdk.GitBranchesAction) {
+				mcp.AddTool(server, &mcp.Tool{Name: BranchesTool, Description: "Read local and remote-tracking branch references and the worktree HEAD state."},
+					func(ctx context.Context, _ *mcp.CallToolRequest, in branchesInput) (*mcp.CallToolResult, sdk.GitBranches, error) {
+						value, err := projects.Branches(ctx, in.RepositoryID, in.Cursor, in.Limit)
+						return nil, value, err
+					})
+			} else {
+				server.RemoveTools(BranchesTool)
+			}
 			if comparing.Renderer != nil && sdk.SupportsGitComparison(provider.Actions) {
 				projects.comparisons = &gitComparisons{service: comparing, slots: make(chan struct{}, 2)}
 				registerComparisonTools(server, projects)
@@ -198,9 +217,9 @@ func register(server *mcp.Server, p Projects, writes bool) {
 			value, err := p.Status(ctx, in.RepositoryID, "")
 			return nil, value, err
 		})
-	mcp.AddTool(server, &mcp.Tool{Name: toolPrefix + "history", Description: "Read a page of commits from a registered worktree. Start again if HEAD changes."},
+	mcp.AddTool(server, &mcp.Tool{Name: toolPrefix + "history", Description: "Read a page of commits from a registered worktree. Choose a branch with ref on a host that exposes gasset.git.branches. Restart on version_conflict."},
 		func(ctx context.Context, _ *mcp.CallToolRequest, in historyInput) (*mcp.CallToolResult, sdk.History, error) {
-			value, err := p.History(ctx, in.RepositoryID, in.Cursor, in.Limit)
+			value, err := p.History(ctx, in.RepositoryID, in.Cursor, in.Limit, in.Ref)
 			return nil, value, err
 		})
 	mcp.AddTool(server, &mcp.Tool{Name: toolPrefix + "commit_files", Description: "Read the files changed by a commit."},

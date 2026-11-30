@@ -32,6 +32,7 @@ type gitState struct {
 	message      string
 	changes      []sdk.Change
 	history      []sdk.Commit
+	historyView  gitHistoryView
 	historyHead  string
 	historyNext  string
 	historySplit float32
@@ -56,6 +57,7 @@ type gitScope struct {
 	ReadOnly          bool
 	BatchRegistration bool
 	Comparison        bool
+	BranchHistory     bool
 	Site              string
 }
 
@@ -83,7 +85,7 @@ func (d *Desktop) openGit(provider string) {
 		return
 	}
 	d.openGitScope(gitScope{mcpTarget: mcpTarget{Session: d.session}, Generation: owner.Generation,
-		Comparison: sdk.SupportsGitComparison(owner.Actions)})
+		Comparison: sdk.SupportsGitComparison(owner.Actions), BranchHistory: slices.Contains(owner.Actions, sdk.GitBranchesAction)})
 }
 
 func (d *Desktop) openGitScope(scope gitScope) {
@@ -122,7 +124,7 @@ func (d *Desktop) closeGitPage() {
 	d.clearGitDiff()
 }
 
-func (d *Desktop) runGit(timeout time.Duration, work func(context.Context, gitproject.Client) func()) {
+func (d *Desktop) runGit(timeout time.Duration, work func(context.Context, gitproject.Client) func(), onFailure ...func(error)) {
 	scope := d.git.scope
 	if !scope.assigned() || !d.git.show {
 		return
@@ -136,6 +138,9 @@ func (d *Desktop) runGit(timeout time.Duration, work func(context.Context, gitpr
 		if err != nil {
 			d.git.message = err.Error()
 			d.git.write.running = false
+			if len(onFailure) > 0 {
+				onFailure[0](err)
+			}
 			return
 		}
 	}
@@ -164,6 +169,9 @@ func (d *Desktop) runGit(timeout time.Duration, work func(context.Context, gitpr
 			d.git.operation, d.git.busy = nil, false
 			if err != nil {
 				d.git.message, d.git.write.running = err.Error(), false
+				if len(onFailure) > 0 {
+					onFailure[0](err)
+				}
 				return
 			}
 			if d.git.viewIDs == nil {
@@ -228,6 +236,7 @@ func (d *Desktop) openGitRepository(repository gitproject.Registered) {
 			d.git.changes, d.git.history = nil, nil
 			d.clearGitDiff()
 			d.git.historyHead, d.git.historyNext, d.git.historySplit = "", "", 56
+			d.git.historyView = gitHistoryView{}
 			d.git.commitList = nil
 			d.loadGit()
 		}
@@ -248,6 +257,9 @@ func (d *Desktop) removeGitRepository(repository string) {
 }
 
 func (d *Desktop) loadGit() {
+	if d.git.view == 1 {
+		d.git.historyView.problem = ""
+	}
 	d.refreshGit(true)
 }
 
@@ -256,18 +268,29 @@ func (d *Desktop) refreshGit(refreshComparison bool) {
 	file, staged := d.git.file, d.git.staged
 	comparing, dark := d.git.scope.Comparison, mygo.Theme.IsDark()
 	retainComparison := !refreshComparison && d.git.comparison != nil && d.git.comparison.result.Visual
-	cached := sdk.History{Head: d.git.historyHead, Cursor: d.git.historyNext, Commits: d.git.history}
+	historyView := d.git.historyView
+	branchHistory := d.git.scope.BranchHistory
+	cached := sdk.History{Head: d.git.historyHead, Cursor: d.git.historyNext, Commits: d.git.history,
+		Revision: historyView.revision, BranchRevision: historyView.branches.Revision}
 	if repo == "" {
 		return
 	}
 	timeout := 15 * time.Second
+	if view == 1 && branchHistory && !historyView.plain {
+		timeout = 30 * time.Second
+	}
 	if comparing && !retainComparison && file != "" {
 		timeout = 55 * time.Second
 	}
 	d.runGit(timeout, func(ctx context.Context, projects gitproject.Client) func() {
 		var status sdk.RepositoryStatus
 		var history sdk.History
+		var branches sdk.GitBranches
+		var ref string
+		var refMissing bool
+		var historyReady bool
 		var committed sdk.RepositoryStatus
+		var committedReady bool
 		var result sdk.Difference
 		var visual *gitComparisonView
 		var err error
@@ -279,21 +302,14 @@ func (d *Desktop) refreshGit(refreshComparison bool) {
 				result, visual, err = readGitComparison(ctx, projects, repo, "", file, staged, comparing, dark)
 			}
 		} else {
-			if cached.Commits != nil {
-				probeLimit := 1
-				history, err = projects.History(ctx, repo, "", &probeLimit)
-			}
-			if err == nil {
-				if cached.Commits != nil && history.Head == cached.Head {
-					history = cached
-				} else {
-					history, err = projects.History(ctx, repo, "", nil)
-				}
-			}
+			history, branches, ref, refMissing, err = readDesktopGitHistory(ctx, projects, repo,
+				cached, historyView, branchHistory)
+			historyReady = err == nil
 			if err == nil && previously != "" && slices.ContainsFunc(history.Commits, func(commit sdk.Commit) bool {
 				return commit.Hash == previously
 			}) {
 				committed, err = projects.Status(ctx, repo, previously)
+				committedReady = err == nil
 				if err == nil && !retainComparison && file != "" && slices.ContainsFunc(committed.Changes, func(change sdk.Change) bool {
 					return change.Path == file
 				}) {
@@ -303,17 +319,35 @@ func (d *Desktop) refreshGit(refreshComparison bool) {
 		}
 		return func() {
 			d.scheduleGitRefresh()
+			d.git.message = ""
 			if err != nil {
 				d.git.message = err.Error()
-				return
+				if !historyReady {
+					if view == 1 {
+						d.git.historyView.problem = err.Error()
+						if len(d.git.history) == 0 {
+							d.git.publishHistoryBranches(branches)
+						}
+					}
+					return
+				}
 			}
-			d.git.message = ""
 			if view == 0 {
 				d.git.statusReady = true
 				d.git.branch, d.git.changes = status.Branch, groupedGitChanges(status.Changes)
 			} else {
+				if branchHistory {
+					d.git.historyView.ref = ref
+					d.git.publishHistoryBranches(branches)
+					if refMissing {
+						d.git.historyView.notice = string(sdk.GitBranchMissing)
+					}
+					d.git.historyView.problem = ""
+				}
 				d.setGitHistory(history, previously)
-				d.git.changes = committed.Changes
+				if committedReady || d.git.commit < 0 {
+					d.git.changes = committed.Changes
+				}
 			}
 			d.git.selected = slices.IndexFunc(d.git.changes, func(change sdk.Change) bool {
 				return change.Path != "" && change.Path == file && change.Staged == staged
@@ -321,16 +355,27 @@ func (d *Desktop) refreshGit(refreshComparison bool) {
 			if d.git.selected < 0 {
 				d.git.file = ""
 				d.clearGitDiff()
-			} else if !retainComparison {
+			} else if err == nil && !retainComparison {
 				d.publishGitComparison(result, visual)
 			}
+		}
+	}, func(err error) {
+		if view == 1 {
+			d.git.historyView.problem = err.Error()
 		}
 	})
 }
 
 func (d *Desktop) setGitHistory(page sdk.History, selected string) {
-	if page.Head != d.git.historyHead {
+	view := &d.git.historyView
+	if page.Head != d.git.historyHead || page.Revision != view.revision || len(page.Commits) < len(view.graph.rows) {
 		d.git.commitList = nil
+		view.graph = gitHistoryGraph{}
+		view.pageProblem = ""
+	}
+	view.revision = page.Revision
+	if page.Revision != "" {
+		view.graph.appendRows(page.Commits[len(view.graph.rows):])
 	}
 	d.git.history, d.git.historyHead, d.git.historyNext = page.Commits, page.Head, page.Cursor
 	d.git.commit = slices.IndexFunc(page.Commits, func(commit sdk.Commit) bool { return commit.Hash == selected })
@@ -341,23 +386,24 @@ func (d *Desktop) moreGitHistory() {
 	if d.git.busy || d.git.view != 1 || repo == "" || cursor == "" {
 		return
 	}
-	selected := d.git.selectedCommit()
+	view := &d.git.historyView
+	selected, ref, revision := d.git.selectedCommit(), view.ref, view.revision
+	view.pageProblem = ""
 	d.runGit(15*time.Second, func(ctx context.Context, projects gitproject.Client) func() {
-		page, err := projects.History(ctx, repo, cursor, nil)
-		if err == gitproject.ErrVersionConflict {
+		page, err := projects.History(ctx, repo, cursor, nil, ref)
+		if errors.Is(err, gitproject.ErrVersionConflict) || (err == nil && page.Revision != revision) {
 			return d.loadGit
 		}
 		return func() {
 			d.scheduleGitRefresh()
 			if err != nil {
-				d.git.message = err.Error()
+				view.pageProblem = err.Error()
 				return
 			}
-			d.git.message = ""
 			page.Commits = slices.Concat(d.git.history, page.Commits)
 			d.setGitHistory(page, selected)
 		}
-	})
+	}, func(err error) { view.pageProblem = err.Error() })
 }
 
 func groupedGitChanges(changes []sdk.Change) []sdk.Change {
@@ -384,7 +430,8 @@ func (d *Desktop) scheduleGitRefresh() {
 				return
 			}
 			d.git.nextRefresh = nil
-			if !d.closing && d.git.show && !d.pluginUI.show && !d.git.write.open && d.git.repository.ID == repo {
+			if !d.closing && d.git.show && !d.pluginUI.show && !d.git.write.open && d.git.repository.ID == repo &&
+				(d.git.view != 1 || d.git.historyView.problem == "" || d.git.historyView.problem == string(gitproject.ErrVersionConflict)) {
 				d.refreshGit(false)
 			}
 		})
@@ -440,6 +487,7 @@ func (d *Desktop) loadCommitFiles() {
 		return
 	}
 	d.git.file, d.git.staged = "", false
+	d.git.changes, d.git.selected = nil, -1
 	d.clearGitDiff()
 	d.loadGit()
 }
@@ -701,28 +749,58 @@ func (d *Desktop) gitHistoryRows(c *ui.Context, headerHeight float32) {
 	state.RowHeight = max(29, c.Theme().FontSize+12)
 	state.Key = func(row int) any { return history[row].Hash }
 	state.NearEnd = 2
-	state.EndReached = func(int) { d.moreGitHistory() }
+	state.EndReached = func(int) {
+		if d.git.historyView.pageProblem == "" {
+			d.moreGitHistory()
+		}
+	}
 	columns := []ui.TableColumn{
 		{Title: gitLabel(c, "subject"), ID: "subject", MinWidth: 120},
 		{Title: gitLabel(c, "author"), ID: "author", Width: 100},
 		{Title: gitLabel(c, "date"), ID: "date", Width: 90},
 		{Title: gitLabel(c, "commit_oid"), ID: "commit", Width: 72},
 	}
-	workspaceTableFrame(c, headerHeight).FillWidth().Grow(1).Children(func() {
-		ui.Table(c.Key("git-commits"), state, columns, len(history), func(row, col int) {
-			commit := history[row]
-			date := commit.Date
-			if stamp, err := time.Parse(time.RFC3339, date); err == nil {
-				date = stamp.Format("01-02 15:04")
+	graph := &d.git.historyView.graph
+	withGraph := d.git.historyView.revision != ""
+	if withGraph {
+		columns[0].MinWidth = 210
+		columns = append([]ui.TableColumn{{Title: gitLabel(c, "history_graph"), ID: "graph", Fixed: true,
+			Width: graph.width()}}, columns...)
+	}
+	ui.Column(c.Key("git-history-panel")).FillWidth().Grow(1).MinHeight(0).Children(func() {
+		d.gitHistoryControls(c)
+		workspaceTableFrame(c, headerHeight).FillWidth().Grow(1).Children(func() {
+			ui.Table(c.Key("git-commits"), state, columns, len(history), func(row, col int) {
+				commit := history[row]
+				if withGraph {
+					if col == 0 {
+						graph.draw(c, row)
+						return
+					}
+					col--
+					if col == 0 {
+						d.gitHistorySubject(c, commit)
+						return
+					}
+				}
+				date := commit.Date
+				if stamp, err := time.Parse(time.RFC3339, date); err == nil {
+					date = stamp.Format("01-02 15:04")
+				}
+				values := [4]string{commit.Subject, commit.Author, date, commit.ShortOID}
+				ui.Text(c, values[col]).SingleLine().Tooltip(values[col])
+			}).FillWidth().Grow(1).MinHeight(0).OnChange(d.loadCommitFiles)
+			if d.git.historyNext != "" {
+				ui.Row(c).FillWidth().Padding(2, 8).Shrink(0).AlignItems(ui.Center).
+					BorderWidth(1, 0, 0, 0).BorderColor(paletteColors(c).divider).Children(func() {
+					label := gitLabel(c, "more")
+					if problem := d.git.historyView.pageProblem; problem != "" {
+						label = gitLabel(c, "history_retry")
+						ui.Text(c, gitError(c, problem, false)).MinWidth(0).Grow(1).SingleLine()
+					}
+					iconSettingsButton(c.Key("git-history-more"), label, d.git.busy, d.moreGitHistory)
+				})
 			}
-			values := [4]string{commit.Subject, commit.Author, date, commit.ShortOID}
-			ui.Text(c, values[col]).SingleLine().Tooltip(values[col])
-		}).FillWidth().Grow(1).MinHeight(0).OnChange(d.loadCommitFiles)
-		if d.git.historyNext != "" {
-			ui.Row(c).FillWidth().Padding(2, 8).Shrink(0).AlignItems(ui.Center).
-				BorderWidth(1, 0, 0, 0).BorderColor(paletteColors(c).divider).Children(func() {
-				iconSettingsButton(c.Key("git-history-more"), gitLabel(c, "more"), d.git.busy, d.moreGitHistory)
-			})
-		}
+		})
 	})
 }
