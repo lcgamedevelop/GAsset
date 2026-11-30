@@ -9,6 +9,18 @@ inputs:
 runs:
   using: composite
   steps:
+    - name: Use the runner's local cache
+      shell: bash
+      run: |
+        root="${RUNNER_TOOL_CACHE:?}/gasset-ci"
+        mkdir -p "$root/cache/go-build" "$root/cache/go-mod" "$root/cache/npm" "$root/cache/xdg"
+        {
+          printf 'GASSET_CI_ROOT=%s\n' "$root"
+          printf 'GOCACHE=%s/cache/go-build\n' "$root"
+          printf 'GOMODCACHE=%s/cache/go-mod\n' "$root"
+          printf 'NPM_CONFIG_CACHE=%s/cache/npm\n' "$root"
+          printf 'XDG_CACHE_HOME=%s/cache/xdg\n' "$root"
+        } >> "$GITHUB_ENV"
     - name: Install Linux test dependencies
       shell: bash
       run: |
@@ -17,12 +29,11 @@ runs:
     - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
       with:
         go-version-file: ${{ inputs.project }}/go.mod
-        cache-dependency-path: ${{ inputs.project }}/go.sum
+        cache: false
     - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
       with:
         node-version: '24'
-        cache: npm
-        cache-dependency-path: ${{ inputs.project }}/src/viewer/package-lock.json
+        package-manager-cache: false
     - name: Test the release contract
       shell: bash
       run: node --test src/build/release.test.mjs

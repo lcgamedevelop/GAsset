@@ -1,7 +1,7 @@
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
-import { appendFile, copyFile, mkdir, mkdtemp, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs, promisify } from "node:util";
@@ -83,7 +83,6 @@ async function assemble() {
         await writeFile(join(downloads, checksumsName), sums);
         await writeFile(join(downloads, receiptName), `${JSON.stringify(receipt, null, 2)}\n`);
         await rename(downloads, output);
-        if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `tag=${tag}\n`);
         console.log(`Assembled ${desktopTargets.length} packages for ${tag} at ${revision}`);
     } finally {
         await rm(work, { recursive: true, force: true });
@@ -152,14 +151,14 @@ async function assetChecksums(directory, notes) {
 async function verify() {
     const actual = JSON.parse(await readFile(join(output, receiptName), "utf8"));
     if (Object.entries(receipt).some(([key, value]) => actual[key] !== value)) {
-        throw new Error("Artifact provenance does not match the selected release");
+        throw new Error("Local package provenance does not match the selected release");
     }
     const notes = normalizeReleaseNotes(await readFile(join(output, notesName), "utf8"));
     const { assets, sums } = await assetChecksums(output, notes);
     if (await readFile(join(output, checksumsName), "utf8") !== sums) throw new Error("Release checksums do not match the assets");
     assets.push(await fileIdentity(join(output, checksumsName)));
     const entries = await readdir(output);
-    if (entries.length !== assets.length + 1) throw new Error("The artifact contains unexpected files");
+    if (entries.length !== assets.length + 1) throw new Error("The release directory contains unexpected files");
     console.log(`Verified ${assets.length} assets for ${tag} at ${revision}`);
     return assets;
 }
