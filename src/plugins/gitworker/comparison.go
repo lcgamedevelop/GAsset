@@ -43,7 +43,14 @@ func captureGitComparison(ctx context.Context, _ *mcp.CallToolRequest, req sdk.G
 	if err != nil {
 		return nil, pair, err
 	}
-	pair.Before = captureComparisonSide(ctx, repo, before, req.Root, req.File, filepath.Join(req.Scratch, "before"))
+	previous := req.File
+	if req.Revision != "" {
+		previous, err = previousCommitPath(ctx, before.tree, after.tree, req.File)
+		if err != nil {
+			return nil, pair, err
+		}
+	}
+	pair.Before = captureComparisonSide(ctx, repo, before, req.Root, previous, filepath.Join(req.Scratch, "before"))
 	pair.After = captureComparisonSide(ctx, repo, after, req.Root, req.File, filepath.Join(req.Scratch, "after"))
 	if err := VerifyWorktreeIdentity(req.Root, req.Identity); err != nil {
 		return nil, sdk.GitComparisonPair{}, err
@@ -236,6 +243,12 @@ func (source comparisonSource) read(ctx context.Context, repo *git.Repository, r
 			return nil, err
 		}
 		mode, hash = entry.Mode, entry.Hash
+	}
+	if mode == filemode.Submodule {
+		return readComparisonBytes(ctx, strings.NewReader("Subproject commit "+hash.String()+"\n"), limit)
+	}
+	if mode == filemode.Dir {
+		return nil, nil
 	}
 	if !mode.IsRegular() && mode != filemode.Executable {
 		return nil, errors.New("the Git entry is not a regular file")

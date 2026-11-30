@@ -25,6 +25,7 @@ type gitState struct {
 	busy         bool
 	generation   uint64
 	operation    context.CancelFunc
+	poll         context.CancelFunc
 	nextRefresh  *time.Timer
 	view         int
 	branch       string
@@ -102,6 +103,10 @@ func (d *Desktop) openGitScope(scope gitScope) {
 
 func (d *Desktop) stopGitWork() {
 	d.git.generation++
+	if d.git.poll != nil {
+		d.git.poll()
+		d.git.poll = nil
+	}
 	if d.git.operation != nil {
 		d.git.operation()
 		d.git.operation = nil
@@ -126,11 +131,21 @@ func (d *Desktop) closeGitPage() {
 }
 
 func (d *Desktop) runGit(timeout time.Duration, work func(context.Context, gitproject.Client) func(), onFailure ...func(error)) {
+	d.runGitWork(timeout, false, work, onFailure...)
+}
+
+func (d *Desktop) runGitWork(timeout time.Duration, background bool, work func(context.Context, gitproject.Client) func(), onFailure ...func(error)) {
 	scope := d.git.scope
 	if !scope.assigned() || !d.git.show {
 		return
 	}
-	d.stopGitWork()
+	if background {
+		if d.git.busy || d.git.poll != nil {
+			return
+		}
+	} else {
+		d.stopGitWork()
+	}
 	epoch := d.git.generation
 	end := func() {}
 	if scope.Session != nil {
@@ -138,7 +153,9 @@ func (d *Desktop) runGit(timeout time.Duration, work func(context.Context, gitpr
 		end, err = scope.Session.BeginWork()
 		if err != nil {
 			d.git.message = err.Error()
-			d.git.write.running = false
+			if !background {
+				d.git.write.running = false
+			}
 			if len(onFailure) > 0 {
 				onFailure[0](err)
 			}
@@ -146,8 +163,12 @@ func (d *Desktop) runGit(timeout time.Duration, work func(context.Context, gitpr
 		}
 	}
 	ctx, cancel := context.WithTimeout(scope.context(d.context), timeout)
-	d.git.operation = cancel
-	d.git.busy = true
+	if background {
+		d.git.poll = cancel
+	} else {
+		d.git.operation = cancel
+		d.git.busy = true
+	}
 	viewKey := scope.viewKey()
 	viewID := d.git.viewIDs[viewKey]
 	go func() {
@@ -155,7 +176,7 @@ func (d *Desktop) runGit(timeout time.Duration, work func(context.Context, gitpr
 		defer cancel()
 		client, closeClient, err := scope.connect(ctx, d.localMCP)
 		defer closeClient()
-		if err == nil {
+		if err == nil && !background {
 			viewID, err = desktopGitView(ctx, client, viewID)
 			client.ViewID = viewID
 		}
@@ -167,18 +188,27 @@ func (d *Desktop) runGit(timeout time.Duration, work func(context.Context, gitpr
 			if d.closing || !d.git.show || d.git.scope != scope || d.git.generation != epoch {
 				return
 			}
-			d.git.operation, d.git.busy = nil, false
+			if background {
+				d.git.poll = nil
+			} else {
+				d.git.operation, d.git.busy = nil, false
+			}
 			if err != nil {
-				d.git.message, d.git.write.running = err.Error(), false
+				d.git.message = err.Error()
+				if !background {
+					d.git.write.running = false
+				}
 				if len(onFailure) > 0 {
 					onFailure[0](err)
 				}
 				return
 			}
-			if d.git.viewIDs == nil {
-				d.git.viewIDs = make(map[string]string)
+			if !background {
+				if d.git.viewIDs == nil {
+					d.git.viewIDs = make(map[string]string)
+				}
+				d.git.viewIDs[viewKey] = viewID
 			}
-			d.git.viewIDs[viewKey] = viewID
 			publish()
 		})
 	}()
@@ -269,10 +299,14 @@ func (d *Desktop) loadGit() {
 
 func (d *Desktop) refreshGit(refreshComparison bool) {
 	repo, view, previously := d.git.repository.ID, d.git.view, d.git.selectedCommit()
-	file, staged := d.git.file, d.git.staged
+	file, selectedStaged := d.git.file, d.git.staged
 	comparing, dark := d.git.scope.Comparison, mygo.Theme.IsDark()
 	canWrite := !d.git.scope.ReadOnly
-	retainComparison := !refreshComparison && d.git.comparison != nil && d.git.comparison.result.Visual
+	moveSelection := view == 0 && file != "" && d.git.fileChanges.indexPath == file
+	targetStaged := d.git.fileChanges.indexStaged
+	const visualRefreshInterval = 10 * time.Second
+	retainComparison := !refreshComparison && !moveSelection && d.git.comparison != nil &&
+		d.git.comparison.result.Visual && (view == 1 || time.Since(d.git.comparison.readAt) < visualRefreshInterval)
 	historyView := d.git.historyView
 	branchHistory := d.git.scope.BranchHistory
 	cached := sdk.History{Head: d.git.historyHead, Cursor: d.git.historyNext, Commits: d.git.history,
@@ -280,7 +314,7 @@ func (d *Desktop) refreshGit(refreshComparison bool) {
 	if repo == "" {
 		return
 	}
-	if view == 1 {
+	if view == 1 && (refreshComparison || !d.git.commitFiles.ready) {
 		d.git.commitFiles.begin(previously)
 	}
 	timeout := 15 * time.Second
@@ -290,7 +324,8 @@ func (d *Desktop) refreshGit(refreshComparison bool) {
 	if comparing && !retainComparison && file != "" {
 		timeout = 55 * time.Second
 	}
-	d.runGit(timeout, func(ctx context.Context, projects gitproject.Client) func() {
+	d.runGitWork(timeout, !refreshComparison, func(ctx context.Context, projects gitproject.Client) func() {
+		staged := selectedStaged
 		var status sdk.RepositoryStatus
 		var stagedProblem string
 		var statusReady bool
@@ -307,6 +342,9 @@ func (d *Desktop) refreshGit(refreshComparison bool) {
 		if view == 0 {
 			status, stagedProblem, err = readGitFileStatus(ctx, projects, repo, canWrite)
 			statusReady = err == nil
+			if statusReady && moveSelection {
+				staged = gitStageSelectionAfterWrite(status.Changes, file, targetStaged)
+			}
 			if err == nil && !retainComparison && file != "" && slices.ContainsFunc(status.Changes, func(change sdk.Change) bool {
 				return change.Path == file && change.Staged == staged
 			}) {
@@ -331,6 +369,9 @@ func (d *Desktop) refreshGit(refreshComparison bool) {
 		return func() {
 			d.scheduleGitRefresh()
 			d.git.message = ""
+			if view == 0 && !statusReady && d.git.fileChanges.indexProblem != "" {
+				return
+			}
 			if err != nil {
 				d.git.message = err.Error()
 				if !historyReady && !statusReady {
@@ -361,6 +402,7 @@ func (d *Desktop) refreshGit(refreshComparison bool) {
 				d.git.commitFiles.setCommit(current)
 				if committedReady {
 					d.git.commitFiles.publish(previously, committed.Changes)
+					d.git.commitFiles.truncated = committed.Truncated
 				} else if err != nil {
 					d.git.commitFiles.fail(previously, err)
 				}
@@ -374,15 +416,24 @@ func (d *Desktop) refreshGit(refreshComparison bool) {
 			})
 			if view == 0 {
 				d.git.selected = index
+				if index >= 0 {
+					d.git.staged = staged
+				}
 			}
 			if index < 0 {
 				d.git.file = ""
 				d.clearGitDiff()
 			} else if err == nil && !retainComparison {
 				d.publishGitComparison(result, visual)
+			} else if selectedStaged != staged {
+				d.clearGitDiff()
 			}
 		}
 	}, func(err error) {
+		d.scheduleGitRefresh()
+		if view == 0 && d.git.fileChanges.indexProblem != "" {
+			d.git.message = ""
+		}
 		if view == 1 {
 			d.git.historyView.problem = err.Error()
 			d.git.commitFiles.fail(previously, err)
@@ -438,8 +489,7 @@ func (d *Desktop) scheduleGitRefresh() {
 				return
 			}
 			d.git.nextRefresh = nil
-			if !d.closing && d.git.show && !d.pluginUI.show && !d.git.write.open && d.git.repository.ID == repo &&
-				(d.git.view != 1 || d.git.historyView.problem == "" || d.git.historyView.problem == string(gitproject.ErrVersionConflict)) {
+			if !d.closing && d.git.show && !d.pluginUI.show && !d.git.write.open && !d.git.busy && d.git.repository.ID == repo {
 				d.refreshGit(false)
 			}
 		})
@@ -512,7 +562,7 @@ func (d *Desktop) gitPage(c *ui.Context, width, height float32) {
 			d.gitProjectsPage(c, width-2*x, headerHeight, gap)
 			return
 		}
-		if d.git.nextRefresh == nil && !d.git.busy && !d.git.write.open {
+		if d.git.nextRefresh == nil && d.git.poll == nil && !d.git.busy && !d.git.write.open {
 			d.scheduleGitRefresh()
 		}
 		d.gitRepositoryHeader(c, compact)
@@ -594,11 +644,6 @@ func (d *Desktop) gitRepositoryHeader(c *ui.Context, compact bool) {
 				d.gitStageButton(c, change, d.git.busy || d.git.write.open || d.git.write.pending, false)
 			}
 		}
-		d.settingsActionIcon(c.Key("git-refresh"), "refresh", gitLabel(c, "refresh_page")).
-			Shrink(0).Disabled(d.git.busy).OnClick(d.loadGit)
-		ui.PrimaryButton(c.Key("git-commit-dialog"), gitLabel(c, "commit")).Height(28).Shrink(0).
-			Label(gitLabel(c, "commit_dialog")).Disabled(d.git.scope.ReadOnly || !d.git.statusReady || d.git.busy || d.git.write.open).
-			OnClick(d.focusGitCommitDraft)
 	})
 }
 
@@ -636,7 +681,16 @@ func (d *Desktop) gitDiffPanel(c *ui.Context, headerHeight float32, compact bool
 				AlignItems(ui.Center).Background(colors.raised).BorderWidth(0, 0, 1, 0).BorderColor(colors.divider).
 				Children(func() {
 					d.applicationIcon(c, "file", 16)
-					ui.Text(c, d.git.file).SingleLine().Bold().Grow(1).MinWidth(0).Tooltip(d.git.file)
+					pathLabel := d.git.file
+					if d.git.view == 1 {
+						for _, file := range d.git.commitFiles.changes {
+							if file.Path == d.git.file && file.PreviousPath != "" {
+								pathLabel = file.PreviousPath + " → " + file.Path
+								break
+							}
+						}
+					}
+					ui.Text(c, pathLabel).SingleLine().Bold().Grow(1).MinWidth(0).Tooltip(pathLabel)
 					d.gitComparisonToggle(c)
 					if compact && !d.git.visualComparison() {
 						ui.Text(c, comparison).SingleLine().MinWidth(0).TextColor(colors.muted).Tooltip(comparison)

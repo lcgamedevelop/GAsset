@@ -7,6 +7,7 @@ import (
 	"image/png"
 	"math"
 	"strings"
+	"time"
 
 	"github.com/egoist/mygo/ui"
 	"github.com/egoist/mygo/ui/editor"
@@ -16,6 +17,7 @@ import (
 )
 
 type gitComparisonView struct {
+	readAt  time.Time
 	result  sdk.ComparisonResult
 	picture [2]*ui.Bitmap
 	mode    int
@@ -81,6 +83,9 @@ func (d *Desktop) publishGitComparison(result sdk.Difference, current *gitCompar
 		current.camera = last.camera
 		current.camera.dragging = false
 	}
+	if current != nil {
+		current.readAt = time.Now()
+	}
 	d.git.comparison = current
 	if current == nil || current.result.Text {
 		d.showGitDiff(result)
@@ -144,11 +149,7 @@ func (d *Desktop) gitComparisonPictures(c *ui.Context, old, updated string, rowH
 	colors := paletteColors(c)
 	ui.Row(c.Key("compare-zoom")).FillWidth().MinWidth(0).Height(30).Shrink(0).Padding(0, 7).Gap(5).
 		AlignItems(ui.Center).BorderWidth(0, 0, 1, 0).BorderColor(colors.divider).Children(func() {
-		label := gitLabel(c, "compare_linked")
-		if d.git.view == 0 {
-			label = gitLabel(c, "compare_pinned")
-		}
-		settingsLine(c, label).Grow(1).TextColor(colors.muted)
+		settingsLine(c, gitLabel(c, "compare_linked")).Grow(1).TextColor(colors.muted)
 		ui.Button(c.Key("zoom-out"), "−").Label(gitLabel(c, "compare_zoom_out")).Tooltip(gitLabel(c, "compare_zoom_out")).
 			Height(24).OnClick(func() { view.camera.zoom(1/1.25, 0, 0) })
 		ui.Button(c.Key("zoom-in"), "+").Label(gitLabel(c, "compare_zoom_in")).Tooltip(gitLabel(c, "compare_zoom_in")).

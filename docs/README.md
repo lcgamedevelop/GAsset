@@ -43,6 +43,7 @@ The project overview explains installation and the desktop and headless modes. [
 - [Git branch history](current/class-diagrams/git-history-branches.mmd) · [Commit history artboards](current/design/51-git-history-branches.uipreview)
 - [Git changed files list and tree](current/class-diagrams/git-commit-file-views.mmd) · [Changed files artboards](current/design/52-git-commit-file-views.uipreview)
 - [Git staging and inline commit](current/class-diagrams/git-inline-commit.mmd) · [File changes and commit artboards](current/design/53-git-inline-commit.uipreview)
+- [Direct Git operations](current/class-diagrams/git-direct-operations.mmd) · [Operation artboards](current/design/53-git-inline-commit.uipreview)
 - [MCP Files views and reviewed paste](current/class-diagrams/mcp-files-view.mmd)
 
 ## Plans

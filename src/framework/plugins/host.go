@@ -166,7 +166,7 @@ func gitBundleUpgrade(current Package, bundled sdk.Manifest) bool {
 	if current.ID != "git" || bundled.Version == current.Version {
 		return false
 	}
-	return sdk.SupportsGitComparison(bundled.Actions) && (!sdk.SupportsGitComparison(current.Actions) || current.Version == "1.1.0") ||
+	return current.Version == "1.2.0" || sdk.SupportsGitComparison(bundled.Actions) && (!sdk.SupportsGitComparison(current.Actions) || current.Version == "1.1.0") ||
 		slices.Contains(bundled.Actions, sdk.GitBranchesAction) && !slices.Contains(current.Actions, sdk.GitBranchesAction)
 }
 

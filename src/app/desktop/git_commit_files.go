@@ -19,6 +19,7 @@ type gitCommitFileKey struct {
 
 type gitCommitFilesView struct {
 	mode                   int
+	truncated              bool
 	commit                 string
 	loading, ready         bool
 	problem                string
@@ -70,7 +71,7 @@ func (v *gitCommitFilesView) publish(oid string, changes []sdk.Change) {
 		for !known[key] {
 			known[key] = true
 			parent := gitCommitFileKey{}
-			if !strings.Contains(key.path, " => ") {
+			if !v.legacyCaption(key) {
 				if dir := path.Dir(key.path); dir != "." && dir != "/" {
 					parent = gitCommitFileKey{path: dir, directory: true}
 				}
@@ -102,7 +103,7 @@ func (v *gitCommitFilesView) publish(oid string, changes []sdk.Change) {
 
 func (v *gitCommitFilesView) setMode(file string) {
 	v.reveal = file != ""
-	if v.mode == gitCommitFilesTree && v.reveal && !strings.Contains(file, " => ") {
+	if v.mode == gitCommitFilesTree && v.reveal && !v.legacyCaption(gitCommitFileKey{path: file}) {
 		for dir := path.Dir(file); dir != "." && dir != "/"; dir = path.Dir(dir) {
 			v.tree.Open.Add(gitCommitFileKey{path: dir, directory: true})
 		}
@@ -136,6 +137,8 @@ func (d *Desktop) gitCommitFilesPane(c *ui.Context, headerHeight float32) {
 		message = gitError(c, view.problem, false)
 	case view.loading:
 		message = gitLabel(c, "commit_files_loading")
+	case view.truncated:
+		message = gitLabel(c, "paths_truncated")
 	case view.ready && len(view.changes) == 0:
 		message = gitLabel(c, "commit_files_empty")
 	}
@@ -179,7 +182,11 @@ func (d *Desktop) gitCommitList(c *ui.Context, columns []ui.TableColumn) {
 	}
 	ui.Table(c.Key("git-commit-files-list"), state, columns, len(view.changes), func(row, col int) {
 		change := view.changes[row]
-		d.gitCommitFileCell(c, change, change.Path, false, col)
+		label := change.Path
+		if change.PreviousPath != "" {
+			label = change.PreviousPath + " → " + change.Path
+		}
+		d.gitCommitFileCell(c, change, label, false, col)
 	}).FillWidth().Grow(1).MinHeight(0).OnChange(func() {
 		if i := view.listCursor; i >= 0 && i < len(view.changes) {
 			d.chooseGitCommitFile(view.changes[i])
@@ -192,7 +199,7 @@ func (d *Desktop) gitCommitTree(c *ui.Context, columns []ui.TableColumn) {
 	state := &view.tree
 	state.List.Selected = &view.treeCursor
 	state.List.RowHeight = max(29, c.Theme().FontSize+12)
-	state.List.Label = func(row int) string { return gitCommitFileName(state.Item(row).path) }
+	state.List.Label = func(row int) string { return view.fileName(state.Item(row)) }
 	state.Prefix = func(row ui.OutlineRow) {
 		width := state.List.Columns.Widths[columns[0].ID]
 		if width <= 0 {
@@ -214,7 +221,7 @@ func (d *Desktop) gitCommitTree(c *ui.Context, columns []ui.TableColumn) {
 			if key.directory {
 				change.Path = key.path
 			}
-			d.gitCommitFileCell(c, change, gitCommitFileName(key.path), key.directory, col)
+			d.gitCommitFileCell(c, change, view.fileName(key), key.directory, col)
 		}).FillWidth().Grow(1).MinHeight(0).OnChange(func() {
 		if i := view.treeCursor; i >= 0 && i < state.Rows() {
 			d.chooseGitCommitFile(view.records[state.Item(i)])
@@ -241,11 +248,15 @@ func (d *Desktop) gitCommitTree(c *ui.Context, columns []ui.TableColumn) {
 	view.fileVisible, view.reveal = row >= 0, false
 }
 
-func gitCommitFileName(file string) string {
-	if strings.Contains(file, " => ") {
-		return file
+func (v *gitCommitFilesView) legacyCaption(key gitCommitFileKey) bool {
+	return !key.directory && v.records[key].Status == "Changed" && strings.Contains(key.path, " => ")
+}
+
+func (v *gitCommitFilesView) fileName(key gitCommitFileKey) string {
+	if v.legacyCaption(key) {
+		return key.path
 	}
-	return path.Base(file)
+	return path.Base(key.path)
 }
 
 func (d *Desktop) gitCommitFileCell(c *ui.Context, change sdk.Change, label string, directory bool, col int) {

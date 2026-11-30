@@ -8,7 +8,7 @@ Files and Git use the compact controls, insets, table edges, and selection color
 | --- | --- | --- |
 | Files | The path and tools form the first row of each pane. The results surface uses the inset frame and gives table views a compact header. Columns shows one folder level per column. | Each pane owns its navigation, search, filters, Details, Icons, Tree and Columns, info, sorting, selection, split actions, context menus, and file drops. Task Center stays by Size in the pane footer. |
 | Git Projects | The header identifies Git and the workspace. Add and Refresh sit on the right. Project rows align name and root inside the same table frame. | Click a project name to open it. Add opens the existing registration dialog with path, picker, and folder drop. An unavailable row keeps Retry and the project menu. |
-| Git Repository | The visible Git Projects back button precedes repository context. Refresh and Commit use the same header. Compact tabs lead into the changes or history list beside the existing diff. | Return to Git Projects, select changed files and commits, stage or unstage, review the staged snapshot, and confirm a local commit. Commit history retains its Load More action and file drill-down. |
+| Git Repository | The visible Git Projects back button precedes repository context. The active repository refreshes automatically in both tabs. The commit form sits below the file sections in File changes. Compact tabs lead into the changes or history list beside the existing diff. | Return to Git Projects, select changed files and commits, stage or unstage, review the staged snapshot, and confirm a local commit. Commit history retains its Load More action and file drill-down. |
 
 ## Presentation and State
 

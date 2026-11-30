@@ -83,16 +83,19 @@ type RepositoryRequest struct {
 }
 
 type Change struct {
-	Path    string `json:"path"`
-	Status  string `json:"status"`
-	Removed bool   `json:"removed,omitempty"`
-	Staged  bool   `json:"staged,omitempty"`
+	Path         string `json:"path"`
+	Status       string `json:"status"`
+	Removed      bool   `json:"removed,omitempty"`
+	Staged       bool   `json:"staged,omitempty"`
+	PreviousPath string `json:"previous_path,omitempty"`
 }
 
 type RepositoryStatus struct {
-	Branch  string   `json:"branch"`
-	Head    string   `json:"head,omitempty"`
-	Changes []Change `json:"changes"`
+	Branch        string   `json:"branch"`
+	Head          string   `json:"head,omitempty"`
+	Changes       []Change `json:"changes"`
+	Truncated     bool     `json:"truncated,omitempty"`
+	StatusProblem string   `json:"status_problem,omitempty"`
 }
 
 type CommitReview struct {

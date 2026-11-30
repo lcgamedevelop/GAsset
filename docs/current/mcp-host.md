@@ -123,6 +123,8 @@ Use an ASCII request ID of 1 to 96 letters, digits, underscores, or hyphens. An 
 
 Call `gasset.framework.operation.get` on the original host with `request_id` after a response is lost. The result includes its state, target, admission generations, and any available Git receipt. Completed outcomes are kept in the workspace catalog and can be read under the same account after Git is disabled or uninstalled and after the host restarts. A request interrupted before its outcome was saved can report `unknown`. Inspect the repository before a fresh commit in that case. [Journal](../../src/framework/library/command_journal.go) · [Git review and commit](plugins/git.md)
 
+A completed request can have `effects: "failed"` when Git failed and the observed checkout and index still match the reviewed state. Its `diagnostic` contains Git's error. After resolving the error, obtain a current review and use a fresh request ID.
+
 ## Verification
 
 Run the isolated headless Git lifecycle test through application and workspace MCP. Check empty-state registration, view isolation, stale generations, duplicate commit requests, receipt lookup after restart, and Git uninstall and restoration. The MyGo UI tester covers the remote route, write permissions, terminal action, and uninstall confirmation. The Windows x64 single executable supports packaged HTTPS MCP and desktop startup with `--hidden`. [Headless test](../../src/app/headless/mcp_git_test.go) · [UI tester](../../src/app/desktop/mcp_ui_test.go) · [Windows build](building.md)

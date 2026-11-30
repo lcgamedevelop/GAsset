@@ -291,9 +291,6 @@ screen git-changes "Git · File Changes" size=1920x1080 at=1984,1144
   text repo.name rect=358,10,150,30 value="GameClient" fontSize=15 color=role:text fontRole=medium
   icon repo.branch.icon rect=515,17,15,15 name=CUI_ICON_GIT_BRANCH color=role:text_muted
   text repo.branch.name rect=539,13,110,24 value="main" fontSize=13 color=role:text_muted
-  rect repo.commit.border rect=1811,10,86,30 fill=role:divider radius=5
-  rect repo.commit.fill rect=1812,11,84,28 fill=role:surface radius=4
-  text repo.commit.label rect=1815,13,78,24 value="Commit" fontSize=13 color=role:text alignment=center
   rect repo.toolbar-divider rect=202,51,1718,1 fill=role:divider
   text repo.changes.tab rect=224,58,82,29 value="File changes" fontSize=13 color=role:text fontRole=medium alignment=center
   rect repo.active-tab rect=229,88,72,2 fill=role:control_border
@@ -317,6 +314,12 @@ screen git-changes "Git · File Changes" size=1920x1080 at=1984,1144
   text changes.staged.settings.name rect=247,247,247,25 value="Settings/Interface.json" fontSize=13 color=role:text
   text changes.staged.settings.state rect=499,247,67,25 value="Modified" fontSize=12 color=role:text_muted
   text changes.staged.settings.action rect=568,247,62,25 value="Unstage" fontSize=13 color=role:text alignment=right
+  rect changes.draft.rule rect=202,966,440,1 fill=role:divider
+  rect changes.draft.field rect=214,976,414,60 fill=role:raised radius=4
+  text changes.draft.placeholder rect=223,982,395,24 value="Commit message" fontSize=13 color=role:text_muted
+  text changes.draft.target rect=214,1048,250,24 value="Commit to main" fontSize=12 color=role:text_muted
+  rect changes.draft.review rect=481,1041,147,29 fill=role:raised radius=4
+  text changes.draft.review.label rect=486,1046,137,24 value="Review and commit" fontSize=13 color=role:text_muted alignment=center
   icon diff.file.icon rect=661,105,15,15 name=file color=role:text
   text diff.file.path rect=684,100,1120,26 value="Settings/Interface.json" fontSize=13 color=role:text fontRole=medium
   rect diff.heading rect=643,134,1277,33 fill=role:hover
@@ -385,9 +388,6 @@ screen git-history "Git · Commit History" size=1920x1080 at=3968,1144
   text repo.name rect=358,10,150,30 value="GameClient" fontSize=15 color=role:text fontRole=medium
   icon repo.branch.icon rect=515,17,15,15 name=CUI_ICON_GIT_BRANCH color=role:text_muted
   text repo.branch.name rect=539,13,110,24 value="main" fontSize=13 color=role:text_muted
-  rect repo.commit.border rect=1811,10,86,30 fill=role:divider radius=5
-  rect repo.commit.fill rect=1812,11,84,28 fill=role:surface radius=4
-  text repo.commit.label rect=1815,13,78,24 value="Commit" fontSize=13 color=role:text alignment=center
   rect repo.toolbar-divider rect=202,51,1718,1 fill=role:divider
   text repo.changes.tab rect=224,58,82,29 value="File changes" fontSize=13 color=role:text_muted alignment=center
   text repo.history.tab rect=318,58,98,29 value="Commit history" fontSize=13 color=role:text fontRole=medium alignment=center
@@ -480,9 +480,6 @@ screen git-commit "Git · Local Commit" size=1920x1080 at=0,2288
   text repo.name rect=358,10,150,30 value="GameClient" fontSize=15 color=role:text fontRole=medium
   icon repo.branch.icon rect=515,17,15,15 name=CUI_ICON_GIT_BRANCH color=role:text_muted
   text repo.branch.name rect=539,13,110,24 value="main" fontSize=13 color=role:text_muted
-  rect repo.commit.border rect=1811,10,86,30 fill=role:divider radius=5
-  rect repo.commit.fill rect=1812,11,84,28 fill=role:surface radius=4
-  text repo.commit.label rect=1815,13,78,24 value="Commit" fontSize=13 color=role:text alignment=center
   rect repo.toolbar-divider rect=202,51,1718,1 fill=role:divider
   text repo.changes.tab rect=224,58,82,29 value="File changes" fontSize=13 color=role:text fontRole=medium alignment=center
   rect repo.active-tab rect=229,88,72,2 fill=role:control_border
@@ -599,9 +596,6 @@ screen git-changes-synced "Git · Changes After an AI Commit" size=1920x1080 at=
   text repo.name rect=358,10,150,30 value="GameClient" fontSize=15 color=role:text fontRole=medium
   icon repo.branch.icon rect=515,17,15,15 name=CUI_ICON_GIT_BRANCH color=role:text_muted
   text repo.branch.name rect=539,13,110,24 value="main" fontSize=13 color=role:text_muted
-  rect repo.commit.border rect=1811,10,86,30 fill=role:divider radius=5
-  rect repo.commit.fill rect=1812,11,84,28 fill=role:hover radius=4
-  text repo.commit.label rect=1815,13,78,24 value="Commit" fontSize=13 color=role:text_muted alignment=center
   rect repo.toolbar-divider rect=202,51,1718,1 fill=role:divider
   text repo.changes.tab rect=224,58,82,29 value="File changes" fontSize=13 color=role:text fontRole=medium alignment=center
   rect repo.active-tab rect=229,88,72,2 fill=role:control_border
@@ -690,9 +684,6 @@ screen git-synced "Git · Select an AI Commit" size=1920x1080 at=3968,2288
   text repo.name rect=358,10,150,30 value="GameClient" fontSize=15 color=role:text fontRole=medium
   icon repo.branch.icon rect=515,17,15,15 name=CUI_ICON_GIT_BRANCH color=role:text_muted
   text repo.branch.name rect=539,13,110,24 value="main" fontSize=13 color=role:text_muted
-  rect repo.commit.border rect=1811,10,86,30 fill=role:divider radius=5
-  rect repo.commit.fill rect=1812,11,84,28 fill=role:hover radius=4
-  text repo.commit.label rect=1815,13,78,24 value="Commit" fontSize=13 color=role:text_muted alignment=center
   rect repo.toolbar-divider rect=202,51,1718,1 fill=role:divider
   text repo.changes.tab rect=224,58,82,29 value="File changes" fontSize=13 color=role:text_muted alignment=center
   text repo.history.tab rect=318,58,98,29 value="Commit history" fontSize=13 color=role:text fontRole=medium alignment=center
@@ -794,9 +785,6 @@ screen git-binary "Git · Binary Changes" size=1920x1080 at=0,3432
   text repo.name rect=358,10,150,30 value="GameClient" fontSize=15 color=role:text fontRole=medium
   icon repo.branch.icon rect=515,17,15,15 name=CUI_ICON_GIT_BRANCH color=role:text_muted
   text repo.branch.name rect=539,13,110,24 value="main" fontSize=13 color=role:text_muted
-  rect repo.commit.border rect=1811,10,86,30 fill=role:divider radius=5
-  rect repo.commit.fill rect=1812,11,84,28 fill=role:surface radius=4
-  text repo.commit.label rect=1815,13,78,24 value="Commit" fontSize=13 color=role:text alignment=center
   rect repo.toolbar-divider rect=202,51,1718,1 fill=role:divider
   text repo.changes.tab rect=224,58,82,29 value="File changes" fontSize=13 color=role:text fontRole=medium alignment=center
   rect repo.active-tab rect=229,88,72,2 fill=role:control_border
@@ -861,9 +849,6 @@ screen git-commit-conflict "Git · Staged Changes" size=1920x1080 at=1984,3432
   text repo.name rect=358,10,150,30 value="GameClient" fontSize=15 color=role:text fontRole=medium
   icon repo.branch.icon rect=515,17,15,15 name=CUI_ICON_GIT_BRANCH color=role:text_muted
   text repo.branch.name rect=539,13,110,24 value="main" fontSize=13 color=role:text_muted
-  rect repo.commit.border rect=1811,10,86,30 fill=role:divider radius=5
-  rect repo.commit.fill rect=1812,11,84,28 fill=role:surface radius=4
-  text repo.commit.label rect=1815,13,78,24 value="Commit" fontSize=13 color=role:text alignment=center
   rect repo.toolbar-divider rect=202,51,1718,1 fill=role:divider
   text repo.changes.tab rect=224,58,82,29 value="File changes" fontSize=13 color=role:text fontRole=medium alignment=center
   rect repo.active-tab rect=229,88,72,2 fill=role:control_border

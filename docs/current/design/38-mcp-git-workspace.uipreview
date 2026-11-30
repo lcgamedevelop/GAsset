@@ -20,10 +20,6 @@ screen remote-git "Remote Git and MCP Terminal" size=1120x680 at=0,0
   icon context.icon rect=342,16,16,16 name=CUI_ICON_GIT_BRANCH color=#EF9B87
   text context.title rect=366,16,358,23 value="Studio / Assets / Asset Library" fontSize=13 color=role:text
   text context.branch rect=728,16,90,23 value="main" fontSize=12 color=role:text_muted
-  rect refresh rect=934,10,76,27 fill=role:raised radius=4
-  text refresh.label rect=938,15,68,22 value="Refresh" fontSize=13 color=role:text alignment=center
-  rect commit rect=1018,10,92,27 fill=role:action radius=4
-  text commit.label rect=1022,15,84,22 value="Commit" fontSize=13 color=role:action_text alignment=center
   rect tabs.changes rect=200,46,108,28 fill=role:selected radius=4
   text tabs.changes.label rect=204,51,100,23 value="File changes" fontSize=13 color=role:text alignment=center
   text tabs.history rect=321,51,141,23 value="Commit history" fontSize=13 color=role:text
@@ -36,10 +32,16 @@ screen remote-git "Remote Git and MCP Terminal" size=1120x680 at=0,0
   text projects.state rect=428,89,69,22 value="State" fontSize=12 color=role:text_muted
   rect project.active rect=201,139,314,31 fill=role:selected
   text project.group rect=208,119,209,22 value="Unstaged" fontSize=12 color=role:text_muted
-  text project.name rect=209,147,214,23 value="docs/README.md" fontSize=13 color=role:text
-  text project.state rect=428,147,74,23 value="Modified" fontSize=12 color=role:text_muted
-  rect stage.button rect=208,419,75,28 fill=role:raised radius=4
-  text stage.label rect=212,424,67,23 value="Stage" fontSize=13 color=role:text alignment=center
+  text project.name rect=209,147,167,23 value="docs/README.md" fontSize=13 color=role:text
+  text project.state rect=377,147,68,23 value="Modified" fontSize=12 color=role:text_muted
+  rect stage.button rect=450,142,58,24 fill=role:raised radius=4
+  text stage.label rect=454,146,50,21 value="Stage" fontSize=13 color=role:text alignment=center
+  rect draft.rule rect=201,371,314,1 fill=role:divider
+  rect draft.field rect=208,379,300,40 fill=role:raised radius=4
+  text draft.placeholder rect=215,384,281,21 value="Commit message" fontSize=13 color=role:text_muted
+  text draft.target rect=210,427,143,22 value="Commit to main" fontSize=12 color=role:text_muted
+  rect draft.review rect=366,422,142,27 fill=role:raised radius=4
+  text draft.review.label rect=371,426,132,22 value="Review and commit" fontSize=13 color=role:text_muted alignment=center
   rect diff.head rect=526,82,583,34 fill=role:raised
   text diff.title rect=536,90,503,23 value="docs/README.md" fontSize=13 color=role:text
   text diff.baseline rect=536,122,330,22 value="Index → Worktree" fontSize=12 color=role:text_muted

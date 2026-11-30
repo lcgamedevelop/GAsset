@@ -44,9 +44,8 @@ func TestGitInlineCommitDraftAndRowActions(t *testing.T) {
 		t.Fatalf("staged changes and valid draft did not enable review: %+v", node)
 	}
 	tester.SetSize(410, 125)
-	d.focusGitCommitDraft()
-	tester.Frame()
-	if editor, ok := tester.Access("Commit message"); !ok || !editor.Focused || editor.Offscreen {
+	tester.Scroll(409, 90, 0, 280)
+	if editor, ok := tester.Access("Commit message"); !ok || editor.Offscreen {
 		t.Fatalf("compact pane did not reveal the editor: %+v", editor)
 	}
 	tester.SetSize(455, 440)

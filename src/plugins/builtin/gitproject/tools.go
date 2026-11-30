@@ -222,7 +222,7 @@ func register(server *mcp.Server, p Projects, writes bool) {
 			value, err := p.History(ctx, in.RepositoryID, in.Cursor, in.Limit, in.Ref)
 			return nil, value, err
 		})
-	mcp.AddTool(server, &mcp.Tool{Name: toolPrefix + "commit_files", Description: "Read the files changed by a commit."},
+	mcp.AddTool(server, &mcp.Tool{Name: toolPrefix + "commit_files", Description: "Read changed Git paths against a commit's first parent, including rename sources."},
 		func(ctx context.Context, _ *mcp.CallToolRequest, in commitInput) (*mcp.CallToolResult, sdk.RepositoryStatus, error) {
 			if in.OID == "" {
 				return nil, sdk.RepositoryStatus{}, ErrInvalidPath
@@ -255,7 +255,7 @@ func register(server *mcp.Server, p Projects, writes bool) {
 		return
 	}
 	for _, action := range []string{"stage", "unstage"} {
-		mcp.AddTool(server, &mcp.Tool{Name: toolPrefix + action, Description: "Change whether the selected local file is staged."},
+		mcp.AddTool(server, &mcp.Tool{Name: toolPrefix + action, Description: "Change whether the selected local file is staged and report any separate status read failure."},
 			func(ctx context.Context, _ *mcp.CallToolRequest, in stageInput) (*mcp.CallToolResult, sdk.RepositoryStatus, error) {
 				value, err := p.SetStaged(ctx, in.RepositoryID, in.Path, action == "stage")
 				return nil, value, err

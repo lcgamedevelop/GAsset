@@ -20,9 +20,6 @@ screen list "Git · Changed files list" size=1240x720 at=0,0
   icon header.git rect=323,44,15,15 name=CUI_ICON_GIT_BRANCH color=role:text_muted
   text header.repo rect=344,41,102,21 value="GAsset" fontSize=15 fontRole=medium alignment=left color=role:text
   text header.branch rect=422,41,120,21 value="dev" fontSize=13 fontRole=body alignment=left color=role:text_muted
-  icon header.refresh rect=1127,45,15,15 name=refresh color=role:text_muted
-  rect header.commit.surface rect=1151,37,79,28 fill=role:raised radius=4
-  text header.commit.label rect=1155,41,71,21 value="Commit" fontSize=13 fontRole=body alignment=center color=role:text
   text changes.tab rect=207,77,87,21 value="File changes" fontSize=13 fontRole=body alignment=left color=role:text
   rect history.tab.surface rect=297,72,116,28 fill=role:selected radius=4
   text history.tab.label rect=301,76,108,21 value="Commit history" fontSize=13 fontRole=body alignment=center color=role:text
@@ -138,9 +135,6 @@ screen tree "Git · Changed files tree" size=1240x720 at=1280,0
   icon header.git rect=323,44,15,15 name=CUI_ICON_GIT_BRANCH color=role:text_muted
   text header.repo rect=344,41,102,21 value="GAsset" fontSize=15 fontRole=medium alignment=left color=role:text
   text header.branch rect=422,41,120,21 value="dev" fontSize=13 fontRole=body alignment=left color=role:text_muted
-  icon header.refresh rect=1127,45,15,15 name=refresh color=role:text_muted
-  rect header.commit.surface rect=1151,37,79,28 fill=role:raised radius=4
-  text header.commit.label rect=1155,41,71,21 value="Commit" fontSize=13 fontRole=body alignment=center color=role:text
   text changes.tab rect=207,77,87,21 value="File changes" fontSize=13 fontRole=body alignment=left color=role:text
   rect history.tab.surface rect=297,72,116,28 fill=role:selected radius=4
   text history.tab.label rect=301,76,108,21 value="Commit history" fontSize=13 fontRole=body alignment=center color=role:text

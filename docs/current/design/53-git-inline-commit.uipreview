@@ -8,9 +8,6 @@ screen inline "Git · File changes and commit message" size=1240x720 at=0,0
   icon header.back.icon rect=199,18,15,15 name=CUI_ICON_CHEVRON_LEFT color=role:text_muted
   text header.back.text rect=218,15,93,20 value="Git Projects" color=role:text fontSize=13 fontRole=body alignment=left
   text header.repo rect=330,15,160,20 value="GAsset · dev" color=role:text fontSize=13 fontRole=medium alignment=left
-  icon header.refresh rect=1127,18,15,15 name=refresh color=role:text_muted
-  rect header.commit.surface rect=1152,10,79,28 fill=role:raised radius=4
-  text header.commit.text rect=1156,14,71,20 value="Commit" color=role:text fontSize=13 fontRole=body alignment=center
   rect tabs.files.surface rect=196,48,102,28 fill=role:selected radius=4
   text tabs.files.text rect=200,52,94,20 value="File changes" color=role:text fontSize=13 fontRole=body alignment=center
   text tabs.history rect=307,52,128,20 value="Commit history" color=role:text fontSize=13 fontRole=body alignment=left
@@ -67,9 +64,6 @@ screen review "Git · Review staged files" size=1240x720 at=1280,0
   icon header.back.icon rect=199,18,15,15 name=CUI_ICON_CHEVRON_LEFT color=role:text_muted
   text header.back.text rect=218,15,93,20 value="Git Projects" color=role:text fontSize=13 fontRole=body alignment=left
   text header.repo rect=330,15,160,20 value="GAsset · dev" color=role:text fontSize=13 fontRole=medium alignment=left
-  icon header.refresh rect=1127,18,15,15 name=refresh color=role:text_muted
-  rect header.commit.surface rect=1152,10,79,28 fill=role:raised radius=4
-  text header.commit.text rect=1156,14,71,20 value="Commit" color=role:text fontSize=13 fontRole=body alignment=center
   rect tabs.files.surface rect=196,48,102,28 fill=role:selected radius=4
   text tabs.files.text rect=200,52,94,20 value="File changes" color=role:text fontSize=13 fontRole=body alignment=center
   text tabs.history rect=307,52,128,20 value="Commit history" color=role:text fontSize=13 fontRole=body alignment=left
@@ -141,9 +135,6 @@ screen stale "Git · Staged snapshot changed" size=1240x720 at=2560,0
   icon header.back.icon rect=199,18,15,15 name=CUI_ICON_CHEVRON_LEFT color=role:text_muted
   text header.back.text rect=218,15,93,20 value="Git Projects" color=role:text fontSize=13 fontRole=body alignment=left
   text header.repo rect=330,15,160,20 value="GAsset · dev" color=role:text fontSize=13 fontRole=medium alignment=left
-  icon header.refresh rect=1127,18,15,15 name=refresh color=role:text_muted
-  rect header.commit.surface rect=1152,10,79,28 fill=role:raised radius=4
-  text header.commit.text rect=1156,14,71,20 value="Commit" color=role:text fontSize=13 fontRole=body alignment=center
   rect tabs.files.surface rect=196,48,102,28 fill=role:selected radius=4
   text tabs.files.text rect=200,52,94,20 value="File changes" color=role:text fontSize=13 fontRole=body alignment=center
   text tabs.history rect=307,52,128,20 value="Commit history" color=role:text fontSize=13 fontRole=body alignment=left
@@ -218,9 +209,6 @@ screen compact "Git · Compact file changes" size=950x540 at=3840,0
   icon header.back.icon rect=167,18,15,15 name=CUI_ICON_CHEVRON_LEFT color=role:text_muted
   text header.back.text rect=186,15,93,20 value="Git Projects" color=role:text fontSize=13 fontRole=body alignment=left
   text header.repo rect=298,15,160,20 value="GAsset · dev" color=role:text fontSize=13 fontRole=medium alignment=left
-  icon header.refresh rect=837,18,15,15 name=refresh color=role:text_muted
-  rect header.commit.surface rect=862,10,79,28 fill=role:raised radius=4
-  text header.commit.text rect=866,14,71,20 value="Commit" color=role:text fontSize=13 fontRole=body alignment=center
   rect tabs.files.surface rect=164,48,102,28 fill=role:selected radius=4
   text tabs.files.text rect=168,52,94,20 value="File changes" color=role:text fontSize=13 fontRole=body alignment=center
   text tabs.history rect=275,52,128,20 value="Commit history" color=role:text fontSize=13 fontRole=body alignment=left
@@ -267,3 +255,60 @@ screen compact "Git · Compact file changes" size=950x540 at=3840,0
   rect diff.divider rect=596,148,344,1 fill=role:divider radius=0
   text diff.remove rect=607,156,322,20 value="−  refreshGit(false)" color=role:text_muted fontSize=12 fontRole=mono alignment=left
   text diff.add rect=607,178,322,20 value="+  refreshGit(true)" color=role:text fontSize=12 fontRole=mono alignment=left
+
+screen status-read-failed "Git · Stage succeeded and refresh failed" size=1240x720 at=4840,0
+  rect window rect=0,0,1240,720 fill=role:window radius=0
+  rect sidebar rect=0,0,182,720 fill=role:sidebar radius=0
+  rect sidebar.git.selection rect=4,78,174,31 fill=role:selected radius=4
+  icon sidebar.git.icon rect=14,86,15,15 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text sidebar.git rect=37,83,110,20 value="Git" color=role:text fontSize=13 fontRole=medium alignment=left
+  icon header.back.icon rect=199,18,15,15 name=CUI_ICON_CHEVRON_LEFT color=role:text_muted
+  text header.back.text rect=218,15,93,20 value="Git Projects" color=role:text fontSize=13 fontRole=body alignment=left
+  text header.repo rect=330,15,160,20 value="GAsset · dev" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect tabs.files.surface rect=196,48,102,28 fill=role:selected radius=4
+  text tabs.files.text rect=200,52,94,20 value="File changes" color=role:text fontSize=13 fontRole=body alignment=center
+  text tabs.history rect=307,52,128,20 value="Commit history" color=role:text fontSize=13 fontRole=body alignment=left
+  rect unstaged.frame rect=191,87,555,237 fill=role:divider radius=3
+  rect unstaged.body rect=192,88,553,235 fill=role:surface radius=2
+  rect unstaged.heading rect=192,88,553,30 fill=role:raised radius=2
+  text unstaged.title rect=201,93,140,20 value="Unstaged" color=role:text fontSize=13 fontRole=medium alignment=left
+  icon unstaged.row.0.icon rect=201,128,15,15 name=file color=role:text_muted
+  text unstaged.row.0.path rect=223,125,335,20 value="docs/current/plugins/git.md" color=role:text fontSize=13 fontRole=body alignment=left
+  text unstaged.row.0.state rect=580,125,84,20 value="Modified" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect unstaged.row.0.action.surface rect=668,122,69,28 fill=role:raised radius=4
+  text unstaged.row.0.action.text rect=672,126,61,20 value="Stage" color=role:text fontSize=13 fontRole=body alignment=center
+  icon unstaged.row.1.icon rect=201,162,15,15 name=file color=role:text_muted
+  text unstaged.row.1.path rect=223,159,335,20 value="README.md" color=role:text fontSize=13 fontRole=body alignment=left
+  text unstaged.row.1.state rect=580,159,84,20 value="Modified" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect unstaged.row.1.action.surface rect=668,156,69,28 fill=role:raised radius=4
+  text unstaged.row.1.action.text rect=672,160,61,20 value="Stage" color=role:text fontSize=13 fontRole=body alignment=center
+  rect staged.frame rect=191,330,555,238 fill=role:divider radius=3
+  rect staged.body rect=192,331,553,236 fill=role:surface radius=2
+  rect staged.heading rect=192,331,553,30 fill=role:raised radius=2
+  text staged.title rect=201,336,140,20 value="Staged" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect staged.row.0.selected rect=193,362,551,32 fill=role:selected radius=3
+  icon staged.row.0.icon rect=201,371,15,15 name=file color=role:text_muted
+  text staged.row.0.path rect=223,368,335,20 value="src/app/desktop/git.go" color=role:text fontSize=13 fontRole=body alignment=left
+  text staged.row.0.state rect=580,368,84,20 value="Modified" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect staged.row.0.action.surface rect=668,365,69,28 fill=role:raised radius=4
+  text staged.row.0.action.text rect=672,369,61,20 value="Unstage" color=role:text fontSize=13 fontRole=body alignment=center
+  rect form.frame rect=191,575,555,136 fill=role:divider radius=4
+  rect form.body rect=192,576,553,134 fill=role:surface radius=3
+  text form.label rect=201,582,196,20 value="Commit message" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect form.input.border rect=201,606,535,53 fill=role:control_border radius=3
+  rect form.input rect=202,607,533,51 fill=role:window radius=3
+  text form.draft.subject rect=209,610,517,20 value="Keep the staged selection" color=role:text fontSize=13 fontRole=body alignment=left
+  text form.draft.body rect=209,632,517,20 value="Retain the selected diff when staging other files." color=role:text_muted fontSize=12 fontRole=body alignment=left
+  text form.target rect=201,669,180,20 value="Commit to dev" color=role:text_muted fontSize=13 fontRole=body alignment=left
+  rect form.review.surface rect=575,665,161,28 fill=role:action radius=4
+  text form.review.text rect=579,669,153,20 value="Review and commit" color=role:action_text fontSize=13 fontRole=body alignment=center
+  rect diff.frame rect=754,87,477,624 fill=role:divider radius=4
+  rect diff.body rect=755,88,475,622 fill=role:surface radius=3
+  rect diff.header rect=755,88,475,29 fill=role:raised radius=3
+  icon diff.file.icon rect=766,94,15,15 name=file color=role:text_muted
+  text diff.file rect=788,91,431,20 value="src/app/desktop/git.go" color=role:text fontSize=13 fontRole=medium alignment=left
+  text diff.baseline rect=766,122,453,20 value="HEAD → Index" color=role:text_muted fontSize=13 fontRole=body alignment=left
+  rect diff.divider rect=755,148,475,1 fill=role:divider radius=0
+  text diff.remove rect=766,156,453,20 value="−  refreshGit(false)" color=role:text_muted fontSize=12 fontRole=mono alignment=left
+  text diff.add rect=766,178,453,20 value="+  refreshGit(true)" color=role:text fontSize=12 fontRole=mono alignment=left
+  text stage.result rect=427,50,300,20 value="File staged. Status unavailable. Retrying…" color=role:text fontSize=12

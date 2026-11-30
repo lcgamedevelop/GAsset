@@ -56,6 +56,9 @@ func readGitOutcome(ctx context.Context, client gitproject.Client, id string) (s
 	if len(outcome.Result) != 0 {
 		data, err := json.Marshal(outcome.Result)
 		if err == nil && json.Unmarshal(data, &receipt) == nil {
+			if receipt.Effects == "failed" && receipt.Diagnostic != "" {
+				return receipt, receipt.Diagnostic
+			}
 			return receipt, outcome.Problem
 		}
 	}
