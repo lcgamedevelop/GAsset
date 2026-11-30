@@ -38,7 +38,7 @@ type gitState struct {
 	historySplit float32
 	selected     int
 	commit       int
-	changeList   ui.ListState
+	fileChanges  gitFileChangesView
 	commitList   *ui.ListState
 	diff         *editor.DiffState
 	lastDiff     sdk.Difference
@@ -121,7 +121,7 @@ func (d *Desktop) closeGitPage() {
 	d.git.repository = gitproject.Registered{}
 	d.git.list = gitproject.List{}
 	d.git.write = gitWriteState{}
-	d.git.commitFiles = gitCommitFilesView{}
+	d.git.commitFiles, d.git.fileChanges = gitCommitFilesView{}, gitFileChangesView{}
 	d.clearGitDiff()
 }
 
@@ -203,7 +203,7 @@ func desktopGitView(ctx context.Context, client gitproject.Client, current strin
 func (d *Desktop) loadGitProjects() {
 	d.git.repository = gitproject.Registered{}
 	d.git.message, d.git.file = "", ""
-	d.git.commitFiles = gitCommitFilesView{}
+	d.git.commitFiles, d.git.fileChanges = gitCommitFilesView{}, gitFileChangesView{}
 	d.clearGitDiff()
 	d.git.statusReady, d.git.write = false, gitWriteState{}
 	d.runGit(15*time.Second, func(ctx context.Context, projects gitproject.Client) func() {
@@ -233,14 +233,14 @@ func (d *Desktop) openGitRepository(repository gitproject.Registered) {
 				return
 			}
 			d.git.repository, d.git.list.Selected = repository, repository.ID
-			d.git.write = gitWriteState{requestID: outcome.RequestID, outcome: outcome, problem: problem}
+			d.git.write = gitWriteState{requestID: outcome.RequestID, outcome: outcome, problem: problem, pending: outcome.Effects == "admitted"}
 			d.git.view, d.git.commit, d.git.selected = 0, -1, -1
 			d.git.file, d.git.branch = "", ""
 			d.git.changes, d.git.history = nil, nil
 			d.clearGitDiff()
 			d.git.historyHead, d.git.historyNext, d.git.historySplit = "", "", 56
 			d.git.historyView = gitHistoryView{}
-			d.git.commitFiles = gitCommitFilesView{}
+			d.git.commitFiles, d.git.fileChanges = gitCommitFilesView{}, gitFileChangesView{}
 			d.git.commitList = nil
 			d.loadGit()
 		}
@@ -271,6 +271,7 @@ func (d *Desktop) refreshGit(refreshComparison bool) {
 	repo, view, previously := d.git.repository.ID, d.git.view, d.git.selectedCommit()
 	file, staged := d.git.file, d.git.staged
 	comparing, dark := d.git.scope.Comparison, mygo.Theme.IsDark()
+	canWrite := !d.git.scope.ReadOnly
 	retainComparison := !refreshComparison && d.git.comparison != nil && d.git.comparison.result.Visual
 	historyView := d.git.historyView
 	branchHistory := d.git.scope.BranchHistory
@@ -291,6 +292,8 @@ func (d *Desktop) refreshGit(refreshComparison bool) {
 	}
 	d.runGit(timeout, func(ctx context.Context, projects gitproject.Client) func() {
 		var status sdk.RepositoryStatus
+		var stagedProblem string
+		var statusReady bool
 		var history sdk.History
 		var branches sdk.GitBranches
 		var ref string
@@ -302,7 +305,8 @@ func (d *Desktop) refreshGit(refreshComparison bool) {
 		var visual *gitComparisonView
 		var err error
 		if view == 0 {
-			status, err = projects.Status(ctx, repo, "")
+			status, stagedProblem, err = readGitFileStatus(ctx, projects, repo, canWrite)
+			statusReady = err == nil
 			if err == nil && !retainComparison && file != "" && slices.ContainsFunc(status.Changes, func(change sdk.Change) bool {
 				return change.Path == file && change.Staged == staged
 			}) {
@@ -329,7 +333,7 @@ func (d *Desktop) refreshGit(refreshComparison bool) {
 			d.git.message = ""
 			if err != nil {
 				d.git.message = err.Error()
-				if !historyReady {
+				if !historyReady && !statusReady {
 					if view == 1 {
 						d.git.historyView.problem = err.Error()
 						d.git.commitFiles.fail(previously, err)
@@ -342,7 +346,7 @@ func (d *Desktop) refreshGit(refreshComparison bool) {
 			}
 			if view == 0 {
 				d.git.statusReady = true
-				d.git.branch, d.git.changes = status.Branch, groupedGitChanges(status.Changes)
+				d.publishGitFileStatus(status, stagedProblem)
 			} else {
 				if branchHistory {
 					d.git.historyView.ref = ref
@@ -424,22 +428,6 @@ func (d *Desktop) moreGitHistory() {
 			d.setGitHistory(page, selected)
 		}
 	}, func(err error) { view.pageProblem = err.Error() })
-}
-
-func groupedGitChanges(changes []sdk.Change) []sdk.Change {
-	if len(changes) == 0 {
-		return nil
-	}
-	rows := make([]sdk.Change, 0, len(changes)+2)
-	for _, staged := range []bool{false, true} {
-		rows = append(rows, sdk.Change{Staged: staged})
-		for _, change := range changes {
-			if change.Staged == staged {
-				rows = append(rows, change)
-			}
-		}
-	}
-	return rows
 }
 
 func (d *Desktop) scheduleGitRefresh() {
@@ -534,7 +522,7 @@ func (d *Desktop) gitPage(c *ui.Context, width, height float32) {
 		d.gitWriteStatus(c)
 		ui.Split(c.Key("git-split"), &d.git.split, func() {
 			ui.Column(c).Fill().MinWidth(0).MinHeight(0).Padding(0, 3, 0, 0).
-				Children(func() { d.gitRepositoryList(c, headerHeight, compact) })
+				Children(func() { d.gitRepositoryList(c, headerHeight, compact, height-2*y < 370) })
 		}, func() {
 			ui.Column(c).Fill().MinWidth(0).MinHeight(0).Padding(0, 0, 0, 3).
 				Children(func() { d.gitDiffPanel(c, headerHeight, compact) })
@@ -562,14 +550,16 @@ func (d *Desktop) gitRepositoryTabs(c *ui.Context) ui.Element {
 				ui.Text(c, label).SingleLine().MinWidth(0).TextColor(ink).Role(ui.RoleNone).PassThrough()
 			})
 		}
-	}).OnChange(func() {
-		d.git.file, d.git.staged = "", false
-		d.clearGitDiff()
-		d.git.selected, d.git.commit = -1, -1
-		d.git.commitFiles.setCommit("")
-		d.git.changes = nil
-		d.loadGit()
-	})
+	}).OnChange(d.switchGitRepositoryTab)
+}
+
+func (d *Desktop) switchGitRepositoryTab() {
+	d.git.file, d.git.staged = "", false
+	d.clearGitDiff()
+	d.git.selected, d.git.commit = -1, -1
+	d.git.commitFiles.setCommit("")
+	d.git.changes = nil
+	d.loadGit()
 }
 
 func (d *Desktop) gitRepositoryHeader(c *ui.Context, compact bool) {
@@ -601,21 +591,21 @@ func (d *Desktop) gitRepositoryHeader(c *ui.Context, compact bool) {
 		if compact {
 			d.gitRepositoryTabs(c).Basis(0).Grow(1).MinWidth(0).MaxWidth(18 * c.Theme().FontSize)
 			if change := d.gitStageSelection(); change.Path != "" {
-				d.gitStageButton(c, change)
+				d.gitStageButton(c, change, d.git.busy || d.git.write.open || d.git.write.pending, false)
 			}
 		}
 		d.settingsActionIcon(c.Key("git-refresh"), "refresh", gitLabel(c, "refresh_page")).
 			Shrink(0).Disabled(d.git.busy).OnClick(d.loadGit)
 		ui.PrimaryButton(c.Key("git-commit-dialog"), gitLabel(c, "commit")).Height(28).Shrink(0).
 			Label(gitLabel(c, "commit_dialog")).Disabled(d.git.scope.ReadOnly || !d.git.statusReady || d.git.busy || d.git.write.open).
-			OnClick(d.prepareGitCommit)
+			OnClick(d.focusGitCommitDraft)
 	})
 }
 
-func (d *Desktop) gitRepositoryList(c *ui.Context, headerHeight float32, compact bool) {
+func (d *Desktop) gitRepositoryList(c *ui.Context, headerHeight float32, compact, scrollFileChanges bool) {
 	switch {
 	case d.git.view == 0:
-		d.gitChangeRows(c, headerHeight, !compact)
+		d.gitFileChangesPane(c, headerHeight, compact, scrollFileChanges)
 	case d.git.commit < 0:
 		d.gitHistoryRows(c, headerHeight)
 	default:
@@ -692,67 +682,6 @@ func (d *Desktop) gitStageSelection() sdk.Change {
 		return d.git.changes[d.git.selected]
 	}
 	return sdk.Change{}
-}
-
-func (d *Desktop) gitStageButton(c *ui.Context, change sdk.Change) {
-	key, label := "git-stage-file", "stage_file"
-	if change.Staged {
-		key, label = "git-unstage-file", "unstage_file"
-	}
-	ui.Button(c.Key(key), gitLabel(c, label)).Height(28).Shrink(0).Disabled(d.git.busy || d.git.scope.ReadOnly).
-		OnClick(func() { d.setGitStaged(change) })
-}
-
-func (d *Desktop) gitChangeRows(c *ui.Context, headerHeight float32, stageFooter bool) {
-	workspaceTableFrame(c, headerHeight).FillWidth().Grow(1).Children(func() {
-		d.gitChangeTable(c)
-		if change := d.gitStageSelection(); stageFooter && change.Path != "" {
-			ui.Row(c).FillWidth().Height(34).Padding(0, 8).Shrink(0).AlignItems(ui.Center).
-				BorderWidth(1, 0, 0, 0).BorderColor(paletteColors(c).divider).
-				Children(func() { d.gitStageButton(c, change) })
-		}
-	})
-}
-
-func (d *Desktop) gitChangeTable(c *ui.Context) {
-	state := &d.git.changeList
-	state.Selected = &d.git.selected
-	state.RowHeight = max(29, c.Theme().FontSize+12)
-	state.Header = func(row int) bool { return d.git.changes[row].Path == "" }
-	state.Key = func(row int) any {
-		change := d.git.changes[row]
-		return struct {
-			path   string
-			staged bool
-		}{change.Path, change.Staged}
-	}
-	columns := []ui.TableColumn{
-		{Title: gitLabel(c, "path"), ID: "path", MinWidth: 80},
-		{Title: gitLabel(c, "state"), ID: "state", Width: 110},
-	}
-	ui.Table(c.Key("git-changes"), state, columns, len(d.git.changes), func(row, col int) {
-		change := d.git.changes[row]
-		if change.Path == "" {
-			section := "unstaged"
-			if change.Staged {
-				section = "staged"
-			}
-			ui.Text(c, gitLabel(c, section)).SingleLine()
-			return
-		}
-		if col == 0 {
-			ui.Row(c).Fill().AlignItems(ui.Center).Gap(6).Children(func() {
-				d.applicationIcon(c, "file", 14)
-				ui.Text(c, change.Path).SingleLine().MinWidth(0).Tooltip(change.Path)
-			})
-			return
-		}
-		ui.Text(c, gitChangeLabel(c, change.Status)).SingleLine().TextColor(c.Theme().TextMuted)
-	}).FillWidth().Grow(1).MinHeight(0).Disabled(d.git.write.running).OnChange(func() {
-		if index := d.git.selected; index >= 0 && index < len(d.git.changes) && d.git.changes[index].Path != "" {
-			d.loadGitDiff(d.git.changes[index])
-		}
-	})
 }
 
 func (d *Desktop) gitHistoryRows(c *ui.Context, headerHeight float32) {

@@ -3,6 +3,8 @@ package desktop
 import (
 	"context"
 	"crypto/rand"
+	"errors"
+	"slices"
 	"strings"
 	"time"
 
@@ -12,62 +14,110 @@ import (
 )
 
 type gitWriteState struct {
-	open       bool
-	running    bool
-	stale      bool
-	requestID  string
-	message    string
-	problem    string
-	review     sdk.CommitReview
-	outcome    sdk.CommitReceipt
-	stagedList ui.ListState
+	open             bool
+	running          bool
+	stale            bool
+	pending          bool
+	submittedMessage string
+	requestID        string
+	message          string
+	problem          string
+	review           sdk.CommitReview
+	outcome          sdk.CommitReceipt
+	stagedList       ui.ListState
 }
 
 func (d *Desktop) setGitStaged(change sdk.Change) {
-	if d.git.scope.ReadOnly || d.git.busy || d.git.view != 0 || change.Path == "" {
+	state := &d.git.write
+	if d.git.scope.ReadOnly || d.git.busy || state.open || state.pending || d.git.view != 0 ||
+		change.Path == "" || d.git.repository.ID == "" {
 		return
 	}
 	id := d.git.repository.ID
-	d.git.write.running, d.git.write.problem = true, ""
+	sameFile := d.git.file == change.Path
+	selectedVersion := d.git.staged
+	state.running, state.problem = true, ""
 	d.runGit(30*time.Second, func(ctx context.Context, projects gitproject.Client) func() {
 		status, err := projects.SetStaged(ctx, id, change.Path, !change.Staged)
+		var stagedProblem string
+		if err == nil {
+			status, stagedProblem = completeGitFileStatus(ctx, projects, id, status, true)
+		}
 		return func() {
-			d.git.write.running = false
+			state.running = false
 			if err != nil {
-				d.git.write.problem = err.Error()
-				d.loadGit()
+				state.problem = err.Error()
+				d.refreshGit(false)
 				return
 			}
-			d.git.branch, d.git.changes = status.Branch, groupedGitChanges(status.Changes)
-			d.git.file, d.git.staged = change.Path, !change.Staged
-			d.clearGitDiff()
-			d.loadGit()
+			d.publishGitFileStatus(status, stagedProblem)
+			d.git.statusReady = true
+			if sameFile {
+				target := selectedVersion
+				if selectedVersion == change.Staged {
+					target = !change.Staged
+				}
+				i := gitChangeIndex(d.git.changes, change.Path, target)
+				if i < 0 {
+					i = gitChangeIndex(d.git.changes, change.Path, !target)
+				}
+				if i >= 0 {
+					d.git.selected = i
+					d.loadGitDiff(d.git.changes[i])
+					return
+				}
+			}
+			d.git.selected = gitChangeIndex(d.git.changes, d.git.file, d.git.staged)
+			if d.git.selected < 0 && d.git.file != "" {
+				d.git.file = ""
+				d.clearGitDiff()
+			}
+			d.scheduleGitRefresh()
 		}
-	})
+	}, func(err error) { state.problem = err.Error() })
+}
+
+func gitChangeIndex(changes []sdk.Change, path string, staged bool) int {
+	if path == "" {
+		return -1
+	}
+	return slices.IndexFunc(changes, func(change sdk.Change) bool { return change.Path == path && change.Staged == staged })
+}
+
+func validGitCommitMessage(message string) bool {
+	return len(message) <= 8192 && strings.TrimSpace(message) != "" && !strings.ContainsRune(message, 0)
+}
+
+func (d *Desktop) canReviewGitCommit() bool {
+	state := &d.git.write
+	return d.git.view == 0 && d.git.repository.ID != "" && !d.git.scope.ReadOnly &&
+		d.git.statusReady && !d.git.busy && !state.running && !state.open && !state.pending &&
+		hasGitStagedChanges(d.git.changes) && validGitCommitMessage(state.message)
 }
 
 func (d *Desktop) prepareGitCommit() {
-	if d.git.scope.ReadOnly || d.git.busy || !d.git.statusReady || d.git.repository.ID == "" {
+	if !d.canReviewGitCommit() {
 		return
 	}
 	id := d.git.repository.ID
-	d.git.write.running, d.git.write.problem = true, ""
+	state := &d.git.write
+	state.running, state.problem = true, ""
 	d.runGit(15*time.Second, func(ctx context.Context, projects gitproject.Client) func() {
 		review, err := projects.PrepareCommit(ctx, id)
 		return func() {
-			d.git.write.running = false
+			state.running = false
 			if err != nil {
-				d.git.write.problem = err.Error()
+				state.problem = err.Error()
 				return
 			}
-			d.git.write.review, d.git.write.open, d.git.write.stale = review, true, false
-			d.git.write.requestID = ""
-			d.git.write.stagedList = ui.ListState{}
+			state.review, state.open, state.stale = review, true, false
+			state.requestID, state.submittedMessage = "", ""
+			state.stagedList = ui.ListState{}
 			if review.HasConflicts {
-				d.git.write.problem = "conflict"
+				state.problem = "conflict"
 			}
 		}
-	})
+	}, func(err error) { state.problem = err.Error() })
 }
 
 func (d *Desktop) confirmGitCommit() {
@@ -80,11 +130,13 @@ func (d *Desktop) confirmGitCommit() {
 		state.requestID = rand.Text()
 	}
 	requestID := state.requestID
-	state.running, state.problem = true, ""
+	state.submittedMessage = message
+	state.outcome = sdk.CommitReceipt{}
+	state.running, state.pending, state.problem = true, true, ""
 	d.runGit(80*time.Second, func(ctx context.Context, projects gitproject.Client) func() {
 		if err := d.trackGitRequest(projects, id, requestID); err != nil {
 			return func() {
-				state.running, state.problem = false, err.Error()
+				state.running, state.pending, state.problem = false, false, err.Error()
 			}
 		}
 		receipt, err := projects.Commit(ctx, requestID, id, revision, message)
@@ -92,22 +144,67 @@ func (d *Desktop) confirmGitCommit() {
 			state.running = false
 			if err != nil {
 				state.problem = err.Error()
-				state.stale = state.problem == string(gitproject.ErrVersionConflict) || state.problem == string(sdk.GitStaleOwner)
+				state.stale = errors.Is(err, gitproject.ErrVersionConflict) || errors.Is(err, sdk.GitStaleOwner)
+				state.pending = !state.stale && !errors.Is(err, gitproject.ErrInvalidPath) &&
+					!errors.Is(err, gitproject.ErrPermission) && !errors.Is(err, gitproject.ErrMissing) &&
+					!errors.Is(err, gitproject.ErrNotRepository) && !errors.Is(err, gitproject.ErrProviderClosed)
 				return
 			}
-			state.outcome, state.open = receipt, false
-			if receipt.Effects == "committed" {
-				state.message = ""
+			if state.acceptCommitReceipt(receipt, false) {
+				d.refreshAfterGitCommit(receipt)
 			}
-			d.loadGit()
 		}
+	}, func(err error) {
+		state.pending, state.problem = false, err.Error()
 	})
 }
 
 func canConfirmGitCommit(state *gitWriteState, busy bool) bool {
-	return state.open && !busy && !state.stale && state.review.CanCommit &&
-		len(state.message) <= 8192 && strings.TrimSpace(state.message) != "" &&
-		!strings.ContainsRune(state.message, 0)
+	return state.open && !busy && !state.running && !state.pending && !state.stale &&
+		state.review.CanCommit && validGitCommitMessage(state.message)
+}
+
+func (s *gitWriteState) acceptCommitReceipt(receipt sdk.CommitReceipt, checked bool) bool {
+	if receipt.RequestID == "" || receipt.RequestID != s.requestID {
+		return false
+	}
+	// A returned unknown result has finished its request even if saving the
+	// journal failed and a later read still finds the admission.
+	if checked && receipt.Effects == "admitted" && s.outcome.Effects == "unknown" {
+		receipt.Effects = "unknown"
+	}
+	s.outcome = receipt
+	switch receipt.Effects {
+	case "committed":
+		if s.submittedMessage != "" && s.message == s.submittedMessage {
+			s.message = ""
+		}
+		s.submittedMessage, s.pending, s.open = "", false, false
+		return true
+	case "partial":
+		s.submittedMessage, s.pending, s.open = "", false, false
+		return true
+	case "unknown":
+		if checked {
+			s.pending, s.open = false, false
+			return true
+		}
+		s.pending = true
+	case "admitted":
+		s.pending = true
+	case "failed":
+		s.pending = false
+	}
+	return false
+}
+
+func (d *Desktop) refreshAfterGitCommit(receipt sdk.CommitReceipt) {
+	if receipt.Effects == "committed" {
+		d.git.history, d.git.commitList = nil, nil
+		d.git.historyHead, d.git.historyNext = "", ""
+		d.git.historyView.graph, d.git.historyView.revision = gitHistoryGraph{}, ""
+	}
+	d.loadGit()
 }
 
 func (d *Desktop) reviewStagedGitDiff() {
@@ -118,13 +215,13 @@ func (d *Desktop) reviewStagedGitDiff() {
 	d.git.file = ""
 	d.clearGitDiff()
 	d.runGit(15*time.Second, func(ctx context.Context, projects gitproject.Client) func() {
-		status, err := projects.Status(ctx, id, "")
+		status, stagedProblem, err := readGitFileStatus(ctx, projects, id, true)
 		return func() {
 			if err != nil {
 				state.problem = err.Error()
 				return
 			}
-			d.git.branch, d.git.changes = status.Branch, groupedGitChanges(status.Changes)
+			d.publishGitFileStatus(status, stagedProblem)
 			for i, file := range d.git.changes {
 				if file.Staged && file.Path != "" {
 					d.git.selected = i
@@ -132,8 +229,9 @@ func (d *Desktop) reviewStagedGitDiff() {
 					return
 				}
 			}
+			d.scheduleGitRefresh()
 		}
-	})
+	}, func(err error) { state.problem = err.Error() })
 }
 
 func (d *Desktop) gitWriteStatus(c *ui.Context) {
@@ -141,7 +239,7 @@ func (d *Desktop) gitWriteStatus(c *ui.Context) {
 	if state.open {
 		return
 	}
-	if effects := state.outcome.Effects; effects != "" {
+	if effects := state.outcome.Effects; effects != "" && effects != "failed" {
 		oid := state.outcome.CommitOID
 		text := gitLabel(c, "outcome."+effects)
 		if oid != "" {
@@ -179,10 +277,10 @@ func (d *Desktop) gitCommitDialog(c *ui.Context) {
 	}
 	open := true
 	ui.Modal(c.Key("git-local-commit"), &open, func() {
-		windowWidth, _ := c.Size()
-		ui.Column(c).Width(min(550, windowWidth-48)).Padding(20).Gap(12).Children(func() {
+		windowWidth, windowHeight := c.Size()
+		ui.Column(c).Width(min(550, windowWidth-48)).Padding(16).Gap(8).Children(func() {
 			ui.Text(c, gitLabel(c, "commit")).FontSize(15).Bold()
-			ui.Text(c, gitLabel(c, "branch")+"  "+state.review.Branch).TextColor(c.Theme().TextMuted)
+			ui.Text(c, gitCommitTarget(c, state.review.Branch)).TextColor(c.Theme().TextMuted)
 			ui.Text(c, gitLabel(c, "staged_files"))
 			if len(state.review.Files) == 0 {
 				ui.Text(c, gitLabel(c, "nothing_staged")).TextColor(c.Theme().TextMuted)
@@ -198,17 +296,26 @@ func (d *Desktop) gitCommitDialog(c *ui.Context) {
 					} else {
 						ui.Text(c, gitLabel(c, "state."+strings.ToLower(file.Status))).SingleLine()
 					}
-				}).FillWidth().Height(174)
+				}).FillWidth().Height(min(174, max(44, windowHeight/4)))
 			}
 			message := gitLabel(c, "commit_message")
-			ui.TextInput(c.Key("git-commit-message"), &state.message).FillWidth().Height(30).
-				Label(message).Placeholder(message).Disabled(d.git.busy || state.requestID != "")
+			ui.Text(c, message).TextColor(c.Theme().TextMuted)
+			ui.Scroll(c.Key("git-reviewed-message")).FillWidth().MaxHeight(min(100, max(32, windowHeight/6))).Shrink(0).Children(func() {
+				ui.Text(c, state.message).FillWidth().Wrap().Selectable()
+			})
 			if state.problem != "" {
 				problem := gitError(c, state.problem, false)
 				if state.problem == "conflict" {
 					problem = gitLabel(c, "error.invalid_request")
 				}
 				ui.Text(c, problem).Wrap().TextColor(c.Theme().Danger)
+			}
+			if state.pending && state.problem == "" {
+				effects := state.outcome.Effects
+				if effects == "" {
+					effects = "unknown"
+				}
+				ui.Text(c, gitLabel(c, "outcome."+effects)).Wrap().TextColor(c.Theme().TextMuted)
 			}
 			d.gitReceiptControls(c)
 			ui.Divider(c)

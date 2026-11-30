@@ -1,0 +1,78 @@
+classDiagram
+    accTitle: Git File Changes and Inline Commit
+    class Desktop {
+        +gitFileChangesPane(context)
+        +setGitStaged(change)
+        +gitCommitForm(context)
+        +prepareGitCommit()
+        +confirmGitCommit()
+        +checkGitReceipt()
+    }
+    class gitState {
+        +repository
+        +branch
+        +changes
+        +file
+        +staged
+        +generation
+    }
+    class gitFileChangesView {
+        +unstaged
+        +staged
+        +revealDraft()
+        +restoreSelection()
+    }
+    class gitWriteState {
+        +message
+        +review
+        +stale
+        +running
+        +requestID
+        +submittedMessage
+        +outcome
+    }
+    class ListState
+    class Client {
+        +SetStaged(context, repo, path, stage)
+        +PrepareCommit(context, repo)
+        +Commit(context, requestID, repo, revision, message)
+    }
+    class Projects {
+        +SetStaged(context, repo, path, stage)
+        +PrepareCommit(context, repo)
+        +CommitCommand(context, requestID, repo, revision, message)
+        +Commit(context, repo, revision, message)
+    }
+    class WorkspaceSession {
+        +AdmitCommand(context, receipt, input)
+        +CompleteCommand(context, requestID, outcome)
+    }
+    class GitWorker {
+        +readGitReview(context, request)
+        +gitChangeIndex(context, request, stage)
+        +gitCommit(context, request)
+    }
+    class CommitReview {
+        +branch
+        +revision
+        +files
+        +canCommit
+    }
+    class CommitReceipt {
+        +requestID
+        +effects
+        +commitOID
+    }
+
+    Desktop *-- gitState : active repository and window
+    gitState *-- gitFileChangesView : row and form presentation
+    gitState *-- gitWriteState : draft and confirmed snapshot
+    gitFileChangesView *-- ListState : scroll and selection
+    gitWriteState --> CommitReview : captures checkout and index
+    gitWriteState --> CommitReceipt : report outcome and recover
+    Desktop --> Client : cancellable local or remote MCP and receipt lookup
+    Client --> Projects : existing workspace write commands
+    Projects --> WorkspaceSession : admit and persist scoped command outcome
+    Projects --> GitWorker : authorized index write and commit
+    GitWorker --> CommitReview : computes and rechecks revision
+    GitWorker --> CommitReceipt : observes the admitted result
