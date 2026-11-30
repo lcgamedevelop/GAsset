@@ -135,6 +135,7 @@ func (d *Desktop) selectGitHistoryRef(ref string, plain bool) {
 	view.graph, view.problem, view.pageProblem, view.notice = gitHistoryGraph{}, "", "", ""
 	d.git.history, d.git.historyHead, d.git.historyNext, d.git.commitList = nil, "", "", nil
 	d.git.commit, d.git.selected = -1, -1
+	d.git.commitFiles.setCommit("")
 	d.git.changes, d.git.file, d.git.staged = nil, "", false
 	d.clearGitDiff()
 	d.loadGit()

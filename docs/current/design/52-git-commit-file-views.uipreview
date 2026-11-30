@@ -1,0 +1,322 @@
+preview 1
+screen list "Git · Changed files list" size=1240x720 at=0,0
+  rect window rect=0,0,1240,720 fill=role:window radius=0
+  rect titlebar rect=0,0,1240,28 fill=role:raised radius=0
+  text application.name rect=12,4,160,21 value="GAsset" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  rect sidebar rect=0,28,182,692 fill=role:sidebar radius=0
+  rect sidebar.divider rect=181,28,1,692 fill=role:divider radius=0
+  text sidebar.plugins rect=12,43,152,21 value="Plugins" fontSize=13 fontRole=body alignment=left color=role:text_muted
+  icon sidebar.files.icon rect=14,75,15,15 name=file color=role:text_muted
+  text sidebar.files rect=38,72,144,21 value="Files" fontSize=13 fontRole=body alignment=left color=role:text
+  rect sidebar.selection rect=4,103,174,32 fill=role:selected radius=6
+  icon sidebar.git.icon rect=14,112,15,15 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text sidebar.git rect=38,108,144,21 value="Git" fontSize=13 fontRole=medium alignment=left color=role:text
+  text sidebar.workspaces rect=12,369,150,21 value="Workspaces" fontSize=13 fontRole=body alignment=left color=role:text_muted
+  icon sidebar.workspace.icon rect=14,403,15,15 name=folder color=role:text_muted
+  text sidebar.workspace rect=38,399,144,21 value="GAsset" fontSize=13 fontRole=body alignment=left color=role:text
+  icon header.back rect=204,44,15,15 name=CUI_ICON_CHEVRON_LEFT color=role:text_muted
+  text header.projects rect=223,41,85,21 value="Git Projects" fontSize=13 fontRole=body alignment=left color=role:text
+  rect header.divider rect=311,37,1,28 fill=role:divider radius=0
+  icon header.git rect=323,44,15,15 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text header.repo rect=344,41,102,21 value="GAsset" fontSize=15 fontRole=medium alignment=left color=role:text
+  text header.branch rect=422,41,120,21 value="dev" fontSize=13 fontRole=body alignment=left color=role:text_muted
+  icon header.refresh rect=1127,45,15,15 name=refresh color=role:text_muted
+  rect header.commit.surface rect=1151,37,79,28 fill=role:raised radius=4
+  text header.commit.label rect=1155,41,71,21 value="Commit" fontSize=13 fontRole=body alignment=center color=role:text
+  text changes.tab rect=207,77,87,21 value="File changes" fontSize=13 fontRole=body alignment=left color=role:text
+  rect history.tab.surface rect=297,72,116,28 fill=role:selected radius=4
+  text history.tab.label rect=301,76,108,21 value="Commit history" fontSize=13 fontRole=body alignment=center color=role:text
+  rect history.frame rect=192,108,632,601 fill=role:divider radius=4
+  rect history.body rect=193,109,630,599 fill=role:surface radius=3
+  rect diff.frame rect=832,108,398,601 fill=role:divider radius=4
+  rect diff.body rect=833,109,396,599 fill=role:surface radius=3
+  rect branch.surface rect=201,115,180,28 fill=role:raised radius=4
+  text branch.label rect=205,119,172,21 value="All branches" fontSize=13 fontRole=body alignment=center color=role:text
+  icon branch.chevron rect=360,122,15,15 name=CUI_ICON_CHEVRON_DOWN color=role:text_muted
+  rect table.header rect=193,149,630,30 fill=role:raised radius=0
+  text table.graph rect=202,154,58,21 value="Graph" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text table.subject rect=270,154,312,21 value="Subject" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text table.author rect=593,154,80,21 value="Author" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text table.time rect=678,154,75,21 value="Time" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text table.commit rect=755,154,63,21 value="Commit" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  rect table.rule rect=193,178,630,1 fill=role:divider radius=0
+  rect diff.header rect=833,109,396,33 fill=role:raised radius=0
+  icon diff.file.icon rect=846,118,15,15 name=file color=role:text_muted
+  text diff.file rect=869,114,341,21 value="src/app/desktop/git.go" fontSize=13 fontRole=medium alignment=left color=role:text
+  text diff.baseline rect=846,149,365,21 value="Parent commit → Selected commit" fontSize=13 fontRole=body alignment=left color=role:text_muted
+  rect diff.rule rect=833,176,396,1 fill=role:divider radius=0
+  text diff.remove rect=846,195,366,21 value="−  refreshGit(false)" fontSize=12 fontRole=mono alignment=left color=role:text_muted
+  text diff.add rect=846,222,366,21 value="+  refreshGit(true)" fontSize=12 fontRole=mono alignment=left color=role:text
+  rect row.selected rect=194,180,628,28 fill=role:selected radius=3
+  text row.0.subject rect=270,184,306,21 value="Merge branch 'history' into dev" fontSize=13 fontRole=body alignment=left color=role:text
+  text row.0.author rect=593,184,80,21 value="Alex" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text row.0.time rect=678,184,75,21 value="11-30 14:18" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text row.0.oid rect=755,184,63,21 value="5b21e61" fontSize=12 fontRole=mono alignment=left color=role:text_muted
+  rect row.0.rule rect=193,208,630,1 fill=role:divider radius=0
+  text row.1.subject rect=270,214,306,21 value="Add branch labels" fontSize=13 fontRole=body alignment=left color=role:text
+  text row.1.author rect=593,214,80,21 value="Riley" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text row.1.time rect=678,214,75,21 value="11-30 14:03" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text row.1.oid rect=755,214,63,21 value="bd3da12" fontSize=12 fontRole=mono alignment=left color=role:text_muted
+  rect row.1.rule rect=193,238,630,1 fill=role:divider radius=0
+  text row.2.subject rect=270,244,306,21 value="Refresh active repository" fontSize=13 fontRole=body alignment=left color=role:text
+  text row.2.author rect=593,244,80,21 value="Alex" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text row.2.time rect=678,244,75,21 value="11-30 13:56" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text row.2.oid rect=755,244,63,21 value="8ccf9d1" fontSize=12 fontRole=mono alignment=left color=role:text_muted
+  rect row.2.rule rect=193,268,630,1 fill=role:divider radius=0
+  text row.3.subject rect=270,274,306,21 value="Use stable history row IDs" fontSize=13 fontRole=body alignment=left color=role:text
+  text row.3.author rect=593,274,80,21 value="Riley" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text row.3.time rect=678,274,75,21 value="11-30 13:48" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text row.3.oid rect=755,274,63,21 value="15cf906" fontSize=12 fontRole=mono alignment=left color=role:text_muted
+  rect row.3.rule rect=193,298,630,1 fill=role:divider radius=0
+  text row.4.subject rect=270,304,306,21 value="Keep staged file selection" fontSize=13 fontRole=body alignment=left color=role:text
+  text row.4.author rect=593,304,80,21 value="Alex" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text row.4.time rect=678,304,75,21 value="11-30 13:22" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text row.4.oid rect=755,304,63,21 value="903e9ba" fontSize=12 fontRole=mono alignment=left color=role:text_muted
+  rect row.4.rule rect=193,328,630,1 fill=role:divider radius=0
+  text row.5.subject rect=270,334,306,21 value="Open repository history" fontSize=13 fontRole=body alignment=left color=role:text
+  text row.5.author rect=593,334,80,21 value="Alex" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text row.5.time rect=678,334,75,21 value="11-30 13:05" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text row.5.oid rect=755,334,63,21 value="074c617" fontSize=12 fontRole=mono alignment=left color=role:text_muted
+  rect row.5.rule rect=193,358,630,1 fill=role:divider radius=0
+  rect graph.main rect=217,194,2,165 fill=role:action radius=0
+  rect graph.merge rect=218,193,28,2 fill=role:text_muted radius=0
+  rect graph.topic rect=244,193,2,122 fill=role:text_muted radius=0
+  rect graph.fork rect=218,314,28,2 fill=role:text_muted radius=0
+  rect graph.node.0 rect=214,190,8,8 fill=role:action radius=4
+  rect graph.node.1 rect=241,220,8,8 fill=role:text_muted radius=4
+  rect graph.node.2 rect=214,250,8,8 fill=role:action radius=4
+  rect graph.node.3 rect=241,280,8,8 fill=role:text_muted radius=4
+  rect graph.node.4 rect=214,310,8,8 fill=role:action radius=4
+  rect graph.node.5 rect=214,340,8,8 fill=role:action radius=4
+  rect tag.0 rect=488,184,34,20 fill=role:raised radius=4
+  text tag.0.text rect=489,183,32,21 value="dev" fontSize=10 fontRole=body alignment=center color=role:text_muted
+  rect tag.1 rect=528,184,58,20 fill=role:raised radius=4
+  text tag.1.text rect=529,183,56,21 value="origin/dev" fontSize=10 fontRole=body alignment=center color=role:text_muted
+  rect tag.2 rect=407,214,52,20 fill=role:raised radius=4
+  text tag.2.text rect=408,213,50,21 value="history" fontSize=10 fontRole=body alignment=center color=role:text_muted
+  rect history.more.surface rect=202,401,153,28 fill=role:raised radius=4
+  text history.more.label rect=206,405,145,21 value="Load older commits" fontSize=13 fontRole=body alignment=center color=role:text
+  rect history.split rect=193,444,630,1 fill=role:divider radius=0
+  text files.heading rect=203,451,156,20 value="Changed files" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect files.mode rect=711,448,50,25 fill=role:selected radius=4
+  text files.mode.list rect=711,450,49,20 value="List" color=role:text fontSize=13 fontRole=body alignment=center
+  text files.mode.tree rect=762,450,49,20 value="Tree" color=role:text fontSize=13 fontRole=body alignment=center
+  rect files.frame rect=196,479,624,226 fill=role:divider radius=4
+  rect files.body rect=197,480,622,224 fill=role:surface radius=3
+  rect files.columns rect=197,480,622,27 fill=role:raised radius=0
+  text files.column.path rect=203,483,150,20 value="Path" color=role:text_muted fontSize=13 fontRole=body alignment=left
+  text files.column.status rect=732,483,78,20 value="Change" color=role:text_muted fontSize=13 fontRole=body alignment=left
+  icon files.row.0.icon rect=203,513,14,14 name=file color=role:text_muted
+  text files.row.0.path rect=223,510,500,20 value="docs/current/plugins/git.md" color=role:text fontSize=13 fontRole=body alignment=left
+  text files.row.0.status rect=732,510,78,20 value="Changed" color=role:text_muted fontSize=13 fontRole=body alignment=left
+  rect files.row.1.selected rect=198,534,620,26 fill=role:selected radius=3
+  icon files.row.1.icon rect=203,540,14,14 name=file color=role:text_muted
+  text files.row.1.path rect=223,537,500,20 value="src/app/desktop/git.go" color=role:text fontSize=13 fontRole=body alignment=left
+  text files.row.1.status rect=732,537,78,20 value="Changed" color=role:text_muted fontSize=13 fontRole=body alignment=left
+  icon files.row.2.icon rect=203,567,14,14 name=file color=role:text_muted
+  text files.row.2.path rect=223,564,500,20 value="README.md" color=role:text fontSize=13 fontRole=body alignment=left
+  text files.row.2.status rect=732,564,78,20 value="Changed" color=role:text_muted fontSize=13 fontRole=body alignment=left
+
+screen tree "Git · Changed files tree" size=1240x720 at=1280,0
+  rect window rect=0,0,1240,720 fill=role:window radius=0
+  rect titlebar rect=0,0,1240,28 fill=role:raised radius=0
+  text application.name rect=12,4,160,21 value="GAsset" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  rect sidebar rect=0,28,182,692 fill=role:sidebar radius=0
+  rect sidebar.divider rect=181,28,1,692 fill=role:divider radius=0
+  text sidebar.plugins rect=12,43,152,21 value="Plugins" fontSize=13 fontRole=body alignment=left color=role:text_muted
+  icon sidebar.files.icon rect=14,75,15,15 name=file color=role:text_muted
+  text sidebar.files rect=38,72,144,21 value="Files" fontSize=13 fontRole=body alignment=left color=role:text
+  rect sidebar.selection rect=4,103,174,32 fill=role:selected radius=6
+  icon sidebar.git.icon rect=14,112,15,15 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text sidebar.git rect=38,108,144,21 value="Git" fontSize=13 fontRole=medium alignment=left color=role:text
+  text sidebar.workspaces rect=12,369,150,21 value="Workspaces" fontSize=13 fontRole=body alignment=left color=role:text_muted
+  icon sidebar.workspace.icon rect=14,403,15,15 name=folder color=role:text_muted
+  text sidebar.workspace rect=38,399,144,21 value="GAsset" fontSize=13 fontRole=body alignment=left color=role:text
+  icon header.back rect=204,44,15,15 name=CUI_ICON_CHEVRON_LEFT color=role:text_muted
+  text header.projects rect=223,41,85,21 value="Git Projects" fontSize=13 fontRole=body alignment=left color=role:text
+  rect header.divider rect=311,37,1,28 fill=role:divider radius=0
+  icon header.git rect=323,44,15,15 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text header.repo rect=344,41,102,21 value="GAsset" fontSize=15 fontRole=medium alignment=left color=role:text
+  text header.branch rect=422,41,120,21 value="dev" fontSize=13 fontRole=body alignment=left color=role:text_muted
+  icon header.refresh rect=1127,45,15,15 name=refresh color=role:text_muted
+  rect header.commit.surface rect=1151,37,79,28 fill=role:raised radius=4
+  text header.commit.label rect=1155,41,71,21 value="Commit" fontSize=13 fontRole=body alignment=center color=role:text
+  text changes.tab rect=207,77,87,21 value="File changes" fontSize=13 fontRole=body alignment=left color=role:text
+  rect history.tab.surface rect=297,72,116,28 fill=role:selected radius=4
+  text history.tab.label rect=301,76,108,21 value="Commit history" fontSize=13 fontRole=body alignment=center color=role:text
+  rect history.frame rect=192,108,632,601 fill=role:divider radius=4
+  rect history.body rect=193,109,630,599 fill=role:surface radius=3
+  rect diff.frame rect=832,108,398,601 fill=role:divider radius=4
+  rect diff.body rect=833,109,396,599 fill=role:surface radius=3
+  rect branch.surface rect=201,115,180,28 fill=role:raised radius=4
+  text branch.label rect=205,119,172,21 value="All branches" fontSize=13 fontRole=body alignment=center color=role:text
+  icon branch.chevron rect=360,122,15,15 name=CUI_ICON_CHEVRON_DOWN color=role:text_muted
+  rect table.header rect=193,149,630,30 fill=role:raised radius=0
+  text table.graph rect=202,154,58,21 value="Graph" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text table.subject rect=270,154,312,21 value="Subject" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text table.author rect=593,154,80,21 value="Author" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text table.time rect=678,154,75,21 value="Time" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text table.commit rect=755,154,63,21 value="Commit" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  rect table.rule rect=193,178,630,1 fill=role:divider radius=0
+  rect diff.header rect=833,109,396,33 fill=role:raised radius=0
+  icon diff.file.icon rect=846,118,15,15 name=file color=role:text_muted
+  text diff.file rect=869,114,341,21 value="src/app/desktop/git.go" fontSize=13 fontRole=medium alignment=left color=role:text
+  text diff.baseline rect=846,149,365,21 value="Parent commit → Selected commit" fontSize=13 fontRole=body alignment=left color=role:text_muted
+  rect diff.rule rect=833,176,396,1 fill=role:divider radius=0
+  text diff.remove rect=846,195,366,21 value="−  refreshGit(false)" fontSize=12 fontRole=mono alignment=left color=role:text_muted
+  text diff.add rect=846,222,366,21 value="+  refreshGit(true)" fontSize=12 fontRole=mono alignment=left color=role:text
+  rect row.selected rect=194,180,628,28 fill=role:selected radius=3
+  text row.0.subject rect=270,184,306,21 value="Merge branch 'history' into dev" fontSize=13 fontRole=body alignment=left color=role:text
+  text row.0.author rect=593,184,80,21 value="Alex" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text row.0.time rect=678,184,75,21 value="11-30 14:18" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text row.0.oid rect=755,184,63,21 value="5b21e61" fontSize=12 fontRole=mono alignment=left color=role:text_muted
+  rect row.0.rule rect=193,208,630,1 fill=role:divider radius=0
+  text row.1.subject rect=270,214,306,21 value="Add branch labels" fontSize=13 fontRole=body alignment=left color=role:text
+  text row.1.author rect=593,214,80,21 value="Riley" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text row.1.time rect=678,214,75,21 value="11-30 14:03" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text row.1.oid rect=755,214,63,21 value="bd3da12" fontSize=12 fontRole=mono alignment=left color=role:text_muted
+  rect row.1.rule rect=193,238,630,1 fill=role:divider radius=0
+  text row.2.subject rect=270,244,306,21 value="Refresh active repository" fontSize=13 fontRole=body alignment=left color=role:text
+  text row.2.author rect=593,244,80,21 value="Alex" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text row.2.time rect=678,244,75,21 value="11-30 13:56" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text row.2.oid rect=755,244,63,21 value="8ccf9d1" fontSize=12 fontRole=mono alignment=left color=role:text_muted
+  rect row.2.rule rect=193,268,630,1 fill=role:divider radius=0
+  text row.3.subject rect=270,274,306,21 value="Use stable history row IDs" fontSize=13 fontRole=body alignment=left color=role:text
+  text row.3.author rect=593,274,80,21 value="Riley" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text row.3.time rect=678,274,75,21 value="11-30 13:48" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text row.3.oid rect=755,274,63,21 value="15cf906" fontSize=12 fontRole=mono alignment=left color=role:text_muted
+  rect row.3.rule rect=193,298,630,1 fill=role:divider radius=0
+  text row.4.subject rect=270,304,306,21 value="Keep staged file selection" fontSize=13 fontRole=body alignment=left color=role:text
+  text row.4.author rect=593,304,80,21 value="Alex" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text row.4.time rect=678,304,75,21 value="11-30 13:22" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text row.4.oid rect=755,304,63,21 value="903e9ba" fontSize=12 fontRole=mono alignment=left color=role:text_muted
+  rect row.4.rule rect=193,328,630,1 fill=role:divider radius=0
+  text row.5.subject rect=270,334,306,21 value="Open repository history" fontSize=13 fontRole=body alignment=left color=role:text
+  text row.5.author rect=593,334,80,21 value="Alex" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text row.5.time rect=678,334,75,21 value="11-30 13:05" fontSize=12 fontRole=body alignment=left color=role:text_muted
+  text row.5.oid rect=755,334,63,21 value="074c617" fontSize=12 fontRole=mono alignment=left color=role:text_muted
+  rect row.5.rule rect=193,358,630,1 fill=role:divider radius=0
+  rect graph.main rect=217,194,2,165 fill=role:action radius=0
+  rect graph.merge rect=218,193,28,2 fill=role:text_muted radius=0
+  rect graph.topic rect=244,193,2,122 fill=role:text_muted radius=0
+  rect graph.fork rect=218,314,28,2 fill=role:text_muted radius=0
+  rect graph.node.0 rect=214,190,8,8 fill=role:action radius=4
+  rect graph.node.1 rect=241,220,8,8 fill=role:text_muted radius=4
+  rect graph.node.2 rect=214,250,8,8 fill=role:action radius=4
+  rect graph.node.3 rect=241,280,8,8 fill=role:text_muted radius=4
+  rect graph.node.4 rect=214,310,8,8 fill=role:action radius=4
+  rect graph.node.5 rect=214,340,8,8 fill=role:action radius=4
+  rect tag.0 rect=488,184,34,20 fill=role:raised radius=4
+  text tag.0.text rect=489,183,32,21 value="dev" fontSize=10 fontRole=body alignment=center color=role:text_muted
+  rect tag.1 rect=528,184,58,20 fill=role:raised radius=4
+  text tag.1.text rect=529,183,56,21 value="origin/dev" fontSize=10 fontRole=body alignment=center color=role:text_muted
+  rect tag.2 rect=407,214,52,20 fill=role:raised radius=4
+  text tag.2.text rect=408,213,50,21 value="history" fontSize=10 fontRole=body alignment=center color=role:text_muted
+  rect history.more.surface rect=202,401,153,28 fill=role:raised radius=4
+  text history.more.label rect=206,405,145,21 value="Load older commits" fontSize=13 fontRole=body alignment=center color=role:text
+  rect history.split rect=193,444,630,1 fill=role:divider radius=0
+  text files.heading rect=203,451,156,20 value="Changed files" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect files.mode rect=762,448,50,25 fill=role:selected radius=4
+  text files.mode.list rect=711,450,49,20 value="List" color=role:text fontSize=13 fontRole=body alignment=center
+  text files.mode.tree rect=762,450,49,20 value="Tree" color=role:text fontSize=13 fontRole=body alignment=center
+  rect files.frame rect=196,479,624,226 fill=role:divider radius=4
+  rect files.body rect=197,480,622,224 fill=role:surface radius=3
+  rect files.columns rect=197,480,622,27 fill=role:raised radius=0
+  text files.column.path rect=203,483,150,20 value="Path" color=role:text_muted fontSize=13 fontRole=body alignment=left
+  text files.column.status rect=732,483,78,20 value="Change" color=role:text_muted fontSize=13 fontRole=body alignment=left
+  icon files.row.0.disclosure rect=203,513,14,14 name=CUI_ICON_CHEVRON_RIGHT color=role:text_muted
+  icon files.row.0.icon rect=220,513,14,14 name=folder color=role:text_muted
+  text files.row.0.path rect=240,510,500,20 value="docs" color=role:text fontSize=13 fontRole=body alignment=left
+  icon files.row.1.disclosure rect=203,540,14,14 name=CUI_ICON_CHEVRON_DOWN color=role:text_muted
+  icon files.row.1.icon rect=220,540,14,14 name=folder color=role:text_muted
+  text files.row.1.path rect=240,537,500,20 value="src" color=role:text fontSize=13 fontRole=body alignment=left
+  icon files.row.2.disclosure rect=220,567,14,14 name=CUI_ICON_CHEVRON_DOWN color=role:text_muted
+  icon files.row.2.icon rect=237,567,14,14 name=folder color=role:text_muted
+  text files.row.2.path rect=257,564,483,20 value="app" color=role:text fontSize=13 fontRole=body alignment=left
+  icon files.row.3.disclosure rect=237,594,14,14 name=CUI_ICON_CHEVRON_DOWN color=role:text_muted
+  icon files.row.3.icon rect=254,594,14,14 name=folder color=role:text_muted
+  text files.row.3.path rect=274,591,466,20 value="desktop" color=role:text fontSize=13 fontRole=body alignment=left
+  rect files.row.4.selected rect=198,615,620,26 fill=role:selected radius=3
+  icon files.row.4.icon rect=271,621,14,14 name=file color=role:text_muted
+  text files.row.4.path rect=291,618,449,20 value="git.go" color=role:text fontSize=13 fontRole=body alignment=left
+  text files.row.4.status rect=732,618,78,20 value="Changed" color=role:text_muted fontSize=13 fontRole=body alignment=left
+  icon files.row.5.icon rect=220,648,14,14 name=file color=role:text_muted
+  text files.row.5.path rect=240,645,500,20 value="README.md" color=role:text fontSize=13 fontRole=body alignment=left
+  text files.row.5.status rect=732,645,78,20 value="Changed" color=role:text_muted fontSize=13 fontRole=body alignment=left
+
+screen compact "Git · Compact changed files" size=950x512 at=2560,0
+  rect window rect=0,0,950,512 fill=role:window
+  rect sidebar rect=0,0,148,512 fill=role:sidebar
+  rect sidebar.selection rect=4,68,140,30 fill=role:selected radius=4
+  icon sidebar.git.icon rect=14,75,15,15 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text sidebar.git rect=37,72,105,21 value="Git" color=role:text fontSize=13 fontRole=medium
+  icon header.back rect=164,18,15,15 name=CUI_ICON_CHEVRON_LEFT color=role:text_muted
+  text header.projects rect=183,15,92,21 value="Git Projects" color=role:text fontSize=13
+  text header.repository rect=282,15,102,21 value="GAsset · dev" color=role:text_muted fontSize=13
+  text header.changes rect=411,15,82,21 value="File changes" color=role:text fontSize=13 alignment=center
+  rect header.history.surface rect=500,11,116,28 fill=role:selected radius=4
+  text header.history rect=504,15,108,21 value="Commit history" color=role:text fontSize=13 alignment=center
+  rect history.frame rect=158,48,432,454 fill=role:divider radius=4
+  rect history.surface rect=159,49,430,452 fill=role:surface radius=3
+  rect filter.surface rect=168,57,161,28 fill=role:raised radius=4
+  text filter.text rect=177,61,116,21 value="All branches" color=role:text fontSize=13
+  icon filter.chevron rect=307,64,15,15 name=CUI_ICON_CHEVRON_DOWN color=role:text_muted
+  rect columns rect=159,92,430,28 fill=role:raised
+  text columns.graph rect=170,96,73,21 value="Graph" color=role:text_muted fontSize=12
+  text columns.subject rect=261,96,262,21 value="Subject" color=role:text_muted fontSize=12
+  text columns.author rect=535,96,48,21 value="Author" color=role:text_muted fontSize=12
+  rect row.selected rect=160,120,428,29 fill=role:selected radius=3
+  text row.merge rect=261,124,237,21 value="Merge branch 'history' into dev" color=role:text fontSize=13
+  text row.author rect=535,124,45,21 value="Alex" color=role:text_muted fontSize=12
+  rect labels.surface rect=483,124,37,20 fill=role:raised radius=4
+  text labels.count rect=488,123,27,21 value="+3" color=role:text fontSize=12 alignment=center
+  text row.topic rect=261,154,262,21 value="Add branch labels" color=role:text fontSize=13
+  text row.main rect=261,184,262,21 value="Refresh active repository" color=role:text fontSize=13
+  rect graph.main rect=176,134,2,77 fill=role:action
+  rect graph.main.node rect=173,130,8,8 fill=role:action radius=4
+  rect graph.topic.line rect=178,133,26,2 fill=role:text_muted
+  rect graph.topic rect=202,133,2,78 fill=role:text_muted
+  rect graph.topic.node rect=199,160,8,8 fill=role:text_muted radius=4
+  rect graph.main.parent rect=173,190,8,8 fill=role:action radius=4
+  rect scroll.track rect=164,216,420,5 fill=role:track radius=2
+  rect scroll.position rect=164,216,246,5 fill=role:control_border radius=2
+  rect history.more.surface rect=168,229,150,28 fill=role:raised radius=4
+  text history.more rect=172,233,142,21 value="Load older commits" color=role:text fontSize=13 alignment=center
+  rect history.split rect=159,265,430,1 fill=role:divider
+  rect diff.frame rect=598,48,343,454 fill=role:divider radius=4
+  rect diff.body rect=599,49,341,452 fill=role:surface radius=3
+  rect diff.header rect=599,49,341,33 fill=role:raised
+  text diff.file rect=613,55,299,21 value="src/app/desktop/git.go" color=role:text fontRole=medium fontSize=13
+  text diff.baseline rect=613,89,311,21 value="Parent commit → Selected commit" color=role:text_muted fontSize=13
+  text files.heading rect=169,272,156,20 value="Changed files" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect files.mode rect=528,269,50,25 fill=role:selected radius=4
+  text files.mode.list rect=477,271,49,20 value="List" color=role:text fontSize=13 fontRole=body alignment=center
+  text files.mode.tree rect=528,271,49,20 value="Tree" color=role:text fontSize=13 fontRole=body alignment=center
+  rect files.frame rect=162,300,424,199 fill=role:divider radius=4
+  rect files.body rect=163,301,422,197 fill=role:surface radius=3
+  rect files.columns rect=163,301,422,27 fill=role:raised radius=0
+  text files.column.path rect=169,304,150,20 value="Path" color=role:text_muted fontSize=13 fontRole=body alignment=left
+  text files.column.status rect=498,304,78,20 value="Change" color=role:text_muted fontSize=13 fontRole=body alignment=left
+  icon files.row.0.disclosure rect=169,334,14,14 name=CUI_ICON_CHEVRON_RIGHT color=role:text_muted
+  icon files.row.0.icon rect=186,334,14,14 name=folder color=role:text_muted
+  text files.row.0.path rect=206,331,300,20 value="docs" color=role:text fontSize=13 fontRole=body alignment=left
+  icon files.row.1.disclosure rect=169,361,14,14 name=CUI_ICON_CHEVRON_DOWN color=role:text_muted
+  icon files.row.1.icon rect=186,361,14,14 name=folder color=role:text_muted
+  text files.row.1.path rect=206,358,300,20 value="src" color=role:text fontSize=13 fontRole=body alignment=left
+  icon files.row.2.disclosure rect=186,388,14,14 name=CUI_ICON_CHEVRON_DOWN color=role:text_muted
+  icon files.row.2.icon rect=203,388,14,14 name=folder color=role:text_muted
+  text files.row.2.path rect=223,385,283,20 value="app" color=role:text fontSize=13 fontRole=body alignment=left
+  icon files.row.3.disclosure rect=203,415,14,14 name=CUI_ICON_CHEVRON_DOWN color=role:text_muted
+  icon files.row.3.icon rect=220,415,14,14 name=folder color=role:text_muted
+  text files.row.3.path rect=240,412,266,20 value="desktop" color=role:text fontSize=13 fontRole=body alignment=left
+  rect files.row.4.selected rect=164,436,420,26 fill=role:selected radius=3
+  icon files.row.4.icon rect=237,442,14,14 name=file color=role:text_muted
+  text files.row.4.path rect=257,439,249,20 value="git.go" color=role:text fontSize=13 fontRole=body alignment=left
+  text files.row.4.status rect=498,439,78,20 value="Changed" color=role:text_muted fontSize=13 fontRole=body alignment=left
+  icon files.row.5.icon rect=186,469,14,14 name=file color=role:text_muted
+  text files.row.5.path rect=206,466,300,20 value="README.md" color=role:text fontSize=13 fontRole=body alignment=left
+  text files.row.5.status rect=498,466,78,20 value="Changed" color=role:text_muted fontSize=13 fontRole=body alignment=left
+  rect diff.compact.rule rect=599,114,341,1 fill=role:divider
+  text diff.compact.context rect=613,130,312,21 value="  func showHistory() {" color=role:text_muted fontSize=12 fontRole=mono
+  text diff.compact.removed rect=613,155,312,21 value="−     refreshGit(false)" color=role:text_muted fontSize=12 fontRole=mono
+  text diff.compact.added rect=613,180,312,21 value="+     refreshGit(true)" color=role:text fontSize=12 fontRole=mono

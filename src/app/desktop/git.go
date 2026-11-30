@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"slices"
-	"strings"
 	"time"
 
 	"github.com/egoist/mygo"
@@ -33,6 +32,7 @@ type gitState struct {
 	changes      []sdk.Change
 	history      []sdk.Commit
 	historyView  gitHistoryView
+	commitFiles  gitCommitFilesView
 	historyHead  string
 	historyNext  string
 	historySplit float32
@@ -121,6 +121,7 @@ func (d *Desktop) closeGitPage() {
 	d.git.repository = gitproject.Registered{}
 	d.git.list = gitproject.List{}
 	d.git.write = gitWriteState{}
+	d.git.commitFiles = gitCommitFilesView{}
 	d.clearGitDiff()
 }
 
@@ -201,7 +202,9 @@ func desktopGitView(ctx context.Context, client gitproject.Client, current strin
 
 func (d *Desktop) loadGitProjects() {
 	d.git.repository = gitproject.Registered{}
-	d.git.message = ""
+	d.git.message, d.git.file = "", ""
+	d.git.commitFiles = gitCommitFilesView{}
+	d.clearGitDiff()
 	d.git.statusReady, d.git.write = false, gitWriteState{}
 	d.runGit(15*time.Second, func(ctx context.Context, projects gitproject.Client) func() {
 		list, err := projects.List(ctx)
@@ -237,6 +240,7 @@ func (d *Desktop) openGitRepository(repository gitproject.Registered) {
 			d.clearGitDiff()
 			d.git.historyHead, d.git.historyNext, d.git.historySplit = "", "", 56
 			d.git.historyView = gitHistoryView{}
+			d.git.commitFiles = gitCommitFilesView{}
 			d.git.commitList = nil
 			d.loadGit()
 		}
@@ -274,6 +278,9 @@ func (d *Desktop) refreshGit(refreshComparison bool) {
 		Revision: historyView.revision, BranchRevision: historyView.branches.Revision}
 	if repo == "" {
 		return
+	}
+	if view == 1 {
+		d.git.commitFiles.begin(previously)
 	}
 	timeout := 15 * time.Second
 	if view == 1 && branchHistory && !historyView.plain {
@@ -325,6 +332,7 @@ func (d *Desktop) refreshGit(refreshComparison bool) {
 				if !historyReady {
 					if view == 1 {
 						d.git.historyView.problem = err.Error()
+						d.git.commitFiles.fail(previously, err)
 						if len(d.git.history) == 0 {
 							d.git.publishHistoryBranches(branches)
 						}
@@ -345,14 +353,25 @@ func (d *Desktop) refreshGit(refreshComparison bool) {
 					d.git.historyView.problem = ""
 				}
 				d.setGitHistory(history, previously)
-				if committedReady || d.git.commit < 0 {
-					d.git.changes = committed.Changes
+				current := d.git.selectedCommit()
+				d.git.commitFiles.setCommit(current)
+				if committedReady {
+					d.git.commitFiles.publish(previously, committed.Changes)
+				} else if err != nil {
+					d.git.commitFiles.fail(previously, err)
 				}
 			}
-			d.git.selected = slices.IndexFunc(d.git.changes, func(change sdk.Change) bool {
+			changes := d.git.changes
+			if view == 1 {
+				changes = d.git.commitFiles.changes
+			}
+			index := slices.IndexFunc(changes, func(change sdk.Change) bool {
 				return change.Path != "" && change.Path == file && change.Staged == staged
 			})
-			if d.git.selected < 0 {
+			if view == 0 {
+				d.git.selected = index
+			}
+			if index < 0 {
 				d.git.file = ""
 				d.clearGitDiff()
 			} else if err == nil && !retainComparison {
@@ -362,6 +381,7 @@ func (d *Desktop) refreshGit(refreshComparison bool) {
 	}, func(err error) {
 		if view == 1 {
 			d.git.historyView.problem = err.Error()
+			d.git.commitFiles.fail(previously, err)
 		}
 	})
 }
@@ -483,9 +503,8 @@ func (d *Desktop) showGitDiff(result sdk.Difference) {
 }
 
 func (d *Desktop) loadCommitFiles() {
-	if d.git.selectedCommit() == "" {
-		return
-	}
+	commit := d.git.selectedCommit()
+	d.git.commitFiles.setCommit(commit)
 	d.git.file, d.git.staged = "", false
 	d.git.changes, d.git.selected = nil, -1
 	d.clearGitDiff()
@@ -547,6 +566,7 @@ func (d *Desktop) gitRepositoryTabs(c *ui.Context) ui.Element {
 		d.git.file, d.git.staged = "", false
 		d.clearGitDiff()
 		d.git.selected, d.git.commit = -1, -1
+		d.git.commitFiles.setCommit("")
 		d.git.changes = nil
 		d.loadGit()
 	})
@@ -604,8 +624,7 @@ func (d *Desktop) gitRepositoryList(c *ui.Context, headerHeight float32, compact
 				Children(func() { d.gitHistoryRows(c, headerHeight) })
 		}, func() {
 			ui.Column(c).Fill().MinHeight(0).Padding(3, 0, 0, 0).Gap(4).Children(func() {
-				ui.Text(c, gitLabel(c, "commit_files")).SingleLine().Padding(0, 8).TextColor(c.Theme().TextMuted)
-				d.gitChangeRows(c, headerHeight, false)
+				d.gitCommitFilesPane(c, headerHeight)
 			})
 		}).Fill().MinHeight(0).SplitReset(56)
 	}
@@ -656,7 +675,8 @@ func (d *Desktop) gitDiffPanel(c *ui.Context, headerHeight float32, compact bool
 			message = gitError(c, d.git.message, false)
 		case d.git.busy && d.git.file != "":
 			message = d.git.file + " · " + gitLabel(c, "compare_loading")
-		case d.git.busy && len(d.git.changes) == 0:
+		case d.git.busy && (d.git.view == 0 && len(d.git.changes) == 0 ||
+			d.git.view == 1 && d.git.commitFiles.loading):
 			message = gitLabel(c, "reading")
 		case d.git.view == 0 && len(d.git.changes) == 0:
 			message = gitLabel(c, "no_changes")
@@ -727,11 +747,7 @@ func (d *Desktop) gitChangeTable(c *ui.Context) {
 			})
 			return
 		}
-		label := gitLabel(c, "state."+strings.ToLower(change.Status))
-		if strings.HasPrefix(label, "gasset.git.state.") {
-			label = change.Status
-		}
-		ui.Text(c, label).SingleLine().TextColor(c.Theme().TextMuted)
+		ui.Text(c, gitChangeLabel(c, change.Status)).SingleLine().TextColor(c.Theme().TextMuted)
 	}).FillWidth().Grow(1).MinHeight(0).Disabled(d.git.write.running).OnChange(func() {
 		if index := d.git.selected; index >= 0 && index < len(d.git.changes) && d.git.changes[index].Path != "" {
 			d.loadGitDiff(d.git.changes[index])
