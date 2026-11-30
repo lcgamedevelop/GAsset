@@ -297,9 +297,15 @@ func TestHostSyncPlanPagesRunAndReopens(t *testing.T) {
 		copied.State != "copied" || copied.UndoToken == "" || copied.Path == "nested" {
 		t.Fatalf("cross-workspace copy: %+v (%v)", copied, err)
 	}
-	formerSource, err := os.Stat(filepath.Join(source, "nested"))
+	sourceHandle, err := os.Open(filepath.Join(source, "nested"))
 	if err != nil {
 		t.Fatal(err)
+	}
+	// Read the identity from the open handle before the source path is moved.
+	formerSource, statErr := sourceHandle.Stat()
+	identityCloseErr := sourceHandle.Close()
+	if statErr != nil || identityCloseErr != nil {
+		t.Fatalf("capture source identity: stat %v, close %v", statErr, identityCloseErr)
 	}
 	request.Action, request.RequestID = library.Move, rand.Text()
 	var moved WorkspaceTransferResult
