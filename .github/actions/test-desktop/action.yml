@@ -1,0 +1,39 @@
+name: Test GAsset Desktop
+description: Run the Linux desktop and release verification suite in the self-hosted CI container
+
+inputs:
+  project:
+    description: Path to the selected source checkout
+    default: '.'
+
+runs:
+  using: composite
+  steps:
+    - name: Install Linux test dependencies
+      shell: bash
+      run: |
+        export DEBIAN_FRONTEND=noninteractive
+        apt-get install -y --no-install-recommends chromium libpangocairo-1.0-0 fonts-dejavu-core
+    - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+      with:
+        go-version-file: ${{ inputs.project }}/go.mod
+        cache-dependency-path: ${{ inputs.project }}/go.sum
+    - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+      with:
+        node-version: '24'
+        cache: npm
+        cache-dependency-path: ${{ inputs.project }}/src/viewer/package-lock.json
+    - name: Test the release contract
+      shell: bash
+      run: node --test src/build/release.test.mjs
+    - name: Build the viewer and run the consolidated Go checks
+      shell: bash
+      working-directory: ${{ inputs.project }}
+      env:
+        CGO_ENABLED: '0'
+      run: |
+        export GASSET_RENDER_BROWSER="$(command -v chromium)"
+        npm --prefix src/viewer ci
+        npm --prefix src/viewer run build
+        go test -count=1 ./...
+        go tool mygo vet .

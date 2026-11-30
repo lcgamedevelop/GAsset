@@ -44,12 +44,11 @@ jobs:
       revision: ${{ steps.source.outputs.revision }}
       artifact_id: ${{ steps.upload.outputs.artifact-id }}
     steps:
-      - name: Install Linux test and packaging dependencies
+      - name: Install Linux checkout and packaging dependencies
         run: |
           export DEBIAN_FRONTEND=noninteractive
           apt-get update
-          apt-get install -y --no-install-recommends ca-certificates git chromium libpangocairo-1.0-0 fonts-dejavu-core zip
-          printf 'GASSET_RENDER_BROWSER=%s\n' "$(command -v chromium)" >> "$GITHUB_ENV"
+          apt-get install -y --no-install-recommends ca-certificates git zip
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -89,23 +88,9 @@ jobs:
           path: ${{ steps.source.outputs.source }}
           persist-credentials: false
           fetch-depth: 0
-      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+      - uses: ./.github/actions/test-desktop
         with:
-          go-version-file: ${{ steps.source.outputs.source }}/go.mod
-          cache-dependency-path: ${{ steps.source.outputs.source }}/go.sum
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
-        with:
-          node-version: '24'
-          cache: npm
-          cache-dependency-path: ${{ steps.source.outputs.source }}/src/viewer/package-lock.json
-      - run: node --test src/build/release.test.mjs
-      - name: Build the viewer and test the selected source
-        working-directory: ${{ steps.source.outputs.source }}
-        run: |
-          npm --prefix src/viewer ci
-          npm --prefix src/viewer run build
-          go test -count=1 ./...
-          go tool mygo vet .
+          project: ${{ steps.source.outputs.source }}
       - name: Assemble and verify the release packages
         id: packages
         env:
