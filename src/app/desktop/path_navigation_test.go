@@ -87,7 +87,7 @@ func TestFilesPathCrumbsScrollAtMinimumWidth(t *testing.T) {
 	current := func() ui.Rect {
 		crumb, ok := tester.AccessByRole(ui.RoleLink, "Leaf")
 		search, searchOK := tester.Find("Search")
-		if !ok || !searchOK || crumb.Current != ui.CurrentPage || crumb.Bounds.X+11 < 4 ||
+		if !ok || !searchOK || crumb.Current != ui.CurrentPage || crumb.Bounds.X < 4 ||
 			crumb.Bounds.X+crumb.Bounds.W > search.X-8 {
 			t.Fatalf("the narrow path did not settle on the current folder: %+v", crumb)
 		}

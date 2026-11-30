@@ -289,6 +289,9 @@ func filePathCrumbs(c *ui.Context, parts []string, layout pathCrumbLayout, heigh
 			}
 			crumb.Padding(0, 11).Height(height - 2).Shrink(0).Radius(4)
 			if index == len(parts)-1 {
+				if layout.mode == explorerToolbarMinimal {
+					crumb.Padding(0, 4)
+				}
 				crumb.Background(colors.selected).Current(ui.CurrentPage)
 			} else if crumb.Hovered() {
 				crumb.Background(colors.hover)
