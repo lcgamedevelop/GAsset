@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+	"time"
 )
 
 func TestImportIntoIndexedDropTarget(t *testing.T) {
@@ -140,6 +141,14 @@ func TestIndexedDragMoveCopyAndScope(t *testing.T) {
 	var err error
 	root.Path, err = filepath.EvalSymlinks(root.Path)
 	if err != nil {
+		t.Fatal(err)
+	}
+	// Give the directory a stable revision before indexing it on Windows.
+	folderTime := time.Unix(1700000000, 0)
+	if err := os.Chtimes(filepath.Join(root.Path, "large"), folderTime, folderTime); err != nil {
+		t.Fatal(err)
+	}
+	if err := catalog.Scan(t.Context(), root, ".", nil); err != nil {
 		t.Fatal(err)
 	}
 	session := &Session{Context: t.Context(), Catalog: catalog, Workspace: Workspace{Roots: []Root{root}}}
