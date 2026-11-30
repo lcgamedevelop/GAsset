@@ -7,12 +7,14 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
 	"time"
 
 	git "github.com/go-git/go-git/v5"
+	"github.com/go-git/go-git/v5/plumbing"
 	"github.com/lcgamedevelop/GAsset/src/framework/automation"
 	"github.com/lcgamedevelop/GAsset/src/framework/library"
 	"github.com/lcgamedevelop/GAsset/src/framework/plugins"
@@ -95,6 +97,21 @@ func TestHostWorkspaceScopesAndIndependentGitLifecycle(t *testing.T) {
 	if err != nil || receipt.RequestID != requestID || receipt.Effects != "committed" {
 		t.Fatalf("commit receipt: %+v, %v", receipt, err)
 	}
+	remoteRef := "refs/remotes/origin/fixture"
+	if err := repository.Storer.SetReference(plumbing.NewHashReference(plumbing.ReferenceName(remoteRef), plumbing.NewHash(receipt.CommitOID))); err != nil {
+		t.Fatal(err)
+	}
+	branches, err := gitClient.Branches(ctx, project.ID, "", nil)
+	if err != nil || branches.HeadOID != receipt.CommitOID || !slices.ContainsFunc(branches.Branches, func(ref sdk.GitBranch) bool {
+		return ref.Ref == remoteRef && ref.TipOID == receipt.CommitOID
+	}) {
+		t.Fatalf("branch discovery through the Git worker: %+v, %v", branches, err)
+	}
+	history, err := gitClient.History(ctx, project.ID, "", nil, remoteRef)
+	if err != nil || history.BranchRevision != branches.Revision || history.Revision == "" ||
+		len(history.Commits) != 1 || history.Commits[0].OID != receipt.CommitOID {
+		t.Fatalf("reference history through workspace MCP: %+v, %v", history, err)
+	}
 	repeated, err := gitClient.Commit(ctx, requestID, project.ID, review.Revision, "Review fixture")
 	if err != nil || repeated.CommitOID != receipt.CommitOID {
 		t.Fatalf("commit was not deduplicated: %+v, %v", repeated, err)
@@ -130,7 +147,8 @@ func TestHostWorkspaceScopesAndIndependentGitLifecycle(t *testing.T) {
 	}
 	callTestTool(t, ctx, client, remote.Workspace{}, "set_provider_enabled",
 		automation.ProviderToggle{ID: "git", Generation: before.Generation, Enabled: false}, &map[string]bool{})
-	if toolAvailable(t, ctx, client, a, "gasset.git.status") || toolAvailable(t, ctx, client, b, "gasset.git.status") {
+	if toolAvailable(t, ctx, client, a, "gasset.git.status") || toolAvailable(t, ctx, client, b, "gasset.git.status") ||
+		toolAvailable(t, ctx, client, a, gitproject.BranchesTool) {
 		t.Fatal("disabled Git command remained listed")
 	}
 	disabled := gitProvider(t, ctx, client)

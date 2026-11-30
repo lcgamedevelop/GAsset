@@ -470,13 +470,36 @@ func (p Projects) Status(ctx context.Context, id, revision string) (sdk.Reposito
 	return status, err
 }
 
-func (p Projects) History(ctx context.Context, id, cursor string, pageSize *int) (sdk.History, error) {
+func (p Projects) History(ctx context.Context, id, cursor string, pageSize *int, ref ...string) (sdk.History, error) {
 	var history sdk.History
-	err := p.call(ctx, id, "history", sdk.RepositoryRequest{Cursor: cursor, Limit: pageSize}, &history)
-	if err != nil && err.Error() == string(ErrVersionConflict) {
-		err = ErrVersionConflict
+	request := sdk.RepositoryRequest{Cursor: cursor, Limit: pageSize}
+	if len(ref) > 0 {
+		request.Ref = ref[0]
 	}
-	return history, err
+	if request.Ref != "" {
+		provider, enabled := p.Providers.Find(ProviderID)
+		if !enabled || provider.Generation != p.Generation || !slices.Contains(provider.Actions, sdk.GitBranchesAction) {
+			return history, ErrProviderClosed
+		}
+	}
+	err := p.call(ctx, id, "history", request, &history)
+	return history, historyError(err)
+}
+
+func (p Projects) Branches(ctx context.Context, id, cursor string, pageSize *int) (sdk.GitBranches, error) {
+	var branches sdk.GitBranches
+	err := p.call(ctx, id, sdk.GitBranchesAction, sdk.RepositoryRequest{Cursor: cursor, Limit: pageSize}, &branches)
+	return branches, historyError(err)
+}
+
+func historyError(err error) error {
+	if err != nil {
+		switch sdk.GitError(err.Error()) {
+		case ErrVersionConflict, sdk.GitHistoryLimit, sdk.GitBranchMissing, ErrInvalidPath:
+			return sdk.GitError(err.Error())
+		}
+	}
+	return err
 }
 
 func (p Projects) Diff(ctx context.Context, id, revision, file string, staged bool) (sdk.Difference, error) {

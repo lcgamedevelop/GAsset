@@ -64,6 +64,8 @@ func TestBundledGitUpgradeKeepsEnabledStateAndRetiresOldInstallation(t *testing.
 	}{
 		{name: "snapshot comparisons", version: "1.0.0", actions: sdk.GitWorkerActions()},
 		{name: "symlink status", version: "1.1.0", enabled: true},
+		{name: "branch history", version: "1.1.1", enabled: true,
+			actions: append(sdk.GitWorkerActions(), sdk.GitCaptureComparison, sdk.GitReadComparisonAsset)},
 	} {
 		t.Run(fixture.name, func(t *testing.T) {
 			state := t.TempDir()
@@ -94,7 +96,7 @@ func TestBundledGitUpgradeKeepsEnabledStateAndRetiresOldInstallation(t *testing.
 			packages = upgraded.Packages()
 			current := packages[packageIndex(packages, "git")]
 			if current.Version != bundledVersion || current.Enabled != fixture.enabled ||
-				!sdk.SupportsGitComparison(current.Actions) || current.Generation == old.Generation || current.Source == old.Source {
+				!sdk.SupportsGitComparison(current.Actions) || !slices.Contains(current.Actions, sdk.GitBranchesAction) || current.Generation == old.Generation || current.Source == old.Source {
 				t.Fatalf("invalid bundled worker migration: %+v", current)
 			}
 			if _, err := os.Stat(old.Source); !os.IsNotExist(err) {

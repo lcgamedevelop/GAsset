@@ -71,6 +71,7 @@ type Inspection struct {
 }
 
 type RepositoryRequest struct {
+	Ref      string `json:"ref,omitempty" jsonschema:"HEAD, all, or an exact local or remote-tracking ref"`
 	Root     string `json:"root" jsonschema:"absolute path of the mounted repository"`
 	File     string `json:"file,omitempty" jsonschema:"repository-relative file path"`
 	Revision string `json:"revision,omitempty" jsonschema:"commit to compare with its parent"`
@@ -111,19 +112,23 @@ type CommitReceipt struct {
 }
 
 type Commit struct {
-	Hash     string `json:"hash"`
-	OID      string `json:"oid"`
-	ShortOID string `json:"short_oid"`
-	Subject  string `json:"subject"`
-	Author   string `json:"author"`
-	Date     string `json:"date"`
-	Time     string `json:"time"`
+	ParentOIDs []string `json:"parent_oids,omitempty"`
+	Shallow    bool     `json:"shallow,omitempty"`
+	Hash       string   `json:"hash"`
+	OID        string   `json:"oid"`
+	ShortOID   string   `json:"short_oid"`
+	Subject    string   `json:"subject"`
+	Author     string   `json:"author"`
+	Date       string   `json:"date"`
+	Time       string   `json:"time"`
 }
 
 type History struct {
-	Head    string   `json:"head"`
-	Cursor  string   `json:"cursor"`
-	Commits []Commit `json:"commits"`
+	Revision       string   `json:"revision,omitempty"`
+	BranchRevision string   `json:"branch_revision,omitempty"`
+	Head           string   `json:"head"`
+	Cursor         string   `json:"cursor"`
+	Commits        []Commit `json:"commits"`
 }
 
 type Difference struct {

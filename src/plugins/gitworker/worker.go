@@ -8,9 +8,10 @@ import (
 )
 
 func Run(ctx context.Context) error {
-	server := mcp.NewServer(&mcp.Implementation{Name: "git", Version: "1.1.1"}, nil)
+	server := mcp.NewServer(&mcp.Implementation{Name: "git", Version: "1.2.0"}, nil)
 	mcp.AddTool(server, &mcp.Tool{Name: "status", Description: "List working tree changes."}, gitStatus)
 	mcp.AddTool(server, &mcp.Tool{Name: "history", Description: "Read recent commits."}, gitHistory)
+	mcp.AddTool(server, &mcp.Tool{Name: sdk.GitBranchesAction, Description: "Read local and remote-tracking branch references."}, gitBranches)
 	mcp.AddTool(server, &mcp.Tool{Name: "diff", Description: "Read the selected file difference."}, gitDiff)
 	mcp.AddTool(server, &mcp.Tool{Name: sdk.GitCaptureComparison, Description: "Capture the two selected Git resource versions."}, captureGitComparison)
 	mcp.AddTool(server, &mcp.Tool{Name: sdk.GitReadComparisonAsset, Description: "Read an asset from a captured Git revision."}, readGitComparisonAsset)

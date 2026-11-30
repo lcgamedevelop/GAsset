@@ -28,7 +28,7 @@ func (c Client) call(ctx context.Context, action string, args, result any) error
 		return ErrPermission
 	}
 	switch sdk.GitError(err.Error()) {
-	case ErrInvalidPath, ErrPathTooLong, ErrMissing, ErrNotRepository, ErrVersionConflict, ErrProviderClosed, ErrStorage, sdk.GitStaleOwner, ErrSelectionTooLarge:
+	case ErrInvalidPath, ErrPathTooLong, ErrMissing, ErrNotRepository, ErrVersionConflict, ErrProviderClosed, ErrStorage, sdk.GitStaleOwner, ErrSelectionTooLarge, sdk.GitHistoryLimit, sdk.GitBranchMissing:
 		return sdk.GitError(err.Error())
 	default:
 		return err
@@ -117,9 +117,19 @@ func (c Client) Status(ctx context.Context, id, revision string) (sdk.Repository
 	return result, err
 }
 
-func (c Client) History(ctx context.Context, id, cursor string, limit *int) (sdk.History, error) {
+func (c Client) History(ctx context.Context, id, cursor string, limit *int, ref ...string) (sdk.History, error) {
 	var result sdk.History
-	err := c.call(ctx, "history", historyInput{repositoryInput{id}, cursor, limit}, &result)
+	args := historyInput{repositoryInput: repositoryInput{id}, Cursor: cursor, Limit: limit}
+	if len(ref) > 0 {
+		args.Ref = ref[0]
+	}
+	err := c.call(ctx, "history", args, &result)
+	return result, err
+}
+
+func (c Client) Branches(ctx context.Context, id, cursor string, limit *int) (sdk.GitBranches, error) {
+	var result sdk.GitBranches
+	err := c.call(ctx, sdk.GitBranchesAction, branchesInput{repositoryInput{id}, cursor, limit}, &result)
 	return result, err
 }
 
