@@ -1,6 +1,6 @@
 ---
 name: gasset-plan
-description: Plan GAsset features and interaction or architecture changes. Iterate on mind maps, artboards, and Markdown with independent reviews, then deliver class diagrams and acceptance scope for confirmation.
+description: Plan GAsset features and changes to interaction, architecture, or release workflows. Review the proposal independently and deliver the applicable diagrams and acceptance scope for confirmation.
 ---
 
 # Plan a GAsset Change
@@ -11,6 +11,7 @@ Use the requested outcome, current code, and contracts to establish scope. Check
 
 - UI changes start with a feature map branch for pages, dialogs, controls, menus, and states, then GAsset artboards for the action paths. Record goals, scope, and constraints in Markdown from the first pass, then add data behavior and acceptance when interaction settles. [Artboard guide](../../../docs/current/ui-design.md)
 - Foundation or interface changes start with Markdown covering input, output, state, failures, and affected callers. Add corresponding user entry points to the feature map.
+- For branching and release plans, inspect the active branch rules and workflow files. Specify which event tests the merge candidate, which event packages or publishes an exact commit, how versions and notes are selected, where the runner stores files, and how retries resume. Include the instructions, contributor guides, and skills affected by the rollout. [Current development rules](../../../docs/current/development.md) · [Current release rules](../../../docs/current/releasing.md)
 
 ## Save the Plan
 

@@ -30,6 +30,6 @@ node src/build/package.mjs --target windows-amd64
 
 ## 贡献与许可
 
-从开发分支向 `main` 提交 PR。贡献指南和发布指南包含检查、提交说明及版本升级规则。[贡献指南](CONTRIBUTING.md) · [版本与发布](docs/current/releasing.md) · [安全问题报告](SECURITY.md)
+从 `dev` 创建短期分支，并向 `dev` 提交 PR。贡献指南和发布指南说明合并前检查、按需预览和从 `main` 发正式版的流程。[贡献指南](CONTRIBUTING.md) · [版本与发布](docs/current/releasing.md) · [安全问题报告](SECURITY.md)
 
 GAsset 使用 MIT 许可证。随包分发的第三方组件适用各自的许可证。[许可证](LICENSE) · [第三方声明](THIRD_PARTY_NOTICES.md)

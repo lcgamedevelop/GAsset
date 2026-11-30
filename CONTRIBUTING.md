@@ -1,6 +1,6 @@
 # Contributing to GAsset
 
-Start from the current `main` on a topic branch and open a pull request. Describe the behavior or documentation change, link the affected entry points, and report the checks you ran. Maintainers exercise the reviewed changes before merging. [Architecture constraints](docs/current/architecture-constraints.md) · [Development guide](docs/current/development.md)
+Start a topic branch from `dev` and open a pull request into `dev`. Describe the change, link the affected entry points, and report the checks you ran. Maintainers verify the self-hosted **Linux full suite** for the current merge candidate before merging. [Architecture constraints](docs/current/architecture-constraints.md) · [Development guide](docs/current/development.md)
 
 ## Commit Messages
 
@@ -21,4 +21,4 @@ Validation
 
 Use Node.js 24 and the Go version pinned in [go.mod](go.mod). Build the viewer before Go tests. Run the relevant tests, the consolidated suite, and MyGo vet for application changes. Check local links, documented entry points, Mermaid sources, and affected artboards for documentation changes. [Build and run](docs/current/building.md) · [Testing and acceptance](docs/current/testing.md)
 
-Update both language editions when changing the project README. Write other documents and diagram labels in English. Keep application UI translations in locale resources. Include the version update required for the merge in the same pull request. [Documentation index](docs/README.md) · [Version rules](docs/current/releasing.md#version-number)
+Update both language editions when changing the project README. Write other documents and diagram labels in English. Keep application UI translations in locale resources. Prepare the stable version and changelog for a `dev` promotion or production hotfix. [Documentation index](docs/README.md) · [Version rules](docs/current/releasing.md#version-number)
