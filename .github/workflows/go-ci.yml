@@ -35,6 +35,7 @@ jobs:
     timeout-minutes: 90
     permissions:
       contents: write
+      actions: read
     defaults:
       run:
         shell: bash
@@ -44,11 +45,12 @@ jobs:
       - name: Install Linux checkout and packaging dependencies
         env:
           RELEASE_PUBLISH: ${{ inputs.publish }}
+          CHANNEL: ${{ inputs.channel }}
         run: |
           export DEBIAN_FRONTEND=noninteractive
           apt-get update
           packages=(ca-certificates git zip)
-          if [[ "$RELEASE_PUBLISH" == true ]]; then packages+=(gh); fi
+          if [[ "$RELEASE_PUBLISH" == true || "$CHANNEL" == stable ]]; then packages+=(gh); fi
           apt-get install -y --no-install-recommends "${packages[@]}"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -59,26 +61,38 @@ jobs:
         env:
           CHANNEL: ${{ inputs.channel }}
           REQUESTED_REVISION: ${{ inputs.revision }}
-          RELEASE_PUBLISH: ${{ inputs.publish }}
         run: |
           revision="$GITHUB_SHA"
           source=.
           case "$CHANNEL" in
             stable)
-              if [[ ( "$RELEASE_PUBLISH" == true || -n "$REQUESTED_REVISION" ) && "$GITHUB_REF" != refs/heads/main ]]; then
-                echo 'Dispatch a stable release from main.' >&2
+              if [[ "$GITHUB_REF" != refs/heads/main ]]; then
+                echo 'Select main for a stable release.' >&2
+                exit 1
+              fi
+              if [[ "$GITHUB_EVENT_NAME" == pull_request && -z "$REQUESTED_REVISION" ]]; then
+                echo 'An automatic stable release requires the actual merged pull request revision.' >&2
                 exit 1
               fi
               if [[ -n "$REQUESTED_REVISION" ]]; then
-                if [[ ! "$REQUESTED_REVISION" =~ ^[0-9a-f]{40}$ ]] || ! git merge-base --is-ancestor "$REQUESTED_REVISION" "$GITHUB_SHA"; then
-                  echo 'The stable revision must be a full commit SHA reachable from the selected main commit.' >&2
+                if [[ ! "$REQUESTED_REVISION" =~ ^[0-9a-f]{40}$ ]]; then
+                  echo 'The stable revision must be a full commit SHA.' >&2
                   exit 1
                 fi
                 revision="$REQUESTED_REVISION"
-                source=build/release-source
+                if [[ "$revision" != "$GITHUB_SHA" ]]; then source=build/release-source; fi
+              fi
+              if ! git merge-base --is-ancestor "$revision" refs/remotes/origin/main; then
+                echo 'The selected stable revision must be reachable from main.' >&2
+                exit 1
               fi
               ;;
-            development) ;;
+            development)
+              if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch || "$GITHUB_REF" != refs/heads/dev ]]; then
+                echo 'Dispatch a development preview from dev.' >&2
+                exit 1
+              fi
+              ;;
             *) echo 'Unknown release channel.' >&2; exit 1 ;;
           esac
           printf 'revision=%s\nsource=%s\n' "$revision" "$source" >> "$GITHUB_OUTPUT"
@@ -92,6 +106,22 @@ jobs:
       - uses: ./.github/actions/test-desktop
         with:
           project: ${{ steps.source.outputs.source }}
+      - name: Verify the merged tree against its successful pull request check
+        if: github.event_name == 'pull_request' && inputs.channel == 'stable'
+        working-directory: ${{ steps.source.outputs.source }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVISION: ${{ steps.source.outputs.revision }}
+        run: node "$GITHUB_WORKSPACE/src/build/release-check.mjs" verify "$REVISION"
+      - name: Collect published stable tags for release notes
+        if: inputs.channel == 'stable'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tags="$RUNNER_TEMP/gasset-stable-tags-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq '.[] | select(.draft == false and .prerelease == false) | .tag_name' > "$tags"
+          printf 'GASSET_PUBLISHED_STABLE_TAGS=%s\n' "$tags" >> "$GITHUB_ENV"
       - name: Assemble and verify the release packages
         id: packages
         env:
@@ -106,10 +136,22 @@ jobs:
           MYGO_DEV_UPDATER_PRIVATE_KEY: ${{ inputs.signed_updates && inputs.channel == 'development' && secrets.update_signing_key || '' }}
         run: |
           output="$GASSET_CI_ROOT/releases/$CHANNEL/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          args=(--channel "$CHANNEL" --revision "$REVISION" --output "$output" --previous-release "$PREVIOUS_RELEASE")
+          args=(--channel "$CHANNEL" --revision "$REVISION" --previous-release "$PREVIOUS_RELEASE")
+          if [[ "$CHANNEL" == stable ]]; then args+=(--published-tags "$GASSET_PUBLISHED_STABLE_TAGS"); fi
           if [[ "$SIGNED_UPDATES" == true ]]; then args+=(--signed-updates); fi
-          node src/build/release.mjs assemble --project "$SOURCE" "${args[@]}"
-          node src/build/release.mjs verify "${args[@]}"
+          reused=false
+          for ((attempt=GITHUB_RUN_ATTEMPT-1; attempt>0; attempt--)); do
+            previous="$GASSET_CI_ROOT/releases/$CHANNEL/$GITHUB_RUN_ID-$attempt"
+            if [[ -d "$previous" ]] && node src/build/release.mjs verify "${args[@]}" --output "$previous"; then
+              output="$previous"
+              reused=true
+              break
+            fi
+          done
+          if [[ "$reused" == false ]]; then
+            node src/build/release.mjs assemble --project "$SOURCE" "${args[@]}" --output "$output"
+            node src/build/release.mjs verify "${args[@]}" --output "$output"
+          fi
           printf 'directory=%s\n' "$output" >> "$GITHUB_OUTPUT"
           printf '### Verified packages on the self-hosted runner\n\n`%s`\n' "$output" >> "$GITHUB_STEP_SUMMARY"
       - name: Upload assets to a draft and publish

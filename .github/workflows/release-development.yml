@@ -14,9 +14,11 @@ on:
 
 jobs:
   release:
+    if: github.ref == 'refs/heads/dev'
     uses: ./.github/workflows/go-ci.yml
     permissions:
       contents: write
+      actions: read
     with:
       channel: development
       signed_updates: ${{ inputs.signed_updates }}

@@ -31,9 +31,14 @@ export function updateTag(profile) {
     return profile.tagPrefix + profile.version;
 }
 
-export function isNewerStableTag(tag, candidateVersion) {
+export function stableTagVersion(tag) {
     const version = tag?.startsWith("v") ? tag.slice(1) : "";
-    if (!versionPattern.test(version)) return false;
+    return versionPattern.test(version) ? version : undefined;
+}
+
+export function isNewerStableTag(tag, candidateVersion) {
+    const version = stableTagVersion(tag);
+    if (version === undefined) return false;
     const candidate = candidateVersion.split(".").map(BigInt);
     const published = version.split(".").map(BigInt);
     for (const [index, component] of published.entries()) {
@@ -45,6 +50,21 @@ export function isNewerStableTag(tag, candidateVersion) {
 export function downloadName(profile, target) {
     if (target.startsWith("windows-")) return `${profile.assetStem}-${profile.version}-${target}.zip`;
     return updateArchiveName(profile, target);
+}
+
+export function publishedAssetsComplete(profile, files, requiredNames) {
+    const required = new Set(requiredNames);
+    const signed = desktopTargets.some(target => files.some(file => file.name === `update-${target}.json`));
+    if (signed) {
+        for (const target of desktopTargets) {
+            required.add(`update-${target}.json`);
+            required.add(updateArchiveName(profile, target));
+        }
+    }
+    const names = new Set(files.map(file => file.name));
+    return names.size === files.length && [...required].every(name => names.has(name)) &&
+        files.every(file => (required.has(file.name) || signed && file.name.endsWith(".delta")) &&
+            file.state === "uploaded" && file.size > 0 && /^sha256:[0-9a-f]{64}$/.test(file.digest));
 }
 
 function updateArchiveName(profile, target) {

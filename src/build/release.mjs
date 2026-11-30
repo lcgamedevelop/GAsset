@@ -5,7 +5,8 @@ import { copyFile, mkdir, mkdtemp, readFile, readdir, rename, rm, stat, writeFil
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs, promisify } from "node:util";
-import { desktopTargets, downloadName, isNewerStableTag, normalizeReleaseNotes, releaseProfile, repository, updateAssets, updateTag } from "./release-profile.mjs";
+import { gitAt, releaseNotes } from "./release-git.mjs";
+import { desktopTargets, downloadName, isNewerStableTag, normalizeReleaseNotes, publishedAssetsComplete, releaseProfile, repository, updateAssets, updateTag } from "./release-profile.mjs";
 
 const exec = promisify(execFile);
 const { positionals: [operation], values } = parseArgs({
@@ -17,6 +18,7 @@ const { positionals: [operation], values } = parseArgs({
         output: { type: "string" },
         "signed-updates": { type: "boolean", default: false },
         "previous-release": { type: "string", default: "" },
+        "published-tags": { type: "string" },
     },
 });
 if (!["assemble", "verify", "publish"].includes(operation) || !values.output || !/^[0-9a-f]{40}$/.test(values.revision ?? "")) {
@@ -25,7 +27,7 @@ if (!["assemble", "verify", "publish"].includes(operation) || !values.output || 
 const root = resolve(values.project);
 const output = resolve(values.output);
 const revision = values.revision;
-const git = async (...args) => (await exec("git", args, { cwd: root, maxBuffer: 8 << 20 })).stdout.trim();
+const git = gitAt(root);
 const config = JSON.parse(await git("show", `${revision}:mygo.json`));
 const development = values.channel === "development";
 const devBuild = development ? process.env.GITHUB_RUN_NUMBER : undefined;
@@ -35,6 +37,8 @@ const receipt = { channel: profile.channel, version: profile.version, tag, revis
 const notesName = "release-notes.md";
 const checksumsName = "SHA256SUMS";
 const receiptName = "release.json";
+const manualDownloads = ["LICENSE", "THIRD_PARTY_NOTICES.md", notesName, "install.sh",
+    ...desktopTargets.map(target => downloadName(profile, target))];
 
 if (operation === "assemble") {
     await assemble();
@@ -43,28 +47,11 @@ if (operation === "assemble") {
     if (operation === "publish") await publish(assets);
 }
 
-async function releaseNotes() {
-    const previousTag = values["previous-release"];
-    const options = ["--reverse", "--first-parent", "--format=### %s%n%nCommit `%H`%n%n%b"];
-    let range = revision;
-    if (previousTag) {
-        if (development || !/^v\d+\.\d+\.\d+$/.test(previousTag)) {
-            throw new Error("--previous-release must be a published stable version tag");
-        }
-        const previous = await git("rev-parse", "--verify", `refs/tags/${previousTag}^{commit}`);
-        await git("merge-base", "--is-ancestor", previous, revision);
-        range = `${previous}..${revision}`;
-    } else if (development) {
-        options.push("-1");
-    }
-    const notes = normalizeReleaseNotes(await git("log", ...options, range, "--"));
-    if (!notes) throw new Error("The release revision has no new commits for the release notes");
-    return notes;
-}
-
 async function assemble() {
     if (await git("rev-parse", "HEAD") !== revision) throw new Error("The source checkout does not match the candidate");
-    const notes = await releaseNotes();
+    const publishedTags = values["published-tags"] === undefined ? undefined :
+        (await readFile(values["published-tags"], "utf8")).trim().split(/\r?\n/);
+    const notes = await releaseNotes(git, profile, revision, values["previous-release"], publishedTags);
     await mkdir(dirname(output), { recursive: true });
     const work = await mkdtemp(join(dirname(output), ".gasset-release-"));
     const packages = join(work, "packages");
@@ -135,10 +122,9 @@ async function fileIdentity(file) {
 }
 
 async function assetChecksums(directory, notes) {
-    const names = new Set(["LICENSE", "THIRD_PARTY_NOTICES.md", notesName, "install.sh"]);
-    for (const target of desktopTargets) {
-        names.add(downloadName(profile, target));
-        if (receipt.signed) {
+    const names = new Set(manualDownloads);
+    if (receipt.signed) {
+        for (const target of desktopTargets) {
             for (const name of await updateAssets(directory, target, profile, notes)) names.add(name);
         }
     }
@@ -212,24 +198,29 @@ async function publish(assets) {
     if ((!existingTag && release.targetCommitish !== revision) || release.isPrerelease !== development) {
         throw new Error(`Existing release ${tag} does not match the selected revision and channel`);
     }
-    if (release.isDraft) {
-        const uploaded = await releaseAssets(release.id);
-        if (uploaded.some(asset => !assets.some(expected => asset.name === expected.name))) {
-            throw new Error(`Draft ${tag} contains an unexpected asset`);
+    const uploaded = await releaseAssets(release.id);
+    if (!release.isDraft) {
+        if (!existingTag || !publishedAssetsComplete(profile, uploaded, [...manualDownloads, checksumsName])) {
+            throw new Error(`Published release ${tag} does not have its expected tag and package set`);
         }
-        const pending = assets.filter(expected => !uploaded.some(asset => matches(asset, expected)));
-        if (pending.length > 0) {
-            await gh("release", "upload", tag, "--clobber", ...pending.map(({ name }) => join(output, name)));
-        }
-        await requireAssets(release.id);
-        if (!await readTag()) await api("git/refs", "-X", "POST", "-f", `ref=refs/tags/${tag}`, "-f", `sha=${revision}`);
-        if (!await readTag()) throw new Error(`GitHub did not create the expected tag ${tag}`);
-        const latest = development ? undefined : await find("releases/latest");
-        const makeLatest = !development && !isNewerStableTag(latest?.tag_name, profile.version);
-        await gh("release", "edit", tag, "--draft=false", `--latest=${makeLatest}`,
-            "--title", `${profile.name} ${profile.version}`, "--notes-file", join(output, notesName));
-        release = await readRelease();
+        console.log(release.url);
+        return;
     }
+    if (uploaded.some(asset => !assets.some(expected => asset.name === expected.name))) {
+        throw new Error(`Draft ${tag} contains an unexpected asset`);
+    }
+    const pending = assets.filter(expected => !uploaded.some(asset => matches(asset, expected)));
+    if (pending.length > 0) {
+        await gh("release", "upload", tag, "--clobber", ...pending.map(({ name }) => join(output, name)));
+    }
+    await requireAssets(release.id);
+    if (!await readTag()) await api("git/refs", "-X", "POST", "-f", `ref=refs/tags/${tag}`, "-f", `sha=${revision}`);
+    if (!await readTag()) throw new Error(`GitHub did not create the expected tag ${tag}`);
+    const latest = development ? undefined : await find("releases/latest");
+    const makeLatest = !development && !isNewerStableTag(latest?.tag_name, profile.version);
+    await gh("release", "edit", tag, "--draft=false", `--latest=${makeLatest}`,
+        "--title", `${profile.name} ${profile.version}`, "--notes-file", join(output, notesName));
+    release = await readRelease();
     if (release.isDraft || release.isPrerelease !== development || !await readTag()) {
         throw new Error(`GitHub did not publish ${tag} in the requested channel`);
     }

@@ -2,19 +2,21 @@ name: GAsset Pull Request Tests
 
 on:
   pull_request:
-    branches: [main]
+    branches: [dev, main]
+    types: [opened, reopened, synchronize, ready_for_review, edited]
 
 permissions:
   contents: read
 
-concurrency:
-  group: gasset-pr-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
-
 jobs:
   linux-tests:
     name: Linux full suite
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.action != 'edited' || github.event.changes.base != null)
+    concurrency:
+      group: gasset-pr-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
     runs-on: self-hosted
     container: debian:trixie-slim
     timeout-minutes: 30
@@ -28,4 +30,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: ./.github/actions/test-desktop
+      - name: Verify and record the tested pull request tree
+        shell: bash
+        run: node src/build/release-check.mjs record
