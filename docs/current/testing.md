@@ -25,5 +25,5 @@ For documentation changes, check links, Mermaid and artboard sources, and the ma
 ## Release Acceptance
 
 - Run `node --test src/build/release.test.mjs` to verify channel identity, target selection, manifest routing, and artifact checksums.
-- Dispatch each release entry with `publish` cleared. Verify six downloadable targets, the selected revision in `release.json`, matching checksums, and a runnable installation on each target platform.
+- Dispatch each release entry with `publish` cleared. Verify the six targets in the runner-local directory reported in the run summary, the selected revision in `release.json`, matching checksums, and a runnable installation on each target platform.
 - Enable publication after acceptance. Verify the stable Release and development Pre-release with six complete packages each. For signed channels, verify feed isolation and repeat an update with both desktop applications installed. [Release workflows](releasing.md#build-and-publish) · [Desktop update acceptance](desktop-updates.md#acceptance)

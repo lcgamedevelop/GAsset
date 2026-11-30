@@ -56,7 +56,7 @@ test("a development manifest must point to the matching development tag and targ
     await assert.rejects(updateAssets(directory, target, profile, manifest.notes), /invalid linux-arm64 release file/);
 });
 
-test("an action artifact requires all six downloads from the selected revision", async t => {
+test("the runner-local bundle requires all six downloads from the selected revision", async t => {
     const directory = await temporaryDirectory(t);
     const git = args => execFileSync("git", args, { cwd: root, encoding: "utf8", windowsHide: true }).trim();
     const revision = git(["rev-parse", "HEAD"]);
