@@ -19,6 +19,14 @@ on:
           - windows-arm64
           - darwin-amd64
           - darwin-arm64
+      signed_updates:
+        description: Build signed update files for a formal release
+        type: boolean
+        default: false
+      previous_release:
+        description: Previous published tag for release notes (empty for the first release)
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -68,6 +76,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         with:
           go-version-file: go.mod
@@ -80,19 +89,55 @@ jobs:
       - run: npm --prefix src/viewer run build
       - run: go test -count=1 ./...
       - run: go tool mygo vet .
+      - name: Collect formal release notes
+        if: inputs.signed_updates
+        env:
+          PREVIOUS_RELEASE: ${{ inputs.previous_release }}
+        run: |
+          range="$GITHUB_SHA"
+          if [[ -n "$PREVIOUS_RELEASE" ]]; then
+            previous=$(git rev-parse --verify "refs/tags/${PREVIOUS_RELEASE}^{commit}")
+            if ! git merge-base --is-ancestor "$previous" "$GITHUB_SHA"; then
+              echo "The previous release tag must precede the selected revision." >&2
+              exit 1
+            fi
+            range="$previous..$GITHUB_SHA"
+          fi
+          mkdir -p build/go-port-packages
+          notes=build/go-port-packages/release-notes.md
+          git log --reverse --first-parent --format='### %s%n%nCommit `%H`%n%n%b' "$range" -- > "$notes"
+          if [[ ! -s "$notes" ]]; then
+            echo "The selected revision has no new commits for release notes." >&2
+            exit 1
+          fi
       - name: Build and archive packages
         id: packages
         env:
           TARGETS: ${{ steps.targets.outputs.targets }}
+          SIGNED_UPDATES: ${{ inputs.signed_updates }}
+          GASSET_UPDATE_PUBLIC_KEY: ${{ inputs.signed_updates && vars.GASSET_UPDATE_PUBLIC_KEY || '' }}
+          MYGO_UPDATER_PRIVATE_KEY: ${{ inputs.signed_updates && secrets.MYGO_UPDATER_PRIVATE_KEY || '' }}
         run: |
           read -r -a targets <<< "$TARGETS"
+          shopt -s nullglob
+          flags=()
           files=()
+          if [[ "$SIGNED_UPDATES" == "true" ]]; then
+            flags+=(--signed-updates --release-notes build/go-port-packages/release-notes.md)
+            files+=(release-notes.md)
+          fi
           for target in "${targets[@]}"; do
-            node src/build/package.mjs --target "$target"
+            node src/build/package.mjs --target "$target" "${flags[@]}"
             case "$target" in
               windows-*) files+=("$target/GAsset.exe") ;;
               darwin-*) files+=("$target/GAsset.app") ;;
             esac
+            if [[ "$SIGNED_UPDATES" == "true" ]]; then
+              files+=("$target/update-$target.json")
+              for file in "build/go-port-packages/$target/"*.tar.gz "build/go-port-packages/$target/"*.delta; do
+                files+=("${file#build/go-port-packages/}")
+              done
+            fi
           done
           artifact_dir="build/ci-artifacts/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           mkdir -p "$artifact_dir"

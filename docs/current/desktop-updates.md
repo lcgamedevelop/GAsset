@@ -30,9 +30,9 @@ The desktop's authenticated loopback application grant exposes the same operatio
 
 Results carry `enabled`, `current_version`, `phase`, and, when present, `available_version`, `notes`, `downloaded`, `total`, and `error`. Progress counts use bytes. Phases are `unavailable`, `idle`, `checking`, `current`, `available`, `installing`, `restart_required`, and `failed`. A changed candidate, another active installation, or an unsaved palette draft can reject admission. Workspace grants and headless hosts omit these tools. [MCP registration](../../src/framework/automation/desktop_updates.go)
 
-## Distribution
+## Packaging
 
-Official updates use the project's public GitHub Releases feed. A Windows installation runs as a standalone GAsset.exe. Its signed update archive carries the installed files. [Release rules](releasing.md)
+The packaging script stages an update-enabled MyGo configuration for a signed build. The release workflow generates notes from the selected revision and embeds them under its version heading. The built-in feed reads the public GitHub Release at `lcgamedevelop/GAsset`. A signed Windows package retains a standalone `GAsset.exe`. Its separate update archive follows MyGo's installed-file layout and can carry native runtime sidecars. [Signed packaging](building.md#signed-desktop-packages) · [Publishing](releasing.md#signed-desktop-updates)
 
 ## Acceptance
 
