@@ -176,7 +176,12 @@ async function publish(assets) {
             if (!/HTTP 404\b/.test(error.stderr ?? "")) throw error;
         }
     };
-    const readRelease = async () => JSON.parse(await gh("release", "view", tag, "--json", "databaseId,isDraft,isPrerelease,targetCommitish,url"));
+    const readRelease = async () => {
+        const release = JSON.parse(await gh("release", "view", tag, "--json", "apiUrl,isDraft,isPrerelease,targetCommitish,url"));
+        const id = /\/releases\/([1-9]\d*)$/.exec(release.apiUrl)?.[1];
+        if (!id) throw new Error(`GitHub did not return a release identifier for ${tag}`);
+        return { ...release, id };
+    };
     const readTag = async () => {
         let object = (await find(`git/ref/tags/${tag}`))?.object;
         if (!object) return;
@@ -208,7 +213,7 @@ async function publish(assets) {
         throw new Error(`Existing release ${tag} does not match the selected revision and channel`);
     }
     if (release.isDraft) {
-        const uploaded = await releaseAssets(release.databaseId);
+        const uploaded = await releaseAssets(release.id);
         if (uploaded.some(asset => !assets.some(expected => asset.name === expected.name))) {
             throw new Error(`Draft ${tag} contains an unexpected asset`);
         }
@@ -216,7 +221,7 @@ async function publish(assets) {
         if (pending.length > 0) {
             await gh("release", "upload", tag, "--clobber", ...pending.map(({ name }) => join(output, name)));
         }
-        await requireAssets(release.databaseId);
+        await requireAssets(release.id);
         if (!await readTag()) await api("git/refs", "-X", "POST", "-f", `ref=refs/tags/${tag}`, "-f", `sha=${revision}`);
         if (!await readTag()) throw new Error(`GitHub did not create the expected tag ${tag}`);
         const latest = development ? undefined : await find("releases/latest");
@@ -228,6 +233,6 @@ async function publish(assets) {
     if (release.isDraft || release.isPrerelease !== development || !await readTag()) {
         throw new Error(`GitHub did not publish ${tag} in the requested channel`);
     }
-    await requireAssets(release.databaseId);
+    await requireAssets(release.id);
     console.log(release.url);
 }
