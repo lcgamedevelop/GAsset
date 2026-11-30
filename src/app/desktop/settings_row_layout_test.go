@@ -54,7 +54,8 @@ func TestWorkspaceSettingsKeepAlignedColumnsAsMountsChange(t *testing.T) {
 				return middle, change
 			}
 			check(1240, label("select"), label("root.online"), label("root.offline"))
-			tester.SetSize(800, 930)
+			// Keep both rows in view while exercising the narrow layout.
+			tester.SetSize(800, 1120)
 			desktop.pluginUI.settings.values.FontSize = 22
 			middle, change := check(800, label("select"), label("root.online"), label("root.offline"))
 			desktop.workspaceMounts.status[primary], desktop.workspaceMounts.status[archive] = "unreadable", "online"
