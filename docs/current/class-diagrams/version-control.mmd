@@ -1,0 +1,64 @@
+classDiagram
+direction TB
+class VersionControlPage {
+  +openProject(project)
+  +showFileChanges()
+  +showHistory()
+  +reviewCommit()
+}
+class Client {
+  +listRepositories()
+  +status(repoID, revision)
+  +history(repoID, cursor)
+  +compare(repoID, path)
+  +commit(repoID, review, requestID)
+}
+class Projects {
+  +discover(cursor)
+  +register(candidates)
+  +resolve(projectID)
+  +compareResource(path)
+  +write(action, request)
+}
+class RepositoryRegistry {
+  +read()
+  +compareAndSwap(revision, projects)
+}
+class RepositoryBackend {
+  <<interface>>
+  +inspect(mountedFolder)
+  +marker()
+  +request(repositoryRequest)
+  +action(name)
+}
+class GitBackend
+class SvnBackend
+class ProviderHost {
+  +CallOwned(owner, action, request)
+}
+class VersionControlWorker {
+  +GitActions()
+  +SvnActions()
+}
+class SourceWrites {
+  +WithSourceWrite(context, action)
+}
+class ComparisonService {
+  +Compare(snapshots)
+}
+class CommandJournal {
+  +admit(requestID, fingerprint)
+  +complete(receipt)
+  +lookup(requestID)
+}
+VersionControlPage --> Client : shared desktop views
+Client --> Projects : backend-specific workspace tools
+Projects --> RepositoryRegistry : backend-scoped documents
+Projects --> RepositoryBackend : adapt typed requests
+RepositoryBackend <|.. GitBackend
+RepositoryBackend <|.. SvnBackend
+Projects --> ProviderHost : scoped worker calls
+ProviderHost --> VersionControlWorker : isolated process
+Projects --> SourceWrites : guard publication
+Projects --> ComparisonService : render snapshot pairs
+Projects --> CommandJournal : persist write outcomes

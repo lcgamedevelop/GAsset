@@ -33,7 +33,7 @@ func readGitFileStatus(ctx context.Context, client gitproject.Client, id string,
 }
 
 func completeGitFileStatus(ctx context.Context, client gitproject.Client, id string, status sdk.RepositoryStatus, canWrite bool) (sdk.RepositoryStatus, string) {
-	if !canWrite || !status.Truncated && len(status.Changes) < gitStatusLimit {
+	if client.Backend == gitproject.SVN || !canWrite || !status.Truncated && len(status.Changes) < gitStatusLimit {
 		return status, ""
 	}
 	review, err := client.PrepareCommit(ctx, id)
@@ -57,6 +57,7 @@ func (d *Desktop) publishGitFileStatus(status sdk.RepositoryStatus, stagedProble
 	d.git.fileChanges.stagedProblem = stagedProblem
 	d.git.fileChanges.truncated = status.Truncated
 	d.git.fileChanges.indexNotice, d.git.fileChanges.indexProblem, d.git.fileChanges.indexPath = "", "", ""
+	d.git.publishSVNStatus(status)
 }
 
 func (d *Desktop) gitFileChangesPane(c *ui.Context, headerHeight float32, compact, scroll bool) {
@@ -78,9 +79,14 @@ func (d *Desktop) gitFileChangesPane(c *ui.Context, headerHeight float32, compac
 				ui.Text(c, gitLabel(c, "paths_truncated")).SingleLine().MinWidth(0).Padding(2, 6)
 			}
 			compactRows := compact || d.git.split > 0 && d.git.split < 285
-			d.gitChangeSection(c, headerHeight, false, compactRows)
-			d.gitChangeSection(c, headerHeight, true, compactRows)
-			if !d.git.scope.ReadOnly {
+			if d.git.isSVN() {
+				d.svnChangeSection(c, headerHeight)
+				d.gitWriteStatus(c)
+			} else {
+				d.gitChangeSection(c, headerHeight, false, compactRows)
+				d.gitChangeSection(c, headerHeight, true, compactRows)
+			}
+			if d.git.canCommit() {
 				d.gitCommitForm(c, compact)
 			}
 		})
@@ -203,6 +209,9 @@ func (d *Desktop) gitCommitForm(c *ui.Context, compact bool) {
 			Disabled(state.running || state.open || state.pending)
 		ui.Row(c).FillWidth().AlignItems(ui.Center).Gap(6).Children(func() {
 			branch := gitCommitTarget(c, d.git.branch)
+			if d.git.isSVN() {
+				branch = fmt.Sprintf(gitLabel(c, "svn_paths_selected"), len(d.git.svn.selected))
+			}
 			ui.Text(c, branch).MinWidth(0).Grow(1).SingleLine().Tooltip(branch).TextColor(colors.muted)
 			ui.PrimaryButton(c.Key("git-inline-review"), gitLabel(c, "commit_review")).
 				Height(28).Shrink(0).Disabled(!d.canReviewGitCommit()).OnClick(d.prepareGitCommit)

@@ -9,7 +9,7 @@ npm --prefix src/viewer ci
 node src/build/package.mjs
 ```
 
-The package script uses the pinned MyGo CLI, builds the viewer and bundled Git worker, and verifies the SQLite and Ghostty runtimes. It builds for the current platform by default. Pass `--target` to select a package. [Package script](../../src/build/package.mjs)
+The package script uses the pinned MyGo CLI, builds the viewer and bundled Version Control worker, and verifies the SQLite and Ghostty runtimes. It builds for the current platform by default. Pass `--target` to select a package. Install `svn` on the host that owns any SVN working copies. [Package script](../../src/build/package.mjs) · [Version Control](plugins/version-control.md)
 
 ## Build Targets
 
@@ -19,7 +19,7 @@ The package script uses the pinned MyGo CLI, builds the viewer and bundled Git w
 | macOS | `darwin-amd64`, `darwin-arm64` | TAR.GZ with the channel's `.app` bundle. |
 | Linux | `linux-amd64`, `linux-arm64` | TAR.GZ with the application and its native libraries. Install it with `sh install.sh ./<download>.tar.gz`. |
 
-Find local stable packages under `build/go-port-packages/<target>/`. A local development package uses `--channel development --dev-build <number>` and writes to `build/go-port-packages/dev/<target>/`. The Windows executable extracts SQLite and Ghostty into a per-user native cache. The host installs the bundled Git worker into its provider store. Desktop and headless share the selected application's Go profile. Use `--state-dir` for an isolated run. [Workspace terminal](workspace-terminal.md)
+Find local stable packages under `build/go-port-packages/<target>/`. A local development package uses `--channel development --dev-build <number>` and writes to `build/go-port-packages/dev/<target>/`. The Windows executable extracts SQLite and Ghostty into a per-user native cache. The host installs the bundled Version Control worker into its provider store. Desktop and headless share the selected application's Go profile. Use `--state-dir` for an isolated run. [Workspace terminal](workspace-terminal.md)
 
 Install the Windows ZIPs into their separate `GAsset` and `GAsset Dev` folders. On macOS, keep `GAsset.app` and `GAsset Dev.app` as separate bundles. The Linux installers register `gasset` and `gasset-dev` as separate user commands and desktop entries. Linux desktop use requires GTK 3 and WebKitGTK 4.1 or 4.0. [MyGo platform requirements](https://github.com/egoist/mygo/tree/v0.10.0#supported-platforms)
 

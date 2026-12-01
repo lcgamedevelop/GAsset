@@ -1,0 +1,660 @@
+preview 1
+screen projects "Version Control · Projects" size=960x610 at=0,0
+  rect window rect=0,0,960,610 fill=role:window radius=0
+  rect sidebar rect=0,0,154,610 fill=role:sidebar radius=0
+  text sidebar.workspace rect=16,14,130,26 value="Workspace" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect sidebar.rule rect=10,47,134,1 fill=role:divider radius=0
+  icon sidebar.files.icon rect=15,59,14,14 name=folder color=role:text_muted
+  text sidebar.files rect=38,52,105,28 value="Files" color=role:text fontSize=13 fontRole=body alignment=left
+  rect sidebar.vcs.selected rect=6,85,142,32 fill=role:selected radius=4
+  icon sidebar.vcs.icon rect=15,94,14,14 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text sidebar.vcs rect=38,85,105,32 value="Version Control" color=role:text fontSize=13 fontRole=medium alignment=left
+  text sidebar.host rect=16,572,126,24 value="Local" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  text title rect=172,14,320,34 value="Version Control" color=role:text fontSize=17 fontRole=medium alignment=left
+  rect add.projects.box rect=832,15,110,28 fill=role:raised radius=4
+  text add.projects.label rect=838,15,98,28 value="Add projects" color=role:text fontSize=12 fontRole=body alignment=center
+  rect projects.border rect=172,63,770,214 fill=role:divider radius=5
+  rect projects rect=173,64,768,212 fill=role:surface radius=4
+  rect projects.header rect=173,64,768,29 fill=role:raised radius=4
+  text header.name rect=185,64,150,29 value="Project" color=role:text fontSize=12 fontRole=medium alignment=left
+  text header.backend rect=361,64,90,29 value="Backend" color=role:text fontSize=12 fontRole=medium alignment=left
+  text header.path rect=462,64,468,29 value="Working copy" color=role:text fontSize=12 fontRole=medium alignment=left
+  rect git.active rect=174,94,766,36 fill=role:selected radius=0
+  icon git.icon rect=185,105,14,14 name=folder color=role:text_muted
+  text git.name rect=207,94,145,36 value="GAsset" color=role:text fontSize=13 fontRole=medium alignment=left
+  text git.backend rect=361,94,90,36 value="Git" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  text git.path rect=462,94,468,36 value="workspaces/GAsset" color=role:text fontSize=12 fontRole=body alignment=left
+  rect git.rule rect=184,130,745,1 fill=role:divider radius=0
+  icon svn.icon rect=185,143,14,14 name=folder color=role:text_muted
+  text svn.name rect=207,132,145,36 value="ArtAssets" color=role:text fontSize=13 fontRole=medium alignment=left
+  text svn.backend rect=361,132,90,36 value="SVN" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  text svn.path rect=462,132,468,36 value="workspaces/ArtAssets" color=role:text fontSize=12 fontRole=body alignment=left
+  rect svn.rule rect=184,168,745,1 fill=role:divider radius=0
+  icon svn.missing.icon rect=185,181,14,14 name=folder color=role:text_muted
+  text svn.missing.name rect=207,170,145,36 value="Archive" color=role:text fontSize=13 fontRole=medium alignment=left
+  text svn.missing.backend rect=361,170,90,36 value="SVN" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  text svn.missing.path rect=462,170,468,36 value="workspaces/Archive" color=role:text fontSize=12 fontRole=body alignment=left
+  rect svn.missing.rule rect=184,206,745,1 fill=role:divider radius=0
+  text svn.missing.note rect=462,207,305,30 value="Working copy unavailable" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect svn.missing.retry.box rect=773,209,63,26 fill=role:raised radius=4
+  text svn.missing.retry.label rect=779,209,51,26 value="Retry" color=role:text fontSize=12 fontRole=body alignment=center
+  rect svn.missing.remove.box rect=844,209,73,26 fill=role:raised radius=4
+  text svn.missing.remove.label rect=850,209,61,26 value="Remove" color=role:text fontSize=12 fontRole=body alignment=center
+screen discover "Version Control · Add projects" size=960x610 at=988,0
+  rect window rect=0,0,960,610 fill=role:window radius=0
+  rect sidebar rect=0,0,154,610 fill=role:sidebar radius=0
+  text sidebar.workspace rect=16,14,130,26 value="Workspace" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect sidebar.rule rect=10,47,134,1 fill=role:divider radius=0
+  icon sidebar.files.icon rect=15,59,14,14 name=folder color=role:text_muted
+  text sidebar.files rect=38,52,105,28 value="Files" color=role:text fontSize=13 fontRole=body alignment=left
+  rect sidebar.vcs.selected rect=6,85,142,32 fill=role:selected radius=4
+  icon sidebar.vcs.icon rect=15,94,14,14 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text sidebar.vcs rect=38,85,105,32 value="Version Control" color=role:text fontSize=13 fontRole=medium alignment=left
+  text sidebar.host rect=16,572,126,24 value="Local" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  text title rect=172,14,320,34 value="Version Control" color=role:text fontSize=17 fontRole=medium alignment=left
+  rect add.projects.box rect=832,15,110,28 fill=role:raised radius=4
+  text add.projects.label rect=838,15,98,28 value="Add projects" color=role:text fontSize=12 fontRole=body alignment=center
+  rect projects.border rect=172,63,770,214 fill=role:divider radius=5
+  rect projects rect=173,64,768,212 fill=role:surface radius=4
+  rect projects.header rect=173,64,768,29 fill=role:raised radius=4
+  text header.name rect=185,64,150,29 value="Project" color=role:text fontSize=12 fontRole=medium alignment=left
+  text header.backend rect=361,64,90,29 value="Backend" color=role:text fontSize=12 fontRole=medium alignment=left
+  text header.path rect=462,64,468,29 value="Working copy" color=role:text fontSize=12 fontRole=medium alignment=left
+  icon git.icon rect=185,105,14,14 name=folder color=role:text_muted
+  text git.name rect=207,94,145,36 value="GAsset" color=role:text fontSize=13 fontRole=medium alignment=left
+  text git.backend rect=361,94,90,36 value="Git" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  text git.path rect=462,94,468,36 value="workspaces/GAsset" color=role:text fontSize=12 fontRole=body alignment=left
+  rect git.rule rect=184,130,745,1 fill=role:divider radius=0
+  rect shade rect=154,0,806,610 fill=role:window radius=0
+  rect dialog.border rect=199,108,714,362 fill=role:divider radius=5
+  rect dialog rect=200,109,712,360 fill=role:surface radius=4
+  text dialog.title rect=221,123,630,33 value="Add projects" color=role:text fontSize=17 fontRole=medium alignment=left
+  text dialog.hint rect=221,157,658,28 value="Choose working copies found in the mounted folders." color=role:text_muted fontSize=13 fontRole=body alignment=left
+  rect scan.columns rect=221,195,670,28 fill=role:raised radius=4
+  text scan.project rect=252,195,179,28 value="Project" color=role:text fontSize=12 fontRole=medium alignment=left
+  text scan.kind rect=437,195,78,28 value="Backend" color=role:text fontSize=12 fontRole=medium alignment=left
+  text scan.path rect=515,195,365,28 value="Working copy" color=role:text fontSize=12 fontRole=medium alignment=left
+  rect scan.check.demo.border rect=229,235,15,15 fill=role:control_border radius=3
+  rect scan.check.demo.face rect=230,236,13,13 fill=role:selected radius=2
+  text scan.check.demo.check rect=229,234,15,17 value="✓" color=role:text fontSize=11 fontRole=medium alignment=center
+  text scan.name.demo rect=252,224,178,38 value="Tools" color=role:text fontSize=13 fontRole=body alignment=left
+  text scan.kind.demo rect=437,224,71,38 value="Git" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  text scan.path.demo rect=515,224,365,38 value="workspaces/tools" color=role:text fontSize=12 fontRole=body alignment=left
+  rect scan.rule.demo rect=221,261,670,1 fill=role:divider radius=0
+  rect scan.check.art.border rect=229,273,15,15 fill=role:control_border radius=3
+  rect scan.check.art.face rect=230,274,13,13 fill=role:selected radius=2
+  text scan.check.art.check rect=229,272,15,17 value="✓" color=role:text fontSize=11 fontRole=medium alignment=center
+  text scan.name.art rect=252,262,178,38 value="ArtAssets" color=role:text fontSize=13 fontRole=body alignment=left
+  text scan.kind.art rect=437,262,71,38 value="SVN" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  text scan.path.art rect=515,262,365,38 value="workspaces/ArtAssets" color=role:text fontSize=12 fontRole=body alignment=left
+  rect scan.rule.art rect=221,299,670,1 fill=role:divider radius=0
+  rect scan.check.app.border rect=229,311,15,15 fill=role:control_border radius=3
+  rect scan.check.app.face rect=230,312,13,13 fill=role:surface radius=2
+  text scan.name.app rect=252,300,178,38 value="GAsset" color=role:text fontSize=13 fontRole=body alignment=left
+  text scan.kind.app rect=437,300,71,38 value="Git" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  text scan.path.app rect=515,300,365,38 value="Already added" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect scan.rule.app rect=221,337,670,1 fill=role:divider radius=0
+  text scan.count rect=221,418,235,28 value="2 projects selected" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect scan.cancel.box rect=693,418,83,28 fill=role:raised radius=4
+  text scan.cancel.label rect=699,418,71,28 value="Cancel" color=role:text fontSize=12 fontRole=body alignment=center
+  rect scan.add.box rect=786,418,105,28 fill=role:selected radius=4
+  text scan.add.label rect=792,418,93,28 value="Add projects" color=role:text fontSize=12 fontRole=body alignment=center
+screen git-changes "Version Control · Git file changes" size=960x610 at=1976,0
+  rect window rect=0,0,960,610 fill=role:window radius=0
+  rect sidebar rect=0,0,154,610 fill=role:sidebar radius=0
+  text sidebar.workspace rect=16,14,130,26 value="Workspace" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect sidebar.rule rect=10,47,134,1 fill=role:divider radius=0
+  icon sidebar.files.icon rect=15,59,14,14 name=folder color=role:text_muted
+  text sidebar.files rect=38,52,105,28 value="Files" color=role:text fontSize=13 fontRole=body alignment=left
+  rect sidebar.vcs.selected rect=6,85,142,32 fill=role:selected radius=4
+  icon sidebar.vcs.icon rect=15,94,14,14 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text sidebar.vcs rect=38,85,105,32 value="Version Control" color=role:text fontSize=13 fontRole=medium alignment=left
+  text sidebar.host rect=16,572,126,24 value="Local" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  icon back.icon rect=172,22,14,14 name=CUI_ICON_CHEVRON_LEFT color=role:text_muted
+  text back.label rect=192,14,121,30 value="Version Control" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect header.rule rect=315,17,1,24 fill=role:divider radius=0
+  rect backend.box rect=328,18,37,22 fill=role:raised radius=3
+  text backend.label rect=331,18,31,22 value="Git" color=role:text fontSize=11 fontRole=medium alignment=center
+  text project.label rect=377,14,126,30 value="GAsset" color=role:text fontSize=14 fontRole=medium alignment=left
+  text location rect=507,14,240,30 value="dev" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect tab.files.box rect=172,51,102,28 fill=role:selected radius=4
+  text tab.files.label rect=178,51,90,28 value="File changes" color=role:text fontSize=12 fontRole=body alignment=center
+  rect tab.history.box rect=281,51,112,28 fill=role:raised radius=4
+  text tab.history.label rect=287,51,100,28 value="Commit history" color=role:text fontSize=12 fontRole=body alignment=center
+  rect unstaged.border rect=172,89,396,177 fill=role:divider radius=5
+  rect unstaged rect=173,90,394,175 fill=role:surface radius=4
+  rect unstaged.header rect=173,90,394,32 fill=role:raised radius=4
+  text unstaged.title rect=183,90,255,32 value="Unstaged" color=role:text fontSize=13 fontRole=medium alignment=left
+  icon unstaged.icon rect=183,134,14,14 name=file color=role:text_muted
+  text unstaged.path rect=204,123,220,36 value="docs/current/plugins/git.md" color=role:text fontSize=12 fontRole=body alignment=left
+  text unstaged.state rect=425,123,65,36 value="Modified" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect unstaged.action.box rect=487,128,70,26 fill=role:raised radius=4
+  text unstaged.action.label rect=493,128,58,26 value="Stage" color=role:text fontSize=12 fontRole=body alignment=center
+  rect staged.border rect=172,272,396,177 fill=role:divider radius=5
+  rect staged rect=173,273,394,175 fill=role:surface radius=4
+  rect staged.header rect=173,273,394,32 fill=role:raised radius=4
+  text staged.title rect=183,273,255,32 value="Staged" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect staged.selected rect=173,306,394,36 fill=role:selected radius=0
+  icon staged.icon rect=183,317,14,14 name=file color=role:text_muted
+  text staged.path rect=204,306,220,36 value="README.md" color=role:text fontSize=12 fontRole=body alignment=left
+  text staged.state rect=425,306,65,36 value="Modified" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect staged.action.box rect=487,311,70,26 fill=role:raised radius=4
+  text staged.action.label rect=493,311,58,26 value="Unstage" color=role:text fontSize=12 fontRole=body alignment=center
+  rect diff.border rect=579,89,363,504 fill=role:divider radius=5
+  rect diff rect=580,90,361,502 fill=role:surface radius=4
+  rect diff.header rect=580,90,361,34 fill=role:raised radius=4
+  text diff.path rect=591,90,233,34 value="README.md" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect diff.text.box rect=843,94,42,25 fill=role:selected radius=4
+  text diff.text.label rect=849,94,30,25 value="Text" color=role:text fontSize=12 fontRole=body alignment=center
+  rect diff.visual.box rect=888,94,47,25 fill=role:raised radius=4
+  text diff.visual.label rect=894,94,35,25 value="Visual" color=role:text_disabled fontSize=12 fontRole=body alignment=center
+  text diff.note rect=591,133,339,24 value="HEAD → index" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  text diff.line.0 rect=593,170,335,24 value="@@ -3,2 +3,2 @@" color=role:text_muted fontSize=12 fontRole=mono alignment=left
+  text diff.line.1 rect=593,194,335,24 value="  ## Development" color=role:text fontSize=12 fontRole=mono alignment=left
+  text diff.line.2 rect=593,218,335,24 value="− Open the Git project." color=role:text_muted fontSize=12 fontRole=mono alignment=left
+  text diff.line.3 rect=593,242,335,24 value="+ Open Version Control." color=role:text fontSize=12 fontRole=mono alignment=left
+  rect commit.border rect=172,462,396,131 fill=role:divider radius=5
+  rect commit rect=173,463,394,129 fill=role:surface radius=4
+  text commit.title rect=183,471,175,20 value="Commit message" color=role:text fontSize=12 fontRole=medium alignment=left
+  text commit.selection rect=366,471,189,20 value="1 staged path" color=role:text_muted fontSize=12 fontRole=body alignment=right
+  rect commit.input rect=183,495,373,50 fill=role:raised radius=4
+  text commit.draft rect=192,500,355,25 value="Document the workspace entry" color=role:text fontSize=12 fontRole=body alignment=left
+  rect review.box rect=408,553,148,28 fill=role:selected radius=4
+  text review.label rect=414,553,136,28 value="Review and commit" color=role:text fontSize=12 fontRole=body alignment=center
+screen svn-changes "Version Control · SVN file changes" size=960x610 at=0,638
+  rect window rect=0,0,960,610 fill=role:window radius=0
+  rect sidebar rect=0,0,154,610 fill=role:sidebar radius=0
+  text sidebar.workspace rect=16,14,130,26 value="Workspace" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect sidebar.rule rect=10,47,134,1 fill=role:divider radius=0
+  icon sidebar.files.icon rect=15,59,14,14 name=folder color=role:text_muted
+  text sidebar.files rect=38,52,105,28 value="Files" color=role:text fontSize=13 fontRole=body alignment=left
+  rect sidebar.vcs.selected rect=6,85,142,32 fill=role:selected radius=4
+  icon sidebar.vcs.icon rect=15,94,14,14 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text sidebar.vcs rect=38,85,105,32 value="Version Control" color=role:text fontSize=13 fontRole=medium alignment=left
+  text sidebar.host rect=16,572,126,24 value="Local" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  icon back.icon rect=172,22,14,14 name=CUI_ICON_CHEVRON_LEFT color=role:text_muted
+  text back.label rect=192,14,121,30 value="Version Control" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect header.rule rect=315,17,1,24 fill=role:divider radius=0
+  rect backend.box rect=328,18,37,22 fill=role:raised radius=3
+  text backend.label rect=331,18,31,22 value="SVN" color=role:text fontSize=11 fontRole=medium alignment=center
+  text project.label rect=377,14,126,30 value="ArtAssets" color=role:text fontSize=14 fontRole=medium alignment=left
+  rect location.box rect=535,15,182,28 fill=role:raised radius=4
+  text location.label rect=541,15,170,28 value="trunk  ·  r170  ▾" color=role:text fontSize=12 fontRole=body alignment=center
+  rect tab.files.box rect=172,51,102,28 fill=role:selected radius=4
+  text tab.files.label rect=178,51,90,28 value="File changes" color=role:text fontSize=12 fontRole=body alignment=center
+  rect tab.history.box rect=281,51,112,28 fill=role:raised radius=4
+  text tab.history.label rect=287,51,100,28 value="Commit history" color=role:text fontSize=12 fontRole=body alignment=center
+  rect changes.border rect=172,89,396,363 fill=role:divider radius=5
+  rect changes rect=173,90,394,361 fill=role:surface radius=4
+  rect changes.header rect=173,90,394,33 fill=role:raised radius=4
+  text changes.path rect=200,90,245,33 value="Path" color=role:text fontSize=12 fontRole=medium alignment=left
+  text changes.state rect=409,90,108,33 value="Change" color=role:text fontSize=12 fontRole=medium alignment=left
+  rect row.config rect=173,124,394,36 fill=role:selected radius=0
+  rect check.config.border rect=183,135,15,15 fill=role:control_border radius=3
+  rect check.config.face rect=184,136,13,13 fill=role:selected radius=2
+  text check.config.check rect=183,134,15,17 value="✓" color=role:text fontSize=11 fontRole=medium alignment=center
+  text path.config rect=207,124,196,36 value="assets/trees/oak.config" color=role:text fontSize=12 fontRole=body alignment=left
+  text state.config rect=409,124,108,36 value="Modified" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect check.props.border rect=183,171,15,15 fill=role:control_border radius=3
+  rect check.props.face rect=184,172,13,13 fill=role:selected radius=2
+  text check.props.check rect=183,170,15,17 value="✓" color=role:text fontSize=11 fontRole=medium alignment=center
+  text path.props rect=207,160,196,36 value="assets/trees" color=role:text fontSize=12 fontRole=body alignment=left
+  text state.props rect=409,160,108,36 value="Properties" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  text path.new rect=207,196,196,36 value="assets/trees/spruce.png" color=role:text fontSize=12 fontRole=body alignment=left
+  text state.new rect=409,196,108,36 value="Unversioned" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect add.file.box rect=525,202,34,24 fill=role:raised radius=4
+  text add.file.label rect=531,202,22,24 value="Add" color=role:text fontSize=12 fontRole=body alignment=center
+  text path.subtree rect=207,232,196,36 value="assets/retired" color=role:text fontSize=12 fontRole=body alignment=left
+  text state.subtree rect=409,232,43,36 value="Deleted" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect subtree.action.box rect=453,238,106,24 fill=role:raised radius=4
+  text subtree.action.label rect=459,238,94,24 value="Include subtree" color=role:text fontSize=12 fontRole=body alignment=center
+  rect diff.border rect=579,89,363,504 fill=role:divider radius=5
+  rect diff rect=580,90,361,502 fill=role:surface radius=4
+  rect diff.header rect=580,90,361,34 fill=role:raised radius=4
+  text diff.path rect=591,90,233,34 value="assets/trees/oak.config" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect diff.text.box rect=843,94,42,25 fill=role:selected radius=4
+  text diff.text.label rect=849,94,30,25 value="Text" color=role:text fontSize=12 fontRole=body alignment=center
+  rect diff.visual.box rect=888,94,47,25 fill=role:raised radius=4
+  text diff.visual.label rect=894,94,35,25 value="Visual" color=role:text_disabled fontSize=12 fontRole=body alignment=center
+  text diff.note rect=591,133,339,24 value="Base → working copy" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  text diff.line.0 rect=593,170,335,24 value="@@ -1,2 +1,2 @@" color=role:text_muted fontSize=12 fontRole=mono alignment=left
+  text diff.line.1 rect=593,194,335,24 value="  name: oak" color=role:text fontSize=12 fontRole=mono alignment=left
+  text diff.line.2 rect=593,218,335,24 value="− scale: 0.85" color=role:text_muted fontSize=12 fontRole=mono alignment=left
+  text diff.line.3 rect=593,242,335,24 value="+ scale: 0.95" color=role:text fontSize=12 fontRole=mono alignment=left
+  rect commit.border rect=172,462,396,131 fill=role:divider radius=5
+  rect commit rect=173,463,394,129 fill=role:surface radius=4
+  text commit.title rect=183,471,175,20 value="Commit message" color=role:text fontSize=12 fontRole=medium alignment=left
+  text commit.selection rect=366,471,189,20 value="2 paths selected" color=role:text_muted fontSize=12 fontRole=body alignment=right
+  rect commit.input rect=183,495,373,50 fill=role:raised radius=4
+  text commit.draft rect=192,500,355,25 value="Adjust oak scale and update properties" color=role:text fontSize=12 fontRole=body alignment=left
+  rect review.box rect=408,553,148,28 fill=role:selected radius=4
+  text review.label rect=414,553,136,28 value="Review and commit" color=role:text fontSize=12 fontRole=body alignment=center
+screen svn-review "Version Control · Review SVN commit" size=960x610 at=988,638
+  rect window rect=0,0,960,610 fill=role:window radius=0
+  rect sidebar rect=0,0,154,610 fill=role:sidebar radius=0
+  text sidebar.workspace rect=16,14,130,26 value="Workspace" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect sidebar.rule rect=10,47,134,1 fill=role:divider radius=0
+  icon sidebar.files.icon rect=15,59,14,14 name=folder color=role:text_muted
+  text sidebar.files rect=38,52,105,28 value="Files" color=role:text fontSize=13 fontRole=body alignment=left
+  rect sidebar.vcs.selected rect=6,85,142,32 fill=role:selected radius=4
+  icon sidebar.vcs.icon rect=15,94,14,14 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text sidebar.vcs rect=38,85,105,32 value="Version Control" color=role:text fontSize=13 fontRole=medium alignment=left
+  text sidebar.host rect=16,572,126,24 value="Local" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect shade rect=154,0,806,610 fill=role:window radius=0
+  rect dialog.border rect=209,94,680,410 fill=role:divider radius=5
+  rect dialog rect=210,95,678,408 fill=role:surface radius=4
+  text dialog.title rect=232,110,622,35 value="Review SVN commit" color=role:text fontSize=18 fontRole=medium alignment=left
+  text target.title rect=232,157,160,23 value="Repository destination" color=role:text fontSize=12 fontRole=medium alignment=left
+  text target.path rect=232,180,631,29 value="https://svn.example.test/art/trunk" color=role:text fontSize=14 fontRole=mono alignment=left
+  rect paths.header rect=232,224,632,31 fill=role:raised radius=4
+  text paths.title rect=242,224,365,31 value="Paths to commit" color=role:text fontSize=12 fontRole=medium alignment=left
+  text paths.state rect=745,224,106,31 value="Change" color=role:text fontSize=12 fontRole=medium alignment=left
+  text path.0 rect=242,256,490,34 value="assets/trees/oak.config" color=role:text fontSize=13 fontRole=body alignment=left
+  text state.0 rect=745,256,106,34 value="Modified" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect rule.0 rect=232,289,632,1 fill=role:divider radius=0
+  text path.1 rect=242,290,490,34 value="assets/trees" color=role:text fontSize=13 fontRole=body alignment=left
+  text state.1 rect=745,290,106,34 value="Properties" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect rule.1 rect=232,323,632,1 fill=role:divider radius=0
+  text note.title rect=232,333,238,25 value="Commit message" color=role:text fontSize=12 fontRole=medium alignment=left
+  rect note.surface rect=232,362,632,52 fill=role:raised radius=4
+  text note.content rect=243,365,608,36 value="Adjust oak scale and update properties" color=role:text fontSize=13 fontRole=body alignment=left
+  rect cancel.box rect=633,455,78,28 fill=role:raised radius=4
+  text cancel.label rect=639,455,66,28 value="Cancel" color=role:text fontSize=12 fontRole=body alignment=center
+  rect submit.box rect=722,455,142,28 fill=role:selected radius=4
+  text submit.label rect=728,455,130,28 value="Commit 2 paths" color=role:text fontSize=12 fontRole=body alignment=center
+screen svn-history "Version Control · SVN history" size=960x610 at=1976,638
+  rect window rect=0,0,960,610 fill=role:window radius=0
+  rect sidebar rect=0,0,154,610 fill=role:sidebar radius=0
+  text sidebar.workspace rect=16,14,130,26 value="Workspace" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect sidebar.rule rect=10,47,134,1 fill=role:divider radius=0
+  icon sidebar.files.icon rect=15,59,14,14 name=folder color=role:text_muted
+  text sidebar.files rect=38,52,105,28 value="Files" color=role:text fontSize=13 fontRole=body alignment=left
+  rect sidebar.vcs.selected rect=6,85,142,32 fill=role:selected radius=4
+  icon sidebar.vcs.icon rect=15,94,14,14 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text sidebar.vcs rect=38,85,105,32 value="Version Control" color=role:text fontSize=13 fontRole=medium alignment=left
+  text sidebar.host rect=16,572,126,24 value="Local" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  icon back.icon rect=172,22,14,14 name=CUI_ICON_CHEVRON_LEFT color=role:text_muted
+  text back.label rect=192,14,121,30 value="Version Control" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect header.rule rect=315,17,1,24 fill=role:divider radius=0
+  rect backend.box rect=328,18,37,22 fill=role:raised radius=3
+  text backend.label rect=331,18,31,22 value="SVN" color=role:text fontSize=11 fontRole=medium alignment=center
+  text project.label rect=377,14,126,30 value="ArtAssets" color=role:text fontSize=14 fontRole=medium alignment=left
+  rect location.box rect=535,15,182,28 fill=role:raised radius=4
+  text location.label rect=541,15,170,28 value="trunk  ·  r170  ▾" color=role:text fontSize=12 fontRole=body alignment=center
+  rect tab.files.box rect=172,51,102,28 fill=role:raised radius=4
+  text tab.files.label rect=178,51,90,28 value="File changes" color=role:text fontSize=12 fontRole=body alignment=center
+  rect tab.history.box rect=281,51,112,28 fill=role:selected radius=4
+  text tab.history.label rect=287,51,100,28 value="Commit history" color=role:text fontSize=12 fontRole=body alignment=center
+  text history.label rect=172,89,104,28 value="History location" color=role:text fontSize=12 fontRole=medium alignment=left
+  rect history.scope.box rect=277,89,188,28 fill=role:raised radius=4
+  text history.scope.label rect=283,89,176,28 value="branches / summer  ▾" color=role:text fontSize=12 fontRole=body alignment=center
+  rect revisions.border rect=172,128,770,169 fill=role:divider radius=5
+  rect revisions rect=173,129,768,167 fill=role:surface radius=4
+  rect revisions.header rect=173,129,768,29 fill=role:raised radius=4
+  text column.rev rect=184,129,87,29 value="Revision" color=role:text fontSize=12 fontRole=medium alignment=left
+  text column.msg rect=277,129,357,29 value="Message" color=role:text fontSize=12 fontRole=medium alignment=left
+  text column.author rect=648,129,107,29 value="Author" color=role:text fontSize=12 fontRole=medium alignment=left
+  text column.date rect=771,129,156,29 value="Date" color=role:text fontSize=12 fontRole=medium alignment=left
+  rect revision.selected rect=173,159,768,36 fill=role:selected radius=0
+  text revision.0.rev rect=184,159,87,36 value="r169" color=role:text fontSize=12 fontRole=body alignment=left
+  text revision.0.msg rect=277,159,357,36 value="Adjust tree clusters" color=role:text fontSize=12 fontRole=body alignment=left
+  text revision.0.author rect=648,159,107,36 value="Alex" color=role:text fontSize=12 fontRole=body alignment=left
+  text revision.0.date rect=771,159,156,36 value="Dec 1, 10:18" color=role:text fontSize=12 fontRole=body alignment=left
+  text revision.1.rev rect=184,195,87,36 value="r165" color=role:text fontSize=12 fontRole=body alignment=left
+  text revision.1.msg rect=277,195,357,36 value="Add summer samples" color=role:text fontSize=12 fontRole=body alignment=left
+  text revision.1.author rect=648,195,107,36 value="Sam" color=role:text fontSize=12 fontRole=body alignment=left
+  text revision.1.date rect=771,195,156,36 value="Nov 30, 16:12" color=role:text fontSize=12 fontRole=body alignment=left
+  rect older.box rect=184,252,132,28 fill=role:raised radius=4
+  text older.label rect=190,252,120,28 value="Load older revisions" color=role:text fontSize=12 fontRole=body alignment=center
+  rect changed.border rect=172,309,396,284 fill=role:divider radius=5
+  rect changed rect=173,310,394,282 fill=role:surface radius=4
+  text changed.title rect=183,317,201,29 value="Changed files" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect files.list.box rect=460,318,43,25 fill=role:raised radius=4
+  text files.list.label rect=466,318,31,25 value="List" color=role:text fontSize=12 fontRole=body alignment=center
+  rect files.tree.box rect=508,318,49,25 fill=role:selected radius=4
+  text files.tree.label rect=514,318,37,25 value="Tree" color=role:text fontSize=12 fontRole=body alignment=center
+  rect files.separator rect=173,353,394,1 fill=role:divider radius=0
+  text tree.disclosure.0 rect=184,356,18,33 value="▾" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  icon tree.icon.0 rect=202,365,14,14 name=folder color=role:text_muted
+  text tree.name.0 rect=226,356,227,33 value="assets" color=role:text fontSize=12 fontRole=body alignment=left
+  text tree.disclosure.1 rect=201,389,18,33 value="▾" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  icon tree.icon.1 rect=219,398,14,14 name=folder color=role:text_muted
+  text tree.name.1 rect=243,389,227,33 value="trees" color=role:text fontSize=12 fontRole=body alignment=left
+  rect files.selected rect=173,422,394,33 fill=role:selected radius=0
+  icon tree.icon.2 rect=236,431,14,14 name=file color=role:text_muted
+  text tree.name.2 rect=260,422,227,33 value="oak.config" color=role:text fontSize=12 fontRole=body alignment=left
+  text tree.state.2 rect=472,422,80,33 value="Modified" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  icon tree.icon.3 rect=236,464,14,14 name=file color=role:text_muted
+  text tree.name.3 rect=260,455,227,33 value="pine.config" color=role:text fontSize=12 fontRole=body alignment=left
+  text tree.state.3 rect=472,455,80,33 value="Modified" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect diff.border rect=579,309,363,284 fill=role:divider radius=5
+  rect diff rect=580,310,361,282 fill=role:surface radius=4
+  rect diff.header rect=580,310,361,34 fill=role:raised radius=4
+  text diff.path rect=591,310,233,34 value="assets/trees/oak.config" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect diff.text.box rect=843,314,42,25 fill=role:selected radius=4
+  text diff.text.label rect=849,314,30,25 value="Text" color=role:text fontSize=12 fontRole=body alignment=center
+  rect diff.visual.box rect=888,314,47,25 fill=role:raised radius=4
+  text diff.visual.label rect=894,314,35,25 value="Visual" color=role:text_disabled fontSize=12 fontRole=body alignment=center
+  text diff.note rect=591,353,339,24 value="r168 → r169" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  text diff.line.0 rect=593,390,335,24 value="@@ -1,2 +1,2 @@" color=role:text_muted fontSize=12 fontRole=mono alignment=left
+  text diff.line.1 rect=593,414,335,24 value="  name: oak" color=role:text fontSize=12 fontRole=mono alignment=left
+  text diff.line.2 rect=593,438,335,24 value="− scale: 0.85" color=role:text_muted fontSize=12 fontRole=mono alignment=left
+  text diff.line.3 rect=593,462,335,24 value="+ scale: 0.95" color=role:text fontSize=12 fontRole=mono alignment=left
+screen svn-location "Version Control · SVN working-copy operations" size=960x610 at=0,1276
+  rect window rect=0,0,960,610 fill=role:window radius=0
+  rect sidebar rect=0,0,154,610 fill=role:sidebar radius=0
+  text sidebar.workspace rect=16,14,130,26 value="Workspace" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect sidebar.rule rect=10,47,134,1 fill=role:divider radius=0
+  icon sidebar.files.icon rect=15,59,14,14 name=folder color=role:text_muted
+  text sidebar.files rect=38,52,105,28 value="Files" color=role:text fontSize=13 fontRole=body alignment=left
+  rect sidebar.vcs.selected rect=6,85,142,32 fill=role:selected radius=4
+  icon sidebar.vcs.icon rect=15,94,14,14 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text sidebar.vcs rect=38,85,105,32 value="Version Control" color=role:text fontSize=13 fontRole=medium alignment=left
+  text sidebar.host rect=16,572,126,24 value="Local" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  icon back.icon rect=172,22,14,14 name=CUI_ICON_CHEVRON_LEFT color=role:text_muted
+  text back.label rect=192,14,121,30 value="Version Control" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect header.rule rect=315,17,1,24 fill=role:divider radius=0
+  rect backend.box rect=328,18,37,22 fill=role:raised radius=3
+  text backend.label rect=331,18,31,22 value="SVN" color=role:text fontSize=11 fontRole=medium alignment=center
+  text project.label rect=377,14,126,30 value="ArtAssets" color=role:text fontSize=14 fontRole=medium alignment=left
+  rect location.box rect=535,15,182,28 fill=role:raised radius=4
+  text location.label rect=541,15,170,28 value="trunk  ·  r170  ▾" color=role:text fontSize=12 fontRole=body alignment=center
+  rect tab.files.box rect=172,51,102,28 fill=role:selected radius=4
+  text tab.files.label rect=178,51,90,28 value="File changes" color=role:text fontSize=12 fontRole=body alignment=center
+  rect tab.history.box rect=281,51,112,28 fill=role:raised radius=4
+  text tab.history.label rect=287,51,100,28 value="Commit history" color=role:text fontSize=12 fontRole=body alignment=center
+  rect changes.border rect=172,89,396,363 fill=role:divider radius=5
+  rect changes rect=173,90,394,361 fill=role:surface radius=4
+  rect changes.header rect=173,90,394,33 fill=role:raised radius=4
+  text changes.path rect=200,90,245,33 value="Path" color=role:text fontSize=12 fontRole=medium alignment=left
+  text changes.state rect=409,90,108,33 value="Change" color=role:text fontSize=12 fontRole=medium alignment=left
+  rect row.config rect=173,124,394,36 fill=role:selected radius=0
+  rect check.config.border rect=183,135,15,15 fill=role:control_border radius=3
+  rect check.config.face rect=184,136,13,13 fill=role:selected radius=2
+  text check.config.check rect=183,134,15,17 value="✓" color=role:text fontSize=11 fontRole=medium alignment=center
+  text path.config rect=207,124,196,36 value="assets/trees/oak.config" color=role:text fontSize=12 fontRole=body alignment=left
+  text state.config rect=409,124,108,36 value="Modified" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect check.props.border rect=183,171,15,15 fill=role:control_border radius=3
+  rect check.props.face rect=184,172,13,13 fill=role:selected radius=2
+  text check.props.check rect=183,170,15,17 value="✓" color=role:text fontSize=11 fontRole=medium alignment=center
+  text path.props rect=207,160,196,36 value="assets/trees" color=role:text fontSize=12 fontRole=body alignment=left
+  text state.props rect=409,160,108,36 value="Properties" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  text path.new rect=207,196,196,36 value="assets/trees/spruce.png" color=role:text fontSize=12 fontRole=body alignment=left
+  text state.new rect=409,196,108,36 value="Unversioned" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect add.file.box rect=525,202,34,24 fill=role:raised radius=4
+  text add.file.label rect=531,202,22,24 value="Add" color=role:text fontSize=12 fontRole=body alignment=center
+  text path.subtree rect=207,232,196,36 value="assets/retired" color=role:text fontSize=12 fontRole=body alignment=left
+  text state.subtree rect=409,232,43,36 value="Deleted" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect subtree.action.box rect=453,238,106,24 fill=role:raised radius=4
+  text subtree.action.label rect=459,238,94,24 value="Include subtree" color=role:text fontSize=12 fontRole=body alignment=center
+  rect diff.border rect=579,89,363,504 fill=role:divider radius=5
+  rect diff rect=580,90,361,502 fill=role:surface radius=4
+  rect diff.header rect=580,90,361,34 fill=role:raised radius=4
+  text diff.path rect=591,90,233,34 value="assets/trees/oak.config" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect diff.text.box rect=843,94,42,25 fill=role:selected radius=4
+  text diff.text.label rect=849,94,30,25 value="Text" color=role:text fontSize=12 fontRole=body alignment=center
+  rect diff.visual.box rect=888,94,47,25 fill=role:raised radius=4
+  text diff.visual.label rect=894,94,35,25 value="Visual" color=role:text_disabled fontSize=12 fontRole=body alignment=center
+  text diff.note rect=591,133,339,24 value="Base → working copy" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  text diff.line.0 rect=593,170,335,24 value="@@ -1,2 +1,2 @@" color=role:text_muted fontSize=12 fontRole=mono alignment=left
+  text diff.line.1 rect=593,194,335,24 value="  name: oak" color=role:text fontSize=12 fontRole=mono alignment=left
+  text diff.line.2 rect=593,218,335,24 value="− scale: 0.85" color=role:text_muted fontSize=12 fontRole=mono alignment=left
+  text diff.line.3 rect=593,242,335,24 value="+ scale: 0.95" color=role:text fontSize=12 fontRole=mono alignment=left
+  rect commit.border rect=172,462,396,131 fill=role:divider radius=5
+  rect commit rect=173,463,394,129 fill=role:surface radius=4
+  text commit.title rect=183,471,175,20 value="Commit message" color=role:text fontSize=12 fontRole=medium alignment=left
+  text commit.selection rect=366,471,189,20 value="2 paths selected" color=role:text_muted fontSize=12 fontRole=body alignment=right
+  rect commit.input rect=183,495,373,50 fill=role:raised radius=4
+  text commit.draft rect=192,500,355,25 value="Adjust oak scale and update properties" color=role:text fontSize=12 fontRole=body alignment=left
+  rect review.box rect=408,553,148,28 fill=role:selected radius=4
+  text review.label rect=414,553,136,28 value="Review and commit" color=role:text fontSize=12 fontRole=body alignment=center
+  rect location.menu.border rect=535,44,247,101 fill=role:divider radius=5
+  rect location.menu rect=536,45,245,99 fill=role:surface radius=4
+  text menu.update rect=550,49,181,29 value="Update working copy" color=role:text fontSize=13 fontRole=body alignment=left
+  rect menu.rule rect=545,83,227,1 fill=role:divider radius=0
+  text menu.switch rect=550,86,218,25 value="Switch working copy…" color=role:text_disabled fontSize=13 fontRole=body alignment=left
+  text menu.switch.why rect=550,111,218,23 value="Finish local changes before switching." color=role:text_muted fontSize=12 fontRole=body alignment=left
+screen svn-switch "Version Control · Switch SVN working copy" size=960x610 at=988,1276
+  rect window rect=0,0,960,610 fill=role:window radius=0
+  rect sidebar rect=0,0,154,610 fill=role:sidebar radius=0
+  text sidebar.workspace rect=16,14,130,26 value="Workspace" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect sidebar.rule rect=10,47,134,1 fill=role:divider radius=0
+  icon sidebar.files.icon rect=15,59,14,14 name=folder color=role:text_muted
+  text sidebar.files rect=38,52,105,28 value="Files" color=role:text fontSize=13 fontRole=body alignment=left
+  rect sidebar.vcs.selected rect=6,85,142,32 fill=role:selected radius=4
+  icon sidebar.vcs.icon rect=15,94,14,14 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text sidebar.vcs rect=38,85,105,32 value="Version Control" color=role:text fontSize=13 fontRole=medium alignment=left
+  text sidebar.host rect=16,572,126,24 value="Local" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect shade rect=154,0,806,610 fill=role:window radius=0
+  rect dialog.border rect=209,114,680,380 fill=role:divider radius=5
+  rect dialog rect=210,115,678,378 fill=role:surface radius=4
+  text dialog.title rect=232,129,630,35 value="Switch SVN working copy" color=role:text fontSize=18 fontRole=medium alignment=left
+  text from.title rect=232,179,616,24 value="Current location" color=role:text fontSize=12 fontRole=medium alignment=left
+  text from rect=232,205,615,25 value="trunk  ·  r170" color=role:text fontSize=14 fontRole=body alignment=left
+  rect locations.rule rect=232,241,632,1 fill=role:divider radius=0
+  text to.title rect=232,256,616,24 value="Switch to" color=role:text fontSize=12 fontRole=medium alignment=left
+  rect location.selected rect=232,290,632,36 fill=role:selected radius=3
+  text to.path rect=243,290,605,36 value="branches/summer" color=role:text fontSize=13 fontRole=body alignment=left
+  text tag.option rect=243,327,605,35 value="tags/v1.2" color=role:text fontSize=13 fontRole=body alignment=left
+  text condition rect=232,379,616,30 value="The versioned working copy is clean." color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect cancel.box rect=627,439,78,28 fill=role:raised radius=4
+  text cancel.label rect=633,439,66,28 value="Cancel" color=role:text fontSize=12 fontRole=body alignment=center
+  rect confirm.box rect=716,439,148,28 fill=role:selected radius=4
+  text confirm.label rect=722,439,136,28 value="Switch working copy" color=role:text fontSize=12 fontRole=body alignment=center
+screen svn-conflict "Version Control · Update with a conflict" size=960x610 at=1976,1276
+  rect window rect=0,0,960,610 fill=role:window radius=0
+  rect sidebar rect=0,0,154,610 fill=role:sidebar radius=0
+  text sidebar.workspace rect=16,14,130,26 value="Workspace" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect sidebar.rule rect=10,47,134,1 fill=role:divider radius=0
+  icon sidebar.files.icon rect=15,59,14,14 name=folder color=role:text_muted
+  text sidebar.files rect=38,52,105,28 value="Files" color=role:text fontSize=13 fontRole=body alignment=left
+  rect sidebar.vcs.selected rect=6,85,142,32 fill=role:selected radius=4
+  icon sidebar.vcs.icon rect=15,94,14,14 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text sidebar.vcs rect=38,85,105,32 value="Version Control" color=role:text fontSize=13 fontRole=medium alignment=left
+  text sidebar.host rect=16,572,126,24 value="Local" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  icon back.icon rect=172,22,14,14 name=CUI_ICON_CHEVRON_LEFT color=role:text_muted
+  text back.label rect=192,14,121,30 value="Version Control" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect header.rule rect=315,17,1,24 fill=role:divider radius=0
+  rect backend.box rect=328,18,37,22 fill=role:raised radius=3
+  text backend.label rect=331,18,31,22 value="SVN" color=role:text fontSize=11 fontRole=medium alignment=center
+  text project.label rect=377,14,126,30 value="ArtAssets" color=role:text fontSize=14 fontRole=medium alignment=left
+  rect location.box rect=535,15,182,28 fill=role:raised radius=4
+  text location.label rect=541,15,170,28 value="trunk  ·  r171  ▾" color=role:text fontSize=12 fontRole=body alignment=center
+  rect tab.files.box rect=172,51,102,28 fill=role:selected radius=4
+  text tab.files.label rect=178,51,90,28 value="File changes" color=role:text fontSize=12 fontRole=body alignment=center
+  rect tab.history.box rect=281,51,112,28 fill=role:raised radius=4
+  text tab.history.label rect=287,51,100,28 value="Commit history" color=role:text fontSize=12 fontRole=body alignment=center
+  rect changes.border rect=172,89,396,363 fill=role:divider radius=5
+  rect changes rect=173,90,394,361 fill=role:surface radius=4
+  rect changes.header rect=173,90,394,33 fill=role:raised radius=4
+  text changes.path rect=200,90,245,33 value="Path" color=role:text fontSize=12 fontRole=medium alignment=left
+  text changes.state rect=409,90,108,33 value="Change" color=role:text fontSize=12 fontRole=medium alignment=left
+  rect row.config rect=173,124,394,36 fill=role:selected radius=0
+  text path.config rect=207,124,196,36 value="assets/trees/oak.config" color=role:text fontSize=12 fontRole=body alignment=left
+  text state.config rect=409,124,108,36 value="Conflict" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect check.props.border rect=183,171,15,15 fill=role:control_border radius=3
+  rect check.props.face rect=184,172,13,13 fill=role:selected radius=2
+  text check.props.check rect=183,170,15,17 value="✓" color=role:text fontSize=11 fontRole=medium alignment=center
+  text path.props rect=207,160,196,36 value="assets/trees" color=role:text fontSize=12 fontRole=body alignment=left
+  text state.props rect=409,160,108,36 value="Properties" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  text path.new rect=207,196,196,36 value="assets/trees/spruce.png" color=role:text fontSize=12 fontRole=body alignment=left
+  text state.new rect=409,196,108,36 value="Unversioned" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect add.file.box rect=525,202,34,24 fill=role:raised radius=4
+  text add.file.label rect=531,202,22,24 value="Add" color=role:text fontSize=12 fontRole=body alignment=center
+  text status.conflicts rect=183,414,365,26 value="Updated to r171 with one conflict." color=role:text fontSize=12 fontRole=medium alignment=left
+  rect diff.border rect=579,89,363,504 fill=role:divider radius=5
+  rect diff rect=580,90,361,502 fill=role:surface radius=4
+  rect diff.header rect=580,90,361,34 fill=role:raised radius=4
+  text diff.path rect=591,90,233,34 value="assets/trees/oak.config" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect diff.text.box rect=843,94,42,25 fill=role:selected radius=4
+  text diff.text.label rect=849,94,30,25 value="Text" color=role:text fontSize=12 fontRole=body alignment=center
+  rect diff.visual.box rect=888,94,47,25 fill=role:raised radius=4
+  text diff.visual.label rect=894,94,35,25 value="Visual" color=role:text_disabled fontSize=12 fontRole=body alignment=center
+  text diff.note rect=591,132,339,24 value="Text conflict in working copy" color=role:text fontSize=13 fontRole=medium alignment=left
+  text diff.help rect=591,161,339,25 value="Resolve the conflict in the working copy," color=role:text_muted fontSize=12 fontRole=body alignment=left
+  text diff.help.more rect=591,183,339,25 value="or review the remaining selected path." color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect commit.border rect=172,462,396,131 fill=role:divider radius=5
+  rect commit rect=173,463,394,129 fill=role:surface radius=4
+  text commit.title rect=183,471,175,20 value="Commit message" color=role:text fontSize=12 fontRole=medium alignment=left
+  text commit.selection rect=366,471,189,20 value="1 path selected" color=role:text_muted fontSize=12 fontRole=body alignment=right
+  rect commit.input rect=183,495,373,50 fill=role:raised radius=4
+  text commit.draft rect=192,500,355,25 value="Adjust oak scale and update properties" color=role:text fontSize=12 fontRole=body alignment=left
+  text commit.status rect=183,552,217,30 value="1 conflict excluded" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect review.box rect=408,553,148,28 fill=role:selected radius=4
+  text review.label rect=414,553,136,28 value="Review and commit" color=role:text fontSize=12 fontRole=body alignment=center
+screen svn-result "Version Control · SVN commit result" size=960x610 at=0,1914
+  rect window rect=0,0,960,610 fill=role:window radius=0
+  rect sidebar rect=0,0,154,610 fill=role:sidebar radius=0
+  text sidebar.workspace rect=16,14,130,26 value="Workspace" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect sidebar.rule rect=10,47,134,1 fill=role:divider radius=0
+  icon sidebar.files.icon rect=15,59,14,14 name=folder color=role:text_muted
+  text sidebar.files rect=38,52,105,28 value="Files" color=role:text fontSize=13 fontRole=body alignment=left
+  rect sidebar.vcs.selected rect=6,85,142,32 fill=role:selected radius=4
+  icon sidebar.vcs.icon rect=15,94,14,14 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text sidebar.vcs rect=38,85,105,32 value="Version Control" color=role:text fontSize=13 fontRole=medium alignment=left
+  text sidebar.host rect=16,572,126,24 value="Local" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  icon back.icon rect=172,22,14,14 name=CUI_ICON_CHEVRON_LEFT color=role:text_muted
+  text back.label rect=192,14,121,30 value="Version Control" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect header.rule rect=315,17,1,24 fill=role:divider radius=0
+  rect backend.box rect=328,18,37,22 fill=role:raised radius=3
+  text backend.label rect=331,18,31,22 value="SVN" color=role:text fontSize=11 fontRole=medium alignment=center
+  text project.label rect=377,14,126,30 value="ArtAssets" color=role:text fontSize=14 fontRole=medium alignment=left
+  rect location.box rect=535,15,182,28 fill=role:raised radius=4
+  text location.label rect=541,15,170,28 value="trunk  ·  Mixed revisions  ▾" color=role:text fontSize=12 fontRole=body alignment=center
+  rect tab.files.box rect=172,51,102,28 fill=role:selected radius=4
+  text tab.files.label rect=178,51,90,28 value="File changes" color=role:text fontSize=12 fontRole=body alignment=center
+  rect tab.history.box rect=281,51,112,28 fill=role:raised radius=4
+  text tab.history.label rect=287,51,100,28 value="Commit history" color=role:text fontSize=12 fontRole=body alignment=center
+  rect changes.border rect=172,89,396,363 fill=role:divider radius=5
+  rect changes rect=173,90,394,361 fill=role:surface radius=4
+  rect changes.header rect=173,90,394,33 fill=role:raised radius=4
+  text changes.path rect=200,90,245,33 value="Path" color=role:text fontSize=12 fontRole=medium alignment=left
+  text changes.state rect=409,90,108,33 value="Change" color=role:text fontSize=12 fontRole=medium alignment=left
+  text path.new rect=207,124,196,36 value="assets/trees/spruce.png" color=role:text fontSize=12 fontRole=body alignment=left
+  text state.new rect=409,124,108,36 value="Unversioned" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect add.file.box rect=525,130,34,24 fill=role:raised radius=4
+  text add.file.label rect=531,130,22,24 value="Add" color=role:text fontSize=12 fontRole=body alignment=center
+  rect row.pine rect=173,160,394,36 fill=role:selected radius=0
+  rect check.pine.border rect=183,171,15,15 fill=role:control_border radius=3
+  rect check.pine.face rect=184,172,13,13 fill=role:surface radius=2
+  text path.pine rect=207,160,196,36 value="assets/trees/pine.config" color=role:text fontSize=12 fontRole=body alignment=left
+  text state.pine rect=409,160,108,36 value="Modified" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect diff.border rect=579,89,363,504 fill=role:divider radius=5
+  rect diff rect=580,90,361,502 fill=role:surface radius=4
+  rect diff.header rect=580,90,361,34 fill=role:raised radius=4
+  text diff.path rect=591,90,233,34 value="assets/trees/pine.config" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect diff.text.box rect=843,94,42,25 fill=role:selected radius=4
+  text diff.text.label rect=849,94,30,25 value="Text" color=role:text fontSize=12 fontRole=body alignment=center
+  rect diff.visual.box rect=888,94,47,25 fill=role:raised radius=4
+  text diff.visual.label rect=894,94,35,25 value="Visual" color=role:text_disabled fontSize=12 fontRole=body alignment=center
+  text diff.note rect=591,133,339,24 value="Base → working copy" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  text diff.line.0 rect=593,170,335,24 value="@@ -1,2 +1,2 @@" color=role:text_muted fontSize=12 fontRole=mono alignment=left
+  text diff.line.1 rect=593,194,335,24 value="  name: pine" color=role:text fontSize=12 fontRole=mono alignment=left
+  text diff.line.2 rect=593,218,335,24 value="− scale: 1.0" color=role:text_muted fontSize=12 fontRole=mono alignment=left
+  text diff.line.3 rect=593,242,335,24 value="+ scale: 1.2" color=role:text fontSize=12 fontRole=mono alignment=left
+  rect commit.border rect=172,462,396,131 fill=role:divider radius=5
+  rect commit rect=173,463,394,129 fill=role:surface radius=4
+  text commit.title rect=183,471,175,20 value="Commit message" color=role:text fontSize=12 fontRole=medium alignment=left
+  text commit.selection rect=366,471,189,20 value="0 paths selected" color=role:text_muted fontSize=12 fontRole=body alignment=right
+  rect commit.input rect=183,495,373,50 fill=role:raised radius=4
+  text commit.draft rect=192,500,355,25 value="Describe your changes…" color=role:text fontSize=12 fontRole=body alignment=left
+  text commit.status rect=183,552,217,30 value="Committed r172" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect review.box rect=408,553,148,28 fill=role:raised radius=4
+  text review.label rect=414,553,136,28 value="Review and commit" color=role:text_disabled fontSize=12 fontRole=body alignment=center
+  text status.remaining rect=183,414,365,26 value="2 remaining working-copy changes" color=role:text fontSize=12 fontRole=medium alignment=left
+screen svn-receipt "Version Control · Recover an SVN receipt" size=960x610 at=988,1914
+  rect window rect=0,0,960,610 fill=role:window radius=0
+  rect sidebar rect=0,0,154,610 fill=role:sidebar radius=0
+  text sidebar.workspace rect=16,14,130,26 value="Workspace" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect sidebar.rule rect=10,47,134,1 fill=role:divider radius=0
+  icon sidebar.files.icon rect=15,59,14,14 name=folder color=role:text_muted
+  text sidebar.files rect=38,52,105,28 value="Files" color=role:text fontSize=13 fontRole=body alignment=left
+  rect sidebar.vcs.selected rect=6,85,142,32 fill=role:selected radius=4
+  icon sidebar.vcs.icon rect=15,94,14,14 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text sidebar.vcs rect=38,85,105,32 value="Version Control" color=role:text fontSize=13 fontRole=medium alignment=left
+  text sidebar.host rect=16,572,126,24 value="Local" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  icon back.icon rect=172,22,14,14 name=CUI_ICON_CHEVRON_LEFT color=role:text_muted
+  text back.label rect=192,14,121,30 value="Version Control" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect header.rule rect=315,17,1,24 fill=role:divider radius=0
+  rect backend.box rect=328,18,37,22 fill=role:raised radius=3
+  text backend.label rect=331,18,31,22 value="SVN" color=role:text fontSize=11 fontRole=medium alignment=center
+  text project.label rect=377,14,126,30 value="ArtAssets" color=role:text fontSize=14 fontRole=medium alignment=left
+  rect location.box rect=535,15,182,28 fill=role:raised radius=4
+  text location.label rect=541,15,170,28 value="trunk  ·  r170  ▾" color=role:text fontSize=12 fontRole=body alignment=center
+  rect tab.files.box rect=172,51,102,28 fill=role:selected radius=4
+  text tab.files.label rect=178,51,90,28 value="File changes" color=role:text fontSize=12 fontRole=body alignment=center
+  rect tab.history.box rect=281,51,112,28 fill=role:raised radius=4
+  text tab.history.label rect=287,51,100,28 value="Commit history" color=role:text fontSize=12 fontRole=body alignment=center
+  rect changes.border rect=172,89,396,363 fill=role:divider radius=5
+  rect changes rect=173,90,394,361 fill=role:surface radius=4
+  rect changes.header rect=173,90,394,33 fill=role:raised radius=4
+  text changes.path rect=200,90,245,33 value="Path" color=role:text fontSize=12 fontRole=medium alignment=left
+  text changes.state rect=409,90,108,33 value="Change" color=role:text fontSize=12 fontRole=medium alignment=left
+  rect row.config rect=173,124,394,36 fill=role:selected radius=0
+  rect check.config.border rect=183,135,15,15 fill=role:control_border radius=3
+  rect check.config.face rect=184,136,13,13 fill=role:selected radius=2
+  text check.config.check rect=183,134,15,17 value="✓" color=role:text fontSize=11 fontRole=medium alignment=center
+  text path.config rect=207,124,196,36 value="assets/trees/oak.config" color=role:text fontSize=12 fontRole=body alignment=left
+  text state.config rect=409,124,108,36 value="Modified" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect check.props.border rect=183,171,15,15 fill=role:control_border radius=3
+  rect check.props.face rect=184,172,13,13 fill=role:selected radius=2
+  text check.props.check rect=183,170,15,17 value="✓" color=role:text fontSize=11 fontRole=medium alignment=center
+  text path.props rect=207,160,196,36 value="assets/trees" color=role:text fontSize=12 fontRole=body alignment=left
+  text state.props rect=409,160,108,36 value="Properties" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  text path.new rect=207,196,196,36 value="assets/trees/spruce.png" color=role:text fontSize=12 fontRole=body alignment=left
+  text state.new rect=409,196,108,36 value="Unversioned" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect add.file.box rect=525,202,34,24 fill=role:raised radius=4
+  text add.file.label rect=531,202,22,24 value="Add" color=role:text fontSize=12 fontRole=body alignment=center
+  rect diff.border rect=579,89,363,504 fill=role:divider radius=5
+  rect diff rect=580,90,361,502 fill=role:surface radius=4
+  rect diff.header rect=580,90,361,34 fill=role:raised radius=4
+  text diff.path rect=591,90,233,34 value="assets/trees/oak.config" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect diff.text.box rect=843,94,42,25 fill=role:selected radius=4
+  text diff.text.label rect=849,94,30,25 value="Text" color=role:text fontSize=12 fontRole=body alignment=center
+  rect diff.visual.box rect=888,94,47,25 fill=role:raised radius=4
+  text diff.visual.label rect=894,94,35,25 value="Visual" color=role:text_disabled fontSize=12 fontRole=body alignment=center
+  text diff.note rect=591,133,339,24 value="Base → working copy" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  text diff.line.0 rect=593,170,335,24 value="@@ -1,2 +1,2 @@" color=role:text_muted fontSize=12 fontRole=mono alignment=left
+  text diff.line.1 rect=593,194,335,24 value="  name: oak" color=role:text fontSize=12 fontRole=mono alignment=left
+  text diff.line.2 rect=593,218,335,24 value="− scale: 0.85" color=role:text_muted fontSize=12 fontRole=mono alignment=left
+  text diff.line.3 rect=593,242,335,24 value="+ scale: 0.95" color=role:text fontSize=12 fontRole=mono alignment=left
+  text status.recovery rect=183,414,365,26 value="Commit outcome unknown. Check the receipt." color=role:text fontSize=12 fontRole=medium alignment=left
+  rect commit.border rect=172,462,396,131 fill=role:divider radius=5
+  rect commit rect=173,463,394,129 fill=role:surface radius=4
+  text commit.title rect=183,471,175,20 value="Commit message" color=role:text fontSize=12 fontRole=medium alignment=left
+  text commit.selection rect=366,471,189,20 value="2 paths submitted" color=role:text_muted fontSize=12 fontRole=body alignment=right
+  rect commit.input rect=183,495,373,50 fill=role:raised radius=4
+  text commit.draft rect=192,500,355,25 value="Adjust oak scale and update properties" color=role:text fontSize=12 fontRole=body alignment=left
+  text commit.status rect=183,552,217,30 value="Draft kept" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect review.box rect=408,553,148,28 fill=role:selected radius=4
+  text review.label rect=414,553,136,28 value="Check receipt" color=role:text fontSize=12 fontRole=body alignment=center
+screen svn-subtree "Version Control · Review an SVN subtree" size=960x610 at=1976,1914
+  rect window rect=0,0,960,610 fill=role:window radius=0
+  rect sidebar rect=0,0,154,610 fill=role:sidebar radius=0
+  text sidebar.workspace rect=16,14,130,26 value="Workspace" color=role:text fontSize=13 fontRole=medium alignment=left
+  rect sidebar.rule rect=10,47,134,1 fill=role:divider radius=0
+  icon sidebar.files.icon rect=15,59,14,14 name=folder color=role:text_muted
+  text sidebar.files rect=38,52,105,28 value="Files" color=role:text fontSize=13 fontRole=body alignment=left
+  rect sidebar.vcs.selected rect=6,85,142,32 fill=role:selected radius=4
+  icon sidebar.vcs.icon rect=15,94,14,14 name=CUI_ICON_GIT_BRANCH color=role:text_muted
+  text sidebar.vcs rect=38,85,105,32 value="Version Control" color=role:text fontSize=13 fontRole=medium alignment=left
+  text sidebar.host rect=16,572,126,24 value="Local" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  rect shade rect=154,0,806,610 fill=role:window radius=0
+  rect dialog.border rect=209,94,680,410 fill=role:divider radius=5
+  rect dialog rect=210,95,678,408 fill=role:surface radius=4
+  text dialog.title rect=232,110,622,35 value="Review SVN commit" color=role:text fontSize=18 fontRole=medium alignment=left
+  text target.title rect=232,157,160,23 value="Repository destination" color=role:text fontSize=12 fontRole=medium alignment=left
+  text target.path rect=232,180,631,29 value="https://svn.example.test/art/trunk" color=role:text fontSize=14 fontRole=mono alignment=left
+  rect paths.header rect=232,224,632,31 fill=role:raised radius=4
+  text paths.title rect=242,224,365,31 value="Path to commit" color=role:text fontSize=12 fontRole=medium alignment=left
+  text paths.state rect=711,224,140,31 value="Server effect" color=role:text fontSize=12 fontRole=medium alignment=left
+  text path rect=242,256,416,34 value="assets/retired" color=role:text fontSize=13 fontRole=body alignment=left
+  text state rect=711,256,140,34 value="Delete entire subtree" color=role:text_muted fontSize=12 fontRole=body alignment=left
+  text scope rect=242,292,608,28 value="Includes all versioned descendants of assets/retired." color=role:text_muted fontSize=12 fontRole=body alignment=left
+  text note.title rect=232,333,238,25 value="Commit message" color=role:text fontSize=12 fontRole=medium alignment=left
+  rect note.surface rect=232,362,632,52 fill=role:raised radius=4
+  text note.content rect=243,365,608,36 value="Remove the retired assets" color=role:text fontSize=13 fontRole=body alignment=left
+  rect cancel.box rect=633,455,78,28 fill=role:raised radius=4
+  text cancel.label rect=639,455,66,28 value="Cancel" color=role:text fontSize=12 fontRole=body alignment=center
+  rect submit.box rect=722,455,142,28 fill=role:selected radius=4
+  text submit.label rect=728,455,130,28 value="Commit deletion" color=role:text fontSize=12 fontRole=body alignment=center

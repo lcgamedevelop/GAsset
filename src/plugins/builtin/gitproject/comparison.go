@@ -72,7 +72,11 @@ func registerComparisonTools(server *mcp.Server, p Projects) {
 }
 
 func (p Projects) compare(ctx context.Context, in compareInput) (sdk.ComparisonResult, error) {
-	if !in.diffInput.valid() || len(in.Path) > 4096 {
+	return p.compareResource(ctx, in.diffInput, "", in.Dark)
+}
+
+func (p Projects) compareResource(ctx context.Context, in diffInput, scope string, dark bool) (sdk.ComparisonResult, error) {
+	if !in.valid() || len(in.Path) > 4096 {
 		return sdk.ComparisonResult{}, ErrInvalidPath
 	}
 	ctx, finish, err := p.workspaceWork(ctx)
@@ -88,7 +92,7 @@ func (p Projects) compare(ctx context.Context, in compareInput) (sdk.ComparisonR
 	defer cancel()
 	capture, endCapture := context.WithTimeout(ctx, 27*time.Second)
 	defer endCapture()
-	task := p.Session.StartTask(ctx, tasks.Spec{Kind: "git.compare", Target: in.Path, Phase: "queued"}, cancel)
+	task := p.Session.StartTask(ctx, tasks.Spec{Kind: string(p.backend.name()) + ".compare", Target: in.Path, Phase: "queued"}, cancel)
 	defer task.Finish()
 	select {
 	case p.comparisons.slots <- struct{}{}:
@@ -107,8 +111,13 @@ func (p Projects) compare(ctx context.Context, in compareInput) (sdk.ComparisonR
 			Revision: in.OID, Staged: in.Baseline == "staged"},
 		Scratch: scratch,
 	}
+	driver := p.driver()
+	if p.backend == SVN {
+		args.SVN = &sdk.SvnRequest{Scope: scope}
+	}
+	args.RepositoryRequest = driver.request(p, args.RepositoryRequest)
 	var pair sdk.GitComparisonPair
-	if err := p.Providers.CallOwned(capture, p.owner(), sdk.GitCaptureComparison, args, &pair, false); err != nil {
+	if err := p.Providers.CallOwned(capture, p.owner(), driver.action(sdk.GitCaptureComparison), args, &pair, false); err != nil {
 		return sdk.ComparisonResult{}, err
 	}
 	beforeKind, afterKind := "index", "worktree"
@@ -117,10 +126,17 @@ func (p Projects) compare(ctx context.Context, in compareInput) (sdk.ComparisonR
 	} else if in.Baseline == "commit" {
 		beforeKind, afterKind = "commit", "commit"
 	}
+	if p.backend == SVN {
+		beforeKind, afterKind = "svn_base", "worktree"
+		if in.OID != "" {
+			beforeKind, afterKind = "svn_revision", "svn_revision"
+		}
+	}
 	expectedBefore := in.Path
 	if in.OID != "" && pair.Before.Path != in.Path {
 		var status sdk.RepositoryStatus
-		if err := p.call(capture, in.RepositoryID, "status", sdk.RepositoryRequest{Revision: in.OID, File: in.Path}, &status); err != nil {
+		request := sdk.RepositoryRequest{Revision: in.OID, File: in.Path, SVN: args.SVN}
+		if err := p.callRepository(capture, repo, "status", request, &status, false); err != nil {
 			return sdk.ComparisonResult{}, err
 		}
 		for _, row := range status.Changes {
@@ -138,7 +154,7 @@ func (p Projects) compare(ctx context.Context, in compareInput) (sdk.ComparisonR
 	before := p.comparisonSnapshot(capture, repo, scratch, "before", pair.Before)
 	after := p.comparisonSnapshot(capture, repo, scratch, "after", pair.After)
 	task.Update("rendering", 0, 0)
-	result, pixels, owner, err := p.comparisons.service.Compare(capture, p.Providers, p.Session.Scope(), before, after, in.Dark)
+	result, pixels, owner, err := p.comparisons.service.Compare(capture, p.Providers, p.Session.Scope(), before, after, dark)
 	if errors.Is(err, context.DeadlineExceeded) && ctx.Err() == nil {
 		result.Diagnostic = "the visual comparison took too long"
 		err = nil
@@ -151,6 +167,9 @@ func (p Projects) compare(ctx context.Context, in compareInput) (sdk.ComparisonR
 	}
 	if len(pixels[0])+len(pixels[1]) > 0 {
 		result.PreviewID = p.comparisons.save(repo.ID, owner, pixels)
+	}
+	if pair.Properties != "" {
+		result.Properties, result.Text = pair.Properties, true
 	}
 	return result, nil
 }
@@ -173,6 +192,10 @@ func (p Projects) comparisonSnapshot(ctx context.Context, repo Registered, scrat
 	request := sdk.GitComparisonAssetRequest{
 		Root: repo.RootPath, Identity: repo.Identity, Version: side.Version,
 	}
+	action := p.driver().action(sdk.GitReadComparisonAsset)
+	if p.backend == SVN {
+		request.SVN = &sdk.SvnRequest{Roots: p.mountPaths()}
+	}
 	snapshot.ReadAsset = func(ctx context.Context, rootID, source string, limit int) ([]byte, error) {
 		path, err := p.comparisonAssetPath(repo, rootID, source)
 		if err != nil {
@@ -187,7 +210,7 @@ func (p Projects) comparisonSnapshot(ctx context.Context, repo Registered, scrat
 		req.Path, req.Destination, req.Limit = path, filepath.Join(stage, "asset"), min(limit, sdk.GitSnapshotBytes)
 		req.ExpectedObject = pinned[path]
 		var output sdk.GitComparisonAsset
-		if err := p.Providers.CallOwned(ctx, p.owner(), sdk.GitReadComparisonAsset, req, &output, false); err != nil {
+		if err := p.Providers.CallOwned(ctx, p.owner(), action, req, &output, false); err != nil {
 			return nil, err
 		}
 		data, err := checkedComparisonBlob(ctx, library.Root{Path: stage}, "asset", req.Limit, output.Size, output.Object)
@@ -196,13 +219,13 @@ func (p Projects) comparisonSnapshot(ctx context.Context, repo Registered, scrat
 		}
 		return data, err
 	}
-	if side.Version.Kind == "worktree" {
+	if side.Version.Kind == "worktree" || side.Version.Kind == "svn_base" {
 		snapshot.Check = func(ctx context.Context) error {
 			for path, object := range pinned {
 				req := request
 				req.Path, req.ExpectedObject, req.Limit = path, object, sdk.GitSnapshotBytes
 				var result sdk.GitComparisonAsset
-				if err := p.Providers.CallOwned(ctx, p.owner(), sdk.GitReadComparisonAsset, req, &result, false); err != nil {
+				if err := p.Providers.CallOwned(ctx, p.owner(), action, req, &result, false); err != nil {
 					return fmt.Errorf("worktree version changed during comparison: %w", err)
 				}
 			}

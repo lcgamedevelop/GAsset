@@ -509,7 +509,9 @@ func remoteError(code string) error {
 	case "already_exists", "file_exists", "destination_exists", "conflict":
 		return ErrTransferConflict
 	case "invalid_request", "path_too_long", "not_repository", "version_conflict", "invalid_state", "storage_error", "file_missing",
-		"resource_exhausted", "request_conflict", "receipt_missing", "stale_owner", "stale_view", "stale_preview":
+		"resource_exhausted", "request_conflict", "receipt_missing", "stale_owner", "stale_view", "stale_preview",
+		"svn_client_unavailable", "svn_unreachable", "svn_authentication", "svn_out_of_date",
+		"svn_command_failed", "svn_resource_limit":
 		return errors.New(code)
 	default:
 		// Remote error messages are untrusted and can contain credential text.

@@ -15,7 +15,7 @@ var shellFeatures = []struct {
 	{"artboards", "UI Preview", "artboard"},
 	{"class-diagrams", "Class Diagrams", "class"},
 	{"mind-maps", "Mind Maps", "mindmap"},
-	{"git", "Git", ""},
+	{"git", "Version Control", ""},
 }
 
 func (d *Desktop) featureAvailable(id string) bool {

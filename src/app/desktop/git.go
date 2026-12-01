@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"slices"
+	"strings"
 	"time"
 
 	"github.com/egoist/mygo"
@@ -50,6 +51,8 @@ type gitState struct {
 	split        float32
 	statusReady  bool
 	write        gitWriteState
+	svn          svnProjectView
+	svnDrafts    map[string]svnDraft
 }
 
 type gitScope struct {
@@ -60,6 +63,7 @@ type gitScope struct {
 	Comparison        bool
 	BranchHistory     bool
 	Site              string
+	svn               svnCapabilities
 }
 
 func gitLabel(c *ui.Context, key string) string {
@@ -67,6 +71,12 @@ func gitLabel(c *ui.Context, key string) string {
 }
 
 func gitError(c *ui.Context, message string, registration bool) string {
+	if code, path, ok := strings.Cut(message, ": "); ok && strings.HasPrefix(code, "svn_") {
+		label := gitLabel(c, "error."+code)
+		if label != "gasset.git.error."+code {
+			return label + " " + path
+		}
+	}
 	if registration {
 		label := gitLabel(c, "registration_error."+message)
 		if label != "gasset.git.registration_error."+message {
@@ -86,7 +96,8 @@ func (d *Desktop) openGit(provider string) {
 		return
 	}
 	d.openGitScope(gitScope{mcpTarget: mcpTarget{Session: d.session}, Generation: owner.Generation,
-		Comparison: sdk.SupportsGitComparison(owner.Actions), BranchHistory: slices.Contains(owner.Actions, sdk.GitBranchesAction)})
+		Comparison: sdk.SupportsGitComparison(owner.Actions), BranchHistory: slices.Contains(owner.Actions, sdk.GitBranchesAction),
+		svn: localSVNCapabilities(owner.Actions)})
 }
 
 func (d *Desktop) openGitScope(scope gitScope) {
@@ -119,6 +130,7 @@ func (d *Desktop) stopGitWork() {
 }
 
 func (d *Desktop) closeGitPage() {
+	d.rememberSVNDraft()
 	d.closeGitRegistration()
 	d.stopGitWork()
 	d.git.show = false
@@ -126,6 +138,7 @@ func (d *Desktop) closeGitPage() {
 	d.git.repository = gitproject.Registered{}
 	d.git.list = gitproject.List{}
 	d.git.write = gitWriteState{}
+	d.git.svn = svnProjectView{}
 	d.git.commitFiles, d.git.fileChanges = gitCommitFilesView{}, gitFileChangesView{}
 	d.clearGitDiff()
 }
@@ -171,11 +184,13 @@ func (d *Desktop) runGitWork(timeout time.Duration, background bool, work func(c
 	}
 	viewKey := scope.viewKey()
 	viewID := d.git.viewIDs[viewKey]
+	backend, historyScope := d.git.repository.Backend, d.git.svn.historyScope
 	go func() {
 		defer end()
 		defer cancel()
 		client, closeClient, err := scope.connect(ctx, d.localMCP)
 		defer closeClient()
+		client.Backend, client.Scope = backend, historyScope
 		if err == nil && !background {
 			viewID, err = desktopGitView(ctx, client, viewID)
 			client.ViewID = viewID
@@ -231,18 +246,33 @@ func desktopGitView(ctx context.Context, client gitproject.Client, current strin
 }
 
 func (d *Desktop) loadGitProjects() {
+	d.rememberSVNDraft()
 	d.git.repository = gitproject.Registered{}
+	d.git.svn = svnProjectView{}
 	d.git.message, d.git.file = "", ""
 	d.git.commitFiles, d.git.fileChanges = gitCommitFilesView{}, gitFileChangesView{}
 	d.clearGitDiff()
 	d.git.statusReady, d.git.write = false, gitWriteState{}
-	d.runGit(15*time.Second, func(ctx context.Context, projects gitproject.Client) func() {
+	hasSVN := d.git.scope.svn.available
+	d.runGit(20*time.Second, func(ctx context.Context, projects gitproject.Client) func() {
 		list, err := projects.List(ctx)
+		var svnList gitproject.List
+		var svnErr error
+		if hasSVN {
+			projects.Backend = gitproject.SVN
+			svnList, svnErr = projects.List(ctx)
+		}
 		return func() {
+			d.git.list = list
+			d.git.list.Repositories = append(d.git.list.Repositories, svnList.Repositories...)
+			if svnList.Selected != "" {
+				d.git.list.Selected = svnList.Selected
+			}
 			if err != nil {
 				d.git.message = err.Error()
-			} else {
-				d.git.list = list
+			}
+			if svnErr != nil {
+				d.git.svn.problem = svnErr.Error()
 			}
 		}
 	})
@@ -251,6 +281,7 @@ func (d *Desktop) loadGitProjects() {
 func (d *Desktop) openGitRepository(repository gitproject.Registered) {
 	d.git.message = ""
 	d.runGit(10*time.Second, func(ctx context.Context, projects gitproject.Client) func() {
+		projects.Backend = repository.Backend
 		err := projects.Select(ctx, repository.ID)
 		var outcome sdk.CommitReceipt
 		var problem string
@@ -264,6 +295,7 @@ func (d *Desktop) openGitRepository(repository gitproject.Registered) {
 			}
 			d.git.repository, d.git.list.Selected = repository, repository.ID
 			d.git.write = gitWriteState{requestID: outcome.RequestID, outcome: outcome, problem: problem, pending: outcome.Effects == "admitted"}
+			d.git.restoreSVNDraft()
 			d.git.view, d.git.commit, d.git.selected = 0, -1, -1
 			d.git.file, d.git.branch = "", ""
 			d.git.changes, d.git.history = nil, nil
@@ -277,9 +309,10 @@ func (d *Desktop) openGitRepository(repository gitproject.Registered) {
 	})
 }
 
-func (d *Desktop) removeGitRepository(repository string) {
+func (d *Desktop) removeGitRepository(repository gitproject.Registered) {
 	d.runGit(10*time.Second, func(ctx context.Context, projects gitproject.Client) func() {
-		_, err := projects.Remove(ctx, repository)
+		projects.Backend = repository.Backend
+		_, err := projects.Remove(ctx, repository.ID)
 		return func() {
 			if err != nil {
 				d.git.message = err.Error()
@@ -298,9 +331,13 @@ func (d *Desktop) loadGit() {
 }
 
 func (d *Desktop) refreshGit(refreshComparison bool) {
+	if d.git.isSVN() && d.git.view == 1 {
+		d.refreshSVNHistory(refreshComparison)
+		return
+	}
 	repo, view, previously := d.git.repository.ID, d.git.view, d.git.selectedCommit()
 	file, selectedStaged := d.git.file, d.git.staged
-	comparing, dark := d.git.scope.Comparison, mygo.Theme.IsDark()
+	comparing, dark := d.git.canCompare(), mygo.Theme.IsDark()
 	canWrite := !d.git.scope.ReadOnly
 	moveSelection := view == 0 && file != "" && d.git.fileChanges.indexPath == file
 	targetStaged := d.git.fileChanges.indexStaged
@@ -449,7 +486,7 @@ func (d *Desktop) setGitHistory(page sdk.History, selected string) {
 		view.pageProblem = ""
 	}
 	view.revision = page.Revision
-	if page.Revision != "" {
+	if page.Revision != "" && !d.git.isSVN() {
 		view.graph.appendRows(page.Commits[len(view.graph.rows):])
 	}
 	d.git.history, d.git.historyHead, d.git.historyNext = page.Commits, page.Head, page.Cursor
@@ -507,7 +544,7 @@ func (d *Desktop) loadGitDiff(change sdk.Change) {
 	repo, commit := d.git.repository.ID, d.git.selectedCommit()
 	d.git.file, d.git.staged, d.git.message = change.Path, change.Staged, ""
 	d.clearGitDiff()
-	comparing, dark := d.git.scope.Comparison, mygo.Theme.IsDark()
+	comparing, dark := d.git.canCompare(), mygo.Theme.IsDark()
 	timeout := 10 * time.Second
 	if comparing {
 		timeout = 55 * time.Second
@@ -526,7 +563,10 @@ func (d *Desktop) loadGitDiff(change sdk.Change) {
 }
 
 func (d *Desktop) showGitDiff(result sdk.Difference) {
-	if result.Binary {
+	if result.Properties != "" {
+		result.After += "\n\n" + result.Properties
+	}
+	if result.Binary && result.Properties == "" {
 		d.git.diff = nil
 		d.git.message = "binary"
 		return
@@ -569,7 +609,10 @@ func (d *Desktop) gitPage(c *ui.Context, width, height float32) {
 		if !compact {
 			d.gitRepositoryTabs(c).FillWidth()
 		}
-		d.gitWriteStatus(c)
+		if !d.git.isSVN() || d.git.view == 1 && d.git.write.outcome.Operation != "" &&
+			d.git.write.outcome.Operation != "commit" {
+			d.gitWriteStatus(c)
+		}
 		ui.Split(c.Key("git-split"), &d.git.split, func() {
 			ui.Column(c).Fill().MinWidth(0).MinHeight(0).Padding(0, 3, 0, 0).
 				Children(func() { d.gitRepositoryList(c, headerHeight, compact, height-2*y < 370) })
@@ -579,6 +622,7 @@ func (d *Desktop) gitPage(c *ui.Context, width, height float32) {
 		}).Grow(1).FillWidth().MinWidth(0).MinHeight(0)
 	})
 	d.gitCommitDialog(c)
+	d.svnSwitchDialog(c)
 }
 
 func (d *Desktop) gitRepositoryTabs(c *ui.Context) ui.Element {
@@ -609,6 +653,7 @@ func (d *Desktop) switchGitRepositoryTab() {
 	d.git.selected, d.git.commit = -1, -1
 	d.git.commitFiles.setCommit("")
 	d.git.changes = nil
+	d.git.svn.reloadHistory = true
 	d.loadGit()
 }
 
@@ -636,11 +681,17 @@ func (d *Desktop) gitRepositoryHeader(c *ui.Context, compact bool) {
 				name = d.git.scope.Site + " / " + d.git.scope.Workspace.Name + " / " + name
 			}
 			ui.Text(c, name).SingleLine().Bold().MinWidth(0).Tooltip(name)
-			ui.Text(c, d.git.branch).SingleLine().TextColor(c.Theme().TextMuted).MinWidth(0).Tooltip(d.git.branch)
+			ui.Text(c, versionControlBackendName(d.git.repository.Backend)).SingleLine().TextColor(c.Theme().TextMuted)
+			if !d.git.isSVN() {
+				ui.Text(c, d.git.branch).SingleLine().TextColor(c.Theme().TextMuted).MinWidth(0).Tooltip(d.git.branch)
+			}
 		})
+		if d.git.isSVN() {
+			d.svnWorkingLocation(c)
+		}
 		if compact {
 			d.gitRepositoryTabs(c).Basis(0).Grow(1).MinWidth(0).MaxWidth(18 * c.Theme().FontSize)
-			if change := d.gitStageSelection(); change.Path != "" {
+			if change := d.gitStageSelection(); !d.git.isSVN() && change.Path != "" {
 				d.gitStageButton(c, change, d.git.busy || d.git.write.open || d.git.write.pending, false)
 			}
 		}
@@ -675,6 +726,12 @@ func (d *Desktop) gitDiffPanel(c *ui.Context, headerHeight float32, compact bool
 				old, updated = "parent_commit", "selected_commit"
 			case d.git.staged:
 				old, updated = "head", "index"
+			}
+			if d.git.isSVN() {
+				old = "svn_base"
+				if d.git.view == 1 {
+					old, updated = "svn_previous_revision", "svn_selected_revision"
+				}
 			}
 			comparison := gitLabel(c, old) + " → " + gitLabel(c, updated)
 			ui.Row(c.Key("git-diff-file")).FillWidth().Height(headerHeight).Shrink(0).Padding(0, 8).Gap(8).
@@ -760,14 +817,21 @@ func (d *Desktop) gitHistoryRows(c *ui.Context, headerHeight float32) {
 		{Title: gitLabel(c, "commit_oid"), ID: "commit", Width: 72},
 	}
 	graph := &d.git.historyView.graph
-	withGraph := d.git.historyView.revision != ""
+	if d.git.isSVN() {
+		columns[3].Title = gitLabel(c, "svn_revision")
+	}
+	withGraph := d.git.historyView.revision != "" && !d.git.isSVN()
 	if withGraph {
 		columns[0].MinWidth = 210
 		columns = append([]ui.TableColumn{{Title: gitLabel(c, "history_graph"), ID: "graph", Fixed: true,
 			Width: graph.width()}}, columns...)
 	}
 	ui.Column(c.Key("git-history-panel")).FillWidth().Grow(1).MinHeight(0).Children(func() {
-		d.gitHistoryControls(c)
+		if d.git.isSVN() {
+			d.svnHistoryControl(c)
+		} else {
+			d.gitHistoryControls(c)
+		}
 		workspaceTableFrame(c, headerHeight).FillWidth().Grow(1).Children(func() {
 			ui.Table(c.Key("git-commits"), state, columns, len(history), func(row, col int) {
 				commit := history[row]

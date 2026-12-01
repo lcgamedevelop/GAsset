@@ -1,6 +1,6 @@
-# MCP Host and Git Runtime
+# MCP Host and Version Control
 
-GAsset serves a host catalog and independently opened workspace scopes. Start a headless host, open a remote workspace in the desktop, or use the desktop's loopback MCP connection. Git uses the same workspace command handlers in each mode. [Build and run](building.md#headless-mcp) · [Runtime diagram](class-diagrams/mcp-host-git.mmd) · [Git operations](plugins/git.md)
+GAsset serves a host catalog and independently opened workspace scopes. Start a headless host, open a remote workspace in the desktop, or use the desktop's loopback MCP connection. Version Control uses the same Git and SVN workspace command handlers in each mode. [Build and run](building.md#headless-mcp) · [Runtime diagram](class-diagrams/mcp-host-git.mmd) · [Version Control](plugins/version-control.md)
 
 ## Connect and Open a Workspace
 
@@ -85,7 +85,7 @@ For an individual copy or move between workspaces, call `gasset.framework.file.w
 
 ## Desktop and Terminal
 
-Use the host switcher to connect to a resource server and open a granted workspace. Files and Git use that connection. The Git entry follows the host's contribution catalog. If Git is disabled or removed while its page is open, the workspace returns to Files on the next discovery refresh. **Settings → Plugins → Installed plugins** shows the selected host's packages. An administration grant enables lifecycle actions there. [Remote Git routing](../../src/app/desktop/remote_git.go) · [Plugin lifecycle](plugin-boundaries.md#lifecycle)
+Use the host switcher to connect to a resource server and open a granted workspace. Files and Version Control use that connection. The Version Control entry follows the host's contribution catalog. If the provider is disabled or removed while its page is open, the workspace returns to Files on the next discovery refresh. **Settings → Plugins → Installed plugins** shows the selected host's packages. An administration grant enables lifecycle actions there. [Remote Git routing](../../src/app/desktop/remote_git.go) · [Plugin lifecycle](plugin-boundaries.md#lifecycle)
 
 Open the terminal dock and press **MCP** to add a session. Enter `tools` in the workspace or `tools --host` for the application catalog. Call a full tool ID with `call TOOL JSON` or `call --host TOOL JSON`. Each new call captures the current site and workspace. Existing calls return to their original terminal tab with the selected target shown in the output. Local shell tabs use the configured operating system shell. [Terminal guide](workspace-terminal.md) · [Git workspace artboard](design/38-mcp-git-workspace.uipreview)
 
@@ -96,7 +96,7 @@ gasset --mcp http://127.0.0.1:9080/mcp --token-file /srv/gasset/state/headless-t
   --workspace WORKSPACE_ID call gasset.git.status '{"repo_id":"REPOSITORY_ID"}'
 ```
 
-`gasset.framework.view.open` returns a `view_session_id`, and `view.state` and `view.close` take that ID under the same workspace grant. View sessions expire after 30 minutes idle, with up to 128 open views per grant and workspace generation. Git repository selection uses the provided logical view. Each MCP terminal tab opens its own logical view when needed. The repository registrations remain shared within the workspace. A workspace close retires its view sessions. Provider removal invalidates view state owned by the retired activation generation. [Logical views](../../src/framework/library/view_sessions.go)
+`gasset.framework.view.open` returns a `view_session_id`, and `view.state` and `view.close` take that ID under the same workspace grant. View sessions expire after 30 minutes idle, with up to 128 open views per grant and workspace generation. Version Control project selection uses the provided logical view. Each MCP terminal tab opens its own logical view when needed. The repository registrations remain shared within the workspace. A workspace close retires its view sessions. Provider removal invalidates view state owned by the retired activation generation. [Logical views](../../src/framework/library/view_sessions.go)
 
 The local desktop application scope also exposes signed update status, check, and installation through `call --host`. Installation requires the version returned by the update check and may restart the desktop. [Desktop update commands](desktop-updates.md#desktop-mcp)
 
@@ -118,6 +118,8 @@ Read the current view after `stale_view`. History retains up to 32 locations. Br
 Use an ASCII request ID of 1 to 96 letters, digits, underscores, or hyphens. An identical confirmation can return the original outcome. A successful result includes a mount-relative path and an undo token. Use `gasset.framework.operation.get` with the same request ID after reconnect or restart. If the process stopped after publishing the file, the query can recover the receipt from the file journal. It reports `unknown` when there is no confirmed result. [File operations](filesystem.md#file-changes-and-recovery) · [File views class diagram](class-diagrams/mcp-files-view.mmd)
 
 ## Git Commit Outcomes
+
+SVN commits, Add, Update, and Switch use the same command journal. See [SVN tools and receipts](plugins/version-control.md#workspace-mcp) for the selected-path review and numeric server revision.
 
 `gasset.git.commit` takes `repo_id`, the reviewed `revision`, `message`, and a caller-generated `request_id` of up to 96 ASCII letters, digits, underscores, or hyphens. The desktop and MCP terminal generate a request ID. The host checks the workspace and Git activation generations bound to the review before recording the request. Admission binds the request ID to the account, tool, target, and input digest. Repeating identical input with that ID retrieves the saved outcome while the generations remain current. Reusing the ID for different input returns `request_conflict`. The Git worker checks the reviewed staged state before writing under the workspace's source-write coordination.
 

@@ -83,7 +83,7 @@ mindmap
      Copy, Cut, and Paste
      Rename and Delete
      New folder and Refresh
-     Add to Git projects
+     Add version control projects
      Copy path and Reveal
      Undo last operation
     Footer
@@ -134,14 +134,15 @@ mindmap
     Revision-checked source edits
     Live desktop view and export controls
     Local history list, open, browser entry, and settings
-  git_plugin[Git]
-   Git Projects
-    Compact project header, Retry, and row menu
-    Discover nested repositories across the active workspace mounts
+  git_plugin[Version Control]
+   Projects
+    One list for Git and SVN with backend and working-copy location
+    Discover nested working copies across the active workspace mounts
+    Retry inaccessible projects and show readable scan results
     Mark registered repositories and add multiple selections together
     Locate, select, and remove registrations
    Repository
-    Return to Git Projects from the repository header
+    Return to Version Control from the project header
     File changes and Commit history
      Recognize unchanged Git symlink placeholders
     Framed lists and file diff
@@ -166,6 +167,14 @@ mindmap
       Switch between List and Tree
       Expand or collapse directories and retain the file comparison
       Compare exact rename paths, binary changes, and gitlink object IDs
+   SVN working copy
+    Show the repository location and working revision or mixed revisions
+    Check local changes and property differences
+    Add unversioned paths and select the exact files or subtree effects for review
+    Commit selected paths to the repository and recover the server revision
+    Update the working copy and report conflicts
+    Confirm Switch between available repository locations on a clean working copy
+    Filter history by current location, trunk, branch, or tag without switching
   remote_and_automation[Remote Connections and Automation]
    Remote connections
     HTTP or HTTPS MCP endpoint and Key
@@ -316,15 +325,15 @@ mindmap
    Unity
     Project detection and default ignores
     Detect projects and apply defaults
-  mcp_host_git[MCP Host and Git Runtime]
+  mcp_host_git[MCP Host and Version Control]
    Register the first workspace through MCP
    Open and close independent workspace scopes
-   Use Git from desktop, headless, and remote workspace
+   Use Git and SVN from desktop, headless, and remote workspace
    Select repositories in independent logical views
    Browse mounted folders with independent filters, selection, preview, and history
    Review and confirm clipboard paste or indexed drops through MCP
    Recover a paste receipt after reconnect
    Run MCP terminal calls on the selected connection
-   Reject stale workspace and Git activation generations
-   Inspect Git receipts after reconnect
-   Install, disable, uninstall, and restore Git
+   Reject stale workspace and provider activation generations
+   Inspect command receipts after reconnect
+   Install, disable, uninstall, and restore Version Control

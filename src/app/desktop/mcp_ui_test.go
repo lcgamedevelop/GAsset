@@ -88,7 +88,7 @@ func TestRemoteGitAndMCPTerminalUseTheSelectedSite(t *testing.T) {
 	view.git = remoteGitCapability{}
 	d.remote.views[key] = view
 	tester.Frame()
-	if _, found := tester.Access("Git"); found {
+	if _, found := tester.Access("Version Control"); found {
 		t.Fatal("the sidebar kept a withdrawn Git contribution")
 	}
 }
@@ -104,7 +104,7 @@ func TestDefaultGitPackageOffersUninstall(t *testing.T) {
 	if err := tester.Click("Uninstall"); err != nil {
 		t.Fatal(err)
 	}
-	if d.pluginUI.removeID != "git" || !tester.HasText("Uninstall Git from This device?") {
+	if d.pluginUI.removeID != "git" || !tester.HasText("Uninstall Version Control from This device?") {
 		t.Fatalf("uninstall targeted %q", d.pluginUI.removeID)
 	}
 	if err := tester.Click("Cancel"); err != nil {

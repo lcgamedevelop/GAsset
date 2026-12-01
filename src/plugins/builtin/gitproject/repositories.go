@@ -29,13 +29,14 @@ type directoryInput struct {
 }
 
 type Candidate struct {
-	RootID              string `json:"root_id"`
-	RelativePath        string `json:"relative_path"`
-	RootPath            string `json:"root_path"`
-	Name                string `json:"name"`
-	Identity            string `json:"identity"`
-	Generation          string `json:"provider_generation"`
-	WorkspaceGeneration string `json:"workspace_generation"`
+	RootID              string  `json:"root_id"`
+	RelativePath        string  `json:"relative_path"`
+	RootPath            string  `json:"root_path"`
+	Name                string  `json:"name"`
+	Identity            string  `json:"identity"`
+	Generation          string  `json:"provider_generation"`
+	WorkspaceGeneration string  `json:"workspace_generation"`
+	Backend             Backend `json:"-"`
 }
 
 type Repository struct {
@@ -48,9 +49,10 @@ type Repository struct {
 
 type Registered struct {
 	Repository
-	RootPath  string `json:"root_path,omitempty"`
-	Available bool   `json:"available"`
-	Error     string `json:"error,omitempty"`
+	RootPath  string  `json:"root_path,omitempty"`
+	Available bool    `json:"available"`
+	Error     string  `json:"error,omitempty"`
+	Backend   Backend `json:"-"`
 }
 
 type List struct {
@@ -80,6 +82,7 @@ type Projects struct {
 	Generation  string
 	Files       *library.Files
 	comparisons *gitComparisons
+	backend     Backend
 }
 
 type expectedGenerationKey struct{}
@@ -113,6 +116,9 @@ func (p Projects) ready(ctx context.Context) error {
 	}
 	current, enabled := p.Providers.Find(ProviderID)
 	if !enabled || current.Generation != p.Generation || !p.Providers.ScopeAvailable(p.Session.Scope()) {
+		return ErrProviderClosed
+	}
+	if p.backend == SVN && !sdk.SupportsSVN(current.Actions) {
 		return ErrProviderClosed
 	}
 	return nil
@@ -172,7 +178,15 @@ func (p Projects) inspectWorktree(ctx context.Context, folder library.MountedFol
 		return Candidate{}, err
 	}
 	defer mount.Close()
-	return p.inspectOpenedWorktree(ctx, folder, mount)
+	identity, err := p.driver().inspect(ctx, p, folder, mount)
+	if err != nil {
+		return Candidate{}, err
+	}
+	return Candidate{
+		RootID: folder.RootID, RelativePath: folder.Relative, RootPath: folder.Path,
+		Name: filepath.Base(folder.Path), Identity: identity, Generation: p.Generation,
+		WorkspaceGeneration: p.Session.Generation,
+	}, nil
 }
 
 func (p Projects) openMountedWorktree(folder library.MountedFolder) (*os.Root, error) {
@@ -190,41 +204,33 @@ func (p Projects) openMountedWorktree(folder library.MountedFolder) (*os.Root, e
 	return nil, ErrPermission
 }
 
-func (p Projects) inspectOpenedWorktree(ctx context.Context, folder library.MountedFolder, mount *os.Root) (Candidate, error) {
+func inspectGit(ctx context.Context, p Projects, folder library.MountedFolder, mount *os.Root) (string, error) {
 	marker, err := mount.Lstat(".git")
 	if errors.Is(err, fs.ErrNotExist) {
-		return Candidate{}, ErrNotRepository
+		return "", ErrNotRepository
 	}
 	if err != nil {
-		return Candidate{}, err
+		return "", err
 	}
 	if !marker.IsDir() && !marker.Mode().IsRegular() {
-		return Candidate{}, ErrPermission
+		return "", ErrPermission
 	}
 	if marker.Mode().IsRegular() {
 		if err := p.checkGitDirectory(ctx, folder.Path); err != nil {
-			return Candidate{}, err
+			return "", err
 		}
 	}
 	repository, err := gitworker.OpenWorktree(folder.Path)
 	if errors.Is(err, git.ErrRepositoryNotExists) {
-		return Candidate{}, ErrNotRepository
+		return "", ErrNotRepository
 	}
 	if err != nil {
-		return Candidate{}, err
+		return "", err
 	}
 	if _, err := repository.Worktree(); err != nil {
-		return Candidate{}, ErrNotRepository
+		return "", ErrNotRepository
 	}
-	identity, err := gitworker.WorktreeIdentity(mount, marker)
-	if err != nil {
-		return Candidate{}, err
-	}
-	return Candidate{
-		RootID: folder.RootID, RelativePath: folder.Relative, RootPath: folder.Path,
-		Name: filepath.Base(folder.Path), Identity: identity, Generation: p.Generation,
-		WorkspaceGeneration: p.Session.Generation,
-	}, nil
+	return gitworker.WorktreeIdentity(mount, marker)
 }
 
 func (p Projects) checkGitDirectory(ctx context.Context, worktree string) error {
@@ -269,7 +275,7 @@ func (p Projects) read(ctx context.Context) (registry, int64, error) {
 	if err := p.ready(ctx); err != nil {
 		return state, 0, err
 	}
-	body, revision, err := p.Session.Catalog.ReadPluginDocument(ctx, storageID, documentName)
+	body, revision, err := p.Session.Catalog.ReadPluginDocument(ctx, storageID, p.registryDocument())
 	if err != nil {
 		return state, 0, err
 	}
@@ -302,7 +308,7 @@ func (p Projects) update(ctx context.Context, edit func(*registry) (bool, error)
 		if err := p.ready(ctx); err != nil {
 			return err
 		}
-		err = p.Session.Catalog.WritePluginDocument(ctx, storageID, documentName, revision, body)
+		err = p.Session.Catalog.WritePluginDocument(ctx, storageID, p.registryDocument(), revision, body)
 		if !errors.Is(err, library.ErrPluginDocumentConflict) {
 			return err
 		}
@@ -517,9 +523,7 @@ func (p Projects) callWithPublication(ctx context.Context, id, action string, re
 	if err != nil {
 		return err
 	}
-	request.Root = repo.RootPath
-	request.Identity = repo.Identity
-	return p.Providers.CallOwned(ctx, p.owner(), action, request, output, publishing)
+	return p.callRepository(ctx, repo, action, request, output, publishing)
 }
 
 func (p Projects) owner() sdk.OwnerRef {
