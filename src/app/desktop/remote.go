@@ -591,7 +591,7 @@ func (d *Desktop) remoteFiles(c *ui.Context) {
 			for _, entry := range view.page.Entries {
 				row := ui.Row(c.Key(entry.Path)).FillWidth().Gap(8).Height(30).AlignItems(ui.Center)
 				download := remoteCanDownload(view, entry)
-				registerGit := entry.Kind == "directory" && view.git.writes
+				registerGit := entry.Kind == "directory" && (view.git.writes || view.git.svn.register)
 				mutable := view.page.NewFolder && entry.AssetID > 0 && entry.Revision != ""
 				copyable := mutable || view.transfers.SFTP && download && entry.AssetID > 0 && entry.Revision != ""
 				if download || registerGit || mutable || copyable {

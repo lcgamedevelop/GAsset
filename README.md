@@ -6,7 +6,7 @@ GAsset is a game asset manager for local and remote workspaces, built with Go, M
 
 - Browse, sort, and filter mounted folders in independent file panes. Review copy, move, and delete operations and recover supported changes.
 - Preview assets, open class diagrams, mind maps, and UI previews, and return to the original file location.
-- Browse Git projects, inspect changes, and compare indexed document and image versions.
+- Browse Git and SVN projects in Version Control, inspect changes, and compare document and image versions.
 - Connect to remote workspaces or serve a mounted workspace through MCP without a desktop window.
 
 ## Quick Start

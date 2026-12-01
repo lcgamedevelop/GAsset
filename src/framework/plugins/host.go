@@ -167,7 +167,8 @@ func gitBundleUpgrade(current Package, bundled sdk.Manifest) bool {
 		return false
 	}
 	return current.Version == "1.2.0" || sdk.SupportsGitComparison(bundled.Actions) && (!sdk.SupportsGitComparison(current.Actions) || current.Version == "1.1.0") ||
-		slices.Contains(bundled.Actions, sdk.GitBranchesAction) && !slices.Contains(current.Actions, sdk.GitBranchesAction)
+		slices.Contains(bundled.Actions, sdk.GitBranchesAction) && !slices.Contains(current.Actions, sdk.GitBranchesAction) ||
+		sdk.SupportsSVN(bundled.Actions) && !sdk.SupportsSVN(current.Actions)
 }
 
 func (h *Host) Packages() []Package {

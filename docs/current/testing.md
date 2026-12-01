@@ -16,6 +16,8 @@ Use `ui.NewTester` for control layout, keyboard actions, and frame lifecycle. Fo
 
 For headless changes, open a temporary mounted workspace through the packaged entry point. Use actual MCP tools to exercise granted reads and writes, expected receipts, restart, and close. Validate transfer interruption, admission, retry, and provider generation changes when related to the change. [Headless setup](building.md#headless-mcp) · [File operations](filesystem.md#file-changes-and-recovery)
 
+The SVN workspace fixture uses `svn`, `svnadmin`, and `svnlook` with two isolated working copies. Set `GASSET_REQUIRE_SVN=1` so a missing executable fails the run. The shared Linux test action installs Subversion and sets this variable. [SVN MCP acceptance](../../src/app/headless/mcp_svn_test.go)
+
 For documentation changes, check links, Mermaid and artboard sources, and the matching product entry points. Record observed platform, build, fixture, and raw output under ignored `build/`. Report native display and input checks separately from cross-built packages. Trigger CI explicitly when authorized.
 
 ## Pull Request Validation

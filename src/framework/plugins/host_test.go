@@ -67,6 +67,10 @@ func TestBundledGitUpgradeKeepsEnabledStateAndRetiresOldInstallation(t *testing.
 		{name: "direct Git operations", version: "1.2.0", enabled: true},
 		{name: "branch history", version: "1.1.1", enabled: true,
 			actions: append(sdk.GitWorkerActions(), sdk.GitCaptureComparison, sdk.GitReadComparisonAsset)},
+		{name: "SVN with Git enabled", version: "1.3.0", enabled: true,
+			actions: append(sdk.GitWorkerActions(), sdk.GitBranchesAction, sdk.GitCaptureComparison, sdk.GitReadComparisonAsset)},
+		{name: "SVN with Git disabled", version: "1.3.0",
+			actions: append(sdk.GitWorkerActions(), sdk.GitBranchesAction, sdk.GitCaptureComparison, sdk.GitReadComparisonAsset)},
 	} {
 		t.Run(fixture.name, func(t *testing.T) {
 			state := t.TempDir()
@@ -76,7 +80,7 @@ func TestBundledGitUpgradeKeepsEnabledStateAndRetiresOldInstallation(t *testing.
 			}
 			packages := host.Packages()
 			index := packageIndex(packages, "git")
-			if index < 0 || !sdk.SupportsGitComparison(packages[index].Actions) {
+			if index < 0 || !sdk.SupportsGitComparison(packages[index].Actions) || !sdk.SupportsSVN(packages[index].Actions) {
 				t.Skip("build the Git bundle before testing the upgrade")
 			}
 			bundledVersion := packages[index].Version
@@ -96,7 +100,7 @@ func TestBundledGitUpgradeKeepsEnabledStateAndRetiresOldInstallation(t *testing.
 			defer upgraded.CloseScope("")
 			packages = upgraded.Packages()
 			current := packages[packageIndex(packages, "git")]
-			if current.Version != bundledVersion || current.Enabled != fixture.enabled ||
+			if current.Version != bundledVersion || current.Enabled != fixture.enabled || !sdk.SupportsSVN(current.Actions) ||
 				!sdk.SupportsGitComparison(current.Actions) || !slices.Contains(current.Actions, sdk.GitBranchesAction) || current.Generation == old.Generation || current.Source == old.Source {
 				t.Fatalf("invalid bundled worker migration: %+v", current)
 			}

@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/rand"
 	"errors"
+	"fmt"
 	"slices"
 	"strings"
 	"time"
@@ -25,6 +26,7 @@ type gitWriteState struct {
 	review           sdk.CommitReview
 	outcome          sdk.CommitReceipt
 	stagedList       ui.ListState
+	targets          []sdk.SvnTarget
 }
 
 func (d *Desktop) setGitStaged(change sdk.Change) {
@@ -112,9 +114,13 @@ func validGitCommitMessage(message string) bool {
 
 func (d *Desktop) canReviewGitCommit() bool {
 	state := &d.git.write
-	return d.git.view == 0 && d.git.repository.ID != "" && !d.git.scope.ReadOnly &&
+	hasSelection := hasGitStagedChanges(d.git.changes)
+	if d.git.isSVN() {
+		hasSelection = len(d.git.svn.selected) > 0 && d.git.svn.location.StatusRevision != ""
+	}
+	return d.git.view == 0 && d.git.repository.ID != "" && d.git.canCommit() &&
 		d.git.statusReady && !d.git.busy && !state.running && !state.open && !state.pending &&
-		hasGitStagedChanges(d.git.changes) && validGitCommitMessage(state.message)
+		hasSelection && validGitCommitMessage(state.message)
 }
 
 func (d *Desktop) prepareGitCommit() {
@@ -123,16 +129,32 @@ func (d *Desktop) prepareGitCommit() {
 	}
 	id := d.git.repository.ID
 	state := &d.git.write
+	targets := d.git.svnTargets()
 	state.running, state.problem = true, ""
-	d.runGit(15*time.Second, func(ctx context.Context, projects gitproject.Client) func() {
-		review, err := projects.PrepareCommit(ctx, id)
+	timeout := 15 * time.Second
+	if d.git.isSVN() {
+		timeout = 44 * time.Second
+	}
+	d.runGit(timeout, func(ctx context.Context, projects gitproject.Client) func() {
+		var review sdk.CommitReview
+		var err error
+		if projects.Backend == gitproject.SVN {
+			review, err = projects.PrepareSVNCommit(ctx, id, targets)
+		} else {
+			review, err = projects.PrepareCommit(ctx, id)
+		}
 		return func() {
 			state.running = false
 			if err != nil {
 				state.problem = err.Error()
 				return
 			}
+			if issue := review.SVNProblem; issue != nil {
+				state.problem = issue.Code + ": " + issue.Path
+				return
+			}
 			state.review, state.open, state.stale = review, true, false
+			state.targets = targets
 			state.requestID, state.submittedMessage = "", ""
 			state.stagedList = ui.ListState{}
 			if review.HasConflicts {
@@ -144,7 +166,7 @@ func (d *Desktop) prepareGitCommit() {
 
 func (d *Desktop) confirmGitCommit() {
 	state := &d.git.write
-	if d.git.scope.ReadOnly || !canConfirmGitCommit(state, d.git.busy) {
+	if !d.git.canCommit() || !canConfirmGitCommit(state, d.git.busy) {
 		return
 	}
 	id, revision, message := d.git.repository.ID, state.review.Revision, state.message
@@ -152,6 +174,7 @@ func (d *Desktop) confirmGitCommit() {
 		state.requestID = rand.Text()
 	}
 	requestID := state.requestID
+	targets := state.targets
 	state.submittedMessage = message
 	state.outcome = sdk.CommitReceipt{}
 	state.running, state.pending, state.problem = true, true, ""
@@ -161,7 +184,13 @@ func (d *Desktop) confirmGitCommit() {
 				state.running, state.pending, state.problem = false, false, err.Error()
 			}
 		}
-		receipt, err := projects.Commit(ctx, requestID, id, revision, message)
+		var receipt sdk.CommitReceipt
+		var err error
+		if projects.Backend == gitproject.SVN {
+			receipt, err = projects.CommitSVN(ctx, requestID, id, revision, message, targets)
+		} else {
+			receipt, err = projects.Commit(ctx, requestID, id, revision, message)
+		}
 		return func() {
 			state.running = false
 			if err != nil {
@@ -170,7 +199,14 @@ func (d *Desktop) confirmGitCommit() {
 				state.pending = !state.stale && !errors.Is(err, gitproject.ErrInvalidPath) &&
 					!errors.Is(err, gitproject.ErrPermission) && !errors.Is(err, gitproject.ErrMissing) &&
 					!errors.Is(err, gitproject.ErrNotRepository) && !errors.Is(err, gitproject.ErrProviderClosed)
+				if projects.Backend == gitproject.SVN && svnRejected(err) {
+					state.pending = false
+					state.stale = true
+				}
 				return
+			}
+			if projects.Backend == gitproject.SVN && receipt.Effects == "unknown" {
+				state.open = false
 			}
 			if state.acceptCommitReceipt(receipt, false) {
 				d.refreshAfterGitCommit(receipt)
@@ -206,6 +242,9 @@ func (s *gitWriteState) acceptCommitReceipt(receipt sdk.CommitReceipt, checked b
 	case "partial":
 		s.submittedMessage, s.pending, s.open = "", false, false
 		return true
+	case "completed":
+		s.pending, s.open = false, false
+		return true
 	case "unknown":
 		if checked {
 			s.pending, s.open = false, false
@@ -216,7 +255,9 @@ func (s *gitWriteState) acceptCommitReceipt(receipt sdk.CommitReceipt, checked b
 		s.pending = true
 	case "failed":
 		s.pending = false
-		if receipt.Diagnostic != "" {
+		if issue := receipt.SVNProblem; issue != nil {
+			s.problem = issue.Code + ": " + issue.Path
+		} else if receipt.Diagnostic != "" {
 			s.problem = receipt.Diagnostic
 		}
 	}
@@ -225,6 +266,12 @@ func (s *gitWriteState) acceptCommitReceipt(receipt sdk.CommitReceipt, checked b
 
 func (d *Desktop) refreshAfterGitCommit(receipt sdk.CommitReceipt) {
 	if receipt.Effects == "committed" {
+		if d.git.isSVN() {
+			for _, file := range d.git.write.targets {
+				delete(d.git.svn.selected, file.Path)
+			}
+			d.git.svn.reloadHistory = true
+		}
 		d.git.history, d.git.commitList = nil, nil
 		d.git.historyHead, d.git.historyNext = "", ""
 		d.git.historyView.graph, d.git.historyView.revision = gitHistoryGraph{}, ""
@@ -270,13 +317,22 @@ func (d *Desktop) gitWriteStatus(c *ui.Context) {
 		if oid != "" {
 			text += " " + oid[:min(10, len(oid))]
 		}
+		if d.git.isSVN() {
+			text = d.svnOutcomeLabel(c, state.outcome)
+		}
 		color := c.Theme().TextMuted
-		if effects != "committed" {
+		if effects != "committed" && effects != "completed" {
 			color = c.Theme().Danger
 		}
 		ui.Text(c, text).Wrap().TextColor(color).Padding(0, 8)
 		if detail := state.outcome.Diagnostic; detail != "" {
-			ui.Text(c, detail).Wrap().TextColor(c.Theme().Danger).Padding(0, 8)
+			ui.Text(c, gitError(c, detail, false)).Wrap().TextColor(c.Theme().Danger).Padding(0, 8)
+		}
+		if d.git.isSVN() && state.outcome.StatusProblem != "" {
+			ui.Text(c, gitError(c, state.outcome.StatusProblem, false)).Wrap().TextColor(c.Theme().Danger).Padding(0, 8)
+		}
+		if d.git.isSVN() && effects == "unknown" && !state.pending {
+			ui.Text(c, gitLabel(c, "svn_reconcile_receipt")).Wrap().TextColor(c.Theme().TextMuted).Padding(0, 8)
 		}
 	}
 	if state.problem != "" {
@@ -305,8 +361,14 @@ func (d *Desktop) gitCommitDialog(c *ui.Context) {
 		windowWidth, windowHeight := c.Size()
 		ui.Column(c).Width(min(550, windowWidth-48)).Padding(16).Gap(8).Children(func() {
 			ui.Text(c, gitLabel(c, "commit")).FontSize(15).Bold()
-			ui.Text(c, gitCommitTarget(c, state.review.Branch)).TextColor(c.Theme().TextMuted)
-			ui.Text(c, gitLabel(c, "staged_files"))
+			destination := gitCommitTarget(c, state.review.Branch)
+			paths := gitLabel(c, "staged_files")
+			if d.git.isSVN() {
+				destination = state.review.Destination
+				paths = gitLabel(c, "svn_paths_to_commit")
+			}
+			ui.Text(c, destination).Wrap().Selectable().TextColor(c.Theme().TextMuted)
+			ui.Text(c, paths)
 			if len(state.review.Files) == 0 {
 				ui.Text(c, gitLabel(c, "nothing_staged")).TextColor(c.Theme().TextMuted)
 			} else {
@@ -319,9 +381,29 @@ func (d *Desktop) gitCommitDialog(c *ui.Context) {
 					if col == 0 {
 						ui.Text(c, file.Path).SingleLine()
 					} else {
-						ui.Text(c, gitLabel(c, "state."+strings.ToLower(file.Status))).SingleLine()
+						status := gitChangeLabel(c, file.Status)
+						if file.SVN != nil && file.SVN.Subtree {
+							status += " · " + gitLabel(c, "svn_subtree_effect")
+						}
+						ui.Text(c, status).SingleLine().Tooltip(status)
 					}
 				}).FillWidth().Height(min(174, max(44, windowHeight/4)))
+			}
+			if d.git.isSVN() && slices.ContainsFunc(state.review.Files, func(file sdk.Change) bool {
+				return file.SVN != nil && file.SVN.CopySource != ""
+			}) {
+				ui.Scroll(c.Key("svn-copy-sources")).MaxHeight(90).FillWidth().Children(func() {
+					for _, file := range state.review.Files {
+						if file.SVN == nil || file.SVN.CopySource == "" {
+							continue
+						}
+						copy := fmt.Sprintf(gitLabel(c, "svn_copy_source"), file.Path, file.SVN.CopySource, file.SVN.CopyRevision)
+						ui.Text(c, copy).Wrap().TextColor(c.Theme().TextMuted)
+						if file.SVN.PendingEdits > 0 {
+							ui.Text(c, fmt.Sprintf(gitLabel(c, "svn_copy_pending"), file.SVN.PendingEdits)).Wrap().TextColor(c.Theme().TextMuted)
+						}
+					}
+				})
 			}
 			message := gitLabel(c, "commit_message")
 			ui.Text(c, message).TextColor(c.Theme().TextMuted)
@@ -347,8 +429,16 @@ func (d *Desktop) gitCommitDialog(c *ui.Context) {
 			ui.Row(c).FillWidth().Gap(8).Children(func() {
 				ui.Spacer(c)
 				if state.stale {
-					ui.Button(c.Key("git-review-staged"), gitLabel(c, "review_staged")).
-						Disabled(d.git.busy).OnClick(d.reviewStagedGitDiff)
+					if d.git.isSVN() {
+						ui.Button(c.Key("svn-review-again"), gitLabel(c, "svn_review_again")).
+							Disabled(d.git.busy).OnClick(func() {
+							state.open, state.problem = false, ""
+							d.loadGit()
+						})
+					} else {
+						ui.Button(c.Key("git-review-staged"), gitLabel(c, "review_staged")).
+							Disabled(d.git.busy).OnClick(d.reviewStagedGitDiff)
+					}
 				}
 				ui.Button(c.Key("git-commit-cancel"), gitLabel(c, "cancel")).Disabled(d.git.busy).OnClick(func() {
 					state.open, state.problem = false, ""

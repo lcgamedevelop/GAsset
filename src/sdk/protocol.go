@@ -71,47 +71,57 @@ type Inspection struct {
 }
 
 type RepositoryRequest struct {
-	Ref      string `json:"ref,omitempty" jsonschema:"HEAD, all, or an exact local or remote-tracking ref"`
-	Root     string `json:"root" jsonschema:"absolute path of the mounted repository"`
-	File     string `json:"file,omitempty" jsonschema:"repository-relative file path"`
-	Revision string `json:"revision,omitempty" jsonschema:"commit to compare with its parent"`
-	Staged   bool   `json:"staged,omitempty" jsonschema:"compare the staged version against HEAD"`
-	Identity string `json:"identity,omitempty" jsonschema:"validated identity of the registered worktree"`
-	Message  string `json:"message,omitempty" jsonschema:"confirmed local commit message"`
-	Cursor   string `json:"cursor,omitempty" jsonschema:"continuation returned by repository history"`
-	Limit    *int   `json:"limit,omitempty" jsonschema:"history page size from 1 to 100, defaults to 40"`
+	Ref      string      `json:"ref,omitempty" jsonschema:"HEAD, all, or an exact local or remote-tracking ref"`
+	Root     string      `json:"root" jsonschema:"absolute path of the mounted repository"`
+	File     string      `json:"file,omitempty" jsonschema:"repository-relative file path"`
+	Revision string      `json:"revision,omitempty" jsonschema:"commit to compare with its parent"`
+	Staged   bool        `json:"staged,omitempty" jsonschema:"compare the staged version against HEAD"`
+	Identity string      `json:"identity,omitempty" jsonschema:"validated identity of the registered worktree"`
+	Message  string      `json:"message,omitempty" jsonschema:"confirmed local commit message"`
+	Cursor   string      `json:"cursor,omitempty" jsonschema:"continuation returned by repository history"`
+	Limit    *int        `json:"limit,omitempty" jsonschema:"history page size from 1 to 100, defaults to 40"`
+	SVN      *SvnRequest `json:"svn,omitempty"`
 }
 
 type Change struct {
-	Path         string `json:"path"`
-	Status       string `json:"status"`
-	Removed      bool   `json:"removed,omitempty"`
-	Staged       bool   `json:"staged,omitempty"`
-	PreviousPath string `json:"previous_path,omitempty"`
+	Path         string     `json:"path"`
+	Status       string     `json:"status"`
+	Removed      bool       `json:"removed,omitempty"`
+	Staged       bool       `json:"staged,omitempty"`
+	PreviousPath string     `json:"previous_path,omitempty"`
+	SVN          *SvnChange `json:"svn,omitempty"`
 }
 
 type RepositoryStatus struct {
-	Branch        string   `json:"branch"`
-	Head          string   `json:"head,omitempty"`
-	Changes       []Change `json:"changes"`
-	Truncated     bool     `json:"truncated,omitempty"`
-	StatusProblem string   `json:"status_problem,omitempty"`
+	Branch        string       `json:"branch"`
+	Head          string       `json:"head,omitempty"`
+	Changes       []Change     `json:"changes"`
+	Truncated     bool         `json:"truncated,omitempty"`
+	StatusProblem string       `json:"status_problem,omitempty"`
+	SVN           *SvnLocation `json:"svn,omitempty"`
 }
 
 type CommitReview struct {
-	Branch       string   `json:"branch"`
-	Revision     string   `json:"revision"`
-	CanCommit    bool     `json:"can_commit"`
-	HasConflicts bool     `json:"has_conflicts"`
-	Files        []Change `json:"changes"`
+	Branch       string        `json:"branch"`
+	Revision     string        `json:"revision"`
+	CanCommit    bool          `json:"can_commit"`
+	HasConflicts bool          `json:"has_conflicts"`
+	Files        []Change      `json:"changes"`
+	Destination  string        `json:"destination,omitempty"`
+	SVNProblem   *SvnPathIssue `json:"svn_problem,omitempty"`
 }
 
 type CommitReceipt struct {
-	RequestID    string `json:"request_id,omitempty"`
-	Effects      string `json:"effects"`
-	CommitOID    string `json:"commit_oid"`
-	PreviousHead string `json:"previous_head"`
-	Diagnostic   string `json:"diagnostic,omitempty"`
+	RequestID     string        `json:"request_id,omitempty"`
+	Effects       string        `json:"effects"`
+	CommitOID     string        `json:"commit_oid"`
+	PreviousHead  string        `json:"previous_head"`
+	Diagnostic    string        `json:"diagnostic,omitempty"`
+	Revision      string        `json:"revision,omitempty"`
+	Conflicts     []string      `json:"conflicts,omitempty"`
+	StatusProblem string        `json:"status_problem,omitempty"`
+	Operation     string        `json:"operation,omitempty"`
+	SVNProblem    *SvnPathIssue `json:"svn_problem,omitempty"`
 }
 
 type Commit struct {
@@ -135,7 +145,8 @@ type History struct {
 }
 
 type Difference struct {
-	Before string `json:"before"`
-	After  string `json:"after"`
-	Binary bool   `json:"binary,omitempty"`
+	Before     string `json:"before"`
+	After      string `json:"after"`
+	Binary     bool   `json:"binary,omitempty"`
+	Properties string `json:"properties,omitempty"`
 }

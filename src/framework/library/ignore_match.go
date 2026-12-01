@@ -188,7 +188,7 @@ func (s *ignoreScan) gitPatterns(directory string) []ignorePattern {
 }
 
 func hardIgnored(name string) bool {
-	return name == ".git" || name == ".gasset" || strings.HasPrefix(name, ".gasset-")
+	return name == ".git" || name == ".svn" || name == ".gasset" || strings.HasPrefix(name, ".gasset-")
 }
 
 func (s *ignoreScan) entryIgnored(relative string, directory bool) bool {

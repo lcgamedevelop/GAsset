@@ -6,7 +6,7 @@ The host owns installation, activation, type classification, contribution lookup
 
 The [Go SDK](../../src/sdk/protocol.go) declares protocol 1 manifests, resource types, tool names, preview requests, and response types. An external ZIP has a root `manifest.json` and executable paths keyed by `GOOS/GOARCH`. Its manifest declares stable package ID, version, supported actions, optional type definitions, preview capabilities, and collection contributions. The host validates archive paths, limits, manifest structure, executable availability, and advertised actions before activation. [Validation](../../src/framework/plugins/manifest.go)
 
-Bundled Git and external packages run their executables from `providers/<plugin ID>/<installation ID>/`. The other built-in workers use GAsset's `--provider` mode. Both run bounded MCP stdio. The host supplies the resolved scope, and the workspace owns file authority and published results. Git replacements declare the repository view and the complete Git worker action contract. The Windows single executable embeds the Git archive and installs it during provider registry initialization. [Bundled Git build](../../src/build/prepare-providers.mjs)
+Version Control and external packages run their executables from `providers/<plugin ID>/<installation ID>/`. The other built-in workers use GAsset's `--provider` mode. Both run bounded MCP stdio. The host supplies the resolved scope, and the workspace owns file authority and published results. Version Control retains the `git` ID and its repository view. Replacements declare the complete Git worker action contract. Packages declaring the SVN action group also expose SVN tools. [Bundled worker build](../../src/build/prepare-providers.mjs) · [Version Control](plugins/version-control.md)
 
 ## Resource Type Icons
 
@@ -18,7 +18,7 @@ The host validates declared icon paths and artwork before activation. Artwork ma
 
 The optional `compare` capability lets a type provider select the presentation for revision-bound resources. The shared registry applies the same type and activation checks as other provider capabilities. [Comparison contract](git-resource-comparison.md#type-providers-and-snapshots)
 
-Startup upgrades installed bundled Git workers that predate snapshot comparisons or use version `1.1.0` before the symlink status fix. The package keeps its enabled state, and the registry retires the previous installation. Custom Git workers continue to use their declared actions.
+Startup upgrades installed bundled workers when the new bundle adds the SVN action group, as well as workers that require the earlier Git compatibility upgrades. The package keeps its enabled state, and the registry retires the previous installation. Custom replacements continue to use their declared actions.
 
 Install and update from local Settings or the administration grant. The host stages and probes the package before activation. If validation fails, the installed package remains available. The installation ID names its directory. A separate activation generation identifies active contributions and scoped worker calls. Lifecycle requests that change an installed instance check that generation.
 
@@ -26,4 +26,4 @@ Disable keeps the installation directory and withdraws its contributions. Uninst
 
 Open **Settings → Plugins → Installed plugins** to manage packages on the selected host. The administration grant exposes `provider_details`, `install_provider`, `set_provider_enabled`, `remove_provider`, `retry_provider_cleanup`, and `restore_bundled_provider`. `provider_details` reports activation generations and installation IDs. `remove_provider` returns the committed removal and cleanup status. [Provider tools](../../src/framework/automation/providers.go) · [Host MCP](mcp-host.md)
 
-Built-in plugins use the same localized names in the workspace sidebar and the installed packages list. The resource explorer appears as **Files**. Git and Unity keep their brand names in both locales. Settings displays external packages using their manifest names.
+Built-in plugins use the same localized names in the workspace sidebar and the installed packages list. The resource explorer appears as **Files**. The Version Control project list shows the backend as Git or SVN in either locale. Settings displays external packages using their manifest names.
