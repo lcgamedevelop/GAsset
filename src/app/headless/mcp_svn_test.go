@@ -2,6 +2,7 @@ package headless
 
 import (
 	"context"
+	"encoding/xml"
 	"errors"
 	"net/url"
 	"os"
@@ -21,7 +22,7 @@ import (
 )
 
 func TestSVNWorkspaceMCPSelectedPathsAndReceipts(t *testing.T) {
-	requireSVNFixture(t, "svn", "svnadmin", "svnlook")
+	requireSVNFixture(t, "svn", "svnadmin")
 	fixture := createSVNFixture(t)
 	ctx, cancel := context.WithTimeout(t.Context(), 95*time.Second)
 	defer cancel()
@@ -96,9 +97,17 @@ func TestSVNWorkspaceMCPSelectedPathsAndReceipts(t *testing.T) {
 	if err != nil || receipt.Effects != "committed" || receipt.Revision == "" || receipt.RequestID != request {
 		t.Fatalf("SVN commit: %+v, %v", receipt, err)
 	}
-	changes := fixture.command(t, fixture.dir, "svnlook", "changed", "-r", receipt.Revision, fixture.repository)
-	if !strings.Contains(changes, "trunk/trees/oak.txt") || !strings.Contains(changes, "trunk/--雪@.txt") || strings.Contains(changes, "pine.txt") {
-		t.Fatalf("selected targets produced unexpected repository paths: %s", changes)
+	changes := fixture.svn(t, fixture.dir, "log", "--xml", "--verbose", "-r", receipt.Revision, fixture.url)
+	var published struct {
+		Paths []string `xml:"logentry>paths>path"`
+	}
+	if err := xml.Unmarshal([]byte(changes), &published); err != nil {
+		t.Fatalf("decode repository paths: %v", err)
+	}
+	slices.Sort(published.Paths)
+	want := []string{"/trunk/--雪@.txt", "/trunk/trees", "/trunk/trees/oak.txt"}
+	if !slices.Equal(published.Paths, want) {
+		t.Fatalf("selected targets produced repository paths %q, want %q", published.Paths, want)
 	}
 	slices.Reverse(targets)
 	if replay, err := svn.CommitSVN(ctx, request, project.ID, review.Revision, "trees/oak.txt", targets); err != nil || replay.Revision != receipt.Revision {
