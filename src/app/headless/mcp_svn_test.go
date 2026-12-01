@@ -332,6 +332,10 @@ func (f svnTestFixture) command(t *testing.T, cwd, name string, args ...string) 
 	defer cancel()
 	cmd := exec.CommandContext(ctx, name, args...)
 	cmd.Dir = cwd
+	if runtime.GOOS == "linux" {
+		// SVN can materialize paths written through the worker's UTF-8 locale.
+		cmd.Env = append(cmd.Environ(), "LC_ALL=C.UTF-8")
+	}
 	output, err := cmd.CombinedOutput()
 	if err != nil {
 		t.Fatalf("%s %v: %v\n%s", name, args, err, output)
