@@ -4,6 +4,9 @@ on:
   pull_request:
     branches: [dev, main]
     types: [opened, reopened, synchronize, ready_for_review, edited]
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
 
 permissions:
   contents: read
