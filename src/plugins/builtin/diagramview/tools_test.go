@@ -29,7 +29,7 @@ func TestMarkdownWorkspaceSourceTools(t *testing.T) {
 	if err := os.WriteFile(filename, []byte(text), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	providers, err := plugins.OpenHost(ctx, t.TempDir(), "")
+	providers, err := plugins.OpenHost(ctx, t.TempDir(), false)
 	if err != nil {
 		t.Fatal(err)
 	}

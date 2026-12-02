@@ -2,7 +2,7 @@
   "id": "git",
   "name": "Version Control",
   "version": "1.4.0",
-  "protocol": 1,
+  "protocol": 2,
   "actions": ["status", "history", "branches", "diff", "stage", "unstage", "prepare_commit", "commit", "capture_comparison", "read_comparison_asset",
     "svn_inspect", "svn_status", "svn_scopes", "svn_history", "svn_diff", "svn_prepare_commit", "svn_commit", "svn_add", "svn_update", "svn_switch",
     "svn_capture_comparison", "svn_read_comparison_asset"],

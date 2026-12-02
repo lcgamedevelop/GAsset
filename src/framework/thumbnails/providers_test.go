@@ -1,7 +1,6 @@
 package thumbnails
 
 import (
-	"os"
 	"testing"
 
 	"github.com/lcgamedevelop/GAsset/src/framework/documents"
@@ -9,11 +8,7 @@ import (
 )
 
 func TestProvidersReportActiveExtensionCandidates(t *testing.T) {
-	executable, err := os.Executable()
-	if err != nil {
-		t.Fatal(err)
-	}
-	host, err := plugins.OpenHost(t.Context(), t.TempDir(), executable)
+	host, err := plugins.OpenHost(t.Context(), t.TempDir(), false)
 	if err != nil {
 		t.Fatal(err)
 	}

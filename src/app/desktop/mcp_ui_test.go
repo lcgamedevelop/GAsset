@@ -51,7 +51,7 @@ func TestRemoteGitAndMCPTerminalUseTheSelectedSite(t *testing.T) {
 	key := remoteViewKey(profile, workspace)
 	conn := &remote.Client{}
 	view := remoteBrowser{profile: profile, workspace: workspace, feature: "git",
-		git: remoteGitCapability{generation: "git-v1"}}
+		git: remoteGitCapability{files: true, generation: "git-v1"}}
 	d := &Desktop{
 		localMCP: &automation.Server{},
 		remote: remoteState{active: key, views: map[string]remoteBrowser{key: view},
@@ -93,25 +93,19 @@ func TestRemoteGitAndMCPTerminalUseTheSelectedSite(t *testing.T) {
 	}
 }
 
-func TestDefaultGitPackageOffersUninstall(t *testing.T) {
-	host, err := plugins.OpenHost(t.Context(), t.TempDir(), "unused")
+func TestDefaultGitPackageKeepsOnlyActivationControl(t *testing.T) {
+	host, err := plugins.OpenHost(t.Context(), t.TempDir(), false)
 	if err != nil {
 		t.Fatal(err)
 	}
 	d := &Desktop{providers: host, pluginUI: pluginState{packages: host.Packages()}}
 	tester := ui.NewTester(d.pluginList, 980, 620)
 	tester.SetLocale("en")
-	if err := tester.Click("Uninstall"); err != nil {
-		t.Fatal(err)
+	if _, found := tester.AccessByRole(ui.RoleButton, "Uninstall"); found {
+		t.Fatal("a built-in package offered uninstall")
 	}
-	if d.pluginUI.removeID != "git" || !tester.HasText("Uninstall Version Control from This device?") {
-		t.Fatalf("uninstall targeted %q", d.pluginUI.removeID)
-	}
-	if err := tester.Click("Cancel"); err != nil {
-		t.Fatal(err)
-	}
-	if _, found := host.Find("git"); !found {
-		t.Fatal("cancel removed Git")
+	if _, found := tester.AccessByRole(ui.RoleButton, "Disable"); !found {
+		t.Fatal("an enabled built-in lacked its disable control")
 	}
 }
 

@@ -284,7 +284,7 @@ func TestSidebarWidthFollowsWindowAcrossWorkspaceChanges(t *testing.T) {
 }
 
 func TestCompactSidebarPlacesPluginsWorkspacesAndSettings(t *testing.T) {
-	providers, err := plugins.OpenHost(t.Context(), t.TempDir(), "")
+	providers, err := plugins.OpenHost(t.Context(), t.TempDir(), false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -539,7 +539,7 @@ func TestWorkspaceSidebarSharesSectionDividerScrollAndMenus(t *testing.T) {
 
 func sidebarLayoutTester(t *testing.T, width float32, fontSize int) (*Desktop, *ui.Tester) {
 	t.Helper()
-	providers, err := plugins.OpenHost(t.Context(), t.TempDir(), "")
+	providers, err := plugins.OpenHost(t.Context(), t.TempDir(), false)
 	if err != nil {
 		t.Fatal(err)
 	}

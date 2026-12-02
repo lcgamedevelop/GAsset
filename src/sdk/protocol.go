@@ -1,7 +1,19 @@
 package sdk
 
-const ProtocolVersion = 1
+const ProtocolVersion = 2
 const FrameLimit = 256 << 10
+
+const (
+	FilesProviderID       = "gasset.explorer"
+	FilesViewID           = "gasset.explorer.files"
+	BindingFiles          = "workspace.files"
+	BindingClassDiagrams  = "workspace.class-diagrams"
+	BindingMindMaps       = "workspace.mind-maps"
+	BindingArtboards      = "workspace.artboards"
+	BindingVersionControl = "workspace.version-control"
+	BindingUnity          = "workspace.unity"
+	EventCatalogChanged   = "workspace.catalog.changed"
+)
 
 type ResourceType struct {
 	ID         string   `json:"id"`
@@ -25,6 +37,49 @@ type UIContribution struct {
 	Kind        string   `json:"kind"`
 	TypeIDs     []string `json:"types,omitempty"`
 	QueryAction string   `json:"queryAction,omitempty"`
+	Navigation  bool     `json:"navigation,omitempty"`
+}
+
+type SettingsPage struct {
+	ID    string `json:"id"`
+	Label string `json:"label"`
+	Kind  string `json:"kind"`
+	Note  string `json:"note,omitempty"`
+}
+
+// Command exposes a private worker action under a package-qualified MCP tool name.
+// The action receives bounded data and a workspace identity supplied by the host.
+type Command struct {
+	ID     string `json:"id"`
+	Action string `json:"action"`
+	Writes bool   `json:"writes,omitempty"`
+}
+
+type WorkspaceCommandRequest struct {
+	WorkspaceID string         `json:"workspace_id"`
+	Data        map[string]any `json:"data"`
+}
+
+type WorkspaceCommandResult struct {
+	Data map[string]any `json:"data"`
+}
+
+type Subscription struct {
+	Event  string `json:"event"`
+	Action string `json:"action"`
+}
+
+type CatalogChange struct {
+	RootID string `json:"root_id"`
+	Path   string `json:"path"`
+}
+
+type CatalogEvent struct {
+	WorkspaceID string          `json:"workspace_id"`
+	Generation  string          `json:"generation"`
+	Revision    int64           `json:"revision"`
+	Changes     []CatalogChange `json:"changes,omitempty"`
+	Refresh     bool            `json:"refresh,omitempty"`
 }
 
 type Manifest struct {
@@ -37,6 +92,13 @@ type Manifest struct {
 	Actions                []string          `json:"actions"`
 	Capabilities           []Capability      `json:"capabilities,omitempty"`
 	Views                  []UIContribution  `json:"views,omitempty"`
+	Bindings               []string          `json:"bindings,omitempty"`
+	Settings               []SettingsPage    `json:"settings,omitempty"`
+	Commands               []Command         `json:"commands,omitempty"`
+	Subscriptions          []Subscription    `json:"subscriptions,omitempty"`
+	Locales                map[string]string `json:"locales,omitempty"`
+	RuntimeFiles           []string          `json:"runtimeFiles,omitempty"`
+	Icon                   string            `json:"icon,omitempty"`
 	Index                  int               `json:"index,omitempty"`
 	Scope                  string            `json:"scope,omitempty"`
 	Stage                  string            `json:"stage,omitempty"`

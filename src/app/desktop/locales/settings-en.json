@@ -62,6 +62,7 @@
   "settings.general": "General",
   "settings.group.basic": "Application preferences",
   "settings.group.resources": "Files and workspaces",
+  "settings.back_to_workspace": "Back to workspace",
   "settings.group.system": "System",
   "settings.install": "Install Plugin…",
   "settings.installed": "Installed",
@@ -187,6 +188,7 @@
   "settings.section.packages": "Plugin management",
   "settings.section.history": "Recent document display counts",
   "settings.section.formats_size": "Formats and size",
+  "settings.section.thumbnail_formats": "Thumbnail formats",
   "settings.section.source_limits": "Source file limits",
   "settings.section.unity_rules": "Project detection and default rules",
   "settings.section.server_status": "Current server",
@@ -240,6 +242,8 @@
   "settings.button_preview": "Button preview",
   "settings.install_plugin_title": "Install Plugin",
   "settings.install_confirm": "Install",
+  "settings.install_current_version": "Installed version %s",
+  "settings.install_package_version": "Package version %s",
   "settings.install_permission_notice": "The plugin executable runs with your OS account permissions.",
   "settings.scope.registrations": "Local workspace registrations and bound folders",
   "settings.scope.rules": "Local global rules and the selected local workspace",
@@ -277,5 +281,8 @@
   "updates.installing": "Downloading and installing update…",
   "updates.restart_required": "Restart to use version",
   "updates.restart": "Restart now",
-  "updates.failed": "The update could not complete."
+  "updates.failed": "The update could not complete.",
+  "settings.plugin_safe_mode": "Safe Mode. Enabled packages are paused for this launch.",
+  "settings.production-media": "Production Media",
+  "settings.summary.production-media": "The decoder is included in this package."
 }

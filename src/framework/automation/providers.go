@@ -11,11 +11,14 @@ import (
 )
 
 type ProviderInfo struct {
-	Manifest       sdk.Manifest `json:"manifest"`
-	Enabled        bool         `json:"enabled"`
-	Bundled        bool         `json:"bundled"`
-	Generation     string       `json:"generation"`
-	InstallationID string       `json:"installation_id,omitempty"`
+	Manifest       sdk.Manifest          `json:"manifest"`
+	Enabled        bool                  `json:"enabled"`
+	Active         bool                  `json:"active"`
+	Bundled        bool                  `json:"bundled"`
+	Problem        plugins.StartupReason `json:"problem,omitempty"`
+	Displaced      bool                  `json:"displaced,omitempty"`
+	Generation     string                `json:"generation"`
+	InstallationID string                `json:"installation_id,omitempty"`
 }
 
 type ProviderRequest struct {
@@ -30,10 +33,11 @@ type ProviderToggle struct {
 }
 
 type ProviderDetails struct {
-	Providers       []ProviderInfo          `json:"providers"`
-	CatalogRevision string                  `json:"catalog_revision"`
-	PendingCleanup  []plugins.CleanupRecord `json:"pending_cleanup,omitempty"`
-	Restorable      []sdk.Manifest          `json:"restorable,omitempty"`
+	Providers         []ProviderInfo          `json:"providers"`
+	CatalogRevision   string                  `json:"catalog_revision"`
+	PendingCleanup    []plugins.CleanupRecord `json:"pending_cleanup,omitempty"`
+	ActivationAllowed bool                    `json:"activation_allowed"`
+	Startup           *plugins.StartupReport  `json:"startup,omitempty"`
 }
 
 type ProviderCatalog struct {
@@ -55,7 +59,7 @@ func registerProviderCatalog(server *mcp.Server, providers *plugins.Host) {
 			}
 			catalog := ProviderCatalog{Revision: snapshot.Revision, Views: views}
 			for _, provider := range snapshot.Packages {
-				if provider.Enabled && slices.ContainsFunc(provider.Capabilities, func(capability sdk.Capability) bool {
+				if provider.Active() && slices.ContainsFunc(provider.Capabilities, func(capability sdk.Capability) bool {
 					return capability.ID == sdk.ComparisonCapability
 				}) {
 					catalog.ComparisonProviders = append(catalog.ComparisonProviders, ProviderRequest{ID: provider.ID, Generation: provider.Generation})
@@ -72,20 +76,19 @@ func registerProviders(server *mcp.Server, providers *plugins.Host, options Opti
 	mcp.AddTool(server, &mcp.Tool{Name: "provider_details", Description: "Read installed provider contracts and generations."},
 		func(context.Context, *mcp.CallToolRequest, struct{}) (*mcp.CallToolResult, ProviderDetails, error) {
 			snapshot := providers.Snapshot()
-			result := ProviderDetails{Providers: []ProviderInfo{}, CatalogRevision: snapshot.Revision}
+			result := ProviderDetails{Providers: []ProviderInfo{}, CatalogRevision: snapshot.Revision, ActivationAllowed: providers.CanActivate()}
 			if options.Administration {
 				result.PendingCleanup = providers.PendingCleanup()
-				for _, bundle := range providers.RestorableBundles() {
-					manifest := bundle.Manifest
-					manifest.Executables = nil
-					result.Restorable = append(result.Restorable, manifest)
+				if startup := providers.StartupReport(); startup.HasNotice() {
+					result.Startup = &startup
 				}
 			}
 			for _, provider := range snapshot.Packages {
 				manifest := provider.Manifest
 				manifest.Executables = map[string]string{}
-				result.Providers = append(result.Providers, ProviderInfo{Manifest: manifest, Enabled: provider.Enabled,
-					Bundled: provider.Builtin, Generation: provider.Generation, InstallationID: provider.InstallationID})
+				result.Providers = append(result.Providers, ProviderInfo{Manifest: manifest, Enabled: provider.Enabled, Active: provider.Active(),
+					Bundled: provider.Builtin, Problem: provider.Problem, Displaced: provider.Displaced,
+					Generation: provider.Generation, InstallationID: provider.InstallationID})
 			}
 			return nil, result, nil
 		})
@@ -132,16 +135,6 @@ func registerProviders(server *mcp.Server, providers *plugins.Host, options Opti
 			if err == nil {
 				err = providers.Install(request.Archive, candidate)
 			}
-			if err == nil {
-				changed()
-			}
-			return nil, map[string]bool{"installed": err == nil}, err
-		})
-	mcp.AddTool(server, &mcp.Tool{Name: "restore_bundled_provider", Description: "Explicitly reinstall a removed bundled provider."},
-		func(ctx context.Context, _ *mcp.CallToolRequest, request struct {
-			ID string `json:"id"`
-		}) (*mcp.CallToolResult, map[string]bool, error) {
-			err := providers.RestoreBundled(request.ID)
 			if err == nil {
 				changed()
 			}

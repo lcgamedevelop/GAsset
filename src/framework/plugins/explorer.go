@@ -8,18 +8,9 @@ import (
 	"github.com/lcgamedevelop/GAsset/src/sdk"
 )
 
-const ExplorerID = "gasset.explorer"
-const ExplorerViewID = "gasset.explorer.files"
-
-func explorerPackage() Package {
-	headless := false
-	return Package{Builtin: true, Enabled: true, Manifest: sdk.Manifest{
-		ID: ExplorerID, Name: "Resource explorer", Version: "0.2.0", Protocol: sdk.ProtocolVersion,
-		Index: 100, Scope: "Workspace", Stage: "Business", SharedWorkspaceRuntime: true, HeadlessSupport: &headless,
-		SettingsSchemaID: "gasset.explorer.settings", SettingsSchemaVersion: 2,
-		Views: []sdk.UIContribution{{ID: ExplorerViewID, Label: "Files", Kind: "files"}},
-	}}
-}
+const ExplorerID = sdk.FilesProviderID
+const ExplorerViewID = sdk.FilesViewID
+const registryVersion = 2
 
 type packageRegistry struct {
 	Version  int             `json:"version"`
@@ -38,7 +29,7 @@ func readPackageRegistry(data []byte) (packageRegistry, bool, error) {
 	if err := json.Unmarshal(data, &record); err != nil {
 		return packageRegistry{}, false, err
 	}
-	if record.Version != 1 {
+	if record.Version != 1 && record.Version != registryVersion {
 		return packageRegistry{}, false, errors.New("unsupported provider registry version")
 	}
 	return record, false, nil
@@ -46,12 +37,6 @@ func readPackageRegistry(data []byte) (packageRegistry, bool, error) {
 
 // ExplorerGeneration identifies the active owner of the built-in Files view.
 func (h *Host) ExplorerGeneration() string {
-	h.mu.RLock()
-	defer h.mu.RUnlock()
-	for _, pkg := range h.packages {
-		if pkg.ID == ExplorerID && pkg.Builtin && pkg.Enabled {
-			return pkg.Generation
-		}
-	}
-	return ""
+	pkg, _ := h.Binding(sdk.BindingFiles)
+	return pkg.Generation
 }

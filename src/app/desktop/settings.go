@@ -99,7 +99,7 @@ var settingsGroups = []settingsGroup{
 	{"documents", "settings.group.documents", []string{"history", "thumbnails"}},
 	{"connections", "settings.group.connections", []string{"remote_client", "remote_host", "automation", "terminal"}},
 	{"maintenance", "settings.group.maintenance", []string{"cache", "tasks"}},
-	{"plugins", "settings.plugins", []string{"plugin_overview", "unity"}},
+	{"plugins", "settings.plugins", []string{"plugin_overview"}},
 }
 
 var (
@@ -303,7 +303,12 @@ func (d *Desktop) settingsSidebar(c *ui.Context, headerHeight float32) {
 	state := &d.pluginUI.settings
 	var rows []ui.Element
 	ui.Column(c).Width(settingsNavigationWidth(c)).Shrink(0).FillHeight().Padding(0, 8).Clip().Background(paletteColors(c).sidebar).Children(func() {
-		back := d.iconRow(c.Key("settings-back"), settingsLabel(c, "settings.back"), "back", false, true).
+		backLabel := "settings.back"
+		if !d.featureAvailable("files") || d.shellPage == workspaceOverviewPage ||
+			d.remote.views[d.remote.active].feature == workspaceOverviewPage {
+			backLabel = "settings.back_to_workspace"
+		}
+		back := d.iconRow(c.Key("settings-back"), settingsLabel(c, backLabel), "back", false, true).
 			FillWidth().MinWidth(0).Clip().Height(headerHeight).Shrink(0).OnClick(d.closeSettings)
 		if state.focusNavigation {
 			back.Focus()
@@ -534,8 +539,8 @@ func (d *Desktop) generalSettingsFields(c *ui.Context) []settingField {
 	return []settingField{
 		{"defaultFeature", func() {
 			features := []string{"app"}
-			for _, feature := range shellFeatures {
-				if d.featureAvailable(feature.id) || feature.id == value.StartupPage {
+			for _, feature := range d.shellFeatures() {
+				if preferences.WorkspaceFeatureForPage(feature.id) != "" {
 					features = append(features, feature.id)
 				}
 			}

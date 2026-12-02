@@ -2,7 +2,7 @@
 
 ## Go Desktop and Headless
 
-The entry point selects the desktop, headless MCP, MCP CLI, or an isolated provider. Desktop and headless open the same host runtime, which owns the application state directory. Independent hosts can run with distinct state directories. A host owns workspace registrations, active sessions, file operations, provider packages, thumbnail policy, and the renderer. [Entry point](../../../src/main.go) · [Runtime](../../../src/framework/host/runtime.go) · [Runtime diagram](../class-diagrams/go-runtime.mmd)
+The entry point selects the desktop, headless MCP, or MCP CLI. Desktop and headless open the same host runtime, which owns the application state directory. Independent hosts can run with distinct state directories. A host owns workspace registrations, active sessions, file operations, provider packages, thumbnail policy, and the renderer. [Entry point](../../../src/main.go) · [Runtime](../../../src/framework/host/runtime.go) · [Runtime diagram](../class-diagrams/go-runtime.mmd)
 
 The desktop creates one MyGo window. Views own pane navigation, selection, settings, and document presentation. Background work publishes to the window through `Window.Update`. Pane and viewer identities include the active workspace. Desktop and headless can keep multiple workspace sessions open. The headless listener serves a host scope before a workspace opens. [Desktop](../../../src/app/desktop/desktop.go) · [Headless](../../../src/app/headless/headless.go)
 
@@ -12,7 +12,7 @@ A session opens a SQLite catalog and watches its registered mounts. The catalog 
 
 ## Providers and Rendering
 
-The plugin host validates packages and binds contributions to installed generations. Git and external packages use separately installed executables under the MCP stdio contract. The other built-in workers use GAsset provider mode. Host-owned operations resolve permissions, index reads, viewer actions, and file publication before delegating provider work. [Provider SDK](../../../src/sdk/protocol.go) · [Plugin boundaries](plugin-boundaries.md)
+The plugin host validates built-in and external ZIPs and binds their contributions to installed generations. Every package runs its installed executable through MCP stdio. Startup checks each enabled package independently and publishes the healthy registrations. Host-owned operations resolve permissions, index reads, viewer actions, and file publication before delegating provider work. [Provider SDK](../../../src/sdk/protocol.go) · [Plugin boundaries](plugin-boundaries.md)
 
 MyGo presents graphic documents in the system WebView using bundled resources. Go owns the page scope, source revisions, and export paths. The thumbnail service applies content and cache policy, starts local browser rendering for graphic documents, and uses Go decoding for raster images. [UI bindings](ui-bindings.md) · [Thumbnail service](../../../src/framework/thumbnails/service.go)
 

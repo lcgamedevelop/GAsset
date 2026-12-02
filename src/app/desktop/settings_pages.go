@@ -2,14 +2,25 @@ package desktop
 
 import (
 	"slices"
+	"strings"
 
 	"github.com/egoist/mygo/ui"
 	"github.com/lcgamedevelop/GAsset/src/framework/plugins"
+	"github.com/lcgamedevelop/GAsset/src/sdk"
 )
 
-type settingsPage struct{ id string }
+type settingsPage struct {
+	id          string
+	en, chinese string
+}
 
 func (p settingsPage) title(locale string) string {
+	if p.en != "" {
+		if locale == "zh-Hans" && p.chinese != "" {
+			return p.chinese
+		}
+		return p.en
+	}
 	return settingsLabelFor(locale, settingsPageLabelKey(p.id))
 }
 
@@ -22,7 +33,38 @@ func (d *Desktop) settingsPages(group settingsGroup) []settingsPage {
 	for _, id := range group.pages {
 		pages = append(pages, settingsPage{id: id})
 	}
+	if group.id == "plugins" && d.remote.active == "" {
+		for _, provider := range d.pluginUI.packages {
+			if provider.Active() {
+				for _, page := range provider.Settings {
+					key := "title." + page.ID
+					pages = append(pages, settingsPage{id: pluginPageID(provider, page),
+						en: provider.Localized("en", key, page.Label), chinese: provider.Localized("zh-Hans", key, page.Label)})
+				}
+			}
+		}
+	}
 	return pages
+}
+
+func pluginPageID(provider plugins.Package, page sdk.SettingsPage) string {
+	if provider.Builtin {
+		return page.ID
+	}
+	return "plugin." + provider.ID + "." + page.ID
+}
+
+func (d *Desktop) registeredSettingsPage(id string) (plugins.Package, sdk.SettingsPage, bool) {
+	for _, provider := range d.pluginUI.packages {
+		if provider.Active() {
+			for _, page := range provider.Settings {
+				if pluginPageID(provider, page) == id {
+					return provider, page, true
+				}
+			}
+		}
+	}
+	return plugins.Package{}, sdk.SettingsPage{}, false
 }
 
 func (d *Desktop) settingsPageButton(c *ui.Context, page settingsPage) ui.Element {
@@ -91,6 +133,9 @@ func (d *Desktop) renderSettingsSection(c *ui.Context, id, heading string) {
 }
 
 func (d *Desktop) settingsPageIntroduction(c *ui.Context, id string) {
+	if _, page, ok := d.registeredSettingsPage(id); ok && page.Kind == "thumbnail-formats" {
+		return
+	}
 	ui.Column(c).FillWidth().MinWidth(0).Gap(5).Padding(12, settingsFormInset, 4).Children(func() {
 		scope := "application"
 		switch id {
@@ -129,6 +174,23 @@ func (d *Desktop) settingsPageIntroduction(c *ui.Context, id string) {
 func (d *Desktop) renderSettingsPage(c *ui.Context, id string) {
 	if d.localProviderSettingsPage(id) && d.remote.active != "" {
 		d.settingsUnavailable(c, "settings.local_provider_only")
+		return
+	}
+	if provider, page, ok := d.registeredSettingsPage(id); ok {
+		switch page.Kind {
+		case "unity":
+			d.unityPluginSettings(c)
+		case "thumbnail-formats":
+			settingsSectionHeading(c.Key("formats-heading"), settingsLabel(c, "settings.section.thumbnail_formats"))
+			for _, kind := range provider.Types {
+				settingsLine(c.Key(kind.ID), provider.Localized(c.Locale(), "type."+kind.ID, kind.Label)).Padding(10, settingsFormInset)
+				settingsRowDivider(c.Key(kind.ID + "-rule"))
+			}
+			if page.Note != "" {
+				ui.Text(c.Key("note"), provider.Localized(c.Locale(), "note."+page.ID, page.Note)).Wrap().
+					Padding(12, settingsFormInset).TextColor(paletteColors(c).muted)
+			}
+		}
 		return
 	}
 	fields := d.editableSettingsFields(c, id)
@@ -179,16 +241,18 @@ func (d *Desktop) renderSettingsPage(c *ui.Context, id string) {
 		d.pluginList(c)
 	case "history":
 		d.consolidatedHistorySettings(c)
-	case "thumbnails", "unity":
+	case "thumbnails":
 		provider := settingsPageProvider(id)
 		if !d.settingsProviderInstalled(provider) {
 			d.settingsUnavailable(c, "settings.provider_unavailable")
 			return
 		}
-		if id == "thumbnails" {
-			d.commonThumbnailSettings(c)
-		} else {
-			d.unityPluginSettings(c)
+		d.commonThumbnailSettings(c)
+	case "unity", "production-media":
+		d.settingsUnavailable(c, "settings.provider_unavailable")
+	default:
+		if strings.HasPrefix(id, "plugin.") {
+			d.settingsUnavailable(c, "settings.provider_unavailable")
 		}
 	}
 }
@@ -210,7 +274,7 @@ func (d *Desktop) editableSettingsFields(c *ui.Context, id string) []settingFiel
 }
 
 func (d *Desktop) localProviderSettingsPage(id string) bool {
-	return id == "history" || id == "thumbnails" || id == "unity"
+	return id == "history" || id == "thumbnails" || id == "unity" || id == "production-media" || strings.HasPrefix(id, "plugin.")
 }
 
 func settingsPageProvider(id string) string {

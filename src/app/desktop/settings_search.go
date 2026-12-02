@@ -42,7 +42,10 @@ func settingsPath(locale, page string) string {
 }
 
 func (d *Desktop) currentSettingsPath(locale, page string) string {
-
+	if provider, contribution, found := d.registeredSettingsPage(page); found {
+		return settingsLabelFor(locale, "settings.plugins") + " / " +
+			provider.Localized(locale, "title."+contribution.ID, contribution.Label)
+	}
 	return settingsPath(locale, page)
 }
 

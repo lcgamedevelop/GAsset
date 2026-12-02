@@ -8,7 +8,9 @@ import (
 
 type Contribution struct {
 	sdk.UIContribution
-	Owner sdk.OwnerRef
+	Owner   sdk.OwnerRef
+	Builtin bool
+	Index   int
 }
 
 type Snapshot struct {
@@ -29,21 +31,35 @@ func (h *Host) Revision() string {
 }
 
 func (h *Host) Contributions() []Contribution {
-	return h.Snapshot().Contributions()
+	h.mu.RLock()
+	defer h.mu.RUnlock()
+	return (Snapshot{Packages: h.packages}).Contributions()
 }
 
 func (s Snapshot) Contributions() []Contribution {
 	var result []Contribution
 	for _, provider := range s.Packages {
-		if provider.Enabled {
+		if provider.Active() {
 			for _, view := range provider.Views {
-				result = append(result, Contribution{UIContribution: view, Owner: sdk.OwnerRef{
+				view.TypeIDs = slices.Clone(view.TypeIDs)
+				result = append(result, Contribution{UIContribution: view, Builtin: provider.Builtin, Index: provider.Index, Owner: sdk.OwnerRef{
 					ProviderID: provider.ID, Generation: provider.Generation,
 				}})
 			}
 		}
 	}
 	return result
+}
+
+func (h *Host) Binding(binding string) (Package, bool) {
+	h.mu.RLock()
+	defer h.mu.RUnlock()
+	for _, pkg := range h.packages {
+		if pkg.Builtin && pkg.Active() && slices.Contains(pkg.Bindings, binding) {
+			return pkg, true
+		}
+	}
+	return Package{}, false
 }
 
 func (h *Host) ResourceType(providerID, typeID string) (sdk.ResourceType, Package, bool) {

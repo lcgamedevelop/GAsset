@@ -498,6 +498,16 @@ func (d *Desktop) remoteStatus(c *ui.Context) {
 	}
 }
 
+func (d *Desktop) remoteWorkspaceOverview(c *ui.Context) {
+	view := d.remote.views[d.remote.active]
+	ui.Column(c.Key("remote-workspace-overview")).Fill().Padding(16).Gap(10).Children(func() {
+		ui.Text(c.Key("workspace"), view.workspace.Name).TextColor(c.Theme().Accent).Wrap()
+		for _, root := range view.roots {
+			ui.Text(c.Key(root.ID), root.Name).Wrap()
+		}
+	})
+}
+
 func (d *Desktop) remoteFiles(c *ui.Context, width float32) {
 	state := &d.remote
 	view := state.views[state.active]

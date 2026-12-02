@@ -154,8 +154,8 @@ func (s *Service) source(ctx context.Context, session *library.Session, entry li
 	palette := documents.IdentifyPalette(cover.Palette)
 	ref.recipe = keyOf("thumbnail-recipe-2", provider.ID, provider.Version, kind.ID, kind.Renderer,
 		strconv.Itoa(ref.bounds), strconv.FormatInt(ref.pixels, 10), cover.Background, palette.Revision)
-	if !provider.Builtin {
-		ref.recipe = keyOf(ref.recipe, provider.Generation)
+	if provider.RenderDigest != "" {
+		ref.recipe = keyOf(ref.recipe, provider.RenderDigest)
 	}
 	if workerRender {
 		ref.recipe = keyOf(ref.recipe, ref.decoderFormat())

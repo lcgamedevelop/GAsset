@@ -8,6 +8,7 @@ import (
 
 	"github.com/lcgamedevelop/GAsset/src/framework/library"
 	"github.com/lcgamedevelop/GAsset/src/framework/plugins"
+	"github.com/lcgamedevelop/GAsset/src/sdk"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
@@ -37,7 +38,7 @@ func RegisterTools(server *mcp.Server, session *library.Session, files *library.
 	refresh := func() {
 		registration.Lock()
 		defer registration.Unlock()
-		provider, enabled := providers.Find("artboards")
+		provider, enabled := providers.Binding(sdk.BindingArtboards)
 		if !enabled || !provider.Builtin {
 			if registered != "" {
 				server.RemoveTools(toolPrefix+"list", toolPrefix+"read", toolPrefix+"validate", toolPrefix+"replace")
@@ -57,7 +58,7 @@ func RegisterTools(server *mcp.Server, session *library.Session, files *library.
 
 func registerSourceTools(server *mcp.Server, session *library.Session, files *library.Files, providers *plugins.Host, writes bool, generation string) {
 	available := func() error {
-		provider, enabled := providers.Find("artboards")
+		provider, enabled := providers.Binding(sdk.BindingArtboards)
 		if !enabled || provider.Generation != generation || !providers.ScopeAvailable(session.Scope()) {
 			return errors.New("the UI Preview provider generation is no longer active")
 		}

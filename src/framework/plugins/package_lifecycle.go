@@ -4,11 +4,15 @@ import (
 	"archive/zip"
 	"bytes"
 	"crypto/rand"
+	"crypto/sha256"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
+	"reflect"
 	"slices"
 	"strings"
+	"sync"
 
 	"github.com/lcgamedevelop/GAsset/src/framework/plugins/bundles"
 	"github.com/lcgamedevelop/GAsset/src/sdk"
@@ -17,24 +21,34 @@ import (
 type packageBundle struct {
 	archive  *zip.Reader
 	manifest sdk.Manifest
+	digest   string
+	err      error
 }
 
-func readBundles() ([]packageBundle, error) {
+var readBundles = sync.OnceValues(readBundleCatalog)
+
+func readBundleCatalog() ([]packageBundle, error) {
 	data, err := bundles.Read()
 	if err != nil {
 		return nil, err
 	}
 	var result []packageBundle
-	for _, blob := range data {
-		archive, err := zip.NewReader(bytes.NewReader(blob), int64(len(blob)))
-		if err != nil {
-			return nil, err
+	for _, spec := range data {
+		bundle := packageBundle{manifest: spec.Manifest, err: spec.Err}
+		if bundle.err == nil {
+			bundle.archive, bundle.err = zip.NewReader(bytes.NewReader(spec.Data), int64(len(spec.Data)))
 		}
-		manifest, err := manifestFromArchive(archive)
-		if err != nil {
-			return nil, err
+		if bundle.err == nil {
+			manifest, err := manifestFromArchive(bundle.archive)
+			bundle.err = err
+			if err == nil && !reflect.DeepEqual(manifest, spec.Manifest) {
+				bundle.err = errors.New("built-in package does not match its catalog entry")
+			}
 		}
-		result = append(result, packageBundle{archive: archive, manifest: manifest})
+		if bundle.err == nil {
+			bundle.digest = fmt.Sprintf("%x", sha256.Sum256(spec.Data))
+		}
+		result = append(result, bundle)
 	}
 	return result, nil
 }
@@ -48,11 +62,22 @@ func (h *Host) bundle(id string) (packageBundle, bool) {
 	return packageBundle{}, false
 }
 
-func (h *Host) stagePackage(archive *zip.Reader, manifest sdk.Manifest, builtin bool) (Package, error) {
-	icons, err := readResourceIcons(h.ctx, archive, manifest.Types, true)
-	if err != nil {
-		return Package{}, err
+func (h *Host) reserved(id string) bool {
+	_, reserved := h.bundle(id)
+	return reserved
+}
+
+var errWorkerStart = errors.New("plugin worker did not start")
+
+func startupErrorReason(err error) StartupReason {
+	if errors.Is(err, errWorkerStart) {
+		return WorkerStartFailed
 	}
+	return PackageUnavailable
+}
+
+func (h *Host) stagePackage(archive *zip.Reader, manifest sdk.Manifest, builtin, enabled bool) (Package, error) {
+	pkg := Package{Manifest: manifest, Builtin: builtin, Enabled: true, Generation: rand.Text()}
 	installationID := rand.Text()
 	store, err := os.OpenRoot(h.directory)
 	if err != nil {
@@ -91,11 +116,16 @@ func (h *Host) stagePackage(archive *zip.Reader, manifest sdk.Manifest, builtin 
 			return Package{}, err
 		}
 	}
-	pkg := Package{Manifest: manifest, Builtin: builtin, Source: directory, InstallationID: installationID,
-		Enabled: true, Generation: rand.Text(), resourceIcons: icons}
-	if err := h.probe(pkg); err != nil {
+	pkg.Source, pkg.InstallationID = directory, installationID
+	if err := h.loadInstalled(&pkg); err != nil {
 		return Package{}, err
 	}
+	if enabled {
+		if err := h.probe(pkg); err != nil {
+			return Package{}, fmt.Errorf("%w: %w", errWorkerStart, err)
+		}
+	}
+	pkg.Enabled = enabled
 	committed = true
 	return pkg, nil
 }
@@ -162,7 +192,7 @@ func (h *Host) cleanup(record CleanupRecord) error {
 	if !slices.Contains(h.pending, record) {
 		return nil
 	}
-	if index := packageIndex(h.packages, record.ProviderID); index >= 0 && cleanupFor(h.packages[index]) == record {
+	if slices.ContainsFunc(h.packages, func(pkg Package) bool { return cleanupFor(pkg) == record }) {
 		return errors.New("the package installation is active")
 	}
 	if err := h.discard(record); err != nil {

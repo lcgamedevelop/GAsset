@@ -37,7 +37,7 @@ func (s *UnityService) enabled() bool {
 	defer s.host.mu.RUnlock()
 	for _, provider := range s.host.packages {
 		if provider.ID == "unity" {
-			return provider.Builtin && provider.Enabled
+			return provider.Builtin && provider.Active()
 		}
 	}
 	return false

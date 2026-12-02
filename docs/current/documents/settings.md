@@ -1,6 +1,6 @@
 # Application Settings
 
-Settings opens over the current workspace with six categories and eighteen pages. Select a category's full row to toggle its submenu and show all its pages together. Select a child to open that page alone. Both views use the same controls, drafts, and owning services. Back or Esc returns through the existing draft-confirmation flow. [Native composition](../../../src/app/desktop/settings_pages.go) · [Settings artboards](../design/02-settings.uipreview) · [Ownership diagram](../class-diagrams/settings-navigation.mmd)
+Settings opens over the current workspace with six categories and pages from active plugins. Select a category's full row to toggle its submenu and show all its pages together. Select a child to open that page alone. Both views use the same controls, drafts, and owning services. Back or Esc returns through the existing draft-confirmation flow. [Native composition](../../../src/app/desktop/settings_pages.go) · [Settings artboards](../design/02-settings.uipreview) · [Ownership diagram](../class-diagrams/settings-navigation.mmd)
 
 ## Settings Directory
 
@@ -11,11 +11,11 @@ Settings opens over the current workspace with six categories and eighteen pages
 | Documents and thumbnails | **Document history:** independent history counts for UI Preview, Class Diagrams, and Mind Maps. **Image thumbnails:** enabled formats, output size, source file and decoded pixel limits. |
 | Tools and connections | **Remote connections:** saved server profiles and add/edit dialogs. **Server settings:** current resource server, transfer policy, and expandable advanced status. **Automation and MCP:** current local-workspace permissions, endpoint, configuration, and revocation. **Terminal:** session startup, appearance, input, and output history. |
 | Performance and maintenance | **Cache and cleanup:** selected-workspace cache usage and application cleanup policy. **Resource tasks:** current background work and the existing Task Center entry. |
-| Plugins | **Installed plugins:** installation, enable/disable, removal, and bundled-package restoration on the selected host. **Unity projects:** local detection defaults, ignore defaults, and current-workspace project actions. |
+| Plugins | **Installed plugins:** built-in and external groups, enablement for both groups, and installation and removal for external ZIPs. **Unity projects:** local detection and ignore defaults and current-workspace actions. **Production Media:** registered thumbnail formats and bundled decoder information. |
 
 General controls the application language. Browsing and display controls file presentation. Document history groups the three document providers and gives each its own settings. Installed plugins lists packages and their lifecycle actions.
 
-History, image-thumbnail, and Unity settings belong to this computer's plugins. They remain in the directory when a resource server is selected, with a local-only explanation in place of editable local values. Their parameters and resets are omitted from remote search and category restore. Missing plugins show an availability explanation. Local and remote package management retain separate state and authority. [Package boundaries](plugin-boundaries.md)
+History and image-thumbnail settings stay in the directory when a resource server is selected. Their local values and resets are hidden from the remote view. The Plugins category adds pages contributed by active local packages. Installed plugins follows the selected host and its administration grant. [Package boundaries](plugin-boundaries.md)
 
 **Performance and maintenance → Cache and cleanup** shows generated and downloaded thumbnail storage with independent last-use retention. Defaults are 30 days for generated previews and 7 days for downloads. The retention sweep also runs when quota cleanup is off. [Thumbnail cache](plugins/thumbnail-plugin.md#cache-and-scheduling)
 
@@ -65,4 +65,4 @@ Open **Application preferences → General → Software updates** for the runnin
 
 ## Acceptance
 
-The native tester covers all eighteen pages in both locales, independent history drafts and external updates, category selection, menu/content search, late-field reveal, scoped defaults, management columns, and cancelable connection editing. Native render evidence is emitted only when `GASSET_SETTINGS_EVIDENCE_DIR` is set. Use isolated state for packaged checks. [Verification](testing.md)
+The native tester covers the settings directory in both locales, independent history drafts and external updates, category selection, menu/content search, late-field reveal, scoped defaults, management columns, and cancelable connection editing. Native render evidence is emitted only when `GASSET_SETTINGS_EVIDENCE_DIR` is set. Use isolated state for packaged checks. [Verification](testing.md)

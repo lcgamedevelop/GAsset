@@ -17,13 +17,12 @@ import (
 	"github.com/lcgamedevelop/GAsset/src/app/runtimeassets"
 	"github.com/lcgamedevelop/GAsset/src/framework/automation"
 	"github.com/lcgamedevelop/GAsset/src/framework/documents"
-	"github.com/lcgamedevelop/GAsset/src/plugins/builtin"
 	"github.com/lcgamedevelop/GAsset/src/plugins/builtin/artboard"
 )
 
 func main() {
 	stateDir := flag.String("state-dir", "", "directory for this application's state")
-	provider := flag.String("provider", "", "run an isolated built-in provider")
+	safeMode := flag.Bool("safe-mode", false, "start the core with plugin activation suspended")
 	sftpAuthorization := flag.String("sftp-authorize-slot", "", "check an SSH tool certificate against an SFTP slot lease directory")
 	sftpConfig := flag.String("sftp-config", "", "read configuration for provisioned OpenSSH SFTP slots")
 	withoutGUI := flag.Bool("headless", false, "serve MCP without a visible application window")
@@ -63,12 +62,6 @@ func main() {
 		}
 		return
 	}
-	if *provider != "" {
-		if err := builtin.Run(*provider); err != nil {
-			log.Fatal(err)
-		}
-		return
-	}
 	if err := runtimeassets.Prepare(); err != nil {
 		log.Fatal(err)
 	}
@@ -86,7 +79,7 @@ func main() {
 		err := headless.Run(ctx, headless.Options{
 			StateDir: directory, Mounts: mounts, Workspace: *workspace, Listen: *listen,
 			TokenFile: *tokenFile, ReadyFile: *readyFile, Writes: *writes, Certificate: *certificate,
-			Key: *key, Administration: *administration, AllowHTTP: *allowHTTP, SFTPConfig: *sftpConfig,
+			Key: *key, Administration: *administration, AllowHTTP: *allowHTTP, SFTPConfig: *sftpConfig, SafeMode: *safeMode,
 		}, compilers)
 		stop()
 		if err != nil {
@@ -97,10 +90,12 @@ func main() {
 	bridge := documents.NewBridge()
 	var startupErr error
 	mygo.App.WhenReady(func() {
-		if err := desktop.Open(directory, bridge, compilers, *hidden); err != nil {
-			startupErr = err
-			mygo.App.Quit()
-		}
+		desktop.Open(directory, bridge, compilers, *hidden, *safeMode, func(err error) {
+			if err != nil {
+				startupErr = err
+				mygo.App.Quit()
+			}
+		})
 	})
 	if err := mygo.App.Run(); err != nil {
 		log.Fatal(err)

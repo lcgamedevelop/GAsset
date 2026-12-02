@@ -1,0 +1,86 @@
+---
+title: Desktop, MCP, and Scoped Dispatch
+---
+classDiagram
+    direction TB
+
+    class Desktop {
+        +InvokeViewAction()
+        +ApplyCurrentResult()
+    }
+    class MCP["Core MCP routes"] {
+        +Discover(grant, revision)
+        +Call(grant, name, input)
+    }
+    class Admission["Core command admission"] {
+        +Resolve(snapshot, owner, command)
+        +CheckGrantAndWorkspace()
+        +Dispatch(input)
+    }
+    class Snapshot["plugins.Snapshot"] {
+        Revision
+        +Contributions()
+    }
+    class CoreOperations["Core operation handlers"] {
+        +BrowseMountedFolder()
+        +ApplyAndCompleteFileAction()
+        +ReadOrWriteSetting()
+    }
+    class Route["Registered contribution"] {
+        ID
+        Core or worker binding
+        Public MCP name when exposed
+        Required grant
+    }
+    class PluginHost["plugins.Host"] {
+        +Snapshot()
+        +CallOwned(ctx, owner, action, input, result, publishing)
+        +CloseScope(scope)
+    }
+    class OwnerRef["sdk.OwnerRef"] {
+        ProviderID
+        Generation
+        Scope
+    }
+    class Workspace["library.Session"] {
+        Generation
+        +Scope()
+        +BrowsePage(ctx, query)
+        +SubscribeCatalogChanges(callback)
+    }
+    class Views["library.ViewSessions"] {
+        +Open()
+        +RetireUnavailable(current)
+    }
+    class Events["Workspace event subscriptions"] {
+        Event kind and revision
+        Scoped owner and handler
+        Bounded change queue
+    }
+    class Thumbnails["thumbnails.Service"] {
+        Source fingerprint and recipe
+        Scoped render request
+        Checked cache publication
+    }
+    class Worker["Scoped worker session"] {
+        +CallTool(ctx, action, input)
+    }
+
+    Desktop --> Admission : current view action
+    MCP --> Snapshot : grant-filtered discovery
+    MCP --> Admission : discovered tool call
+    Admission --> Snapshot : resolves current binding
+    Snapshot o-- Route : active contribution
+    Route --> OwnerRef : activation owner
+    Admission --> CoreOperations : checked core binding
+    Admission --> PluginHost : checked worker binding
+    CoreOperations --> Workspace : checks roots and preserves receipts
+    MCP --> Views : grant-owned logical queries
+    Views --> Workspace : current scope
+    Workspace --> Events : catalog change hints
+    Events --> OwnerRef : checks scope at dispatch
+    Events --> PluginHost : invokes subscribed handler
+    Thumbnails --> Workspace : scoped source
+    Thumbnails --> PluginHost : registered render capability
+    PluginHost --> Worker : bounded stdio
+    PluginHost --> OwnerRef : checks admission and publication

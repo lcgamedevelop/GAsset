@@ -1,4 +1,6 @@
-package previewmedia
+//go:build !gasset_worker
+
+package bundles
 
 import "embed"
 

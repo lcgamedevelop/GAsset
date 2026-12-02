@@ -38,8 +38,8 @@ func (d *Desktop) registerDocumentHistoryTools(server *mcp.Server, session *libr
 	refresh := func() {
 		registration.Lock()
 		defer registration.Unlock()
-		for _, feature := range shellFeatures {
-			document, supported := documents.HistoryProvider(feature.id)
+		for _, id := range settingsHistoryProviders {
+			document, supported := documents.HistoryProvider(id)
 			if !supported {
 				continue
 			}
@@ -59,7 +59,7 @@ func (d *Desktop) registerDocumentHistoryTools(server *mcp.Server, session *libr
 			}
 			if registered[document.Provider] != provider.Generation {
 				registered[document.Provider] = provider.Generation
-				d.addDocumentHistoryTools(server, session, document, provider.Generation, prefix, feature.title, administration)
+				d.addDocumentHistoryTools(server, session, document, provider.Generation, prefix, provider.Name, administration)
 			}
 		}
 	}

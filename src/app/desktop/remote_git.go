@@ -12,6 +12,7 @@ import (
 )
 
 type remoteGitCapability struct {
+	files             bool
 	generation        string
 	writes            bool
 	batchRegistration bool
@@ -39,9 +40,11 @@ func readRemoteGit(ctx context.Context, client *remote.Client, workspace remote.
 	}
 	var capability remoteGitCapability
 	for _, view := range catalog.Views {
+		if view.Kind == "files" {
+			capability.files = true
+		}
 		if view.Kind == "repository" && view.Owner.ProviderID == gitproject.ProviderID {
 			capability.generation = view.Owner.Generation
-			break
 		}
 	}
 	if capability.generation == "" {
@@ -87,7 +90,7 @@ func readRemoteGit(ctx context.Context, client *remote.Client, workspace remote.
 		}
 	}
 	if !hasStatus {
-		return remoteGitCapability{}, catalog.ComparisonProviders, nil
+		return remoteGitCapability{files: capability.files}, catalog.ComparisonProviders, nil
 	}
 	capability.batchRegistration = discovers && registers
 	capability.comparison = compares && readsComparison
@@ -141,6 +144,9 @@ func (d *Desktop) selectRemoteFeature(id string) bool {
 	}
 	switch id {
 	case "files":
+		if !view.git.files {
+			return false
+		}
 		d.closeGitPage()
 	case "git":
 		if !d.openRemoteGit(view) {
@@ -182,12 +188,15 @@ func (d *Desktop) scheduleRemoteCatalog() {
 				}
 				current := state.views[key]
 				if current.git != git {
+					filesRetired := current.git.files && !git.files && (current.feature == "" || current.feature == "files")
 					current.git = git
 					if current.feature == "git" && git.generation == "" {
 						d.closeGitPage()
-						current.feature = "files"
+						current.feature = workspaceOverviewPage
 					} else if current.feature == "git" {
 						d.openRemoteGit(current)
+					} else if filesRetired {
+						current.feature = workspaceOverviewPage
 					}
 					state.views[key] = current
 				}

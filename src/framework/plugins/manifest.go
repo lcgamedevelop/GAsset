@@ -29,71 +29,18 @@ type Package struct {
 	Source         string
 	InstallationID string
 	Generation     string
+	BundleDigest   string        `json:",omitempty"`
+	RenderDigest   string        `json:",omitempty"`
+	Displaced      bool          `json:",omitempty"`
+	Problem        StartupReason `json:",omitempty"`
+	paused         bool
 	resourceIcons  map[string]media.IconArtwork
+	locales        map[string]map[string]string
+	icon           media.IconArtwork
 }
 
-func builtinPackages(worker string) []Package {
-	module := func(id, name string, types []sdk.ResourceType, actions ...string) Package {
-		plugin := Package{
-			Manifest: sdk.Manifest{
-				ID: id, Name: name, Version: "1.0.0", Protocol: sdk.ProtocolVersion,
-				Executables: map[string]string{platform(): worker}, Types: types, Actions: actions,
-			},
-			Builtin: true, Enabled: true,
-		}
-		for _, kind := range types {
-			if kind.Renderer != "" {
-				plugin.Capabilities = append(plugin.Capabilities, sdk.Capability{ID: "preview", Action: "inspect", Types: []string{kind.ID}})
-				plugin.Views = append(plugin.Views, sdk.UIContribution{
-					ID: kind.ID, Label: kind.Label, Kind: "collection", TypeIDs: []string{kind.ID},
-				})
-			}
-		}
-		return plugin
-	}
-	comparison := func(plugin Package, types ...string) Package {
-		plugin.Actions = append(plugin.Actions, sdk.ComparisonCapability)
-		plugin.Capabilities = append(plugin.Capabilities, sdk.Capability{
-			ID: sdk.ComparisonCapability, Action: sdk.ComparisonCapability, Types: types,
-		})
-		return plugin
-	}
-	thumbnailProvider := func(plugin Package, kindIDs ...string) Package {
-		plugin.Actions = append(plugin.Actions, sdk.ThumbnailCapability)
-		plugin.Capabilities = append(plugin.Capabilities, sdk.Capability{ID: sdk.ThumbnailCapability,
-			Action: sdk.ThumbnailCapability, Types: kindIDs})
-		return plugin
-	}
-	return []Package{
-		comparison(module("class-diagrams", "Class Diagrams", []sdk.ResourceType{
-			{ID: "class", Label: "Mermaid Class Diagram", Extensions: []string{".mmd", ".mermaid"}, Header: "class", Renderer: "mermaid", Icon: "resource-icons/class.svg"},
-		}, "inspect"), "class"),
-		module("mind-maps", "Mind Maps", []sdk.ResourceType{
-			{ID: "mindmap", Label: "Mermaid Mind Map", Extensions: []string{".mmd", ".mermaid"}, Header: "mindmap", Renderer: "mermaid", Icon: "resource-icons/mindmap.svg"},
-		}, "inspect"),
-		explorerPackage(),
-		comparison(module("artboards", "Artboards", []sdk.ResourceType{
-			{ID: "artboard", Label: "UI Preview", Extensions: []string{".uipreview"}, Renderer: "uipreview", Icon: "resource-icons/artboard.svg"},
-			{ID: "svg", Label: "SVG", Extensions: []string{".svg"}, Renderer: "svg", Icon: "resource-icons/svg.svg"},
-		}, "inspect"), "artboard"),
-		thumbnailProvider(comparison(module("image-thumbnails", "Image Thumbnails", []sdk.ResourceType{
-			{ID: "image", Label: "Image", Extensions: []string{".jpeg", ".jpg", ".png", ".gif", ".webp", ".bmp", ".tif", ".tiff"}, Renderer: "image", Icon: "resource-icons/image.svg"},
-			{ID: "image.ico", Label: "ICO icon", Extensions: []string{".ico"}, Renderer: "image", Icon: "resource-icons/ico.svg"},
-		}, "inspect"), "image", "image.ico"), "image", "image.ico"),
-		thumbnailProvider(module("production-media", "Production Media", []sdk.ResourceType{
-			{ID: "media.photoshop", Label: "Photoshop artwork", Extensions: []string{".psd"}, Icon: "resource-icons/media/artwork.svg"},
-			{ID: "media.texture", Label: "Texture", Extensions: []string{".tga", ".dds"}, Icon: "resource-icons/media/texture.svg"},
-			{ID: "media.hdr", Label: "HDR image", Extensions: []string{".exr", ".hdr"}, Icon: "resource-icons/media/hdr.svg"},
-			{ID: "media.audio", Label: "Audio", Extensions: []string{".wav", ".aif", ".aiff", ".mp3", ".flac", ".ogg", ".opus", ".m4a", ".aac"}, Icon: "resource-icons/media/audio.svg"},
-			{ID: "media.video", Label: "Video", Extensions: []string{".mp4", ".mov", ".webm", ".mkv", ".avi"}, Icon: "resource-icons/media/video.svg"},
-		}), "media.photoshop", "media.texture", "media.hdr", "media.audio", "media.video"),
-		module("unity", "Unity", unityBuiltinTypes(), "inspect"),
-		module("dcc", "DCC", []sdk.ResourceType{
-			{ID: "blender", Label: "Blender Scene", Extensions: []string{".blend"}, Icon: "resource-icons/dcc/blender.svg"},
-			{ID: "fbx", Label: "FBX Scene", Extensions: []string{".fbx"}, Icon: "resource-icons/dcc/fbx.svg"},
-			{ID: "usd", Label: "USD Stage", Extensions: []string{".usd", ".usda", ".usdc", ".usdz"}, Icon: "resource-icons/dcc/usd.svg"},
-		}, "inspect"),
-	}
+func (pkg Package) Active() bool {
+	return pkg.Enabled && !pkg.paused && !pkg.Displaced && pkg.Problem == ""
 }
 
 func classify(packages []Package, source string, project func() bool) library.FileType {
@@ -112,7 +59,7 @@ func classifyResource(packages []Package, source string, project func() bool, re
 	header := ""
 	readHeader := false
 	for _, plugin := range packages {
-		if !plugin.Enabled {
+		if !plugin.Active() {
 			continue
 		}
 		for _, kind := range plugin.Types {
@@ -140,9 +87,10 @@ func classifyResource(packages []Package, source string, project func() bool, re
 func platform() string { return runtime.GOOS + "/" + runtime.GOARCH }
 
 func validID(id string) bool {
-	return len(id) > 0 && len(id) <= 96 &&
+	return len(id) > 0 && len(id) <= 96 && !strings.HasPrefix(id, ".") && !strings.HasSuffix(id, ".") &&
+		!strings.Contains(id, "..") &&
 		strings.IndexFunc(id, func(char rune) bool {
-			return !(char >= 'a' && char <= 'z' || char >= '0' && char <= '9' || char == '-')
+			return !(char >= 'a' && char <= 'z' || char >= '0' && char <= '9' || char == '-' || char == '.')
 		}) < 0
 }
 
@@ -159,9 +107,8 @@ func manifestFromArchive(archive *zip.Reader) (sdk.Manifest, error) {
 		return sdk.Manifest{}, err
 	}
 	if !validID(manifest.ID) || strings.TrimSpace(manifest.Name) == "" ||
-		!library.ValidName(manifest.Version) || manifest.Protocol != sdk.ProtocolVersion ||
-		len(manifest.Actions) == 0 {
-		return sdk.Manifest{}, errors.New("plugin manifest is missing a supported ID, version, protocol, or action")
+		!library.ValidName(manifest.Version) || manifest.Protocol != sdk.ProtocolVersion {
+		return sdk.Manifest{}, errors.New("plugin manifest is missing a supported ID, version, or protocol")
 	}
 	executable := manifest.Executables[platform()]
 	if !safeZIPPath(executable) {
@@ -178,7 +125,7 @@ func manifestFromArchive(archive *zip.Reader) (sdk.Manifest, error) {
 			kind.Header != "" && kind.Header != "class" && kind.Header != "mindmap" {
 			return sdk.Manifest{}, errors.New("plugin type is invalid")
 		}
-		if kind.Renderer != "" && kind.Renderer != "image" && kind.Renderer != "mermaid" && kind.Renderer != "svg" {
+		if kind.Renderer != "" && kind.Renderer != "image" && kind.Renderer != "mermaid" && kind.Renderer != "svg" && kind.Renderer != "uipreview" {
 			return sdk.Manifest{}, errors.New("plugin declares an unsupported renderer")
 		}
 		if previous, found := typeIcons[kind.ID]; found && (previous != "" || kind.Icon != "") {
@@ -187,13 +134,20 @@ func manifestFromArchive(archive *zip.Reader) (sdk.Manifest, error) {
 		typeIcons[kind.ID] = kind.Icon
 	}
 	identities := make(map[string]bool)
+	navigation := false
 	for _, contribution := range manifest.Views {
 		if !validID(contribution.ID) || identities[contribution.ID] || contribution.Label == "" ||
-			contribution.Kind != "collection" && contribution.Kind != "repository" {
+			contribution.Kind != "collection" && contribution.Kind != "repository" && contribution.Kind != "files" {
 			return sdk.Manifest{}, errors.New("plugin view contribution is invalid")
 		}
 		if contribution.QueryAction != "" || contribution.Kind == "collection" && len(contribution.TypeIDs) != 1 {
 			return sdk.Manifest{}, errors.New("collections require one registered type and use the shared catalog query")
+		}
+		if contribution.Navigation {
+			if navigation {
+				return sdk.Manifest{}, errors.New("plugin declares multiple workspace navigation entries")
+			}
+			navigation = true
 		}
 		for _, typeID := range contribution.TypeIDs {
 			if !slices.ContainsFunc(manifest.Types, func(kind sdk.ResourceType) bool { return kind.ID == typeID }) {
@@ -201,6 +155,9 @@ func manifestFromArchive(archive *zip.Reader) (sdk.Manifest, error) {
 			}
 		}
 		identities[contribution.ID] = true
+	}
+	if err := validateDeclarations(manifest, identities); err != nil {
+		return sdk.Manifest{}, err
 	}
 	for _, capability := range manifest.Capabilities {
 		if capability.ID == "" || !slices.Contains(manifest.Actions, capability.Action) {
@@ -222,22 +179,57 @@ func manifestFromArchive(archive *zip.Reader) (sdk.Manifest, error) {
 			}
 		}
 	}
-	found := false
+	files := make(map[string]bool, len(archive.File))
 	var total uint64
 	for _, item := range archive.File {
-		if !safeZIPPath(strings.TrimSuffix(item.Name, "/")) || item.Mode()&os.ModeSymlink != 0 {
+		name := strings.TrimSuffix(item.Name, "/")
+		if _, duplicate := files[name]; duplicate || !safeZIPPath(name) || !item.Mode().IsRegular() && !item.Mode().IsDir() {
 			return sdk.Manifest{}, fmt.Errorf("invalid package entry %q", item.Name)
 		}
 		if item.UncompressedSize64 > packageLimit-total {
 			return sdk.Manifest{}, errors.New("plugin package exceeds the allowed size")
 		}
 		total += item.UncompressedSize64
-		found = found || item.Name == executable && item.Mode().IsRegular()
+		files[name] = item.Mode().IsRegular()
 	}
-	if !found {
+	if !files[executable] {
 		return sdk.Manifest{}, errors.New("plugin executable is missing")
 	}
+	for _, name := range manifest.RuntimeFiles {
+		if !files[name] {
+			return sdk.Manifest{}, fmt.Errorf("plugin runtime file %q is missing", name)
+		}
+	}
 	return manifest, nil
+}
+
+func validateDeclarations(manifest sdk.Manifest, identities map[string]bool) error {
+	for _, command := range manifest.Commands {
+		private := slices.ContainsFunc(manifest.Capabilities, func(capability sdk.Capability) bool {
+			return command.Action == capability.Action || command.Action == capability.PlanAction
+		})
+		if !validID(command.ID) || strings.Contains(command.ID, ".") || identities[command.ID] ||
+			!slices.Contains(manifest.Actions, command.Action) || private {
+			return errors.New("invalid public plugin command")
+		}
+		identities[command.ID] = true
+	}
+	seenEvents := make(map[string]bool)
+	for _, subscription := range manifest.Subscriptions {
+		if subscription.Event != sdk.EventCatalogChanged || seenEvents[subscription.Event] || !slices.Contains(manifest.Actions, subscription.Action) ||
+			slices.ContainsFunc(manifest.Commands, func(command sdk.Command) bool { return command.Action == subscription.Action }) {
+			return errors.New("invalid plugin event subscription")
+		}
+		seenEvents[subscription.Event] = true
+	}
+	for _, settings := range manifest.Settings {
+		if !validID(settings.ID) || strings.Contains(settings.ID, ".") || settings.Label == "" || identities[settings.ID] ||
+			settings.Kind != "unity" && settings.Kind != "thumbnail-formats" {
+			return errors.New("invalid plugin settings page")
+		}
+		identities[settings.ID] = true
+	}
+	return nil
 }
 
 func safeZIPPath(value string) bool {
