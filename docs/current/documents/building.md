@@ -9,7 +9,7 @@ npm --prefix src/viewer ci
 node src/build/package.mjs
 ```
 
-The package script uses the pinned MyGo CLI, builds the viewer and bundled Version Control worker, and verifies the SQLite and Ghostty runtimes. It builds for the current platform by default. Pass `--target` to select a package. Install `svn` on the host that owns any SVN working copies. [Package script](../../../src/build/package.mjs) · [Version Control](plugins/version-control.md)
+The package script uses the pinned MyGo CLI, builds the viewer and the built-in plugin ZIPs for the target, and verifies the SQLite and Ghostty runtimes. It builds for the current platform by default. Pass `--target` to select a package. Install `svn` on the host that owns any SVN working copies. [Package script](../../../src/build/package.mjs) · [Plugin archive build](../../../src/build/prepare-providers.mjs) · [Version Control](plugins/version-control.md)
 
 ## Build Targets
 
@@ -19,7 +19,7 @@ The package script uses the pinned MyGo CLI, builds the viewer and bundled Versi
 | macOS | `darwin-amd64`, `darwin-arm64` | TAR.GZ with the channel's `.app` bundle. |
 | Linux | `linux-amd64`, `linux-arm64` | TAR.GZ with the application and its native libraries. Install it with `sh install.sh ./<download>.tar.gz`. |
 
-Find local stable packages under `build/go-port-packages/<target>/`. A local development package uses `--channel development --dev-build <number>` and writes to `build/go-port-packages/dev/<target>/`. The Windows executable extracts SQLite and Ghostty into a per-user native cache. The host installs the bundled Version Control worker into its provider store. Desktop and headless share the selected application's Go profile. Use `--state-dir` for an isolated run. [Workspace terminal](workspace-terminal.md)
+Find local stable packages under `build/go-port-packages/<target>/`. A local development package uses `--channel development --dev-build <number>` and writes to `build/go-port-packages/dev/<target>/`. The Windows executable extracts SQLite and Ghostty into a per-user native cache. The host installs the target's built-in plugin workers and assets into its provider store. Desktop and headless share the selected application's Go profile. Use `--state-dir` for an isolated run. Use `--safe-mode` to start either entry point with plugin activation paused. [Workspace terminal](workspace-terminal.md) · [Startup recovery](plugin-boundaries.md#startup-recovery)
 
 Install the Windows ZIPs into their separate `GAsset` and `GAsset Dev` folders. On macOS, keep `GAsset.app` and `GAsset Dev.app` as separate bundles. The Linux installers register `gasset` and `gasset-dev` as separate user commands and desktop entries. Linux desktop use requires GTK 3 and WebKitGTK 4.1 or 4.0. [MyGo platform requirements](https://github.com/egoist/mygo/tree/v0.10.0#supported-platforms)
 
@@ -73,4 +73,4 @@ A verified upload can return an `operation_id` and `undo_token` for `file_operat
 
 ### Headless document thumbnails
 
-Headless GAsset renders Mermaid diagrams, SVG, and `.uipreview` thumbnails in a local Chrome-compatible browser. On Linux, make `chrome-headless-shell` available or set `GASSET_RENDER_BROWSER` to an executable path. The host starts the browser on demand without a display and uses the bundled viewer code. Raster and DDS thumbnails use Go image decoding. The viewer build prepares the pinned FFmpeg executable for the selected package target. Production Media invokes it in its isolated provider on demand. [Media decoder pins and build recipes](../../../src/build/media-decoder.mjs) [Thumbnail providers and settings](plugins/thumbnail-plugin.md)
+Headless GAsset renders Mermaid diagrams, SVG, and `.uipreview` thumbnails in a local Chrome-compatible browser. On Linux, make `chrome-headless-shell` available or set `GASSET_RENDER_BROWSER` to an executable path. The host starts the browser on demand without a display and uses the bundled viewer code. Raster and DDS thumbnails use Go image decoding. The build puts the pinned FFmpeg executable and its notices in the target's Production Media ZIP. The media worker invokes its installed decoder on demand. [Media decoder pins and build recipes](../../../src/build/media-decoder.mjs) · [Thumbnail providers and settings](plugins/thumbnail-plugin.md)

@@ -49,7 +49,7 @@ export async function prepareMediaDecoder(root, platform) {
     const prepared = await readIfPresent(preparedPath);
     const record = await readIfPresent(join(directory, "build.txt"));
     const provenance = source + "Archive: " + url + "\nSHA-256: " + digest + "\n";
-    if (prepared && record?.toString().startsWith(provenance + "Executable SHA-256: " + digestOf(prepared) + "\n")) return;
+    if (prepared && record?.toString().startsWith(provenance + "Executable SHA-256: " + digestOf(prepared) + "\n")) return directory;
 
     await mkdir(cache, { recursive: true });
     const stage = await mkdtemp(join(cache, "unpack-"));
@@ -96,4 +96,5 @@ export async function prepareMediaDecoder(root, platform) {
     } finally {
         await rm(stage, { force: true, recursive: true });
     }
+    return directory;
 }

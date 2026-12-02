@@ -12,6 +12,7 @@ import (
 )
 
 type pluginState struct {
+	startupOpen      bool
 	iconsProblem     error
 	settings         settingsState
 	show             bool
@@ -40,41 +41,21 @@ func (d *Desktop) pluginList(c *ui.Context) {
 	colors := paletteColors(c)
 	layout := pluginSettingsLayout(c)
 	ui.Text(c, t("plugin_scope")).TextColor(colors.muted).Wrap().Margin(8, 0, 3)
+	if !d.providers.CanActivate() {
+		settingsLine(c.Key("safe-mode"), t("plugin_safe_mode"))
+	}
 	settingsActionRow(c.Key("manage-plugin-packages"), func() {
-		if available := d.providers.RestorableBundles(); len(available) != 0 {
-			ui.MenuButton(c.Key("restore-bundled"), t("restore_builtin"), func(menu *ui.Menu) {
-				for _, missing := range available {
-					if menu.Item(settingsPluginTitle(c.Locale(), missing)).ID(missing.ID).Disabled(d.pluginUI.busy || d.pluginUI.settings.busy).Chosen() {
-						id := missing.ID
-						d.updatePlugins(func() error { return d.providers.RestoreBundled(id) })
-					}
-				}
-			}).MinWidth(0).Shrink(1).Clip().Tooltip(t("restore_builtin")).AlignItems(ui.Center).Justify(ui.Center)
-		}
-		settingsFlatButton(c.Key("install-plugin"), t("install"), nil).Disabled(d.pluginUI.busy || d.pluginUI.settings.busy).OnClick(d.choosePlugin)
+		settingsFlatButton(c.Key("install-plugin"), t("install"), nil).
+			Disabled(d.pluginUI.busy || d.pluginUI.settings.busy || !d.providers.CanActivate()).OnClick(d.choosePlugin)
 	})
-	for _, provider := range d.settingsPackages() {
-		row := c.Key(provider.ID)
-		d.pluginPackageRow(row, layout, provider, func() {
-			action := "enable"
-			if provider.Enabled {
-				action = "disable"
+	packages := d.settingsPackages()
+	for _, builtin := range []bool{true, false} {
+		d.pluginOriginHeading(c, builtin)
+		for _, provider := range packages {
+			if provider.Builtin == builtin {
+				d.localPluginRow(c.Key(provider.Generation), layout, provider)
 			}
-			layout.button(row.Key("toggle-plugin"), 0, appLabel(c, "plugins."+action), nil, d.pluginUI.busy || d.pluginUI.settings.busy).OnClick(func() {
-				d.updatePlugins(func() error {
-					return d.providers.SetEnabledExpected(provider.ID, provider.Generation, !provider.Enabled)
-				})
-			})
-			if !provider.Builtin || provider.InstallationID != "" {
-				layout.button(row.Key("remove-plugin"), 1, t("uninstall_plugin"), nil, d.pluginUI.busy || d.pluginUI.settings.busy).OnClick(func() {
-					d.pluginUI.remove, d.pluginUI.removeID = true, provider.ID
-					d.pluginUI.removeName = settingsPluginTitle(c.Locale(), provider)
-					d.pluginUI.removeGeneration = provider.Generation
-				})
-			} else {
-				layout.empty(row.Key("remove-plugin-slot"), 1)
-			}
-		})
+		}
 	}
 	if d.pluginUI.remove {
 		if ui.AlertDialog(c, &d.pluginUI.remove, t("uninstall_plugin_title"),
@@ -92,55 +73,88 @@ func (d *Desktop) pluginList(c *ui.Context) {
 	}
 }
 
+func (d *Desktop) localPluginRow(c *ui.Context, layout settingsRecordLayout, provider plugins.Package) {
+	d.pluginPackageRow(c, layout, provider, provider.Active(), func() {
+		action := "enable"
+		if provider.Enabled {
+			action = "disable"
+		}
+		busy := d.pluginUI.busy || d.pluginUI.settings.busy
+		disabled := busy || provider.Displaced || !provider.Enabled && !d.providers.CanActivate() ||
+			!provider.Enabled && provider.Problem == plugins.ProtocolMismatch
+		layout.button(c.Key("toggle-plugin"), 0, appLabel(c, "plugins."+action), nil, disabled).OnClick(func() {
+			d.updatePlugins(func() error {
+				return d.providers.SetEnabledExpected(provider.ID, provider.Generation, !provider.Enabled)
+			})
+		})
+		if provider.Builtin {
+			layout.empty(c.Key("remove-plugin-slot"), 1)
+			return
+		}
+		layout.button(c.Key("remove-plugin"), 1, settingsLabel(c, "settings.uninstall_plugin"), nil, busy).OnClick(func() {
+			d.pluginUI.remove, d.pluginUI.removeID = true, provider.ID
+			d.pluginUI.removeName = settingsPluginTitle(c.Locale(), provider)
+			d.pluginUI.removeGeneration = provider.Generation
+		})
+	})
+}
+
+func (d *Desktop) pluginOriginHeading(c *ui.Context, builtin bool) {
+	label := "external"
+	if builtin {
+		label = "builtin"
+	}
+	settingsSectionHeading(c.Key(label), appLabel(c, "plugins."+label))
+}
+
 func pluginSettingsLayout(c *ui.Context) settingsRecordLayout {
-	statuses := []string{appLabel(c, "plugins.user"), appLabel(c, "plugins.builtin")}
+	statuses := []string{appLabel(c, "plugins.enabled"), appLabel(c, "plugins.disabled"), appLabel(c, "plugins.paused")}
 	return newSettingsRecordLayout(c, settingsContentWidth(c), statuses,
 		settingsButtonColumn(c, nil, appLabel(c, "plugins.enable"), appLabel(c, "plugins.disable")),
 		settingsButtonColumn(c, nil, settingsLabel(c, "settings.uninstall_plugin")))
 }
 
-func (d *Desktop) pluginPackageRow(c *ui.Context, layout settingsRecordLayout, provider plugins.Package, actions func()) {
-	source := appLabel(c, "plugins.user")
-	if provider.Builtin {
-		source = appLabel(c, "plugins.builtin")
+func (d *Desktop) pluginPackageRow(c *ui.Context, layout settingsRecordLayout, provider plugins.Package, active bool, actions func()) {
+	status := "disabled"
+	if active {
+		status = "enabled"
+	} else if provider.Enabled {
+		status = "paused"
 	}
 	name := settingsPluginTitle(c.Locale(), provider)
-	layout.row(c, 48, source, func() {
+	layout.row(c, 48, appLabel(c, "plugins."+status), func() {
 		ui.Row(c).MinWidth(0).FillWidth().AlignItems(ui.Center).Gap(settingsRowGap).Children(func() {
 			d.pluginIcon(c, provider.ID, provider.Builtin)
 			ui.Column(c).Grow(1).MinWidth(0).Children(func() {
 				settingsLine(c, name)
-				settingsLine(c, provider.ID+" · "+provider.Version).FontSize(12 * settingsScale(c)).
+				detail := provider.ID + " · " + provider.Version
+				if provider.Problem != "" {
+					detail = pluginStartupReason(c, provider.Problem)
+				}
+				settingsLine(c, detail).Tooltip(detail).FontSize(12 * settingsScale(c)).
 					TextColor(paletteColors(c).muted)
 			})
 		})
 	}, actions)
-	settingsRowDivider(c.Key(provider.ID + "-rule"))
+	settingsRowDivider(c.Key(provider.ID + "-" + provider.Generation + "-rule"))
 }
 
 func (d *Desktop) settingsPackages() []plugins.Package {
-	order := []string{"class-diagrams", "mind-maps", plugins.ExplorerID, "git", "image-thumbnails", "production-media", "dcc", "unity", "artboards"}
 	packages := slices.Clone(d.pluginUI.packages)
 	slices.SortStableFunc(packages, func(a, b plugins.Package) int {
-		if !a.Builtin || !b.Builtin {
-			if a.Builtin {
-				return -1
-			}
-			if b.Builtin {
-				return 1
-			}
-			return strings.Compare(a.ID, b.ID)
+		if a.Builtin && b.Builtin && a.Index != b.Index {
+			return a.Index - b.Index
 		}
-		return slices.Index(order, a.ID) - slices.Index(order, b.ID)
+		return strings.Compare(a.ID, b.ID)
 	})
 	return packages
 }
 
 func settingsPluginTitle(locale string, provider plugins.Package) string {
 	if provider.Builtin {
-		return builtinPluginLabel(locale, provider.ID, provider.Name)
+		return provider.Localized(locale, "name", builtinPluginLabel(locale, provider.ID, provider.Name))
 	}
-	return provider.Name
+	return provider.Localized(locale, "name", provider.Name)
 }
 
 func (d *Desktop) choosePlugin() {
@@ -171,10 +185,17 @@ func (d *Desktop) installDialog(c *ui.Context) {
 	ui.Modal(c.Key("install-plugin"), &d.pluginUI.confirm, func() {
 		ui.Column(c).Width(460).Padding(24).Gap(10).ClipX().Children(func() {
 			ui.Text(c, settingsLabel(c, "settings.install_plugin_title")).FontSize(19).Bold()
-			ui.Textf(c, "%s %s", d.pluginUI.candidate.Name, d.pluginUI.candidate.Version).MinWidth(0).Wrap().Bold()
-			for _, action := range d.pluginUI.candidate.Actions {
-				ui.Text(c, action).MinWidth(0).Wrap().TextColor(c.Theme().TextMuted)
+			candidate := d.pluginUI.candidate
+			ui.Text(c.Key("name"), candidate.Name).MinWidth(0).Wrap().Bold()
+			ui.Text(c.Key("host"), settingsLabel(c, "settings.this_host")).Wrap()
+			ui.Text(c.Key("identifier"), candidate.ID).Wrap()
+			for _, installed := range d.pluginUI.packages {
+				if installed.ID == candidate.ID && installed.Generation == candidate.ExpectedGeneration {
+					ui.Textf(c.Key("installed-version"), settingsLabel(c, "settings.install_current_version"), installed.Version).Wrap()
+					break
+				}
 			}
+			ui.Textf(c.Key("package-version"), settingsLabel(c, "settings.install_package_version"), candidate.Version).Wrap()
 			ui.Text(c, settingsLabel(c, "settings.install_permission_notice")).Wrap()
 			ui.Row(c).Gap(8).Children(func() {
 				ui.Spacer(c)
@@ -218,8 +239,9 @@ func (d *Desktop) providersChanged(err error) {
 		return
 	}
 	if !d.featureAvailable(d.shellPage) {
+		d.closeGitPage()
 		d.closePreview()
-		d.shellPage = ""
+		d.shellPage = workspaceOverviewPage
 	}
 	clear(d.thumbnailViews.failures)
 	providerRevision := d.providers.Revision()

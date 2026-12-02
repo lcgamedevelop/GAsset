@@ -17,7 +17,6 @@ import (
 	"github.com/go-git/go-git/v5/plumbing"
 	"github.com/lcgamedevelop/GAsset/src/framework/automation"
 	"github.com/lcgamedevelop/GAsset/src/framework/library"
-	"github.com/lcgamedevelop/GAsset/src/framework/plugins"
 	"github.com/lcgamedevelop/GAsset/src/framework/remote"
 	"github.com/lcgamedevelop/GAsset/src/plugins/builtin/gitproject"
 	"github.com/lcgamedevelop/GAsset/src/sdk"
@@ -159,14 +158,12 @@ func TestHostWorkspaceScopesAndIndependentGitLifecycle(t *testing.T) {
 	if outcome.State != "completed" || outcome.Result["commit_oid"] != receipt.CommitOID {
 		t.Fatalf("receipt was unavailable after disabling Git: %+v", outcome)
 	}
-	var removal plugins.Removal
-	callTestTool(t, ctx, client, remote.Workspace{}, "remove_provider",
-		automation.ProviderRequest{ID: "git", Generation: disabled.Generation}, &removal)
-	if !removal.Removed || removal.CleanupPending {
-		t.Fatalf("uninstall did not clean the package: %+v", removal)
+	if err := client.CallTool(ctx, "remove_provider", remote.Workspace{},
+		automation.ProviderRequest{ID: "git", Generation: disabled.Generation}, &map[string]any{}); err == nil {
+		t.Fatal("built-in Git could be uninstalled")
 	}
-	if _, err := os.Stat(dir); !errors.Is(err, os.ErrNotExist) {
-		t.Fatalf("uninstalled directory still exists: %v", err)
+	if _, err := os.Stat(dir); err != nil {
+		t.Fatalf("built-in installation was lost: %v", err)
 	}
 	if _, err := client.Roots(ctx, b); err != nil {
 		t.Fatalf("closing the first workspace affected the second: %v", err)
@@ -178,20 +175,22 @@ func TestHostWorkspaceScopesAndIndependentGitLifecycle(t *testing.T) {
 		t.Fatal(err)
 	}
 	if toolAvailable(t, ctx, client, a, "gasset.git.status") {
-		t.Fatal("removed Git package reappeared after restart")
+		t.Fatal("disabled Git package activated after restart")
 	}
 	callTestTool(t, ctx, client, a, "gasset.framework.operation.get", map[string]string{"request_id": requestID}, &outcome)
 	if outcome.State != "completed" || outcome.Result["commit_oid"] != receipt.CommitOID {
 		t.Fatalf("receipt did not survive restart: %+v", outcome)
 	}
-	callTestTool(t, ctx, client, remote.Workspace{}, "restore_bundled_provider", map[string]string{"id": "git"}, &map[string]bool{})
+	disabled = gitProvider(t, ctx, client)
+	callTestTool(t, ctx, client, remote.Workspace{}, "set_provider_enabled",
+		automation.ProviderToggle{ID: "git", Generation: disabled.Generation, Enabled: true}, &map[string]bool{})
 	if !toolAvailable(t, ctx, client, a, "gasset.git.status") {
-		t.Fatal("restored Git commands were not published")
+		t.Fatal("re-enabled Git commands were not published")
 	}
 	gitClient.Connection, gitClient.Workspace, gitClient.ViewID = client, a, ""
 	gitClient.Generation = before.Generation
 	if _, err := gitClient.Status(ctx, project.ID, ""); !errors.Is(err, sdk.GitStaleOwner) {
-		t.Fatalf("a retired Git binding executed against the restored package: %v", err)
+		t.Fatalf("a retired Git binding executed against the re-enabled package: %v", err)
 	}
 	gitClient.Generation = ""
 	status, err := gitClient.Status(ctx, project.ID, "")

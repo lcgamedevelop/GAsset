@@ -244,11 +244,9 @@ func (d *Desktop) showSession(id string, open *sessionOpen) {
 	if group != nil && group.startupPage != "" {
 		page := group.startupPage
 		group.startupPage = ""
-		for _, feature := range shellFeatures {
+		for _, feature := range d.shellFeatures() {
 			if feature.id == page && feature.id != "files" {
-				if _, enabled := d.providers.Find(feature.id); enabled {
-					d.openFeature(feature.id, feature.title, feature.typeID)
-				}
+				d.openFeature(feature.id, feature.title, feature.typeID)
 				break
 			}
 		}

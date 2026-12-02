@@ -41,7 +41,7 @@ type Runtime struct {
 	ownership       *os.File
 }
 
-func Open(parent context.Context, stateDir, executable string, compilers documents.Compilers) (*Runtime, error) {
+func Open(parent context.Context, stateDir, executable string, compilers documents.Compilers, safeMode ...bool) (*Runtime, error) {
 	var installation *Installation
 	if (runtime.GOOS == "windows" || runtime.GOOS == "darwin") && filepath.IsAbs(executable) {
 		cache, err := os.UserCacheDir()
@@ -71,14 +71,11 @@ func Open(parent context.Context, stateDir, executable string, compilers documen
 	}
 	live := tasks.New()
 	ctx, cancel := context.WithCancel(tasks.WithRegistry(parent, live))
-	providers, err := plugins.OpenHost(ctx, stateDir, executable)
+	providers, err := plugins.OpenHost(ctx, stateDir, len(safeMode) != 0 && safeMode[0])
 	if err != nil {
 		cancel()
 		_ = ownership.Close()
 		return nil, err
-	}
-	if installation != nil {
-		providers.GuardEmbeddedWorkerStarts(installation.withEmbeddedStart)
 	}
 	renderer := rendering.New(ctx)
 	return &Runtime{
@@ -115,6 +112,7 @@ func (r *Runtime) Session(ctx context.Context, id string, changed func(library.S
 		r.sessions[id] = session
 		r.Thumbnails.Track(session)
 		r.Providers.Unity().Track(session)
+		r.Providers.ObserveCatalog(session)
 	}
 	return session, err
 }

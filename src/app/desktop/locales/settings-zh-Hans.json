@@ -62,6 +62,7 @@
   "settings.general": "常规",
   "settings.group.basic": "应用偏好",
   "settings.group.resources": "文件与工作区",
+  "settings.back_to_workspace": "返回工作区",
   "settings.group.system": "系统",
   "settings.install": "安装插件…",
   "settings.installed": "已安装",
@@ -187,6 +188,7 @@
   "settings.section.packages": "插件管理",
   "settings.section.history": "最近打开的显示数量",
   "settings.section.formats_size": "格式与尺寸",
+  "settings.section.thumbnail_formats": "缩略图格式",
   "settings.section.source_limits": "源文件限制",
   "settings.section.unity_rules": "项目识别与默认规则",
   "settings.section.server_status": "当前服务器",
@@ -240,6 +242,8 @@
   "settings.button_preview": "按钮示例",
   "settings.install_plugin_title": "安装插件",
   "settings.install_confirm": "安装",
+  "settings.install_current_version": "已安装版本 %s",
+  "settings.install_package_version": "插件包版本 %s",
   "settings.install_permission_notice": "插件程序将以当前系统账户的权限运行。",
   "settings.scope.registrations": "本机工作区注册与绑定目录",
   "settings.scope.rules": "本机全局规则与所选本地工作区",
@@ -277,5 +281,8 @@
   "updates.installing": "正在下载和安装更新…",
   "updates.restart_required": "重启后使用版本",
   "updates.restart": "立即重启",
-  "updates.failed": "更新未能完成。"
+  "updates.failed": "更新未能完成。",
+  "settings.plugin_safe_mode": "安全模式下，已启用的插件在本次启动中暂停。",
+  "settings.production-media": "制作媒体",
+  "settings.summary.production-media": "解码器随插件包一同提供。"
 }

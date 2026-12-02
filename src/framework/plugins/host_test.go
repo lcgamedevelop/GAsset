@@ -13,7 +13,7 @@ import (
 )
 
 func TestIncompleteGitContractKeepsInstalledPackage(t *testing.T) {
-	host, err := OpenHost(t.Context(), t.TempDir(), "unused")
+	host, err := OpenHost(t.Context(), t.TempDir(), false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -74,7 +74,7 @@ func TestBundledGitUpgradeKeepsEnabledStateAndRetiresOldInstallation(t *testing.
 	} {
 		t.Run(fixture.name, func(t *testing.T) {
 			state := t.TempDir()
-			host, err := OpenHost(t.Context(), state, "unused")
+			host, err := OpenHost(t.Context(), state, false)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -85,6 +85,7 @@ func TestBundledGitUpgradeKeepsEnabledStateAndRetiresOldInstallation(t *testing.
 			}
 			bundledVersion := packages[index].Version
 			packages[index].Version, packages[index].Enabled = fixture.version, fixture.enabled
+			packages[index].BundleDigest = ""
 			if fixture.actions != nil {
 				packages[index].Actions = fixture.actions
 			}
@@ -93,7 +94,7 @@ func TestBundledGitUpgradeKeepsEnabledStateAndRetiresOldInstallation(t *testing.
 				t.Fatal(err)
 			}
 			host.CloseScope("")
-			upgraded, err := OpenHost(t.Context(), state, "unused")
+			upgraded, err := OpenHost(t.Context(), state, false)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -111,25 +112,27 @@ func TestBundledGitUpgradeKeepsEnabledStateAndRetiresOldInstallation(t *testing.
 	}
 }
 
-func TestBundledRemovalSurvivesRestart(t *testing.T) {
+func TestBuiltInDisablementSurvivesRestart(t *testing.T) {
 	directory := t.TempDir()
-	executable := filepath.Join(directory, "GAsset.exe")
-	host, err := OpenHost(t.Context(), directory, executable)
+	host, err := OpenHost(t.Context(), directory, false)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if len(host.Packages()) != 9 {
 		t.Fatal("bundled provider set is incomplete")
 	}
-	if err := host.Remove("image-thumbnails"); err != nil {
+	if err := host.Remove("image-thumbnails"); err == nil {
+		t.Fatal("built-in plugin could be uninstalled")
+	}
+	if err := host.SetEnabled("image-thumbnails", false); err != nil {
 		t.Fatal(err)
 	}
-	reopened, err := OpenHost(t.Context(), directory, executable)
+	reopened, err := OpenHost(t.Context(), directory, false)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if _, ok := reopened.Find("image-thumbnails"); ok {
-		t.Fatal("removed bundle was restored")
+		t.Fatal("disabled built-in activated after restart")
 	}
 	if _, ok := reopened.Find("mind-maps"); !ok {
 		t.Fatal("unrelated bundle was removed")
@@ -148,7 +151,19 @@ func TestExplorerAddedToOldRegistryOnlyOnce(t *testing.T) {
 	if err := os.Mkdir(filepath.Dir(registry), 0o700); err != nil {
 		t.Fatal(err)
 	}
-	legacy := slices.DeleteFunc(builtinPackages("unused"), func(pkg Package) bool { return pkg.ID == ExplorerID })
+	bundles, err := readBundles()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var legacy []Package
+	for _, bundle := range bundles {
+		if bundle.manifest.ID != ExplorerID {
+			legacy = append(legacy, Package{Manifest: bundle.manifest, Builtin: true, Enabled: true})
+		}
+	}
+	if len(legacy) == 0 {
+		t.Fatal("prepare the bundled providers before testing migration")
+	}
 	legacy[0].Enabled = false
 	data, err := json.Marshal(legacy)
 	if err != nil {
@@ -157,35 +172,36 @@ func TestExplorerAddedToOldRegistryOnlyOnce(t *testing.T) {
 	if err := os.WriteFile(registry, data, 0o600); err != nil {
 		t.Fatal(err)
 	}
-	host, err := OpenHost(t.Context(), dir, "unused")
-	if err != nil || host.ExplorerGeneration() == "" {
-		t.Fatalf("Explorer missing after registry migration: %v", err)
+	host, err := OpenHost(t.Context(), dir, false)
+	if err != nil || host.ExplorerGeneration() != "" {
+		t.Fatalf("removed built-in activated during registry migration: %v", err)
 	}
 	if _, found := host.Find(legacy[0].ID); found {
 		t.Fatal("registry migration enabled another provider")
 	}
-	if err := host.Remove(ExplorerID); err != nil {
+	if err := host.SetEnabled(ExplorerID, true); err != nil || host.ExplorerGeneration() == "" {
+		t.Fatalf("repaired Explorer package could not be enabled: %v", err)
+	}
+	if err := host.SetEnabled(ExplorerID, false); err != nil {
 		t.Fatal(err)
 	}
-	host, err = OpenHost(t.Context(), dir, "unused")
+	host, err = OpenHost(t.Context(), dir, false)
 	if err != nil || host.ExplorerGeneration() != "" {
-		t.Fatalf("Explorer removal did not survive restart: %v", err)
-	}
-	if err := host.RestoreBundled(ExplorerID); err != nil || host.ExplorerGeneration() == "" {
-		t.Fatalf("Explorer could not be explicitly restored: %v", err)
+		t.Fatalf("Explorer disablement did not survive restart: %v", err)
 	}
 }
 
 func TestRegistrySnapshotsAndClosedScopes(t *testing.T) {
 	ctx, cancel := context.WithCancel(t.Context())
 	defer cancel()
-	host, err := OpenHost(ctx, t.TempDir(), "unused")
+	host, err := OpenHost(ctx, t.TempDir(), false)
 	if err != nil {
 		t.Fatal(err)
 	}
 	snapshot := host.Packages()
-	snapshot[0].Types[0].Label = "Modified"
-	if host.Packages()[0].Types[0].Label == "Modified" {
+	index := packageIndex(snapshot, "class-diagrams")
+	snapshot[index].Types[0].Label = "Modified"
+	if host.Packages()[index].Types[0].Label == "Modified" {
 		t.Fatal("mutable registration escaped")
 	}
 	_, provider, ok := host.ResourceType("class-diagrams", "class")

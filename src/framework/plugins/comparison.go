@@ -29,7 +29,7 @@ func (h *Host) Comparison(ctx context.Context, scope string, input *sdk.Comparis
 	input.Before.TypeID, input.After.TypeID = oldType.ID, newType.ID
 	for _, kind := range []library.FileType{newType, oldType} {
 		for _, provider := range packages {
-			if !provider.Enabled || provider.ID != kind.Provider {
+			if !provider.Active() || provider.ID != kind.Provider {
 				continue
 			}
 			action := comparisonAction(provider, kind.ID)
@@ -44,10 +44,10 @@ func (h *Host) Comparison(ctx context.Context, scope string, input *sdk.Comparis
 		}
 	}
 	for _, provider := range packages {
-		if provider.Enabled {
+		if provider.Active() {
 			continue
 		}
-		provider.Enabled = true
+		provider.Enabled, provider.paused, provider.Problem = true, false, ""
 		for _, kind := range []library.FileType{
 			classify(input.After.Path, after, []Package{provider}),
 			classify(input.Before.Path, before, []Package{provider}),

@@ -45,7 +45,7 @@ func TestListCanvasesOrdersWholeWorkspaceBeforePaging(t *testing.T) {
 		// Windows may deny symbolic-link creation without Developer Mode.
 		t.Logf("symlink fixture unavailable: %v", err)
 	}
-	providers, err := plugins.OpenHost(ctx, t.TempDir(), "")
+	providers, err := plugins.OpenHost(ctx, t.TempDir(), false)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -29,7 +29,7 @@ func (s *Service) Providers(extension string) ([]Provider, error) {
 	providers := make([]Provider, 0)
 	common, _, _ := s.CommonSettings()
 	for _, pkg := range s.providers.Packages() {
-		if !pkg.Enabled {
+		if !pkg.Active() {
 			continue
 		}
 		for _, kind := range pkg.Types {

@@ -1,0 +1,20 @@
+{
+  "artboards": {"name": "效果图"},
+  "class-diagrams": {"name": "类图"},
+  "dcc": {"name": "DCC 文件类型"},
+  "gasset.explorer": {"name": "文件"},
+  "git": {"name": "版本控制"},
+  "image-thumbnails": {"name": "通用缩略图"},
+  "mind-maps": {"name": "脑图"},
+  "production-media": {
+    "name": "制作媒体",
+    "title.production-media": "制作媒体",
+    "note.production-media": "解码器随插件包一同提供。",
+    "type.media.photoshop": "Photoshop 图稿",
+    "type.media.texture": "纹理",
+    "type.media.hdr": "HDR 图像",
+    "type.media.audio": "音频",
+    "type.media.video": "视频"
+  },
+  "unity": {"name": "Unity", "title.unity": "Unity 项目"}
+}

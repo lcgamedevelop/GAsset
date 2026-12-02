@@ -39,7 +39,7 @@ func TestArtboardEditTools(t *testing.T) {
 		t.Fatal(err)
 	}
 	workspace := library.Workspace{ID: rand.Text(), Roots: []library.Root{root, assetRoot}}
-	providers, err := plugins.OpenHost(ctx, t.TempDir(), "")
+	providers, err := plugins.OpenHost(ctx, t.TempDir(), false)
 	if err != nil {
 		t.Fatal(err)
 	}

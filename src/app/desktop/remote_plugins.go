@@ -45,38 +45,16 @@ func (d *Desktop) remotePluginList(c *ui.Context) {
 	if state.problem != nil {
 		ui.Text(c, state.problem.Error()).Wrap().TextColor(c.Theme().Danger)
 	}
-	if state.admin && len(state.details.Restorable) != 0 {
-		settingsActionRow(c.Key("manage-plugin-packages"), func() {
-			ui.MenuButton(c.Key("restore-bundled"), t("restore_builtin"), func(menu *ui.Menu) {
-				for _, manifest := range state.details.Restorable {
-					name := builtinPluginLabel(c.Locale(), manifest.ID, manifest.Name)
-					if menu.Item(name).ID(manifest.ID).Disabled(state.busy || d.pluginUI.settings.busy).Chosen() {
-						d.remotePluginCommand("restore_bundled_provider", map[string]string{"id": manifest.ID})
-					}
-				}
-			}).MinWidth(0).Shrink(1).Clip().Tooltip(t("restore_builtin")).AlignItems(ui.Center).Justify(ui.Center)
-		})
+	if state.loaded && !state.details.ActivationAllowed {
+		settingsLine(c.Key("safe-mode"), t("plugin_safe_mode"))
 	}
-	for _, provider := range state.details.Providers {
-		row := c.Key(provider.Manifest.ID)
-		d.pluginPackageRow(row, layout, plugins.Package{Manifest: provider.Manifest, Builtin: provider.Bundled}, func() {
-			action := "enable"
-			if provider.Enabled {
-				action = "disable"
+	for _, builtin := range []bool{true, false} {
+		d.pluginOriginHeading(c, builtin)
+		for _, provider := range state.details.Providers {
+			if provider.Bundled == builtin {
+				d.remotePluginRow(c.Key(provider.Generation), layout, state, provider)
 			}
-			layout.button(row.Key("toggle-plugin"), 0, appLabel(c, "plugins."+action), nil, !state.admin || state.busy || d.pluginUI.settings.busy).OnClick(func() {
-				d.remotePluginCommand("set_provider_enabled", automation.ProviderToggle{
-					ID: provider.Manifest.ID, Generation: provider.Generation, Enabled: !provider.Enabled,
-				})
-			})
-			if !provider.Bundled || provider.InstallationID != "" {
-				layout.button(row.Key("remove-plugin"), 1, t("uninstall_plugin"), nil, !state.admin || state.busy || d.pluginUI.settings.busy).OnClick(func() {
-					state.remove, state.uninstall = provider, true
-				})
-			} else {
-				layout.empty(row.Key("remove-plugin-slot"), 1)
-			}
-		})
+		}
 	}
 	if state.uninstall {
 		name := settingsPluginTitle(c.Locale(), plugins.Package{Manifest: state.remove.Manifest, Builtin: state.remove.Bundled})
@@ -85,6 +63,31 @@ func (d *Desktop) remotePluginList(c *ui.Context) {
 			d.remotePluginCommand("remove_provider", automation.ProviderRequest{ID: state.remove.Manifest.ID, Generation: state.remove.Generation})
 		}
 	}
+}
+
+func (d *Desktop) remotePluginRow(c *ui.Context, layout settingsRecordLayout, state *remotePluginState, provider automation.ProviderInfo) {
+	pkg := plugins.Package{Manifest: provider.Manifest, Builtin: provider.Bundled, Enabled: provider.Enabled, Problem: provider.Problem}
+	d.pluginPackageRow(c, layout, pkg, provider.Active, func() {
+		action := "enable"
+		if provider.Enabled {
+			action = "disable"
+		}
+		busy := !state.admin || state.busy || d.pluginUI.settings.busy
+		layout.button(c.Key("toggle-plugin"), 0, appLabel(c, "plugins."+action), nil,
+			busy || provider.Displaced || !provider.Enabled && (!state.details.ActivationAllowed || provider.Problem == plugins.ProtocolMismatch)).
+			OnClick(func() {
+				d.remotePluginCommand("set_provider_enabled", automation.ProviderToggle{
+					ID: provider.Manifest.ID, Generation: provider.Generation, Enabled: !provider.Enabled,
+				})
+			})
+		if provider.Bundled {
+			layout.empty(c.Key("remove-plugin-slot"), 1)
+			return
+		}
+		layout.button(c.Key("remove-plugin"), 1, settingsLabel(c, "settings.uninstall_plugin"), nil, busy).OnClick(func() {
+			state.remove, state.uninstall = provider, true
+		})
+	})
 }
 
 func (d *Desktop) remotePluginCommand(tool string, args any) {

@@ -1,0 +1,101 @@
+---
+title: Runtime and Package Registration
+---
+classDiagram
+    direction TB
+
+    class Platform["MyGo framework"] {
+        Controls
+        Platform primitives
+        Processes and event dispatch
+    }
+    class Desktop {
+        +RenderWorkspace()
+        +ShowStartupFailures(report)
+        +RenderRegisteredView()
+        +PublishWindowUpdate()
+    }
+    class Headless {
+        +Run()
+        +PublishReadiness(report)
+    }
+    class Runtime["host.Runtime"] {
+        +Open(startupMode)
+        +Session(ctx, id)
+        +CloseWorkspace(id)
+        +Close()
+    }
+    class PluginHost["plugins.Host"] {
+        +OpenHost(ctx, stateDir, safeMode)
+        +PrepareInstall(path)
+        +Install(path, expected)
+        +SetEnabledExpected(id, generation, enabled)
+        +RemoveExpected(id, generation)
+        +StartupReport()
+        +Snapshot()
+    }
+    class Snapshot["plugins.Snapshot"] {
+        Revision
+        Effective active registrations
+        Package diagnostics
+        +Contributions()
+    }
+    class Package["plugins.Package"] {
+        InstallationID
+        Generation
+        Saved enablement
+        Origin
+    }
+    class StartupAttempt {
+        Pending flag
+        Confirmed installation and generation
+    }
+    class StartupReport {
+        Startup mode and completion state
+        Confirmed failures and recovery results
+    }
+    class Manifest["sdk.Manifest"] {
+        ID
+        Version
+        Protocol
+        Target executables
+    }
+    class Contributions {
+        Views and native bindings
+        Commands and capabilities
+        Settings and types
+        Event subscriptions
+    }
+    class Assets {
+        Icons and locales
+        Private dependencies
+        Verified render input digests
+    }
+    class Worker["SDK worker"] {
+        +Serve(ctx, id, version, register)
+    }
+    class SharedViews["Shared native views"] {
+        File panes
+        Settings rows
+        Registered routes
+    }
+
+    Desktop --> Runtime : opens shared core
+    Headless --> Runtime : opens shared core
+    Desktop --> StartupReport : one failure dialog
+    Headless --> StartupReport : readiness and details
+    Desktop --> SharedViews : renders declarations
+    SharedViews --> Platform : native controls
+    Runtime *-- PluginHost : one host state directory
+    PluginHost --> Platform : isolated process
+    PluginHost *-- Snapshot : publishes committed revision
+    PluginHost --> StartupAttempt : records and reconciles failures
+    Snapshot o-- Package : installed state
+    PluginHost --> StartupReport : current startup outcomes
+    Package *-- Manifest
+    Package *-- Assets
+    Manifest *-- Contributions
+    Manifest --> Worker : target executable
+    PluginHost --> Worker : isolated per-package check
+    SharedViews --> Snapshot : active contributions
+    SharedViews --> Assets : read declared resources

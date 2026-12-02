@@ -1,34 +1,40 @@
 package bundles
 
 import (
-	"embed"
+	"encoding/json"
 	"errors"
 	"io/fs"
 	"runtime"
+
+	"github.com/lcgamedevelop/GAsset/src/sdk"
 )
 
-//go:embed payload
-var payload embed.FS
+type Archive struct {
+	Manifest sdk.Manifest
+	Data     []byte
+	Err      error
+}
 
-func Read() ([][]byte, error) {
-	directory := "payload/" + runtime.GOOS + "-" + runtime.GOARCH
-	entries, err := payload.ReadDir(directory)
+func Read() ([]Archive, error) {
+	directory := "payload/" + runtime.GOOS + "-" + runtime.GOARCH + "/"
+	index, err := payload.ReadFile(directory + "catalog.json")
+	if errors.Is(err, fs.ErrNotExist) {
+		return nil, nil
+	}
 	if err != nil {
-		if errors.Is(err, fs.ErrNotExist) {
-			return nil, nil
-		}
 		return nil, err
 	}
-	var archives [][]byte
-	for _, entry := range entries {
-		if entry.IsDir() {
-			continue
+	var manifests []sdk.Manifest
+	if err := json.Unmarshal(index, &manifests); err != nil {
+		return nil, err
+	}
+	archives := make([]Archive, 0, len(manifests))
+	for _, manifest := range manifests {
+		if !fs.ValidPath(manifest.ID) || manifest.ID == "." {
+			return nil, errors.New("invalid built-in package identifier")
 		}
-		data, err := payload.ReadFile(directory + "/" + entry.Name())
-		if err != nil {
-			return nil, err
-		}
-		archives = append(archives, data)
+		data, err := payload.ReadFile(directory + manifest.ID + ".zip")
+		archives = append(archives, Archive{Manifest: manifest, Data: data, Err: err})
 	}
 	return archives, nil
 }

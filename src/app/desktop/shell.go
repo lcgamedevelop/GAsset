@@ -1,47 +1,64 @@
 package desktop
 
 import (
+	"slices"
+	"strings"
+
 	"github.com/egoist/mygo/ui"
 	"github.com/lcgamedevelop/GAsset/src/framework/plugins"
 	"github.com/lcgamedevelop/GAsset/src/framework/preferences"
 )
 
-var shellFeatures = []struct {
-	id     string
-	title  string
-	typeID string
-}{
-	{"files", "Files", ""},
-	{"artboards", "UI Preview", "artboard"},
-	{"class-diagrams", "Class Diagrams", "class"},
-	{"mind-maps", "Mind Maps", "mindmap"},
-	{"git", "Version Control", ""},
+type shellFeature struct {
+	id, title, typeID string
+	builtin           bool
+	index             int
+}
+
+const workspaceOverviewPage = "workspace/overview"
+
+func (d *Desktop) shellFeatures() []shellFeature {
+	if view, remote := d.remote.views[d.remote.active]; remote {
+		var features []shellFeature
+		if view.git.files {
+			features = append(features, shellFeature{id: "files", title: "Files", builtin: true})
+		}
+		if view.git.generation != "" {
+			features = append(features, shellFeature{id: "git", title: "Version Control", builtin: true})
+		}
+		return features
+	}
+	if d.providers == nil {
+		return []shellFeature{{id: "files", title: "Files", builtin: true}}
+	}
+	var features []shellFeature
+	for _, view := range d.providers.Contributions() {
+		if !view.Navigation {
+			continue
+		}
+		feature := shellFeature{id: view.Owner.ProviderID, title: view.Label, index: view.Index, builtin: view.Builtin}
+		if view.Kind == "files" {
+			feature.id = "files"
+		}
+		if len(view.TypeIDs) != 0 {
+			feature.typeID = view.TypeIDs[0]
+		}
+		features = append(features, feature)
+	}
+	slices.SortFunc(features, func(a, b shellFeature) int {
+		if a.index != b.index {
+			return a.index - b.index
+		}
+		return strings.Compare(a.id, b.id)
+	})
+	return features
 }
 
 func (d *Desktop) featureAvailable(id string) bool {
-	available, _ := d.featureStatus(id)
-	return available
-}
-
-func (d *Desktop) featureStatus(id string) (available, builtin bool) {
-	if view, remote := d.remote.views[d.remote.active]; remote {
-		switch id {
-		case "", "files":
-			return true, true
-		case "git":
-			return view.git.generation != "", true
-		default:
-			return false, false
-		}
+	if id == "" {
+		id = "files"
 	}
-	if id == "" || id == "files" {
-		return d.providers == nil || d.providers.ExplorerGeneration() != "", true
-	}
-	if d.providers == nil {
-		return false, false
-	}
-	provider, available := d.providers.Find(id)
-	return available, provider.Builtin
+	return slices.ContainsFunc(d.shellFeatures(), func(feature shellFeature) bool { return feature.id == id })
 }
 
 func (d *Desktop) workspaceContent(c *ui.Context, width, height float32) {
@@ -54,15 +71,37 @@ func (d *Desktop) workspaceContent(c *ui.Context, width, height float32) {
 		d.content(c, width, height)
 		return
 	}
-	ui.Column(c.Key("workspace-overview")).Fill().Gap(10).Padding(16).Children(func() {
-		ui.Text(c, workspace.Name).TextColor(c.Theme().Accent)
-		for _, root := range workspace.Roots {
-			ui.Row(c.Key(root.ID)).FillWidth().AlignItems(ui.Center).Gap(8).Children(func() {
-				ui.Text(c, root.Label()).SingleLine()
-				ui.Spacer(c)
-				ui.Text(c, root.Path).MinWidth(0).SingleLine().TextColor(c.Theme().TextMuted)
+	ui.Column(c.Key(workspaceOverviewPage)).Fill().Gap(10).Padding(16).Children(func() {
+		ui.Row(c.Key("header")).FillWidth().AlignItems(ui.Center).Gap(8).Children(func() {
+			ui.Text(c.Key("workspace"), workspace.Name).Grow(1).MinWidth(0).SingleLine().FontSize(18).Bold()
+			settingsButton(c.Key("workspace-settings"), appLabel(c, "workspace.overview.settings")).OnClick(func() {
+				d.openSettings()
+				d.selectSettingsPage("workspaces")
 			})
+			settingsButton(c.Key("manage-plugins"), appLabel(c, "plugins.startup.manage")).OnClick(func() {
+				d.openSettings()
+				d.selectSettingsPage("plugin_overview")
+			})
+		})
+		settingsRowDivider(c.Key("header-rule"))
+		ui.Row(c.Key("mount-actions")).FillWidth().AlignItems(ui.Center).Gap(8).Children(func() {
+			ui.Text(c.Key("heading"), appLabel(c, "workspace.overview.mounts")).Grow(1).MinWidth(0).Wrap().Bold()
+			session := d.readyWorkspaceSession(workspace.ID)
+			settingsButton(c.Key("mount-folder"), appLabel(c, "workspace.overview.mount")).Disabled(session == nil || d.workspaceChange != nil).
+				OnClick(func() { d.chooseWorkspaceMount(session, "") })
+		})
+		if len(workspace.Roots) == 0 {
+			ui.Text(c.Key("no-folders"), appLabel(c, "workspace.overview.empty")).Wrap().TextColor(c.Theme().TextMuted)
 		}
+		ui.Scroll(c.Key("folders")).FillWidth().Grow(1).MinHeight(0).Children(func() {
+			for _, root := range workspace.Roots {
+				ui.Row(c.Key(root.ID)).FillWidth().MinHeight(42).AlignItems(ui.Center).Gap(8).Children(func() {
+					d.applicationIcon(c, "folder", 16)
+					ui.Text(c.Key("name"), root.Label()).Grow(1).MinWidth(0).SingleLine()
+					ui.Text(c.Key("path"), root.Path).MinWidth(0).SingleLine().TextColor(c.Theme().TextMuted)
+				})
+			}
+		})
 	})
 }
 

@@ -30,13 +30,12 @@ type Host struct {
 	packages     []Package
 	revision     string
 	pending      []CleanupRecord
-	builtins     []Package
 	bundles      []packageBundle
 	workers      map[workerKey]*worker
 	closedScopes map[string]bool
 	unity        *UnityService
 
-	startEmbedded func(func() error) error
+	startup StartupReport
 }
 
 type workerKey struct{ scope, plugin string }
@@ -51,126 +50,6 @@ type worker struct {
 	publishing sync.WaitGroup
 }
 
-func OpenHost(ctx context.Context, stateDir, executable string) (*Host, error) {
-	directory, err := filepath.Abs(filepath.Join(stateDir, "providers"))
-	if err != nil {
-		return nil, err
-	}
-	if err := os.MkdirAll(directory, 0o700); err != nil {
-		return nil, err
-	}
-	host := &Host{ctx: ctx, directory: directory, workers: make(map[workerKey]*worker), closedScopes: make(map[string]bool)}
-	host.unity = openUnityService(stateDir, host)
-	host.bundles, err = readBundles()
-	if err != nil {
-		return nil, err
-	}
-	bundled := builtinPackages(executable)
-	for index := range bundled {
-		icons, err := readResourceIcons(ctx, bundledResourceIcons, bundled[index].Types, true)
-		if err != nil {
-			return nil, err
-		}
-		bundled[index].resourceIcons = icons
-	}
-	host.builtins = bundled
-	data, err := os.ReadFile(filepath.Join(directory, "packages.json"))
-	if errors.Is(err, os.ErrNotExist) {
-		host.packages = slices.Clone(bundled)
-		for index := range host.packages {
-			host.packages[index].Generation = rand.Text()
-		}
-		for _, bundle := range host.bundles {
-			pkg, err := host.stagePackage(bundle.archive, bundle.manifest, true)
-			if err != nil {
-				return nil, err
-			}
-			host.packages = append(host.packages, pkg)
-		}
-		host.revision = rand.Text()
-		if err := host.save(host.packages, host.revision, nil); err != nil {
-			return nil, err
-		}
-		return host, nil
-	}
-	if err != nil {
-		return nil, err
-	}
-	registry, needsExplorer, err := readPackageRegistry(data)
-	if err != nil {
-		return nil, err
-	}
-	installed := registry.Packages
-	pending := slices.Clone(registry.Cleanup)
-	var staged []CleanupRecord
-	saved := false
-	defer func() {
-		if !saved {
-			for _, record := range staged {
-				_ = host.discard(record)
-			}
-		}
-	}()
-	registryChanged := needsExplorer || registry.Revision == ""
-	if needsExplorer && packageIndex(installed, ExplorerID) < 0 {
-		installed = append(installed, explorerPackage())
-	}
-	for index := range installed {
-		if installed[index].Builtin {
-			prior := installed[index]
-			if bundle, ok := host.bundle(prior.ID); ok && (prior.Source == "" || gitBundleUpgrade(prior, bundle.manifest)) {
-				pkg, err := host.stagePackage(bundle.archive, bundle.manifest, true)
-				if err != nil {
-					return nil, err
-				}
-				if retired := cleanupFor(prior); retired.InstallationID != "" {
-					pending = append(pending, retired)
-				}
-				staged = append(staged, cleanupFor(pkg))
-				pkg.Enabled = prior.Enabled
-				installed[index] = pkg
-				registryChanged = true
-			}
-			if bundledIndex := packageIndex(bundled, installed[index].ID); bundledIndex >= 0 {
-				if !reflect.DeepEqual(installed[index].Manifest, bundled[bundledIndex].Manifest) {
-					installed[index].Generation = rand.Text()
-					registryChanged = true
-				}
-				installed[index].Manifest = bundled[bundledIndex].Manifest
-				installed[index].resourceIcons = bundled[bundledIndex].resourceIcons
-			}
-		}
-		if installed[index].Source != "" && installed[index].resourceIcons == nil {
-			installed[index].resourceIcons = host.restoreResourceIcons(installed[index])
-		}
-		if installed[index].Generation == "" {
-			installed[index].Generation = rand.Text()
-			registryChanged = true
-		}
-	}
-	host.packages, host.pending, host.revision = installed, pending, registry.Revision
-	if registryChanged {
-		host.revision = rand.Text()
-		if err := host.save(installed, host.revision, host.pending); err != nil {
-			return nil, err
-		}
-	}
-	saved = true
-	for _, record := range slices.Clone(host.pending) {
-		_ = host.cleanup(record)
-	}
-	return host, nil
-}
-
-func gitBundleUpgrade(current Package, bundled sdk.Manifest) bool {
-	if current.ID != "git" || bundled.Version == current.Version {
-		return false
-	}
-	return current.Version == "1.2.0" || sdk.SupportsGitComparison(bundled.Actions) && (!sdk.SupportsGitComparison(current.Actions) || current.Version == "1.1.0") ||
-		slices.Contains(bundled.Actions, sdk.GitBranchesAction) && !slices.Contains(current.Actions, sdk.GitBranchesAction) ||
-		sdk.SupportsSVN(bundled.Actions) && !sdk.SupportsSVN(current.Actions)
-}
-
 func (h *Host) Packages() []Package {
 	h.mu.RLock()
 	defer h.mu.RUnlock()
@@ -183,6 +62,9 @@ func clonePackages(source []Package) []Package {
 	_ = json.Unmarshal(data, &packages)
 	for index := range packages {
 		packages[index].resourceIcons = source[index].resourceIcons
+		packages[index].locales = source[index].locales
+		packages[index].icon = source[index].icon
+		packages[index].paused = source[index].paused
 	}
 	return packages
 }
@@ -207,7 +89,7 @@ func (h *Host) Find(provider string) (Package, bool) {
 	h.mu.RLock()
 	defer h.mu.RUnlock()
 	for _, candidate := range h.packages {
-		if candidate.Enabled && candidate.ID == provider {
+		if candidate.ID == provider && candidate.Active() {
 			data, _ := json.Marshal(candidate)
 			var snapshot Package
 			_ = json.Unmarshal(data, &snapshot)
@@ -241,22 +123,45 @@ func ReadPackage(path string) (Candidate, error) {
 	}
 	manifest, err := manifestFromArchive(archive)
 	if err == nil {
-		_, err = readResourceIcons(context.Background(), archive, manifest.Types, true)
+		pkg := Package{Manifest: manifest}
+		err = readPackagePresentation(context.Background(), archive, &pkg)
 	}
 	return Candidate{Manifest: manifest, digest: digest}, err
 }
 
 func (h *Host) PrepareInstall(path string) (Candidate, error) {
+	if !h.CanActivate() {
+		return Candidate{}, errors.New("plugin activation is suspended in safe mode")
+	}
 	candidate, err := ReadPackage(path)
 	if err != nil {
 		return Candidate{}, err
 	}
+	if err := h.validateExternal(candidate.Manifest); err != nil {
+		return Candidate{}, err
+	}
 	for _, plugin := range h.Packages() {
-		if plugin.ID == candidate.ID {
+		if plugin.ID == candidate.ID && !plugin.Displaced {
 			candidate.ExpectedGeneration = plugin.Generation
 		}
 	}
 	return candidate, nil
+}
+
+func (h *Host) CanActivate() bool { return !h.startup.SafeMode }
+
+func (h *Host) validateExternal(manifest sdk.Manifest) error {
+	if h.reserved(manifest.ID) || slices.ContainsFunc(h.Packages(), func(pkg Package) bool { return pkg.ID == manifest.ID && pkg.Builtin }) {
+		return errors.New("plugin identifier is reserved for a built-in package")
+	}
+	if len(manifest.Bindings) > 0 || slices.ContainsFunc(manifest.Views, func(view sdk.UIContribution) bool { return view.Kind != "collection" }) ||
+		slices.ContainsFunc(manifest.Settings, func(page sdk.SettingsPage) bool { return page.Kind == "unity" }) {
+		return errors.New("external package requests a reserved core binding")
+	}
+	if manifest.ID == "files" && slices.ContainsFunc(manifest.Views, func(view sdk.UIContribution) bool { return view.Navigation }) {
+		return errors.New("external package uses a reserved workspace route")
+	}
+	return nil
 }
 
 func readArchive(file *os.File, dst io.Writer) (int64, [sha256.Size]byte, error) {
@@ -273,6 +178,9 @@ func readArchive(file *os.File, dst io.Writer) (int64, [sha256.Size]byte, error)
 func (h *Host) Install(archivePath string, expected Candidate) error {
 	h.edit.Lock()
 	defer h.edit.Unlock()
+	if !h.CanActivate() {
+		return errors.New("plugin activation is suspended in safe mode")
+	}
 	file, err := os.Open(archivePath)
 	if err != nil {
 		return err
@@ -302,6 +210,9 @@ func (h *Host) Install(archivePath string, expected Candidate) error {
 	if !reflect.DeepEqual(manifest, expected.Manifest) {
 		return errors.New("package changed after confirmation")
 	}
+	if err := h.validateExternal(manifest); err != nil {
+		return err
+	}
 	next := h.Packages()
 	index := packageIndex(next, manifest.ID)
 	generation := ""
@@ -311,7 +222,7 @@ func (h *Host) Install(archivePath string, expected Candidate) error {
 	if generation != expected.ExpectedGeneration {
 		return errors.New("provider changed after package confirmation")
 	}
-	plugin, err := h.stagePackage(archive, manifest, false)
+	plugin, err := h.stagePackage(archive, manifest, false, true)
 	if err != nil {
 		return err
 	}
@@ -326,6 +237,7 @@ func (h *Host) Install(archivePath string, expected Candidate) error {
 		next = append(next, plugin)
 	} else {
 		previous = next[index]
+		plugin.Enabled = previous.Enabled
 		next[index] = plugin
 	}
 	if err := h.publish(next, manifest.ID, cleanupFor(previous)); err != nil {
@@ -372,17 +284,37 @@ func (h *Host) setEnabled(id, generation string, enabled bool) error {
 	if generation != "" && next[index].Generation != generation {
 		return errors.New("provider generation changed")
 	}
-	if next[index].Enabled == enabled {
+	current := next[index]
+	if current.Enabled == enabled && (!enabled || current.Active()) {
 		return nil
 	}
-	if enabled && next[index].Source != "" {
-		if err := h.probe(next[index]); err != nil {
-			return err
+	var retired, staged CleanupRecord
+	if enabled {
+		if !h.CanActivate() {
+			return errors.New("plugin activation is suspended in safe mode")
 		}
+		if !current.Builtin && current.Protocol != sdk.ProtocolVersion {
+			return errors.New("plugin needs a matching SDK package")
+		}
+		checked, reason := h.checkStartupPackage(current)
+		if reason != "" {
+			return fmt.Errorf("plugin activation failed: %s", reason)
+		}
+		if checked.InstallationID != current.InstallationID {
+			retired = cleanupFor(current)
+			staged = cleanupFor(checked)
+		}
+		checked.Problem, checked.paused = "", false
+		next[index] = checked
 	}
 	next[index].Enabled = enabled
 	next[index].Generation = rand.Text()
-	return h.publish(next, id, CleanupRecord{})
+	if err := h.publish(next, id, retired); err != nil {
+		_ = h.discard(staged)
+		return err
+	}
+	_ = h.cleanup(retired)
+	return nil
 }
 
 func (h *Host) Remove(id string) error {
@@ -402,6 +334,9 @@ func (h *Host) remove(id, generation string) (Removal, error) {
 	defer h.edit.Unlock()
 	next := h.Packages()
 	index := packageIndex(next, id)
+	if generation != "" {
+		index = slices.IndexFunc(next, func(pkg Package) bool { return pkg.ID == id && pkg.Generation == generation })
+	}
 	if index < 0 {
 		return Removal{}, errors.New("choose an installed package")
 	}
@@ -409,55 +344,18 @@ func (h *Host) remove(id, generation string) (Removal, error) {
 		return Removal{}, errors.New("provider generation changed")
 	}
 	removed := next[index]
+	if removed.Builtin {
+		return Removal{}, errors.New("built-in plugins can only be disabled")
+	}
 	next = slices.Delete(next, index, index+1)
 	record := cleanupFor(removed)
+	if removed.Displaced {
+		id = ""
+	}
 	if err := h.publish(next, id, record); err != nil {
 		return Removal{}, err
 	}
 	return Removal{Removed: true, InstallationID: record.InstallationID, CleanupPending: h.cleanup(record) != nil}, nil
-}
-
-func (h *Host) RestorableBundles() []Package {
-	installed := h.Packages()
-	var result []Package
-	for _, provider := range clonePackages(h.builtins) {
-		if packageIndex(installed, provider.ID) < 0 {
-			result = append(result, provider)
-		}
-	}
-	for _, bundle := range h.bundles {
-		if packageIndex(installed, bundle.manifest.ID) < 0 {
-			result = append(result, Package{Manifest: bundle.manifest, Builtin: true})
-		}
-	}
-	return result
-}
-
-func (h *Host) RestoreBundled(id string) error {
-	h.edit.Lock()
-	defer h.edit.Unlock()
-	next := h.Packages()
-	if packageIndex(next, id) >= 0 {
-		return errors.New("provider is already installed")
-	}
-	if bundle, ok := h.bundle(id); ok {
-		pkg, err := h.stagePackage(bundle.archive, bundle.manifest, true)
-		if err != nil {
-			return err
-		}
-		if err := h.publish(append(next, pkg), id, CleanupRecord{}); err != nil {
-			_ = h.discard(cleanupFor(pkg))
-			return err
-		}
-		return nil
-	}
-	for _, provider := range h.builtins {
-		if provider.ID == id {
-			provider.Generation = rand.Text()
-			return h.publish(append(next, provider), id, CleanupRecord{})
-		}
-	}
-	return errors.New("unknown bundled provider")
 }
 
 func (h *Host) publish(next []Package, id string, cleanup CleanupRecord) error {
@@ -476,14 +374,17 @@ func (h *Host) publish(next []Package, id string, cleanup CleanupRecord) error {
 		return err
 	}
 	h.packages, h.revision, h.pending = next, revision, pending
-	retired := h.retire("", id)
+	var retired []*worker
+	if id != "" {
+		retired = h.retire("", id)
+	}
 	h.mu.Unlock()
 	drain(retired)
 	return nil
 }
 
 func (h *Host) save(packages []Package, revision string, cleanup []CleanupRecord) error {
-	jsonData, err := json.MarshalIndent(packageRegistry{Version: 1, Packages: packages, Revision: revision, Cleanup: cleanup}, "", "  ")
+	jsonData, err := json.MarshalIndent(packageRegistry{Version: registryVersion, Packages: packages, Revision: revision, Cleanup: cleanup}, "", "  ")
 	if err != nil {
 		return err
 	}
@@ -494,7 +395,7 @@ func (h *Host) save(packages []Package, revision string, cleanup []CleanupRecord
 }
 
 func packageIndex(packages []Package, id string) int {
-	return slices.IndexFunc(packages, func(item Package) bool { return item.ID == id })
+	return slices.IndexFunc(packages, func(item Package) bool { return item.ID == id && !item.Displaced })
 }
 
 func (h *Host) Call(ctx context.Context, scope, provider, action string, args any, out any) error {
@@ -531,7 +432,7 @@ func (h *Host) CallOwned(ctx context.Context, owner sdk.OwnerRef, action string,
 	h.mu.RLock()
 	defer h.mu.RUnlock()
 	index := packageIndex(h.packages, owner.ProviderID)
-	if index < 0 || !h.packages[index].Enabled || h.packages[index].Generation != entry.generation ||
+	if index < 0 || !h.packages[index].Active() || h.packages[index].Generation != entry.generation ||
 		h.closedScopes[owner.Scope] || ctx.Err() != nil {
 		return errors.New("provider result belongs to an expired generation")
 	}
@@ -557,7 +458,7 @@ func (h *Host) acquireExpected(ctx context.Context, key workerKey, action, gener
 		return nil, errors.New("provider workspace scope is closed")
 	}
 	index := packageIndex(h.packages, key.plugin)
-	if index < 0 || !h.packages[index].Enabled || !slices.Contains(h.packages[index].Actions, action) ||
+	if index < 0 || !h.packages[index].Active() || !slices.Contains(h.packages[index].Actions, action) ||
 		generation != "" && h.packages[index].Generation != generation {
 		h.mu.Unlock()
 		return nil, errors.New("provider action is unavailable")
@@ -592,11 +493,6 @@ func (h *Host) acquireExpected(ctx context.Context, key workerKey, action, gener
 	}
 }
 
-// GuardEmbeddedWorkerStarts supplies the runtime's launch guard before the host is used.
-func (h *Host) GuardEmbeddedWorkerStarts(guard func(func() error) error) {
-	h.startEmbedded = guard
-}
-
 func (h *Host) startWorker(plugin Package) *worker {
 	workerCtx, stop := context.WithCancel(h.ctx)
 	entry := &worker{stop: stop, ready: make(chan struct{}), done: make(chan struct{}), generation: plugin.Generation}
@@ -623,17 +519,9 @@ func (h *Host) startWorker(plugin Package) *worker {
 }
 
 func (h *Host) connectWorker(ctx context.Context, plugin Package) (*mcp.ClientSession, <-chan struct{}, error) {
-	executable := plugin.Executables[platform()]
-	var args []string
-	if plugin.Source == "" {
-		args = []string{"--provider", plugin.ID}
-	} else {
-		executable = filepath.Join(plugin.Source, filepath.FromSlash(executable))
-	}
-	cmd := exec.CommandContext(ctx, executable, args...)
-	if plugin.Source != "" {
-		cmd.Dir = plugin.Source
-	}
+	executable := filepath.Join(plugin.Source, filepath.FromSlash(plugin.Executables[platform()]))
+	cmd := exec.CommandContext(ctx, executable)
+	cmd.Dir = plugin.Source
 	configureProviderProcess(cmd)
 	cmd.Stderr = io.Discard
 	input, err := cmd.StdinPipe()
@@ -645,11 +533,7 @@ func (h *Host) connectWorker(ctx context.Context, plugin Package) (*mcp.ClientSe
 		_ = input.Close()
 		return nil, nil, err
 	}
-	start := cmd.Start
-	if plugin.Source == "" && h.startEmbedded != nil {
-		start = func() error { return h.startEmbedded(cmd.Start) }
-	}
-	if err := start(); err != nil {
+	if err := cmd.Start(); err != nil {
 		_ = input.Close()
 		_ = output.Close()
 		return nil, nil, err
@@ -674,6 +558,9 @@ func verifyActions(ctx context.Context, client *mcp.ClientSession, manifest sdk.
 	if initial == nil || initial.ServerInfo == nil || initial.ServerInfo.Name != manifest.ID {
 		return errors.New("provider identity does not match the manifest")
 	}
+	if len(manifest.Actions) == 0 {
+		return nil
+	}
 	tools, err := client.ListTools(ctx, nil)
 	if err != nil {
 		return err
@@ -681,6 +568,13 @@ func verifyActions(ctx context.Context, client *mcp.ClientSession, manifest sdk.
 	for _, action := range manifest.Actions {
 		if !slices.ContainsFunc(tools.Tools, func(tool *mcp.Tool) bool { return tool.Name == action }) {
 			return fmt.Errorf("provider action %q is missing", action)
+		}
+	}
+	for _, command := range manifest.Commands {
+		if !slices.ContainsFunc(tools.Tools, func(tool *mcp.Tool) bool {
+			return tool.Name == command.Action && tool.InputSchema != nil && tool.OutputSchema != nil
+		}) {
+			return fmt.Errorf("public plugin action %q requires input and output schemas", command.Action)
 		}
 	}
 	return nil

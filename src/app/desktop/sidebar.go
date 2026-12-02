@@ -164,11 +164,7 @@ func (d *Desktop) sidebarPlugins(c *ui.Context, width, rowHeight float32) {
 		}
 		ui.Scroll(c.Key("plugin-rows")).FillWidth().Grow(1).MinHeight(0).Gap(sidebarRowGap).
 			TrackScroll(&d.sidebarPluginScroll).ScrollbarStyle(sidebarScrollStyle).Children(func() {
-			for _, feature := range shellFeatures {
-				available, builtin := d.featureStatus(feature.id)
-				if !available {
-					continue
-				}
+			for _, feature := range d.shellFeatures() {
 				ink := c.Theme().TextMuted
 				selected := page == feature.id || feature.id == "files" && page == ""
 				if selected {
@@ -176,7 +172,7 @@ func (d *Desktop) sidebarPlugins(c *ui.Context, width, rowHeight float32) {
 				}
 				label := featureLabel(c, feature.id, feature.title)
 				sidebarButton(c.Key(feature.id), label, width, 0, selected, ink, func() {
-					d.pluginIcon(c, feature.id, builtin)
+					d.pluginIcon(c, feature.id, feature.builtin)
 				}).Height(rowHeight).Disabled(d.session == nil && d.remote.active == "").
 					OnClick(func() { d.openFeature(feature.id, feature.title, feature.typeID) })
 			}

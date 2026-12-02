@@ -19,7 +19,7 @@ func Run(id string) error {
 				result, err := inspect(ctx, id, request)
 				return nil, result, err
 			})
-	case "production-media":
+	case "production-media", sdk.FilesProviderID:
 	default:
 		return fmt.Errorf("unknown provider %q", id)
 	}

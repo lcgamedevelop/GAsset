@@ -144,7 +144,7 @@ func RegisterTools(server *mcp.Server, session *library.Session, files *library.
 	refresh := func() {
 		lock.Lock()
 		defer lock.Unlock()
-		provider, enabled := providers.Find(ProviderID)
+		provider, enabled := providers.Binding(sdk.BindingVersionControl)
 		if !enabled || !slices.ContainsFunc(provider.Views, func(view sdk.UIContribution) bool {
 			return view.Kind == "repository"
 		}) {

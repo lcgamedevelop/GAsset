@@ -32,11 +32,7 @@ func TestProjectRegistrationScopePersistenceAndConcurrentDuplicate(t *testing.T)
 		t.Fatal(err)
 	}
 	state := t.TempDir()
-	executable, err := os.Executable()
-	if err != nil {
-		t.Fatal(err)
-	}
-	host, err := plugins.OpenHost(ctx, state, executable)
+	host, err := plugins.OpenHost(ctx, state, false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -125,11 +121,7 @@ func TestWorkspaceMCPRegistrationRoundTrip(t *testing.T) {
 		t.Fatal(err)
 	}
 	state := t.TempDir()
-	executable, err := os.Executable()
-	if err != nil {
-		t.Fatal(err)
-	}
-	host, err := plugins.OpenHost(ctx, state, executable)
+	host, err := plugins.OpenHost(ctx, state, false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -198,11 +190,7 @@ func TestWorkspaceDiscoveryAndBatchRegistration(t *testing.T) {
 		t.Fatal(err)
 	}
 	state := t.TempDir()
-	executable, err := os.Executable()
-	if err != nil {
-		t.Fatal(err)
-	}
-	providerHost, err := plugins.OpenHost(ctx, state, executable)
+	providerHost, err := plugins.OpenHost(ctx, state, false)
 	if err != nil {
 		t.Fatal(err)
 	}

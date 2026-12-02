@@ -3,8 +3,6 @@ package previewmedia
 import (
 	"bytes"
 	"context"
-	"crypto/sha256"
-	"encoding/hex"
 	"errors"
 	"fmt"
 	"io"
@@ -17,7 +15,6 @@ import (
 	"time"
 
 	dds "github.com/kaiser-chris/dds-go"
-	"github.com/lcgamedevelop/GAsset/src/framework/library"
 	"github.com/lcgamedevelop/GAsset/src/framework/media"
 	"github.com/lcgamedevelop/GAsset/src/sdk"
 )
@@ -201,62 +198,18 @@ func (b *limitedBuffer) Write(p []byte) (int, error) {
 var decoder = sync.OnceValues(prepareDecoder)
 
 func prepareDecoder() (string, error) {
+	executable, err := os.Executable()
+	if err != nil {
+		return "", err
+	}
 	filename := "ffmpeg"
 	if runtime.GOOS == "windows" {
 		filename += ".exe"
 	}
-	directory := "payload/" + runtime.GOOS + "-" + runtime.GOARCH + "/"
-	data, err := payload.ReadFile(directory + filename)
-	if err != nil {
+	decoder := filepath.Join(filepath.Dir(executable), filename)
+	info, err := os.Lstat(decoder)
+	if err != nil || !info.Mode().IsRegular() {
 		return "", errors.New("the packaged media decoder is unavailable")
 	}
-	digest := sha256.Sum256(data)
-	cache, err := os.UserCacheDir()
-	if err != nil {
-		return "", err
-	}
-	targetDir := filepath.Join(cache, "GAsset", "media-decoder", hex.EncodeToString(digest[:]))
-	if err := os.MkdirAll(targetDir, 0o700); err != nil {
-		return "", err
-	}
-	target := filepath.Join(targetDir, filename)
-	valid := func() bool {
-		info, err := os.Lstat(target)
-		if err != nil || !info.Mode().IsRegular() || info.Size() != int64(len(data)) {
-			return false
-		}
-		existing, err := os.Open(target)
-		if err != nil {
-			return false
-		}
-		defer existing.Close()
-		hash := sha256.New()
-		_, err = io.Copy(hash, existing)
-		return err == nil && bytes.Equal(hash.Sum(nil), digest[:])
-	}
-	if !valid() {
-		err := library.ReplaceFile(target, func(file *os.File) error {
-			if _, err := file.Write(data); err != nil {
-				return err
-			}
-			return file.Chmod(0o700)
-		})
-		if err != nil && !valid() {
-			return "", err
-		}
-	}
-	notice, err := payload.ReadFile(directory + "build.txt")
-	if err != nil {
-		return "", err
-	}
-	noticePath := filepath.Join(targetDir, "FFmpeg-NOTICE.txt")
-	if existing, _ := os.ReadFile(noticePath); !bytes.Equal(existing, notice) {
-		if err := library.ReplaceFile(noticePath, func(file *os.File) error {
-			_, err := file.Write(notice)
-			return err
-		}); err != nil {
-			return "", err
-		}
-	}
-	return target, nil
+	return decoder, nil
 }

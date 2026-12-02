@@ -335,6 +335,7 @@ func newWorkspaceRoute(session *library.Session, files *library.Files, providers
 	if session.Catalog != nil {
 		registerFileViewTools(commands, views, fileScope)
 	}
+	pluginCommands := registerPluginCommands(commands, session, providers, writes)
 	explorer := registerExplorerTools(commands, fileScope, views, files, providers, options, writes)
 	var workspace func()
 	if options.WorkspaceTools != nil {
@@ -358,6 +359,7 @@ func newWorkspaceRoute(session *library.Session, files *library.Files, providers
 				})
 			}
 			explorer()
+			pluginCommands()
 			if workspace != nil {
 				workspace()
 			}
@@ -511,7 +513,7 @@ func register(server *mcp.Server, session *library.Session, files *library.Files
 		func(context.Context, *mcp.CallToolRequest, struct{}) (*mcp.CallToolResult, ProviderResult, error) {
 			result := ProviderResult{Providers: []string{}}
 			for _, provider := range providers.Packages() {
-				if provider.Enabled {
+				if provider.Active() {
 					result.Providers = append(result.Providers, provider.Name)
 				}
 			}
