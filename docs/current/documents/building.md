@@ -11,6 +11,12 @@ node src/build/package.mjs
 
 The package script uses the pinned MyGo CLI, builds the viewer and the built-in plugin ZIPs for the target, and verifies the SQLite and Ghostty runtimes. It builds for the current platform by default. Pass `--target` to select a package. Install `svn` on the host that owns any SVN working copies. [Package script](../../../src/build/package.mjs) · [Plugin archive build](../../../src/build/prepare-providers.mjs) · [Version Control](plugins/version-control.md)
 
+## Reuse Build Artifacts
+
+Prefer one build artifact for each set of source inputs, target platform and architecture, release channel, and build options. Before building again, check the existing artifact and its source snapshot, embedded assets, and build configuration. Reuse a matching artifact for local desktop and headless checks, MCP artboard exports, and repeated acceptance runs. Give each run its own isolated state directory when it needs different settings or fixtures.
+
+Use a new build when a required input or target changes, or when the matching artifact is unavailable. Package and CI checks use the exact candidate and targets required by their workflows. Record the reused artifact path in the existing validation notes. Save the evidence from a temporary build under `build/`, then clear the temporary build when its checks are finished. [Testing and acceptance](testing.md) · [Release workflow](releasing.md#build-and-publish)
+
 ## Build Targets
 
 | Platform | Targets | Delivery |

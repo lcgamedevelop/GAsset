@@ -17,6 +17,8 @@ For branching and release plans, inspect the active branch rules and workflow fi
 
 Produce artboards for affected UI paths in `docs/plans/design/` and a proposed feature mind map in `docs/plans/mindmaps/`. Use the artboards to show actions and visible states. Use the mind map to cover rules, outcomes, and failure paths. Cross-check both before drafting or revising the class diagrams. For changes without UI, trace the caller's inputs, outputs, states, and errors through the proposal and mind map. Link the design sources from the requirement. [Artboard guide](../../../docs/current/documents/ui-design.md) · [Directory layout](../../../docs/current/documents/development.md#documentation-layout-and-migration)
 
+Reuse one matching local build across MCP previews, design reviews, and repeated checks. Keep isolated state for different fixtures. Save the evidence and clear temporary preview builds after their checks. [Build reuse](../../../docs/current/documents/building.md#reuse-build-artifacts)
+
 Use two independent review rounds by default, with different people or independent AI conversations. Give each reviewer the requirement, current draft, relevant code, and contracts. Record findings, impact, and revisions.
 
 1. **Product and interaction.** Walk the artboards from entry to result and match each path to the mind map. Check relevant back, empty, pending, failure, and cancel states. Review usage limits from the caller's perspective for foundation changes. Reconcile gaps in the proposal, artboards, and mind map.
