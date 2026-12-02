@@ -108,7 +108,8 @@ func TestPolicyWritesAreBoundedPersistentAndEnforced(t *testing.T) {
 	if service.Policy() != DefaultPolicy() || service.PolicyError() != nil {
 		t.Fatal("cache defaults unavailable")
 	}
-	policy := Policy{QuotaBytes: MinQuotaBytes, AutoCleanup: true, IntervalSeconds: MinCleanupSeconds}
+	policy := DefaultPolicy()
+	policy.QuotaBytes, policy.AutoCleanup, policy.IntervalSeconds = MinQuotaBytes, true, MinCleanupSeconds
 	if err := service.Configure(ctx, policy); err != nil {
 		t.Fatal(err)
 	}

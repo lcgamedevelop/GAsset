@@ -42,9 +42,11 @@ A workspace session reconciles mounted folders and receives filesystem changes t
 
 The local Files Tree updates affected sibling lists and visible folder metadata after reconciliation. Collapsed and offscreen branches read their current data when displayed. [Incremental Files Tree](incremental-files-tree.md)
 
-The Go client and headless service keep rendered thumbnail PNGs in the application state directory under `cache/thumbnails/workspaces/<workspace_id>/`. Cache Settings shows the selected open workspace's stored file bytes and enabled cache types. **Clean Unused Cache** removes unleased PNGs. **Rebuild Cache** invalidates the selected type for regeneration on the next request. Desktop and MCP call the same scoped service. Sources, the workspace catalog and results, other workspaces, and older unscoped thumbnail files are outside this maintenance scope.
+Files requests content thumbnails for visible grid tiles and File Information. The host stores one generated PNG per content recipe and authorizes each workspace reference separately. Remote Files downloads a bounded, verified PNG from the selected server and retains it locally with its grant and preview revision. [Resource thumbnails](plugins/thumbnail-plugin.md)
 
-The Go application saves cache policy in versioned `cache-settings.json`. The per-workspace quota defaults to 1 GiB and applies when new thumbnails are published. Optional automatic cleanup defaults off and trims the oldest unleased thumbnails in open workspaces at the configured interval. The default interval is 300 seconds. MCP exposes `gasset.framework.cache.stats` and `gasset.framework.cache.settings`. Workspace write access enables `gasset.framework.cache.clean` and `gasset.framework.cache.rebuild`. Application administrators can save policy with `gasset.framework.cache.configure`.
+**Clean Unused Cache** releases the selected workspace's unleased references. **Rebuild Cache** invalidates its references and delivery keys. The next request can reuse a shared object or render it on demand. Both actions keep source files and the catalog. The host also expires legacy workspace PNGs from the previous layout by last use.
+
+Cache policy uses versioned `cache-settings.json`. The quota defaults to 1 GiB per workspace and bounds the downloaded store. The default cleanup interval is 300 seconds. Retention runs on startup and periodically, including closed scopes, with separate 30-day generated and 7-day downloaded defaults. The optional quota cleanup also trims open workspace references. [Cache administration](plugins/thumbnail-plugin.md#mcp)
 
 ## File Changes and Recovery
 

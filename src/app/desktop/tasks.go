@@ -25,7 +25,9 @@ type taskRow struct {
 func (d *Desktop) activeTaskRows() []taskRow {
 	var rows []taskRow
 	if d.runtime != nil {
-		for _, record := range d.runtime.Tasks.Snapshot() {
+		for _, record := range d.runtime.Tasks.SnapshotFor(func(record tasks.Record) bool {
+			return record.Kind != "cache.thumbnail" || record.Owner == ""
+		}) {
 			rows = append(rows, taskRow{Record: record})
 		}
 	}
@@ -146,7 +148,13 @@ func (d *Desktop) taskCell(c *ui.Context, row taskRow, column string) {
 		}
 		settingsButton(c.Key("stop"), label).Disabled(stopping).OnClick(func() {
 			if row.feed == nil {
-				d.runtime.Tasks.Stop(row.ID, nil)
+				if row.Kind == "cache.thumbnail" {
+					d.runtime.Tasks.Stop(row.ID, func(record tasks.Record) bool {
+						return record.Owner == "" && record.Scope == row.Scope
+					})
+				} else {
+					d.runtime.Tasks.Stop(row.ID, nil)
+				}
 			} else {
 				d.stopRemoteTask(row.feed, row.ID)
 			}

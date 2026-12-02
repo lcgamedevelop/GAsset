@@ -118,7 +118,7 @@ func TestBundledRemovalSurvivesRestart(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(host.Packages()) != 8 {
+	if len(host.Packages()) != 9 {
 		t.Fatal("bundled provider set is incomplete")
 	}
 	if err := host.Remove("image-thumbnails"); err != nil {

@@ -2,7 +2,7 @@ package automation
 
 import (
 	"context"
-	"slices"
+	"errors"
 
 	"github.com/lcgamedevelop/GAsset/src/framework/tasks"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
@@ -14,7 +14,8 @@ const (
 )
 
 type TaskStopRequest struct {
-	ID string `json:"task_id" jsonschema:"active attempt ID returned by the task list"`
+	AllDemands bool   `json:"all_demands,omitempty" jsonschema:"host administrators may cancel all demands for a shared render"`
+	ID         string `json:"task_id" jsonschema:"active attempt ID returned by the task list"`
 }
 
 type TaskListResult struct {
@@ -31,7 +32,7 @@ func (h *hostRoutes) registerTasks(commands *mcp.Server) {
 	}
 	remoteTool(commands, h.identity, false, TaskListTool, "List the active tasks visible to the current application grant.",
 		func(_ context.Context, _ struct{}) (TaskListResult, error) {
-			records := slices.DeleteFunc(h.tasks.Snapshot(), func(task tasks.Record) bool { return !h.taskVisible(task) })
+			records := h.tasks.SnapshotFor(h.taskVisible)
 			for i := range records {
 				if !h.taskControllable(records[i]) {
 					records[i].Control = ""
@@ -43,6 +44,17 @@ func (h *hostRoutes) registerTasks(commands *mcp.Server) {
 		})
 	remoteTool(commands, h.identity, false, TaskStopTool, "Request cancellation or pause of an active task using its attempt ID.",
 		func(_ context.Context, request TaskStopRequest) (TaskStopResult, error) {
+			if request.AllDemands {
+				if !h.options.Administration || h.options.Remote.WorkspaceLimit != "" {
+					return TaskStopResult{}, errors.New("permission_denied")
+				}
+				for _, task := range h.tasks.Snapshot() {
+					if task.ID == request.ID && task.Kind == "cache.thumbnail" {
+						return TaskStopResult{Requested: h.tasks.Stop(request.ID, nil)}, nil
+					}
+				}
+				return TaskStopResult{}, nil
+			}
 			return TaskStopResult{Requested: h.tasks.Stop(request.ID, h.taskControllable)}, nil
 		})
 }

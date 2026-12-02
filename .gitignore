@@ -27,3 +27,6 @@ Thumbs.db
 !/src/framework/plugins/bundles/payload/README
 /src/framework/rendering/assets/thumbnail.js
 /src/framework/rendering/assets/diagram-cjk/
+
+/src/plugins/builtin/previewmedia/payload/*/*
+!/src/plugins/builtin/previewmedia/payload/*/README

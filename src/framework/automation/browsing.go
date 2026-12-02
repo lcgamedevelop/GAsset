@@ -112,6 +112,5 @@ func registerBrowsing(server *mcp.Server, session *library.Session, providers *p
 			session.CalculateFolder(entry.RootID, entry.Relative)
 			return nil, library.FolderSummary{State: library.FolderPending}, nil
 		})
-	registerThumbnails(server, session, options)
 	registerCache(server, session, options, writes)
 }

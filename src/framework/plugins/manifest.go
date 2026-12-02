@@ -58,6 +58,12 @@ func builtinPackages(worker string) []Package {
 		})
 		return plugin
 	}
+	thumbnailProvider := func(plugin Package, kindIDs ...string) Package {
+		plugin.Actions = append(plugin.Actions, sdk.ThumbnailCapability)
+		plugin.Capabilities = append(plugin.Capabilities, sdk.Capability{ID: sdk.ThumbnailCapability,
+			Action: sdk.ThumbnailCapability, Types: kindIDs})
+		return plugin
+	}
 	return []Package{
 		comparison(module("class-diagrams", "Class Diagrams", []sdk.ResourceType{
 			{ID: "class", Label: "Mermaid Class Diagram", Extensions: []string{".mmd", ".mermaid"}, Header: "class", Renderer: "mermaid", Icon: "resource-icons/class.svg"},
@@ -70,10 +76,17 @@ func builtinPackages(worker string) []Package {
 			{ID: "artboard", Label: "UI Preview", Extensions: []string{".uipreview"}, Renderer: "uipreview", Icon: "resource-icons/artboard.svg"},
 			{ID: "svg", Label: "SVG", Extensions: []string{".svg"}, Renderer: "svg", Icon: "resource-icons/svg.svg"},
 		}, "inspect"), "artboard"),
-		comparison(module("image-thumbnails", "Image Thumbnails", []sdk.ResourceType{
+		thumbnailProvider(comparison(module("image-thumbnails", "Image Thumbnails", []sdk.ResourceType{
 			{ID: "image", Label: "Image", Extensions: []string{".jpeg", ".jpg", ".png", ".gif", ".webp", ".bmp", ".tif", ".tiff"}, Renderer: "image", Icon: "resource-icons/image.svg"},
 			{ID: "image.ico", Label: "ICO icon", Extensions: []string{".ico"}, Renderer: "image", Icon: "resource-icons/ico.svg"},
-		}, "inspect"), "image", "image.ico"),
+		}, "inspect"), "image", "image.ico"), "image", "image.ico"),
+		thumbnailProvider(module("production-media", "Production Media", []sdk.ResourceType{
+			{ID: "media.photoshop", Label: "Photoshop artwork", Extensions: []string{".psd"}, Icon: "resource-icons/media/artwork.svg"},
+			{ID: "media.texture", Label: "Texture", Extensions: []string{".tga", ".dds"}, Icon: "resource-icons/media/texture.svg"},
+			{ID: "media.hdr", Label: "HDR image", Extensions: []string{".exr", ".hdr"}, Icon: "resource-icons/media/hdr.svg"},
+			{ID: "media.audio", Label: "Audio", Extensions: []string{".wav", ".aif", ".aiff", ".mp3", ".flac", ".ogg", ".opus", ".m4a", ".aac"}, Icon: "resource-icons/media/audio.svg"},
+			{ID: "media.video", Label: "Video", Extensions: []string{".mp4", ".mov", ".webm", ".mkv", ".avi"}, Icon: "resource-icons/media/video.svg"},
+		}), "media.photoshop", "media.texture", "media.hdr", "media.audio", "media.video"),
 		module("unity", "Unity", unityBuiltinTypes(), "inspect"),
 		module("dcc", "DCC", []sdk.ResourceType{
 			{ID: "blender", Label: "Blender Scene", Extensions: []string{".blend"}, Icon: "resource-icons/dcc/blender.svg"},
@@ -193,6 +206,11 @@ func manifestFromArchive(archive *zip.Reader) (sdk.Manifest, error) {
 		if capability.ID == "" || !slices.Contains(manifest.Actions, capability.Action) {
 			return sdk.Manifest{}, errors.New("plugin capability has no declared action")
 		}
+		if capability.PlanAction != "" && (capability.ID != sdk.ThumbnailCapability ||
+			!slices.Contains(manifest.Actions, capability.PlanAction) || capability.Action == capability.PlanAction) {
+			return sdk.Manifest{}, errors.New("thumbnail capability must declare a separate planning action")
+		}
+
 	}
 	if manifest.ID == "git" {
 		if !slices.ContainsFunc(manifest.Views, func(view sdk.UIContribution) bool { return view.Kind == "repository" }) {

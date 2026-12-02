@@ -11,5 +11,7 @@ GAsset distributes third-party code, native runtimes, and artwork under their re
 | GAsset Diagram subsets of Noto Sans SC and KR | [Font provenance](src/viewer/fonts/README.md) · [SIL Open Font License](src/viewer/fonts/OFL.txt) |
 | Inter | [Inter font license](src/viewer/fonts/LICENSE-Inter.txt) |
 | Lucide glyphs from CUI | [Glyph provenance](src/plugins/builtin/artboard/resources/README.md) · [ISC license](src/plugins/builtin/artboard/resources/LICENSE-Lucide.txt) |
+| FFmpeg, supplied as a separate decoder executable | [Pinned archives, sources, and corresponding build recipes](src/build/media-decoder.mjs) · [LGPL 2.1 text](src/plugins/builtin/previewmedia/COPYING.LGPLv2.1). The installed decoder directory includes the exact upstream notices, package hashes, and source references. |
+| DDS decoder | [dds-go v1.0.0](https://github.com/kaiser-chris/dds-go/tree/v1.0.0) · [MIT license](https://github.com/kaiser-chris/dds-go/blob/v1.0.0/LICENSE) |
 
 For each release, prepare the license notices from its actual package contents. Inspect compiled Go modules with `go version -m`, viewer dependencies using the pinned lockfile and bundle inputs, and native downloads using the MyGo manifests. Retain the copyright statements and license texts required for the components distributed with that release. [Native runtime preparation](src/build/prepare-runtime.mjs) · [Viewer build](src/viewer/build.mjs)

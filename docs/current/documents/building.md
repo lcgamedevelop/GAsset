@@ -73,4 +73,4 @@ A verified upload can return an `operation_id` and `undo_token` for `file_operat
 
 ### Headless document thumbnails
 
-Headless GAsset renders Mermaid diagrams, SVG, and `.uipreview` thumbnails in a local Chrome-compatible browser. On Linux, make `chrome-headless-shell` available or set `GASSET_RENDER_BROWSER` to an executable path. The host starts the browser on demand without a display and uses the bundled viewer code. Raster thumbnails use Go image decoding. [Thumbnail providers and settings](plugins/thumbnail-plugin.md)
+Headless GAsset renders Mermaid diagrams, SVG, and `.uipreview` thumbnails in a local Chrome-compatible browser. On Linux, make `chrome-headless-shell` available or set `GASSET_RENDER_BROWSER` to an executable path. The host starts the browser on demand without a display and uses the bundled viewer code. Raster and DDS thumbnails use Go image decoding. The viewer build prepares the pinned FFmpeg executable for the selected package target. Production Media invokes it in its isolated provider on demand. [Media decoder pins and build recipes](../../../src/build/media-decoder.mjs) [Thumbnail providers and settings](plugins/thumbnail-plugin.md)

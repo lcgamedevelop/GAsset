@@ -43,6 +43,8 @@ type remoteBrowser struct {
 	transfers  remote.TransferCapabilities
 	feature    string
 	git        remoteGitCapability
+	thumbnails bool
+	fileView   *remoteFileView
 }
 
 type remoteState struct {
@@ -402,7 +404,7 @@ func (d *Desktop) openRemoteWorkspace(profile remote.Profile, workspace remote.W
 				}
 			}
 		}
-		result := remoteBrowser{profile: profile, workspace: workspace, sort: library.DefaultSort()}
+		result := remoteBrowser{profile: profile, workspace: workspace, sort: library.DefaultSort(), fileView: &remoteFileView{cursor: -1}}
 		roots, err := connection.client.Roots(ctx, workspace)
 		result.roots = roots
 		if len(roots) > 0 && err == nil {
@@ -411,6 +413,9 @@ func (d *Desktop) openRemoteWorkspace(profile remote.Profile, workspace remote.W
 			if err == nil {
 				discovery, cancel := context.WithTimeout(ctx, 3*time.Second)
 				result.transfers, _ = connection.client.TransferCapabilities(discovery, workspace)
+				cancel()
+				discovery, cancel = context.WithTimeout(ctx, 3*time.Second)
+				result.thumbnails, _ = connection.client.ThumbnailCapability(discovery, workspace)
 				cancel()
 				err = ctx.Err()
 			}
@@ -493,13 +498,18 @@ func (d *Desktop) remoteStatus(c *ui.Context) {
 	}
 }
 
-func (d *Desktop) remoteFiles(c *ui.Context) {
+func (d *Desktop) remoteFiles(c *ui.Context, width float32) {
 	state := &d.remote
 	view := state.views[state.active]
+	if view.fileView == nil {
+		view.fileView = &remoteFileView{cursor: -1}
+		state.views[state.active] = view
+	}
 	labels := func(key string) string { return appLabel(c, "remote."+key) }
 	ui.Column(c.Key(state.active)).Fill().Padding(14).Gap(10).Children(func() {
 		ui.Row(c).FillWidth().AlignItems(ui.Center).Gap(8).Children(func() {
 			ui.Text(c, view.profile.Name+" / "+view.workspace.Name).Grow(1).SingleLine()
+			d.remoteThumbnailControls(c, view)
 			d.remoteUploadControl(c, view)
 			d.remoteSyncControl(c, view)
 			if view.page.Complete && view.transfers.Inspect && view.root.ID != "" {
@@ -585,85 +595,7 @@ func (d *Desktop) remoteFiles(c *ui.Context) {
 			shellRow(c.Key("remote-search-action"), labels("search.apply"), nil, false).Disabled(state.busy).OnClick(search)
 		})
 		ui.Box(c).FillWidth().Height(1).Background(paletteColors(c).divider)
-		fileList := ui.Scroll(c.Key("remote-files")).FillWidth().Grow(1).MinHeight(0)
-		d.remoteUploadDrop(c, fileList, view, view.directory)
-		fileList.Children(func() {
-			for _, entry := range view.page.Entries {
-				row := ui.Row(c.Key(entry.Path)).FillWidth().Gap(8).Height(30).AlignItems(ui.Center)
-				download := remoteCanDownload(view, entry)
-				registerGit := entry.Kind == "directory" && (view.git.writes || view.git.svn.register)
-				mutable := view.page.NewFolder && entry.AssetID > 0 && entry.Revision != ""
-				copyable := mutable || view.transfers.SFTP && download && entry.AssetID > 0 && entry.Revision != ""
-				if download || registerGit || mutable || copyable {
-					row.ContextMenu(func(menu *ui.Menu) {
-						if copyable {
-							for _, option := range []struct {
-								label  string
-								action library.Action
-							}{{"file.copy", library.Copy}, {"file.cut", library.Move}} {
-								if option.action == library.Move && !mutable {
-									continue
-								}
-								if menu.Item(appLabel(c, option.label)).ID("remote-clipboard-" + string(option.action)).Disabled(state.busy).Chosen() {
-									state.clipboard = remoteFileClipboard{view: remoteViewKey(view.profile, view.workspace),
-										entry: entry, action: option.action, root: view.root}
-								}
-							}
-						}
-						if mutable {
-							for _, action := range []library.Action{library.Rename, library.Delete} {
-								label := surfaceLabel(c.Locale(), actionLabelKey(action))
-								if menu.Item(label).ID("remote-" + string(action)).Disabled(state.busy).Chosen() {
-									d.window.Update(func() {
-										if state.active == remoteViewKey(view.profile, view.workspace) {
-											state.itemMutation = remoteItemMutation{action: action, entry: entry, name: entry.Name, open: true}
-										}
-									})
-								}
-							}
-						}
-						if download {
-							label := "transfer.download"
-							if entry.Kind == "directory" {
-								label = "transfer.download_folder"
-							}
-							title := labels(label)
-							if menu.Item(title).ID("remote-download").Disabled(state.busy).Chosen() {
-								d.window.Update(func() { d.chooseRemoteDownload(view, entry, title) })
-							}
-						}
-						if registerGit && menu.Item(gitLabel(c, "add_project")).ID("git-add-project").Disabled(state.busy).Chosen() {
-							key := remoteViewKey(view.profile, view.workspace)
-							d.window.Update(func() {
-								if state.active == key {
-									current := state.views[key]
-									d.beginGitScopeRegistration(d.remoteGitScope(current), current.workspace.Name, view.root.ID, entry.Path)
-								}
-							})
-						}
-					})
-				}
-				if entry.Kind == "directory" {
-					d.remoteUploadDrop(c, row, view, entry.Path)
-				} else if view.transfers.Upload || view.transfers.UploadTree {
-					_ = row.DroppedFiles()
-				}
-				row.Children(func() {
-					if entry.Kind == "directory" {
-						d.iconRow(c, entry.Name, "folder", false, false).FillWidth().Disabled(state.busy).OnClick(func() {
-							d.remoteBrowse(view, view.root, entry.Path, "", 0)
-						})
-					} else {
-						d.applicationIcon(c, "file", 16)
-						ui.Text(c, entry.Name).Grow(1).SingleLine()
-						ui.Text(c, byteSize(entry.Bytes)).TextColor(c.Theme().TextMuted)
-					}
-				})
-			}
-			if len(view.page.Entries) == 0 {
-				ui.Text(c, labels("no_entries")).TextColor(c.Theme().TextMuted)
-			}
-		})
+		d.remoteFileResults(c, view, width-28)
 		if !view.page.Complete {
 			ui.Text(c, labels("partial")).TextColor(c.Theme().TextMuted)
 		}
@@ -678,6 +610,10 @@ func (d *Desktop) remoteFiles(c *ui.Context) {
 				})
 			})
 		}
+		ui.Row(c.Key("remote-files-footer")).FillWidth().Height(30).AlignItems(ui.Center).Gap(8).Children(func() {
+			ui.Textf(c, appLabel(c, "status.items"), len(view.page.Entries)).Grow(1).TextColor(c.Theme().TextMuted)
+			settingsButton(c.Key("remote-tasks"), appLabel(c, "tasks.open")).OnClick(func() { d.tasks.show = true })
+		})
 	})
 }
 

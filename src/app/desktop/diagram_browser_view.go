@@ -219,12 +219,14 @@ func (d *Desktop) diagramGrid(c *ui.Context, pane *browser, view *diagramBrowser
 			}
 		}
 		tile.Children(func() {
-			ui.Row(c).Height(cover).FillWidth().Center().Children(func() {
+			display := ui.Row(c).Height(cover).FillWidth().Center()
+			visible := display.InView()
+			display.Children(func() {
 				thumbnail, coverWidth := assetInspection{}, cover
-				if pane.kind == "artboard" {
+				if visible && pane.kind == "artboard" {
 					style := thumbnails.CoverStyle{Palette: d.palette(c.Theme().Dark), Background: previewColor(colors.surface)}
 					thumbnail, coverWidth = d.inspectAssetThumbnail(pane, item.Entry, style), width-10
-				} else {
+				} else if visible {
 					thumbnail = d.inspectDiagramThumbnail(pane, item)
 				}
 				if thumbnail.bitmap != nil {

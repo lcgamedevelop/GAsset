@@ -194,6 +194,13 @@ func (h *Host) Classify(path string) library.FileType {
 	return classify(packages, path, nil)
 }
 
+// ClassifyExtension recognizes a filename without probing a mounted source.
+func (h *Host) ClassifyExtension(name string) library.FileType {
+	h.mu.RLock()
+	defer h.mu.RUnlock()
+	return classifyResource(h.packages, name, nil, func() string { return "" })
+}
+
 func (h *Host) Unity() *UnityService { return h.unity }
 
 func (h *Host) Find(provider string) (Package, bool) {

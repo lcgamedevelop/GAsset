@@ -17,6 +17,7 @@ The two delivery skills share one requirement workflow and artifact layout. [Req
 ## Feature Mind Map
 
 - [GAsset feature map](current/mindmaps/overview.mmd)
+- [Resource thumbnail feature map](current/mindmaps/on-demand-resource-thumbnails.mmd)
 
 ## Class Diagrams
 
@@ -26,6 +27,7 @@ The two delivery skills share one requirement workflow and artifact layout. [Req
 - [Files table alignment](current/class-diagrams/file-table-alignment.mmd)
 - [File extension filters](current/class-diagrams/file-extension-filters.mmd)
 - [Live Task Center](current/class-diagrams/task-center.mmd)
+- [Thumbnail host](current/class-diagrams/on-demand-thumbnail-host.mmd) · [Local and remote delivery](current/class-diagrams/on-demand-thumbnail-delivery.mmd) · [Thumbnail artboards](current/design/55-on-demand-resource-thumbnails.uipreview)
 - [Git resource comparison](current/class-diagrams/git-resource-comparison.mmd) and [workflow](current/documents/git-resource-comparison.md)
 - [Viewer export menu and diagram SVG export](current/class-diagrams/diagram-svg-export.mmd)
 - [Document history and viewer returns](current/class-diagrams/document-history.mmd)
@@ -56,4 +58,3 @@ Proposals enter this index during review. [Planning workflow](../.agents/skills/
 [Documents](plans/documents/) · [Mind maps](plans/mindmaps/) · [Class diagrams](plans/class-diagrams/) · [UI artboards](plans/design/)
 
 - [Dev and main release workflow live acceptance](plans/documents/dev-main-release-rollout.md)
-- [On-demand resource thumbnails](plans/documents/on-demand-resource-thumbnails.md)

@@ -119,7 +119,7 @@ func (d *Desktop) pluginPackageRow(c *ui.Context, layout settingsRecordLayout, p
 }
 
 func (d *Desktop) settingsPackages() []plugins.Package {
-	order := []string{"class-diagrams", "mind-maps", plugins.ExplorerID, "git", "image-thumbnails", "dcc", "unity", "artboards"}
+	order := []string{"class-diagrams", "mind-maps", plugins.ExplorerID, "git", "image-thumbnails", "production-media", "dcc", "unity", "artboards"}
 	packages := slices.Clone(d.pluginUI.packages)
 	slices.SortStableFunc(packages, func(a, b plugins.Package) int {
 		if !a.Builtin || !b.Builtin {
@@ -221,8 +221,7 @@ func (d *Desktop) providersChanged(err error) {
 		d.closePreview()
 		d.shellPage = ""
 	}
-	d.inspections = make(map[assetKey]assetInspection)
-	d.inspectionQueue = nil
+	clear(d.thumbnailViews.failures)
 	providerRevision := d.providers.Revision()
 	for id, open := range d.sessions {
 		if open.fileFilters.started && open.fileFilters.providersSeen != providerRevision {

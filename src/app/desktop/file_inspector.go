@@ -103,13 +103,9 @@ func (d *Desktop) inspect(c *ui.Context, pane *browser) {
 
 func (d *Desktop) inspectorContents(c *ui.Context, pane *browser, entry library.Entry) {
 	colors := paletteColors(c)
-	inspected := d.inspectAsset(pane, entry, false)
-	ui.Row(c).FillWidth().Height(100).Center().Shrink(0).Children(func() {
-		if inspected.bitmap != nil {
-			ui.Image(c, inspected.bitmap).Fit(ui.Contain).Fill()
-		} else {
-			d.drawAssetIcon(c, entry, 44)
-		}
+	inspected, identity := d.localThumbnail(pane, entry, true)
+	ui.Column(c).FillWidth().Height(100).Center().Shrink(0).Children(func() {
+		d.thumbnailBody(c, inspected, entry.Name, func() { d.drawAssetIcon(c, entry, 44) }, 100)
 	})
 	ui.Text(c, entry.Name).Wrap().FillWidth()
 	ui.Text(c, fileTypeLabel(c, entry)).SingleLine().TextColor(colors.muted)
@@ -124,12 +120,9 @@ func (d *Desktop) inspectorContents(c *ui.Context, pane *browser, entry library.
 		}
 	}
 	if inspected.pending {
-		ui.Text(c, appLabel(c, "preview.loading")).TextColor(colors.muted)
+		ui.Text(c, thumbnailStatus(c, inspected)).Wrap().TextColor(colors.muted)
 	}
-	if inspected.err != nil {
-		ui.Text(c, inspected.err.Error()).Wrap().TextColor(colors.muted)
-		ui.Button(c, filesLabel(c, "preview.retry")).FillWidth().OnClick(func() { d.retryThumbnail(pane, entry) })
-	}
+	d.previewProblem(c, inspected, identity)
 	if inspected.info.Width > 0 && inspected.info.Height > 0 {
 		ui.Textf(c, "%d × %d px", inspected.info.Width, inspected.info.Height)
 	}

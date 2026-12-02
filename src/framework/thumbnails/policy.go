@@ -17,12 +17,15 @@ const (
 	MaxQuotaBytes     int64 = 1 << 50
 	MinCleanupSeconds       = 30
 	MaxCleanupSeconds       = 86400
+	MaxRetentionDays        = 3650
 )
 
 type Policy struct {
-	QuotaBytes      int64 `json:"quota_bytes,string"`
-	AutoCleanup     bool  `json:"auto_cleanup"`
-	IntervalSeconds int   `json:"cleanup_interval_seconds"`
+	QuotaBytes              int64 `json:"quota_bytes,string"`
+	AutoCleanup             bool  `json:"auto_cleanup"`
+	GeneratedRetentionDays  int   `json:"generated_retention_days"`
+	DownloadedRetentionDays int   `json:"downloaded_retention_days"`
+	IntervalSeconds         int   `json:"cleanup_interval_seconds"`
 }
 
 type policyFile struct {
@@ -31,7 +34,7 @@ type policyFile struct {
 }
 
 func DefaultPolicy() Policy {
-	return Policy{QuotaBytes: 1 << 30, IntervalSeconds: 300}
+	return Policy{QuotaBytes: 1 << 30, IntervalSeconds: 300, GeneratedRetentionDays: 30, DownloadedRetentionDays: 7}
 }
 
 func loadPolicy(path string) (Policy, error) {
@@ -57,6 +60,10 @@ func loadPolicy(path string) (Policy, error) {
 }
 
 func (p Policy) validate() error {
+	if p.GeneratedRetentionDays < 1 || p.DownloadedRetentionDays < 1 ||
+		p.GeneratedRetentionDays > MaxRetentionDays || p.DownloadedRetentionDays > MaxRetentionDays {
+		return errors.New("thumbnail retention must be between 1 and 3650 whole days")
+	}
 	if p.QuotaBytes < MinQuotaBytes || p.QuotaBytes > MaxQuotaBytes {
 		return errors.New("cache quota is outside the supported range")
 	}
@@ -118,35 +125,37 @@ func (s *Service) Track(session *library.Session) {
 }
 
 func (s *Service) maintain() {
-	defer s.workers.Done()
+	s.repairStages(s.context)
+	s.sweepStores(s.context)
 	for s.context.Err() == nil {
 		policy := s.Policy()
-		var elapsed <-chan time.Time
-		var timer *time.Timer
-		if policy.AutoCleanup {
-			timer = time.NewTimer(time.Duration(policy.IntervalSeconds) * time.Second)
-			elapsed = timer.C
-		}
+		timer := time.NewTimer(time.Duration(policy.IntervalSeconds) * time.Second)
 		select {
 		case <-s.context.Done():
 		case <-s.policyChanged:
-		case <-elapsed:
-			s.cacheMu.Lock()
-			targets := make([]*library.Session, 0, len(s.workspaces))
-			for id, session := range s.workspaces {
-				if session.Context.Err() == nil {
-					targets = append(targets, session)
-				} else {
-					delete(s.workspaces, id)
-				}
-			}
-			s.cacheMu.Unlock()
-			for _, session := range targets {
-				_, _ = s.Clean(s.context, session, true)
+			s.sweepStores(s.context)
+		case <-timer.C:
+			s.sweepStores(s.context)
+			if policy.AutoCleanup {
+				s.enforceWorkspaceQuotas()
 			}
 		}
-		if timer != nil {
-			timer.Stop()
+		timer.Stop()
+	}
+}
+
+func (s *Service) enforceWorkspaceQuotas() {
+	s.cacheMu.Lock()
+	targets := make([]*library.Session, 0, len(s.workspaces))
+	for id, session := range s.workspaces {
+		if session.Context.Err() == nil {
+			targets = append(targets, session)
+		} else {
+			delete(s.workspaces, id)
 		}
+	}
+	s.cacheMu.Unlock()
+	for _, session := range targets {
+		_, _ = s.Clean(s.context, session, true)
 	}
 }

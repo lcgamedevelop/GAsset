@@ -60,9 +60,7 @@ type Desktop struct {
 	automation         automationState
 	localMCP           *automation.Server
 	tasks              taskState
-	inspections        map[assetKey]assetInspection
-	inspectionQueue    []assetKey
-	inspecting         int
+	thumbnailViews     thumbnailViews
 	sortRequests       chan sortUpdate
 	sortDone           chan struct{}
 	paneWrites         *paneLayoutWriter
@@ -187,7 +185,6 @@ func Open(stateDir string, bridge *documents.Bridge, compilers documents.Compile
 		sidebarShare: sidebarDefaultShare,
 		preview:      previewState{bridge: bridge},
 		providers:    core.Providers,
-		inspections:  make(map[assetKey]assetInspection),
 		pluginUI:     pluginState{packages: core.Providers.Packages()},
 	}
 	desktop.localMCP, err = startDesktopMCP(core, desktop)
@@ -246,6 +243,7 @@ func (d *Desktop) shutdown() {
 		return
 	}
 	d.closing = true
+	d.releaseHiddenThumbnails()
 	d.status = "gasset.app.status.closing"
 	d.stopDiagramWatch()
 	d.cancelDocumentResume()
@@ -549,6 +547,7 @@ func (d *Desktop) report(err error) {
 
 func (d *Desktop) view(c *ui.Context) {
 	d.treeFrame++
+	defer d.releaseHiddenThumbnails()
 	*shortcutFrame(c) = d.pluginUI.settings.values.Shortcuts
 	c.SetMenuPresentation(ui.PopoverMenus)
 	resolved := d.palette(c.Theme().Dark)
@@ -600,7 +599,7 @@ func (d *Desktop) workspacePage(c *ui.Context, theme *ui.Theme, width, height fl
 			case d.remote.active != "" && d.git.show:
 				d.gitPage(c, width, height)
 			case d.remote.active != "":
-				d.remoteFiles(c)
+				d.remoteFiles(c, width)
 			default:
 				d.workspaceContent(c, width, height)
 				d.remoteStatus(c)

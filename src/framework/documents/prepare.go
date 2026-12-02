@@ -15,10 +15,11 @@ import (
 )
 
 type CompileOptions struct {
-	Dark       bool
-	Screen     string
-	AllScreens bool
-	Palette    preferences.Palette
+	Dark        bool
+	Screen      string
+	AllScreens  bool
+	Palette     preferences.Palette
+	PermitAsset func(root, relative string) bool
 }
 
 type Screen struct {
@@ -69,6 +70,10 @@ type Dependency struct {
 	digest [sha256.Size]byte
 }
 
+func (d Dependency) Source() (library.Root, string, [sha256.Size]byte) {
+	return d.root, d.path, d.digest
+}
+
 func (d Dependency) Current(ctx context.Context) bool {
 	data, err := readAsset(ctx, d.root, d.path, d.limit)
 	return err == nil && sha256.Sum256(data) == d.digest
@@ -97,10 +102,24 @@ func (compilers Compilers) Prepare(ctx context.Context, kind string, data []byte
 				rootID = sourceRoot.ID
 			}
 			mount, ok := mounts[rootID]
-			if !ok {
+			if !ok || options.PermitAsset != nil && !options.PermitAsset(rootID, path) {
 				return nil, errors.New("asset root is outside the workspace")
 			}
-			data, err := readAsset(ctx, mount, path, limit)
+			var data []byte
+			var err error
+			if options.PermitAsset != nil {
+				file, openErr := mount.OpenRegularFile(path)
+				if openErr != nil {
+					return nil, openErr
+				}
+				data, err = io.ReadAll(io.LimitReader(file, int64(limit)+1))
+				_ = file.Close()
+				if err == nil && len(data) > limit {
+					err = errors.New("preview dependency exceeds its read budget")
+				}
+			} else {
+				data, err = readAsset(ctx, mount, path, limit)
+			}
 			if err == nil {
 				dependencies = append(dependencies, Dependency{root: mount, path: path, limit: limit, digest: sha256.Sum256(data)})
 			}
