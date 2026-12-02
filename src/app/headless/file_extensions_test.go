@@ -45,20 +45,24 @@ func TestHeadlessFileExtensionQueries(t *testing.T) {
 	if !toolAvailable(t, ctx, client, workspace, tool) || toolAvailable(t, ctx, client, remote.Workspace{}, tool) {
 		t.Fatal("file extension discovery should belong to the workspace scope")
 	}
-	var options plugins.FileExtensionOptions
-	for !options.Complete {
-		if err := client.CallTool(ctx, tool, workspace, map[string]string{"root_id": roots[0].ID, "path": ""}, &options); err != nil {
+	// Wait for the fixture's initial catalog publication before querying one revision.
+	for {
+		page, err := client.Browse(ctx, workspace, roots[0], "", "", 0)
+		if err != nil {
 			t.Fatal(err)
 		}
-		if !options.Complete {
-			select {
-			case <-ctx.Done():
-				t.Fatal(ctx.Err())
-			case <-time.After(25 * time.Millisecond):
-			}
+		if page.Complete {
+			break
+		}
+		select {
+		case <-ctx.Done():
+			t.Fatal(ctx.Err())
+		case <-time.After(25 * time.Millisecond):
 		}
 	}
-	if options.TypesRevision == "" || options.CatalogRevision == 0 || options.Limited ||
+	var options plugins.FileExtensionOptions
+	callTestTool(t, ctx, client, workspace, tool, map[string]string{"root_id": roots[0].ID, "path": ""}, &options)
+	if !options.Complete || options.TypesRevision == "" || options.CatalogRevision == 0 || options.Limited ||
 		!slices.Contains(options.Unregistered, "") || !slices.Contains(options.Unregistered, ".unknown-test") ||
 		slices.Contains(options.Unregistered, ".private-test") || slices.Contains(options.Unregistered, ".unshared-test") {
 		t.Fatalf("scoped options: %+v", options)
