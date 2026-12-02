@@ -207,6 +207,8 @@ func startTestMCP(t *testing.T, ctx context.Context, state string) (*remote.Clie
 func startTestMCPWithOptions(t *testing.T, ctx context.Context, options Options,
 	connect func(context.Context, string, string, remote.Identity) (*remote.Client, []remote.Workspace, error)) (*remote.Client, func()) {
 	t.Helper()
+	readyCtx, readyCancel := context.WithTimeout(ctx, 45*time.Second)
+	defer readyCancel()
 	run, cancel := context.WithCancel(ctx)
 	done := make(chan error, 1)
 	options.ReadyFile = filepath.Join(t.TempDir(), "ready.json")
@@ -241,7 +243,7 @@ func startTestMCPWithOptions(t *testing.T, ctx context.Context, options Options,
 			if ready.StartupID == "" || strings.Contains(string(data), string(token)) {
 				t.Fatal("incorrect readiness credentials boundary")
 			}
-			client, _, err := connect(ctx, ready.Endpoint, string(token),
+			client, _, err := connect(readyCtx, ready.Endpoint, string(token),
 				remote.Identity{ServerID: ready.ServerID, StartupID: ready.StartupID})
 			if err != nil {
 				t.Fatal(err)
@@ -253,8 +255,8 @@ func startTestMCPWithOptions(t *testing.T, ctx context.Context, options Options,
 		case err := <-done:
 			done <- err
 			t.Fatalf("headless startup failed: %v", err)
-		case <-ctx.Done():
-			t.Fatal(ctx.Err())
+		case <-readyCtx.Done():
+			t.Fatal(readyCtx.Err())
 		case <-time.After(20 * time.Millisecond):
 		}
 	}

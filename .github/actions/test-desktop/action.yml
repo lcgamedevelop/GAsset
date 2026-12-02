@@ -47,5 +47,5 @@ runs:
         export GASSET_RENDER_BROWSER="$(command -v chromium)"
         npm --prefix src/viewer ci
         npm --prefix src/viewer run build
-        go test -count=1 ./...
+        go test -p 2 -count=1 ./...
         go tool mygo vet .

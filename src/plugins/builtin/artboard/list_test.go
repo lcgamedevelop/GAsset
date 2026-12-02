@@ -14,8 +14,6 @@ import (
 )
 
 func TestListCanvasesOrdersWholeWorkspaceBeforePaging(t *testing.T) {
-	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
-	defer cancel()
 	alpha := library.Root{ID: "alpha", Path: t.TempDir()}
 	omega := library.Root{ID: "omega", Path: t.TempDir()}
 	write := func(root library.Root, name string) {
@@ -45,11 +43,13 @@ func TestListCanvasesOrdersWholeWorkspaceBeforePaging(t *testing.T) {
 		// Windows may deny symbolic-link creation without Developer Mode.
 		t.Logf("symlink fixture unavailable: %v", err)
 	}
-	providers, err := plugins.OpenHost(ctx, t.TempDir(), false)
+	providers, err := plugins.OpenHost(t.Context(), t.TempDir(), false)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer providers.CloseScope("")
+	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
+	defer cancel()
 	session, err := library.OpenSession(ctx, t.TempDir(), library.Workspace{
 		ID: "canvas-fixture", Roots: []library.Root{omega, alpha},
 	}, providers.Classify, nil)

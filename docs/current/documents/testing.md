@@ -7,7 +7,7 @@ Use the pinned toolchain from the repository root.
 ```sh
 npm --prefix src/viewer ci
 npm --prefix src/viewer run build
-CGO_ENABLED=0 go test -count=1 ./...
+CGO_ENABLED=0 go test -p 2 -count=1 ./...
 CGO_ENABLED=0 go tool mygo vet .
 node src/build/package.mjs --target windows-amd64
 ```
@@ -24,7 +24,7 @@ For documentation changes, check links, Mermaid and artboard sources, and the ma
 
 Documentation-only pull requests change only files under `docs/` and Markdown files elsewhere in the repository. GitHub's path filters skip the pull request test workflow and the automatic stable release event for these changes. Run the local documentation checks and report the results in the PR. [Pull request workflow](../../../.github/workflows/go-pr.yml) · [Automatic release workflow](../../../.github/workflows/release-stable.yml) · [GitHub path filters](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onpushpull_requestpull_request_targetpathspaths-ignore)
 
-**GAsset Pull Request Tests** runs on the team's Linux self-hosted runner when a repository PR into `dev` or `main` includes a path outside those filters. It builds the viewer, tests the release contract, runs the consolidated Go suite and MyGo vet, and verifies the tested merge against the PR head and base. Stable promotions and hotfixes include a version increase in `mygo.json`. The workflow verifies that increase and records the tested tree and run identity for `dev` promotions. [Shared test action](../../../.github/actions/test-desktop/action.yml)
+**GAsset Pull Request Tests** runs on the team's Linux self-hosted runner when a repository PR into `dev` or `main` includes a path outside those filters. It builds the viewer, tests the release contract, runs the consolidated Go suite and MyGo vet, and verifies the tested merge against the PR head and base. The consolidated suite uses two concurrent test packages to bound the combined load of isolated plugin and browser fixtures. Stable promotions and hotfixes include a version increase in `mygo.json`. The workflow verifies that increase and records the tested tree and run identity for `dev` promotions. [Shared test action](../../../.github/actions/test-desktop/action.yml)
 
 Before merging a PR that triggers CI, match the current head and base to the commits listed in the successful **Linux full suite** run summary. If the base moved, rebase the topic or close and reopen the unmerged PR to start a new check. Synchronizing `main` into `dev` after a hotfix also starts a new check on an open promotion. A rerun uses the original event's revision. The automatic stable job compares the actual two-parent merge tree with a successful test attempt before packaging. [Workflow component diagram](../class-diagrams/dev-main-release-flow.mmd) · [GitHub workflow reruns](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs)
 

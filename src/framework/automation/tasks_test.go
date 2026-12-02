@@ -16,13 +16,13 @@ import (
 )
 
 func TestScopedMCPFileTaskCanBeStoppedWhileQueued(t *testing.T) {
-	ctx, cancel := context.WithTimeout(t.Context(), 8*time.Second)
-	defer cancel()
-	runtime, err := host.Open(ctx, t.TempDir(), "unused", nil)
+	runtime, err := host.Open(t.Context(), t.TempDir(), "unused", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer runtime.Close()
+	ctx, cancel := context.WithTimeout(t.Context(), 8*time.Second)
+	defer cancel()
 	root := t.TempDir()
 	workspace, err := runtime.Store.Add("Assets", []string{root})
 	if err != nil {
