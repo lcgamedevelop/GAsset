@@ -1,0 +1,92 @@
+---
+title: On-Demand Resource Thumbnails
+config:
+  layout: tidy-tree
+  htmlLabels: false
+---
+mindmap
+ root((Resource thumbnails))
+  files_views[Files views]
+   local_grid[Local content grid]
+    Visible cells request previews after a short delay
+    Preview-capable inspector can request immediately
+    Details without File Information and index scans create no demand
+    Actual viewport intersection excludes overscan
+    Separate path labels for identical files
+   remote_grid[Remote Files]
+    Same thumbnail and inspector states
+    Info and file menu open details for selected files
+    Back restores selection, focus and page
+    Show file details on older servers
+    Retry cancelled preview
+    Reconnect and validate the current file revision
+   states[Preview states]
+    Type icon while checking or queued
+    Rotating ring for generation
+    Download glyph and byte progress when synchronizing a remote PNG
+    Fixed indicator and text in reduced motion
+    Content image on ready
+    Type icon and reason on inaccessible or unsupported content
+    Cancelled preview remains retryable
+    Navigation and selection remain available
+  task_center[Live Task Center]
+   One job per content render on the executing host
+   Local and connected server rows
+   One record with an authorized target per observer
+   Queued, rendering and cancellation phases
+   Viewport release affects one demand
+   Scoped Cancel retires matching demands
+   Last demand or administrative Cancel stops the shared job
+   Retired initiating scope hands the job to a valid alias
+   Same revision stays cancelled until Retry
+   Ready, failed and cancelled jobs exit the active table
+   Cache hits and a passive scan leave no preview job
+  framework[Shared framework]
+   SDK registers type and preview capability
+   Bind caller, workspace and revision
+   Delay and coalesce pending work
+   Release pending demand outside the viewport
+   Route through enabled provider generation
+   Validate output before publishing
+  providers[Production formats and existing providers]
+   PSD composite and alpha
+   TGA and DDS textures
+   Tone-mapped EXR and HDR
+   Audio waveform
+   Video representative frame
+   Existing images and document covers
+   Existing Unity and DCC provider previews
+  storage[Storage and delivery]
+   Authorize each path reference
+   Bind the asset ID, mount, path, revision and rendition
+   Scope live tickets to the connection grant and workspace generation
+   Hash source and preview dependencies
+   Include the recipe version and canonical image settings
+   Reuse one PNG across identical content on the same host
+   Cache hit returns the existing artifact
+   Changes render lazily on renewed demand
+   Local host reads its own cache
+   Remote server generates and sends bounded PNG chunks
+   Authorized received PNGs stay cached on the desktop
+   Serve cached bytes under the current server account and grant
+   Confirm the server preview revision before local reuse
+   Pin the verified byte stream while transferring
+   Retention[Cache retention and disk cleanup]
+    Independent generated and downloaded lifetimes in days
+    Start with 30 days generated and 7 days downloaded
+    Count from last authorized use
+    Periodic cleanup includes closed scopes
+    Keep reading leases and enforce disk quota
+    Invalidate one workspace without removing other references
+    Expire the old cache layout without opening source files
+    Expiry leaves future requests to normal demand
+   Cache rebuild invalidates without rendering
+  verification[Acceptance]
+   Cold browse and quick scrolling
+   Two distinct files and cross-path duplicates
+   Ready and pending local and remote display
+   Cancel, retry and variant failure
+   Distinct generation and download effects
+   Retention settings and expiry with active readers
+   File revision and provider lifecycle
+   Real format fixtures and Windows x64 package
