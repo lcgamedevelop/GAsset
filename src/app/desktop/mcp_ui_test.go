@@ -45,7 +45,7 @@ func TestDesktopLoopbackAccountSurvivesRestart(t *testing.T) {
 	}
 }
 
-func TestRemoteGitAndMCPTerminalUseTheSelectedSite(t *testing.T) {
+func TestRemoteGitWithLocalTerminal(t *testing.T) {
 	workspace := remote.Workspace{ID: "assets", Name: "Assets", Generation: "1", Open: true}
 	profile := remote.Profile{ID: "site", Name: "Studio"}
 	key := remoteViewKey(profile, workspace)
@@ -71,9 +71,12 @@ func TestRemoteGitAndMCPTerminalUseTheSelectedSite(t *testing.T) {
 		if exists {
 			t.Fatalf("%s remote read-only writable action: %+v", locale, commit)
 		}
-		mcp, exists := tester.Access(surfaceLabel(locale, "gasset.app.terminal.new_mcp"))
-		if !exists || mcp.Offscreen || mcp.Disabled {
-			t.Fatalf("%s remote MCP dock action: %+v", locale, mcp)
+		add, exists := tester.Access(surfaceLabel(locale, "gasset.app.terminal.new"))
+		if !exists || add.Offscreen || add.Disabled {
+			t.Fatalf("%s remote shell dock action: %+v", locale, add)
+		}
+		if tester.HasText("MCP") {
+			t.Fatalf("%s remote terminal exposes the retired MCP action", locale)
 		}
 	}
 	tester := ui.NewTester(d.view, 980, 650)

@@ -155,7 +155,7 @@ func TestTerminalWorkspaceSplitAndInput(t *testing.T) {
 	if find("Terminal Input") != resizedBelow || d.terminal.active != active {
 		t.Fatal("moving the terminal lost the independent bottom size or active session")
 	}
-	click("Close Terminal Session")
+	click("Close Terminal 2")
 	if len(d.terminal.sessions) != 1 || d.terminal.active != d.terminal.sessions[0] {
 		t.Fatal("closing a terminal did not select the remaining session")
 	}

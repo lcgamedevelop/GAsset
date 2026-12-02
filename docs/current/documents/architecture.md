@@ -18,6 +18,6 @@ MyGo presents graphic documents in the system WebView using bundled resources. G
 
 ## Automation and Shutdown
 
-Desktop automation publishes a scoped local grant. Git commands and MCP terminal tabs use the local or selected remote MCP endpoint. The headless host serves application and workspace scopes over Streamable HTTP. For non-loopback access, configure TLS or explicitly allow cleartext HTTP with `--allow-http`. Provider workers use bounded stdio locally. Read, write, and administration permissions control tool registration. [Headless setup](building.md#headless-mcp) · [Host and Git runtime](mcp-host.md)
+Desktop automation publishes a scoped local grant. Version Control uses the local or selected remote MCP endpoint. The standalone MCP command accepts an explicit endpoint and workspace. The headless host serves application and workspace scopes over Streamable HTTP. For non-loopback access, configure TLS or explicitly allow cleartext HTTP with `--allow-http`. Provider workers use bounded stdio locally. Read, write, and administration permissions control tool registration. [Headless setup](building.md#headless-mcp) · [Host and Git runtime](mcp-host.md)
 
 Shutdown stops admission and cancels outstanding work before closing sessions, providers, and rendering. Workspace close drains its scope while retaining its registration and data. [Shutdown](../../../src/framework/host/runtime.go) · [Window close](window-close.md)

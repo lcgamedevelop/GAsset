@@ -14,7 +14,7 @@ import (
 	"github.com/lcgamedevelop/GAsset/src/framework/remote"
 )
 
-const help = "tools [--host] | call [--host] TOOL [JSON] | help | exit"
+const help = "tools [--host] | call [--host] TOOL [JSON] | help"
 
 type Target struct {
 	Client    *remote.Client

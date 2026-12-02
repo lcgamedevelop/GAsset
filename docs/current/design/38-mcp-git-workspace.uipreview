@@ -1,7 +1,7 @@
 preview 1
 # Runtime docs/current/documents/mcp-host.md
 
-screen remote-git "Remote Git and MCP Terminal" size=1120x680 at=0,0
+screen remote-git "Remote Git and Local Shell" size=1120x680 at=0,0
   rect canvas rect=0,0,1120,680 fill=role:window
   rect sidebar rect=0,0,190,680 fill=role:sidebar
   rect sidebar.rule rect=189,0,1,680 fill=role:divider
@@ -50,15 +50,15 @@ screen remote-git "Remote Git and MCP Terminal" size=1120x680 at=0,0
   text diff.old.label rect=534,162,274,22 value="12  - Draft architecture" fontSize=12 color=role:text
   text diff.new.label rect=824,162,275,22 value="12  + MCP architecture" fontSize=12 color=role:text
   rect terminal.bar rect=190,463,930,33 fill=role:raised
-  rect terminal.tab rect=198,468,85,25 fill=role:selected radius=4
-  text terminal.tab.label rect=202,469.5,77,22 value="MCP 1" fontSize=13 color=role:text alignment=center
-  rect terminal.add rect=1004,467,56,26 fill=role:surface radius=4
-  text terminal.add.label rect=1007,469,50,22 value="MCP" fontSize=12 color=role:text alignment=center
-  text terminal.hide rect=1073,473,39,22 value="Hide" fontSize=12 color=role:text_muted
+  rect terminal.tab rect=198,467,110,26 fill=role:selected radius=4
+  text terminal.tab.title rect=206,467,78,26 value="Terminal 1" fontSize=13 color=role:text
+  icon terminal.tab.close rect=288,473,14,14 name=close color=role:text
+  icon terminal.add rect=1039,472,16,16 name=plus color=role:text
+  icon terminal.place-right rect=1067,472,16,16 name=split color=role:text_muted
+  icon terminal.hide rect=1095,472,16,16 name=CUI_ICON_CHEVRON_DOWN color=role:text_muted
   rect terminal.body rect=190,496,930,184 fill=#181A1D
-  text terminal.command rect=201,511,904,23 value="MCP> call gasset.git.status {\"repo_id\":\"assets\"}" fontSize=13 color=#A6D8F9
-  text terminal.site rect=201,539,904,23 value="Studio / Assets" fontSize=12 color=role:text_muted
-  text terminal.result rect=201,564,904,23 value="{\"branch\":\"main\",\"changes\":[{\"path\":\"docs/README.md\",\"status\":\"Modified\"}]}" fontSize=12 color=#D7E3DC
+  text terminal.shell rect=201,503,904,23 value="Windows PowerShell" fontSize=13 fontRole=mono color=#E0E0E3
+  text terminal.prompt rect=201,539,904,23 value="PS C:\\Users\\User>" fontSize=13 fontRole=mono color=#E0E0E3
 
 screen remote-plugins "Remote Git Uninstall" size=1120x680 at=1160,0
   rect manage.canvas rect=0,0,1120,680 fill=role:window

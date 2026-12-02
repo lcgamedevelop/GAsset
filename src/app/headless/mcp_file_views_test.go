@@ -225,7 +225,7 @@ func TestHeadlessFilesViewsAndReviewedPaste(t *testing.T) {
 	}
 	output.Reset()
 	if err := runner.Execute(ctx, `call gasset.framework.view.files.browse`, &output); err != nil || !bytes.Contains(output.Bytes(), []byte("same.txt")) {
-		t.Fatalf("the terminal runner lost its workspace view: %s %v", &output, err)
+		t.Fatalf("the MCP command runner lost its workspace view: %s %v", &output, err)
 	}
 	runner.Close()
 

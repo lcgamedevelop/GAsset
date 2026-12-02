@@ -29,7 +29,7 @@ The two delivery skills share one requirement workflow and artifact layout. [Req
 - [Git resource comparison](current/class-diagrams/git-resource-comparison.mmd) and [workflow](current/documents/git-resource-comparison.md)
 - [Viewer export menu and diagram SVG export](current/class-diagrams/diagram-svg-export.mmd)
 - [Document history and viewer returns](current/class-diagrams/document-history.mmd)
-- [Workspace terminal](current/class-diagrams/workspace-terminal.mmd)
+- [Workspace terminal](current/class-diagrams/workspace-terminal.mmd) · [Tab layout artboards](current/design/workspace-terminal-tab-actions.uipreview)
 - [Workspace sidebar layout](current/class-diagrams/workspace-sidebar-collapse.mmd)
 - [Application and plugin icon colors](current/class-diagrams/compact-sidebar-icon-colors.mmd)
 - [Files and Git workspace layout](current/class-diagrams/workspace-ui-style.mmd)

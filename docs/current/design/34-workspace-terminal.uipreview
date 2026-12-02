@@ -21,9 +21,12 @@ screen terminal-below "Terminal Below" size=1200x720 at=0,0
   text entry rect=204,70,410,24 value="architecture.md" fontSize=13 color=role:text
   rect split rect=190,486,1010,1 fill=role:divider
   rect panel-header rect=190,487,1010,32 fill=role:raised
-  rect active-tab rect=196,490,104,26 fill=role:selected radius=4
-  text tab rect=205,491,92,24 value="Terminal 1" fontSize=13 color=role:text
-  text actions rect=938,490,251,26 value="＋    Close Session    Right    Hide" fontSize=13 color=role:text
+  rect active-tab rect=196,490,110,26 fill=role:selected radius=4
+  text tab.title rect=204,490,78,26 value="Terminal 1" fontSize=13 color=role:text
+  icon tab.close rect=286,496,14,14 name=close color=role:text
+  icon add rect=1120,495,16,16 name=plus color=role:text
+  icon place-right rect=1148,495,16,16 name=split color=role:text_muted
+  icon hide rect=1176,495,16,16 name=CUI_ICON_CHEVRON_DOWN color=role:text_muted
   rect terminal rect=190,519,1010,201 fill=#16181C
   text prompt rect=202,531,680,24 value="PS E:\\Test\\GAsset>" fontSize=13 color=#DBDEE5
 
@@ -47,8 +50,11 @@ screen terminal-right "Terminal on the Right" size=1200x720 at=1248,0
   text entry rect=204,70,410,24 value="architecture.md" fontSize=13 color=role:text
   rect split rect=815,0,1,720 fill=role:divider
   rect panel-header rect=816,0,384,32 fill=role:raised
-  rect active-tab rect=822,3,104,26 fill=role:selected radius=4
-  text tab rect=831,4,92,24 value="Terminal 1" fontSize=13 color=role:text
-  text actions rect=937,3,252,26 value="＋    Close Session    Below    Hide" fontSize=13 color=role:text
+  rect active-tab rect=822,3,110,26 fill=role:selected radius=4
+  text tab.title rect=830,3,78,26 value="Terminal 1" fontSize=13 color=role:text
+  icon tab.close rect=912,9,14,14 name=close color=role:text
+  icon add rect=1120,8,16,16 name=plus color=role:text
+  icon place-below rect=1148,8,16,16 name=horizontal color=role:text_muted
+  icon hide rect=1176,8,16,16 name=CUI_ICON_CHEVRON_RIGHT color=role:text_muted
   rect terminal rect=816,32,384,688 fill=#16181C
   text prompt rect=828,44,352,24 value="PS E:\\Test\\GAsset>" fontSize=13 color=#DBDEE5

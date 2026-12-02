@@ -3,7 +3,6 @@ package desktop
 import (
 	"context"
 	"fmt"
-	"net"
 	"os"
 	"slices"
 	"sync"
@@ -11,7 +10,6 @@ import (
 
 	"github.com/egoist/mygo/plugins/terminal"
 	"github.com/egoist/mygo/ui"
-	"github.com/lcgamedevelop/GAsset/src/app/mcpcli"
 	"github.com/lcgamedevelop/GAsset/src/app/runtimeassets"
 	"github.com/lcgamedevelop/GAsset/src/framework/library"
 )
@@ -19,16 +17,30 @@ import (
 const terminalSessionLimit = 8
 
 type terminalDock struct {
-	visible    bool
-	position   string
-	belowShare float32
-	rightShare float32
-	next       uint64
-	sessions   []*terminalSession
-	active     *terminalSession
-	input      ui.Handle
-	focusInput bool
-	work       sync.WaitGroup
+	visible            bool
+	position           string
+	belowShare         float32
+	rightShare         float32
+	next               uint64
+	sessions           []*terminalSession
+	active             *terminalSession
+	input              ui.Handle
+	focusInput         bool
+	focusTab           uint64
+	focusAdd           bool
+	wideTabs           bool
+	tabScroll          ui.ScrollState
+	tabToReveal        uint64
+	wideFocus          terminalTabFocus
+	sessionListOpen    bool
+	sessionListTrigger ui.Handle
+	focusSessionList   bool
+	work               sync.WaitGroup
+}
+
+type terminalTabFocus struct {
+	session uint64
+	close   bool
 }
 
 type terminalSession struct {
@@ -37,68 +49,43 @@ type terminalSession struct {
 	term   *terminal.Terminal
 	dir    string
 	err    error
-	mcp    bool
 }
 
 func (d *Desktop) toggleTerminal() {
 	if d.closing {
 		return
 	}
-	d.terminal.visible = !d.terminal.visible
-	d.terminal.focusInput = d.terminal.visible
-	if d.terminal.visible && len(d.terminal.sessions) == 0 {
+	dock := &d.terminal
+	dock.visible = !dock.visible
+	dock.focusInput = dock.visible
+	dock.sessionListOpen, dock.focusSessionList = false, false
+	dock.focusTab, dock.focusAdd = 0, false
+	if dock.visible && len(dock.sessions) == 0 {
 		d.startTerminal()
 	}
 }
 
 func (d *Desktop) startTerminal() {
-	d.openTerminal(false)
-}
-
-func (d *Desktop) startMCPTerminal() {
-	d.openTerminal(true)
-}
-
-func (d *Desktop) openTerminal(mcp bool) {
 	dock := &d.terminal
 	if d.closing || len(dock.sessions) >= terminalSessionLimit {
 		return
 	}
 	settings := d.pluginUI.settings.values.Terminal
 	var root library.Root
-	if !mcp && settings.Directory == "workspace" && d.remote.active == "" {
+	if settings.Directory == "workspace" && d.remote.active == "" {
 		if workspace, ok := d.workspace(); ok && len(workspace.Roots) != 0 {
 			root = workspace.Roots[0]
 		}
 	}
 	ctx, cancel := context.WithCancel(d.context)
 	dock.next++
-	session := &terminalSession{id: dock.next, cancel: cancel, mcp: mcp}
+	session := &terminalSession{id: dock.next, cancel: cancel}
 	dock.sessions = append(dock.sessions, session)
-	dock.active, dock.focusInput = session, true
+	d.selectTerminal(session)
 	dock.work.Go(func() {
 		options := terminalLaunchOptions(settings)
 		options.OnKey = d.terminalShortcut
-		var console net.Conn
-		if mcp {
-			connection, input := net.Pipe()
-			console, options.Conn = input, connection
-			options.NoClipboardWrite = true
-			context.AfterFunc(ctx, func() {
-				_ = connection.Close()
-				_ = input.Close()
-			})
-		}
 		term, dir, err := newWorkspaceTerminal(ctx, options, root)
-		if console != nil {
-			if err != nil {
-				_ = options.Conn.Close()
-				_ = console.Close()
-			} else {
-				runner := &mcpcli.Runner{Resolve: d.resolveTerminalMCP}
-				dock.work.Go(func() { runner.ServeTerminal(ctx, console) })
-			}
-		}
 		if ctx.Err() == nil {
 			// Shutdown drains these workers before quitting the main loop.
 			taken := make(chan bool, 1)
@@ -119,6 +106,17 @@ func (d *Desktop) openTerminal(mcp bool) {
 		}
 		stopTerminal(term)
 	})
+}
+
+func (d *Desktop) selectTerminal(session *terminalSession) {
+	dock := &d.terminal
+	dock.active, dock.focusInput = session, true
+	dock.sessionListOpen, dock.focusSessionList = false, false
+	dock.focusTab, dock.focusAdd = 0, false
+	dock.tabToReveal = session.id
+	if session.term == nil {
+		dock.focusTab = session.id
+	}
 }
 
 func newWorkspaceTerminal(ctx context.Context, options terminal.Options, root library.Root) (*terminal.Terminal, string, error) {
@@ -156,12 +154,21 @@ func (d *Desktop) closeTerminal(session *terminalSession) {
 		return
 	}
 	dock.sessions = slices.Delete(dock.sessions, index, index+1)
+	dock.sessionListOpen, dock.focusSessionList = false, false
+	dock.focusInput, dock.focusAdd, dock.focusTab = false, false, 0
 	if dock.active == session {
-		dock.active, dock.focusInput = nil, false
-		if len(dock.sessions) > 0 {
-			dock.active = dock.sessions[min(index, len(dock.sessions)-1)]
-			dock.focusInput = true
+		if len(dock.sessions) == 0 {
+			dock.active = nil
+			dock.focusAdd, dock.tabToReveal = true, 0
+		} else {
+			d.selectTerminal(dock.sessions[min(index, len(dock.sessions)-1)])
 		}
+	} else if dock.active != nil && dock.active.term != nil {
+		dock.focusInput = true
+	} else if dock.active != nil && !dock.wideTabs {
+		dock.focusTab = dock.active.id
+	} else {
+		dock.focusAdd = true
 	}
 	dock.stop(session)
 }
@@ -179,6 +186,8 @@ func (dock *terminalDock) stopAll() {
 	}
 	dock.sessions, dock.active = nil, nil
 	dock.visible, dock.focusInput = false, false
+	dock.sessionListOpen, dock.focusSessionList = false, false
+	dock.focusTab, dock.focusAdd, dock.tabToReveal = 0, false, 0
 }
 
 func stopTerminal(term *terminal.Terminal) {

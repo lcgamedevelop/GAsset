@@ -83,20 +83,18 @@ Use `gasset.framework.task.list` for the active comparison and execution attempt
 
 For an individual copy or move between workspaces, call `gasset.framework.file.workspace_transfer` with the two folders, the source `asset_id` and `revision`, `action` (`copy` or `move`), a `request_id`, and optional `keep_both`. A same-volume move preserves the original file identity. Across volumes the host verifies the published copy before recovering the source. The result includes the available operation and undo tokens and identifies pending source cleanup. For a native cross-workspace move, `gasset.framework.file.workspace_move_undo` requires both original folder scopes and the `operation_id`.
 
-## Desktop and Terminal
+## Desktop and Command Line
 
 Use the host switcher to connect to a resource server and open a granted workspace. Files and Version Control use that connection. The Version Control entry follows the host's contribution catalog. If the provider is disabled or removed while its page is open, the workspace returns to Files on the next discovery refresh. **Settings → Plugins → Installed plugins** shows the selected host's packages. An administration grant enables lifecycle actions there. [Remote Git routing](../../../src/app/desktop/remote_git.go) · [Plugin lifecycle](plugin-boundaries.md#lifecycle)
 
-Open the terminal dock and press **MCP** to add a session. Enter `tools` in the workspace or `tools --host` for the application catalog. Call a full tool ID with `call TOOL JSON` or `call --host TOOL JSON`. Each new call captures the current site and workspace. Existing calls return to their original terminal tab with the selected target shown in the output. Local shell tabs use the configured operating system shell. [Terminal guide](workspace-terminal.md) · [Git workspace artboard](../design/38-mcp-git-workspace.uipreview)
-
-The same commands run without a window through `--mcp`.
+The standalone `--mcp` command selects an endpoint, token file, and optional workspace. Use `tools` for the workspace catalog or `tools --host` for the application catalog. Pass a full tool ID to `call TOOL JSON` or `call --host TOOL JSON`. The workspace dock starts operating system shells. [Terminal guide](workspace-terminal.md) · [Git workspace artboard](../design/38-mcp-git-workspace.uipreview)
 
 ```sh
 gasset --mcp http://127.0.0.1:9080/mcp --token-file /srv/gasset/state/headless-token \
   --workspace WORKSPACE_ID call gasset.git.status '{"repo_id":"REPOSITORY_ID"}'
 ```
 
-`gasset.framework.view.open` returns a `view_session_id`, and `view.state` and `view.close` take that ID under the same workspace grant. View sessions expire after 30 minutes idle, with up to 128 open views per grant and workspace generation. Version Control project selection uses the provided logical view. Each MCP terminal tab opens its own logical view when needed. The repository registrations remain shared within the workspace. A workspace close retires its view sessions. Provider removal invalidates view state owned by the retired activation generation. [Logical views](../../../src/framework/library/view_sessions.go)
+`gasset.framework.view.open` returns a `view_session_id`, and `view.state` and `view.close` take that ID under the same workspace grant. View sessions expire after 30 minutes idle, with up to 128 open views per grant and workspace generation. Version Control project selection uses the provided logical view. MCP clients can open independent views under the same workspace grant. The repository registrations remain shared within the workspace. A workspace close retires its view sessions. Provider removal invalidates view state owned by the retired activation generation. [Logical views](../../../src/framework/library/view_sessions.go)
 
 The local desktop application scope also exposes signed update status, check, and installation through `call --host`. Installation requires the version returned by the update check and may restart the desktop. [Desktop update commands](desktop-updates.md#desktop-mcp)
 
@@ -121,7 +119,7 @@ Use an ASCII request ID of 1 to 96 letters, digits, underscores, or hyphens. An 
 
 SVN commits, Add, Update, and Switch use the same command journal. See [SVN tools and receipts](plugins/version-control.md#workspace-mcp) for the selected-path review and numeric server revision.
 
-`gasset.git.commit` takes `repo_id`, the reviewed `revision`, `message`, and a caller-generated `request_id` of up to 96 ASCII letters, digits, underscores, or hyphens. The desktop and MCP terminal generate a request ID. The host checks the workspace and Git activation generations bound to the review before recording the request. Admission binds the request ID to the account, tool, target, and input digest. Repeating identical input with that ID retrieves the saved outcome while the generations remain current. Reusing the ID for different input returns `request_conflict`. The Git worker checks the reviewed staged state before writing under the workspace's source-write coordination.
+`gasset.git.commit` takes `repo_id`, the reviewed `revision`, `message`, and a caller-generated `request_id` of up to 96 ASCII letters, digits, underscores, or hyphens. The desktop and standalone MCP command generate a request ID for their commit calls. The host checks the workspace and Git activation generations bound to the review before recording the request. Admission binds the request ID to the account, tool, target, and input digest. Repeating identical input with that ID retrieves the saved outcome while the generations remain current. Reusing the ID for different input returns `request_conflict`. The Git worker checks the reviewed staged state before writing under the workspace's source-write coordination.
 
 Call `gasset.framework.operation.get` on the original host with `request_id` after a response is lost. The result includes its state, target, admission generations, and any available Git receipt. Completed outcomes are kept in the workspace catalog and can be read under the same account after Git is disabled or uninstalled and after the host restarts. A request interrupted before its outcome was saved can report `unknown`. Inspect the repository before a fresh commit in that case. [Journal](../../../src/framework/library/command_journal.go) · [Git review and commit](plugins/git.md)
 

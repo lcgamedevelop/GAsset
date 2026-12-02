@@ -1,13 +1,18 @@
 classDiagram
+  accTitle: Workspace Terminal Tab Actions
   class Desktop {
-    +view(context)
     -workspaceRegion(context, width, height)
-    -workspacePage(context, width, height)
+    -terminalPanel(context, theme, right, width, height)
+    -terminalActions(context, right, width)
+    -terminalTabs(context, active, width, listWidth, height, wide)
+    -terminalWideTabs(context, width)
+    -terminalTab(context, session, width, height, listTrigger)
+    -terminalSessionList(context, anchor, listWidth, height)
+    -terminalShortcut(modifiers, key) bool
     -startTerminal()
-    -startMCPTerminal()
-    -openTerminal(mcp)
-    -resolveTerminalMCP(context)
+    -selectTerminal(session)
     -closeTerminal(session)
+    -toggleTerminal()
   }
   class TerminalDock {
     +visible bool
@@ -16,12 +21,27 @@ classDiagram
     +rightShare float32
     +sessions
     +active
+    +wideTabs bool
+    +wideFocus TerminalTabFocus
+    +sessionListOpen bool
+    +sessionListTrigger ui.Handle
+    +tabScroll ui.ScrollState
+    +tabToReveal uint64
+    +focusInput bool
+    +focusTab uint64
+    +focusAdd bool
+    +focusSessionList bool
+    -stop(session)
+  }
+  class TerminalTabFocus {
+    +session uint64
+    +close bool
   }
   class TerminalSession {
     +id uint64
-    +mcp bool
     +cancel()
     +terminal
+    +directory
     +error
   }
   class TerminalPreferences {
@@ -34,20 +54,35 @@ classDiagram
     +cursor
     +scrollback
   }
-  class MyGoTerminal {
+  class MyGoTerminal["MyGo terminal"] {
     +New(options)
     +View(context, terminal)
     +Close()
   }
-  class Runner["mcpcli.Runner"] {
-    +ServeTerminal(context, connection)
-    +Execute(context, line, output)
+  class MyGoControls["MyGo ui"] {
+    +Row(context)
+    +ButtonBase(context)
+    +Popover(context, anchor, open, content)
+    +Scroll(context)
+    +ScrollHorizontal(context)
+    +TrackScroll(state)
+    +KeepScrollbars(keep)
+    +ScrollIntoView()
   }
-  class Target
-  Desktop *-- TerminalDock
-  TerminalDock *-- TerminalSession
-  Desktop --> TerminalPreferences : loads and applies
-  TerminalSession *-- MyGoTerminal
-  TerminalSession ..> Runner : connects MCP tabs through a stream
-  Desktop --> Target : resolves the selected connection and scope
-  Runner --> Target : captures a target for each call
+  class MyGoScrollState["MyGo ui.ScrollState"] {
+    +X float32
+    +MaxX float32
+  }
+  class MyGoHandle["MyGo ui.Handle"] {
+    +Focus(context)
+  }
+  Desktop *-- TerminalDock : owns per-window layout and focus
+  TerminalDock *-- TerminalSession : owns each shell session
+  Desktop --> TerminalPreferences : launches and styles the shell
+  Desktop ..> MyGoControls : builds independent close and select actions
+  TerminalDock *-- TerminalTabFocus : tracks the focused tab action
+  TerminalDock --> MyGoHandle : restores keyed focus after layout changes
+  TerminalDock *-- MyGoScrollState : owns the wide tab viewport offset
+  TerminalSession *-- MyGoTerminal : stores the published shell
+  TerminalDock ..> MyGoTerminal : stops published shells on workers
+  Desktop ..> MyGoTerminal : launches and disposes unpublished shells

@@ -1,6 +1,7 @@
 classDiagram
     accTitle: MCP Host and Git Runtime
     class Desktop
+    class StandaloneMCP["Standalone MCP"]
     class Runner {
         +Execute(context, line, output)
         +Close()
@@ -56,8 +57,8 @@ classDiagram
     class Catalog
 
     Desktop --> Client : local or selected remote Git
-    Desktop *-- Runner : MCP terminal tab
-    Runner --> Client : captures the selected target
+    StandaloneMCP *-- Runner : owns the runner for the command
+    Runner --> Client : uses the explicit command target
     Client --> Server : authenticated Streamable HTTP
     Server *-- hostRoutes : application lifetime
     hostRoutes --> Runtime : opens registered workspaces

@@ -38,10 +38,11 @@ The canvases contain editable artboards with sample data. Choose Current, Light,
 | [32 File Pane Toolbar](../design/32-file-pane-toolbar.uipreview) | 7 | Wide and compact toolbar, search popover, pane menu, info, minimum width |
 | [33 Document History](../design/33-document-history.uipreview) | 5 | Shared icons, history with a missing file, display count, and sidebar beside the viewer |
 | [34 Workspace Terminal](../design/34-workspace-terminal.uipreview) | 2 | In-window terminal below or to the right of the workspace page |
+| [Workspace Terminal Tab Actions](../design/workspace-terminal-tab-actions.uipreview) | 4 | Wide tabs, horizontal overflow, narrow session list, and empty dock |
 | [35 Files and Git Workspace Layout](../design/35-workspace-ui-style.uipreview) | 4 | Files path toolbar, Git Projects, file changes, and commit history |
 | [36 Workspace Sidebar](../design/36-workspace-sidebar-collapse.uipreview) | 1 | Normal, transition, and Collapsed with shared navigation positions |
 | [37 Plugin Icons](../design/37-compact-sidebar-icon-colors.uipreview) | 1 | Plugin colors in Settings navigation and the installed list |
-| [38 MCP Git Workspace](../design/38-mcp-git-workspace.uipreview) | 2 | Remote Git, MCP terminal, and Git uninstall |
+| [38 MCP Git Workspace](../design/38-mcp-git-workspace.uipreview) | 2 | Remote Git, local shell, and Git uninstall |
 | [39 File Extension Filters](../design/39-file-extension-filters.uipreview) | 3 | Grouped options, removable selection chips, and preparation retry |
 | [40 Remote File Tasks](../design/40-remote-file-tasks.uipreview) | 3 | Resource server transfer settings, paged sync review, and resumable transfers |
 | [41 Incremental Files Tree](../design/41-incremental-files-tree.uipreview) | 1 | A cross-folder move with visible metadata, retained selection, and lazy expansion |

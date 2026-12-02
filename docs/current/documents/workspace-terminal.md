@@ -2,9 +2,15 @@
 
 The main desktop window provides a local terminal from MyGo. Use the terminal button in the expanded sidebar footer to show or hide it. The terminal opens below the current page by default and shares the right workspace area. Drag the divider to resize the panes. Use the placement button in the terminal toolbar to switch between bottom and right. Each orientation remembers its split size in the current window. An open terminal follows the available workspace size when the sidebar is collapsed or expanded. [Workspace sidebar](workspace-sidebar-collapse.md)
 
-The panel starts hidden. Showing it for the first time opens a session. The toolbar can add and close local shell and MCP sessions, with up to eight per window. Select a tab or use the session menu when tabs exceed the available width. **Hide Terminal** restores the full workspace layout and keeps sessions running. **Close Terminal Session** ends the selected session. Opening Settings covers the workspace until you return, and quitting releases all sessions.
+## Shell Sessions
 
-Press **MCP** to run commands against the selected workspace and host. Use `tools` to discover workspace commands, `tools --host` for host commands, and `call` with the full tool ID and JSON arguments. Each tab owns its logical Files and Git view for the selected workspace. The tab supplies its view ID and the current revision when a Files command needs one. An explicit view ID and revision can target a particular session from an MCP client or separate command-line invocations. New calls follow workspace and site changes. In-flight results retain their original target. [MCP terminal commands](mcp-host.md#desktop-and-terminal) · [File view commands](mcp-host.md#logical-files-views-and-reviewed-paste)
+The panel starts hidden. Showing an empty panel opens a local system shell. Use **New Terminal Session** to add shells, with up to eight per window. The configured shell and startup directory apply when a session is created. Use the standalone command or existing grants for MCP automation. [Standalone MCP](mcp-host.md#desktop-and-command-line)
+
+Select a tab title to focus its shell. The close button inside each tab ends that session. Closing an inactive tab keeps the active shell. Closing the active tab selects its next neighbor, or the previous neighbor at the right end. Closing the last tab shows the empty prompt and focuses the add action. The panel's directional **Hide Terminal** button restores the full workspace and keeps shells running. Opening Settings covers the workspace until you return, and quitting releases the sessions.
+
+The wide layout keeps tabs in one strip when space allows for two standard tabs and the fixed panel actions. When the strip overflows, use a horizontal touchpad gesture, Shift with the mouse wheel, or drag the horizontal scrollbar. The scroll track sits below the tab hit targets. Add, placement, and hide stay outside the scrolling region. A newly active tab comes into view. Closing an inactive tab keeps the scroll offset within the remaining range.
+
+In the compact layout, the active tab has its own close and a session list when several shells are open. Each row in the list has a title and its own close. Scroll the list when its height is constrained. Escape or an outside press dismisses it. Keyboard focus returns to a valid control after a session closes or its input is still starting. [Tab layout artboards](../design/workspace-terminal-tab-actions.uipreview)
 
 ## Settings
 
@@ -25,10 +31,12 @@ Open **Settings → Tools and connections → Terminal**. Existing sessions stay
 
 ## Ownership
 
-The desktop window owns the sessions. The same right pane renders Files, Git, remote browsing, and graphic documents before and after a split. Its file panes and viewers receive the available dimensions. Terminal keys reach the active MyGo view while it has focus. Shell creation and cleanup run on workers. Windows embeds the pinned Ghostty runtime in the executable. [Desktop lifecycle](../../../src/app/desktop/terminal.go) · [Terminal layout](../../../src/app/desktop/terminal_view.go) · [Build and run](building.md)
+The desktop window owns the dock and its sessions, scroll offsets, and focus. The same right pane renders Files, Version Control, remote browsing, and graphic documents before and after a split. The tab and list controls use distinct keys tied to the session ID. Both close actions cancel the same shell lifecycle. MyGo handles native scroll and focus. The startup worker publishes through `Window.Update` or disposes a shell canceled before publication. The dock disposes published shells on workers. Windows embeds the pinned Ghostty runtime in the executable. [Desktop lifecycle](../../../src/app/desktop/terminal.go) · [Terminal layout](../../../src/app/desktop/terminal_view.go) · [Build and run](building.md)
 
 ## Acceptance
 
-Show the terminal from Files. Drag both layouts and switch back to confirm that each keeps its size. Add a session and switch to a graphic document. Confirm the same terminal tab and output remain visible. Press Escape with terminal input focused and confirm the document stays open. Hide the panel and confirm the page fills the right workspace area again. Reopen it and confirm the previous session is active. [Native and PTY tests](../../../src/app/desktop/terminal_test.go)
+Show the terminal on a local or remote workspace page and open shells. In a wide dock, open eight sessions and scroll to both ends. Verify fixed panel actions, keyboard access, and independent close with the scrollbar visible. Close an inactive tab, close the active tab, and close the last tab. Check selection, live output, focus, and the empty prompt. In a narrow dock, reach and close a lower list entry. Verify that Escape closes the list and reaches the shell when the list is closed.
 
-[Class diagram](../class-diagrams/workspace-terminal.mmd) · [Artboards](../design/34-workspace-terminal.uipreview)
+Switch and resize both dock orientations. Hide and reopen the panel, and test close during startup or after a launch error. Compare the resulting UI with the artboards. For the Windows package, repeat shell startup, scrolling, session close, compact selection, and hide/reopen with isolated state. Run tool discovery through the packaged standalone command. [Native tab tests](../../../src/app/desktop/terminal_tabs_test.go) · [PTY and split tests](../../../src/app/desktop/terminal_test.go)
+
+[Class diagram](../class-diagrams/workspace-terminal.mmd) · [Dock artboards](../design/34-workspace-terminal.uipreview) · [Tab layout artboards](../design/workspace-terminal-tab-actions.uipreview)

@@ -123,6 +123,9 @@ func (d *Desktop) toggleShortcutTerminal() {
 func (d *Desktop) terminalShortcut(mods ui.Modifiers, key ui.Key) bool {
 	bindings := d.pluginUI.settings.values.Shortcuts
 	switch {
+	case d.terminal.sessionListOpen && mods == 0 && key == ui.KeyEscape:
+		d.terminal.sessionListOpen = false
+		d.terminal.focusSessionList = true
 	case matchesShortcut(bindings.Chords("focus_next"), mods, key):
 		d.shortcutFocus.cycle = 1
 	case matchesShortcut(bindings.Chords("focus_previous"), mods, key):

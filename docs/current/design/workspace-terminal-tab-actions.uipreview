@@ -1,0 +1,82 @@
+preview 1
+# Guide docs/current/documents/workspace-terminal.md
+
+screen terminal-tabs-wide "Terminal Below with Three Sessions" size=960x144 at=0,0
+  rect body rect=0,0,960,144 fill=#18181A
+  rect toolbar rect=0,1,960,32 fill=role:raised
+  rect split-divider rect=0,0,960,1 fill=role:divider
+  rect tab-one rect=4,4,110,26 fill=role:selected radius=4
+  text tab-one.title rect=12,4,78,26 value="Terminal 1" fontSize=13 color=role:text
+  icon tab-one.close rect=94,10,14,14 name=close color=role:text
+  rect tab-two rect=116,4,110,26 fill=role:surface radius=4
+  text tab-two.title rect=124,4,78,26 value="Terminal 2" fontSize=13 color=role:text
+  icon tab-two.close rect=206,10,14,14 name=close color=role:text
+  rect tab-three rect=228,4,110,26 fill=role:surface radius=4
+  text tab-three.title rect=236,4,78,26 value="Terminal 3" fontSize=13 color=role:text
+  icon tab-three.close rect=318,10,14,14 name=close color=role:text
+  icon add rect=879,9,16,16 name=plus color=role:text
+  icon place-right rect=907,9,16,16 name=split color=role:text_muted
+  icon hide rect=935,9,16,16 name=CUI_ICON_CHEVRON_DOWN color=role:text_muted
+  text shell-name rect=8,36,360,20 value="Windows PowerShell" fontSize=13 fontRole=mono color=#E0E0E3
+  text shell-prompt rect=8,70,640,20 value="PS C:\\Projects\\GAsset>" fontSize=13 fontRole=mono color=#E0E0E3
+
+screen terminal-tabs-overflow "Wide Dock Scrolled to the Last Tab" size=760x108 at=0,158
+  rect body rect=0,0,760,108 fill=#18181A
+  rect toolbar rect=0,1,760,39 fill=role:raised
+  rect split-divider rect=0,0,760,1 fill=role:divider
+  rect tab-three rect=4,4,106,24 fill=role:surface radius=4
+  text tab-three.title rect=8,4,78,24 value="Terminal 3" fontSize=13 color=role:text
+  icon tab-three.close rect=90,9,14,14 name=close color=role:text
+  rect tab-four rect=112,4,110,24 fill=role:surface radius=4
+  text tab-four.title rect=120,4,78,24 value="Terminal 4" fontSize=13 color=role:text
+  icon tab-four.close rect=202,9,14,14 name=close color=role:text
+  rect tab-five rect=224,4,110,24 fill=role:surface radius=4
+  text tab-five.title rect=232,4,78,24 value="Terminal 5" fontSize=13 color=role:text
+  icon tab-five.close rect=314,9,14,14 name=close color=role:text
+  rect tab-six rect=336,4,110,24 fill=role:surface radius=4
+  text tab-six.title rect=344,4,78,24 value="Terminal 6" fontSize=13 color=role:text
+  icon tab-six.close rect=426,9,14,14 name=close color=role:text
+  rect tab-seven rect=448,4,110,24 fill=role:surface radius=4
+  text tab-seven.title rect=456,4,78,24 value="Terminal 7" fontSize=13 color=role:text
+  icon tab-seven.close rect=538,9,14,14 name=close color=role:text
+  rect tab-eight rect=560,4,110,24 fill=role:selected radius=4
+  text tab-eight.title rect=568,4,78,24 value="Terminal 8" fontSize=13 color=role:text
+  icon tab-eight.close rect=650,9,14,14 name=close color=role:text
+  rect scroll-track rect=4,28,666,12 fill=role:divider radius=3
+  rect scroll-thumb rect=174,32,496,4 fill=role:text_muted radius=2
+  icon add rect=679,9,16,16 name=plus color=role:text
+  icon place-right rect=707,9,16,16 name=split color=role:text_muted
+  icon hide rect=735,9,16,16 name=CUI_ICON_CHEVRON_DOWN color=role:text_muted
+  text shell-prompt rect=8,49,744,20 value="PS C:\\Projects\\GAsset>" fontSize=13 fontRole=mono color=#E0E0E3
+
+screen terminal-tabs-compact "Narrow Right Dock and Session List" size=216x196 at=0,280
+  rect body rect=0,0,216,196 fill=#18181A
+  rect toolbar rect=0,1,216,32 fill=role:raised
+  rect split-divider rect=0,0,216,1 fill=role:divider
+  rect active-tab rect=4,4,122,26 fill=role:selected radius=4
+  text active-tab.title rect=12,4,69,26 value="Terminal 2" fontSize=13 color=role:text
+  icon active-tab.list rect=82,10,14,14 name=CUI_ICON_CHEVRON_DOWN color=role:text
+  icon active-tab.close rect=106,10,14,14 name=close color=role:text
+  icon add rect=135,9,16,16 name=plus color=role:text
+  icon place-below rect=163,9,16,16 name=horizontal color=role:text_muted
+  icon hide rect=191,9,16,16 name=CUI_ICON_CHEVRON_RIGHT color=role:text_muted
+  text shell-prompt rect=8,151,200,20 value="PS C:\\Users\\User>" fontSize=13 fontRole=mono color=#E0E0E3
+  rect sessions.border rect=4,36,192,100 fill=role:divider radius=5
+  rect sessions.surface rect=5,37,190,98 fill=role:surface radius=4
+  rect session-two rect=9,70,174,30 fill=role:selected radius=4
+  rect sessions.scroll rect=188,41,3,35 fill=role:text_muted radius=1
+  text session-one.title rect=17,40,140,30 value="Terminal 1" fontSize=13 color=role:text
+  icon session-one.close rect=161,48,14,14 name=close color=role:text
+  text session-two.title rect=17,70,140,30 value="Terminal 2" fontSize=13 color=role:text
+  icon session-two.close rect=161,78,14,14 name=close color=role:text
+  text session-three.title rect=17,100,140,30 value="Terminal 3" fontSize=13 color=role:text
+  icon session-three.close rect=161,108,14,14 name=close color=role:text
+
+screen terminal-tabs-empty "Dock After Closing Its Last Session" size=710x196 at=250,280
+  rect body rect=0,0,710,196 fill=role:surface
+  rect toolbar rect=0,1,710,32 fill=role:raised
+  rect split-divider rect=0,0,710,1 fill=role:divider
+  icon add rect=629,9,16,16 name=plus color=role:text
+  icon place-right rect=657,9,16,16 name=split color=role:text_muted
+  icon hide rect=685,9,16,16 name=CUI_ICON_CHEVRON_DOWN color=role:text_muted
+  text empty rect=10,41,688,26 value="Open a new terminal session with +." fontSize=13 color=role:text_muted
