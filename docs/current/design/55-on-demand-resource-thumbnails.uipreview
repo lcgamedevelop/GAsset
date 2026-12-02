@@ -1,5 +1,5 @@
 preview 1
-# Requirement docs/plans/documents/on-demand-resource-thumbnails.md
+# Guide docs/current/documents/plugins/thumbnail-plugin.md
 
 screen local-files "Local Files · Content Thumbnails" size=1090x534 at=0,0
   rect window rect=0,0,1090,534 fill=role:window
