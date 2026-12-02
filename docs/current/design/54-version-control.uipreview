@@ -126,7 +126,7 @@ screen git-changes "Version Control · Git file changes" size=960x610 at=1976,0
   rect unstaged.header rect=173,90,394,32 fill=role:raised radius=4
   text unstaged.title rect=183,90,255,32 value="Unstaged" color=role:text fontSize=13 fontRole=medium alignment=left
   icon unstaged.icon rect=183,134,14,14 name=file color=role:text_muted
-  text unstaged.path rect=204,123,220,36 value="docs/current/plugins/git.md" color=role:text fontSize=12 fontRole=body alignment=left
+  text unstaged.path rect=204,123,220,36 value="docs/…/plugins/git.md" color=role:text fontSize=12 fontRole=body alignment=left
   text unstaged.state rect=425,123,65,36 value="Modified" color=role:text_muted fontSize=12 fontRole=body alignment=left
   rect unstaged.action.box rect=487,128,70,26 fill=role:raised radius=4
   text unstaged.action.label rect=493,128,58,26 value="Stage" color=role:text fontSize=12 fontRole=body alignment=center

@@ -1,5 +1,5 @@
 preview 1
-# Runtime docs/current/mcp-host.md
+# Runtime docs/current/documents/mcp-host.md
 
 screen remote-git "Remote Git and MCP Terminal" size=1120x680 at=0,0
   rect canvas rect=0,0,1120,680 fill=role:window

@@ -44,7 +44,7 @@ classDiagram
     +pullRequestTests
   }
 
-  Maintainer --> PullRequestTests : verifies the candidate before merging
+  Maintainer --> PullRequestTests : verifies candidates with non-documentation changes
   Maintainer --> PreviewRelease : selects a dev snapshot
   Maintainer --> StableRelease : merges a verified promotion or retries it
   PullRequestTests --> DesktopTests : tests the prospective merge

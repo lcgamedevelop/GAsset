@@ -4,16 +4,16 @@ Applies throughout the repository. GAsset uses Go and MyGo for the desktop and h
 
 ## Collaboration and Delivery
 
-- Check source, branch, and working tree before editing. Protect existing changes and follow the [architecture constraints](docs/current/architecture-constraints.md).
-- Use the [planning skill](.agents/skills/gasset-plan/SKILL.md) for new features and interaction or architecture changes. Review the plan and confirm class diagrams before implementation. Use the [implementation skill](.agents/skills/gasset-implement/SKILL.md) for confirmed scope.
-- Follow [Development and Maintenance](docs/current/development.md) for dependencies, Git, and documentation. Commits, pushes, merges, and remote history rewrites require explicit authorization.
-- Maintain the [feature map](docs/current/mindmaps/overview.mmd) and [documentation index](docs/README.md). Keep proposals and their artifacts in `docs/plans/`. Promote implemented contracts, diagrams, and artboards to `docs/current/`, repair links, and remove superseded plan entries. Keep pending scope in plans and raw evidence in ignored `build/`.
+- Check source, branch, and working tree before editing. Protect existing changes and follow the [architecture constraints](docs/current/documents/architecture-constraints.md).
+- Use the [planning skill](.agents/skills/gasset-plan/SKILL.md) for new features and interaction or architecture changes. Align the mind map and applicable UI artboards before drafting or updating class diagrams. Review and confirm the design before handing off the same requirement to the [implementation skill](.agents/skills/gasset-implement/SKILL.md). [Requirement delivery workflow](docs/current/documents/development.md#requirement-delivery)
+- Follow [Development and Maintenance](docs/current/documents/development.md) for dependencies, Git, and documentation. Commits, pushes, merges, and remote history rewrites require explicit authorization.
+- Maintain the [feature map](docs/current/mindmaps/overview.mmd) and [documentation index](docs/README.md). File Markdown, mind maps, class diagrams, and UI artboards in their respective subdirectories under `docs/plans/` or `docs/current/`. After acceptance, move the implemented artifacts to their official locations, repair links, and remove superseded plan entries. Keep pending scope in plans and raw evidence in ignored `build/`. [Documentation layout](docs/current/documents/development.md#documentation-layout-and-migration)
 
 ## Versioning and Commits
 
-- Start ordinary topic branches from `dev` and open pull requests into `dev`. Run the self-hosted **Linux full suite** on the current merge candidate. Rebase and merge topics, and use a merge commit for a verified `dev` promotion into `main`. Use the setup or hotfix procedure when it applies. [Development workflow](docs/current/development.md#git-and-dependencies)
+- Start ordinary topic branches from `dev` and open pull requests into `dev`. Validate documentation-only pull requests locally. Run the self-hosted **Linux full suite** on the current merge candidate for other pull requests. Rebase and merge topics, and use a merge commit for a verified `dev` promotion into `main`. Use the setup or hotfix procedure when it applies. [Development workflow](docs/current/documents/development.md#git-and-dependencies)
 - Use three-component SemVer versions in `mygo.json`, starting at `0.0.1`. Advance the version for a stable promotion or hotfix. Tag the formal release with the version of its verified main commit. Development previews add an independent run number.
-- Give every commit one clear objective, a specific English subject, and a body with a **Changes** list and **Validation**. Use small, frequent commits when work has multiple objectives. Preserve these commits when merging and include each newly released commit since the previous published stable version in the release notes. [Versioning and releases](docs/current/releasing.md)
+- Give every commit one clear objective, a specific English subject, and a body with a **Changes** list and **Validation**. Use small, frequent commits when work has multiple objectives. Preserve these commits when merging and include each newly released commit since the previous published stable version in the release notes. [Versioning and releases](docs/current/documents/releasing.md)
 - Run CI on the team's self-hosted runners. Team members control builder dispatch and release publication. Stable and development releases each target Windows, macOS, and Linux on x64 and ARM64.
 
 ## Code and Ownership
@@ -28,4 +28,4 @@ Applies throughout the repository. GAsset uses Go and MyGo for the desktop and h
 
 ## Verification
 
-Build the viewer before Go tests. Set `CGO_ENABLED=0` and use the pinned toolchain. Run focused tests, the consolidated Go suite, and MyGo vet. Use `ui.NewTester` and isolated state for native and headless checks. Respect background-only validation by hiding processes and redirecting output. Package Windows x64 with `node src/build/package.mjs`. Report the tested platforms and remaining acceptance items. Trigger CI when authorized. [Build](docs/current/building.md) · [Testing](docs/current/testing.md)
+Build the viewer before Go tests. Set `CGO_ENABLED=0` and use the pinned toolchain. Run focused tests, the consolidated Go suite, and MyGo vet. Use `ui.NewTester` and isolated state for native and headless checks. Respect background-only validation by hiding processes and redirecting output. Package Windows x64 with `node src/build/package.mjs`. Report the tested platforms and remaining acceptance items. Trigger CI when authorized. [Build](docs/current/documents/building.md) · [Testing](docs/current/documents/testing.md)
