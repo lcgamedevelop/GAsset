@@ -2,7 +2,7 @@
 
 ## Go Desktop and Headless
 
-Install Node.js 24 and the Go version pinned in `go.mod`. Run these commands from the repository root.
+Install Node.js 24 and the Go version pinned in `go.mod`. On Linux build hosts, install `xz-utils` to extract the decoder's TAR.XZ archives and `unzip` to prepare the Windows ARM64 decoder. Run these commands from the repository root.
 
 ```sh
 npm --prefix src/viewer ci
