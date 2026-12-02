@@ -20,7 +20,7 @@ After the two acceptance steps pass, move accepted artifacts to their official s
 
 ## Build and Validation
 
-Use the Go version pinned in `go.mod`, Node.js, and the viewer lockfile. Build the viewer, run affected tests while developing, and run the consolidated suite and MyGo vet after implementation. Use isolated state and record native platform acceptance. Publish artifacts under ignored `build/`. [Build](building.md) · [Testing](testing.md)
+Use the Go version pinned in `go.mod`, Node.js, and the viewer lockfile. Build the viewer, run affected tests while developing, and run the consolidated suite and MyGo vet after implementation. Reuse matching build artifacts across checks and use isolated state for each fixture. Record native platform acceptance and keep artifacts under ignored `build/`. [Build](building.md) · [Build reuse](building.md#reuse-build-artifacts) · [Testing](testing.md)
 
 ## Git and Dependencies
 

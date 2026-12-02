@@ -17,6 +17,8 @@ If the work reveals a missing function or state, align the artboards and mind ma
 
 Run the relevant repository checks. Have the reviewer exercise the real entry points, capture the affected UI states, and compare them with the confirmed artboards. Walk the mind map to verify each in-scope behavior, result, and recovery path through desktop or MCP as applicable. Record discrepancies, fixes, and retest results on the requirement. Keep raw screenshots and test output under `build/`. [Testing and acceptance](../../../docs/current/documents/testing.md)
 
+Reuse the existing build for matching source inputs, target, channel, and build options throughout feature and package checks. Record its artifact path. Clear temporary builds after recording their evidence and exercise the required package and CI candidates. [Build reuse](../../../docs/current/documents/building.md#reuse-build-artifacts)
+
 ## 5. Verify the Package and Close
 
 Package the source snapshot that passed feature acceptance. Use the documented targets and build command. Launch the produced package with isolated state on the target under test, repeat the key feature paths, and verify the affected bundled files, providers, and dependencies. Record the source snapshot, version, target, artifact path, and result on the requirement. If package verification requires source changes, repeat the affected feature checks before rebuilding and retesting the package. [Build and package](../../../docs/current/documents/building.md) · [Native and packaged checks](../../../docs/current/documents/testing.md)
