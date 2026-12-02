@@ -38,7 +38,7 @@ func TestDocumentThumbnailUsesRealContent(t *testing.T) {
 	}
 	ctx, cancel := context.WithTimeout(t.Context(), 40*time.Second)
 	defer cancel()
-	renderer := New(ctx)
+	renderer := New(t.Context())
 	defer renderer.Close()
 	const classBody = "classDiagram\n class Asset\n class Preview\n Asset --> Preview"
 	for _, sample := range []struct {
@@ -103,7 +103,9 @@ func TestDocumentThumbnailUsesRealContent(t *testing.T) {
 		}
 	}
 	renderer.generation.stop()
-	if _, err := renderer.Render(ctx, Source{Kind: "svg", Body: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="red"/></svg>`}, 128); err != nil {
+	recovery, stopRecovery := context.WithTimeout(t.Context(), 15*time.Second)
+	defer stopRecovery()
+	if _, err := renderer.Render(recovery, Source{Kind: "svg", Body: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="red"/></svg>`}, 128); err != nil {
 		t.Fatalf("renderer did not recover after browser shutdown: %v", err)
 	}
 }

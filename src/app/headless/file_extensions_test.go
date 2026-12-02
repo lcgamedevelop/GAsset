@@ -17,12 +17,12 @@ import (
 )
 
 func TestHeadlessFileExtensionQueries(t *testing.T) {
-	ctx, cancel := context.WithTimeout(t.Context(), 15*time.Second)
-	defer cancel()
-	client, stop := startTestMCPWithOptions(t, ctx, Options{
+	client, stop := startTestMCPWithOptions(t, t.Context(), Options{
 		StateDir: t.TempDir(), Listen: "0.0.0.0:0", AllowHTTP: true, Administration: true, Writes: true,
 	}, remote.Connect)
 	defer stop()
+	ctx, cancel := context.WithTimeout(t.Context(), 15*time.Second)
+	defer cancel()
 	if unauthorized, _, err := remote.Connect(ctx, client.Address(), strings.Repeat("x", 32), remote.Identity{}); err == nil {
 		unauthorized.Close()
 		t.Fatal("remote HTTP accepted an invalid MCP Key")

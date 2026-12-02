@@ -34,13 +34,13 @@ func (transport authorizedTransport) RoundTrip(request *http.Request) (*http.Res
 }
 
 func TestProviderAdministrationWireContracts(t *testing.T) {
-	ctx, cancel := context.WithTimeout(t.Context(), 8*time.Second)
-	defer cancel()
-	providers, err := plugins.OpenHost(ctx, t.TempDir(), false)
+	providers, err := plugins.OpenHost(t.Context(), t.TempDir(), false)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer providers.CloseScope("")
+	ctx, cancel := context.WithTimeout(t.Context(), 8*time.Second)
+	defer cancel()
 	session := &library.Session{Workspace: library.Workspace{ID: "fixture", Name: "Fixture"}, Context: ctx}
 	stopped := make(chan struct{}, 1)
 	settings, err := library.OpenWorkspaces(t.TempDir())

@@ -17,8 +17,6 @@ import (
 )
 
 func TestMarkdownWorkspaceSourceTools(t *testing.T) {
-	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
-	defer cancel()
 	root := library.Root{ID: "drafts", Path: t.TempDir()}
 	filename := filepath.Join(root.Path, "mixed.md")
 	const firstClass = "classDiagram\r\n  class First\r\n"
@@ -29,11 +27,13 @@ func TestMarkdownWorkspaceSourceTools(t *testing.T) {
 	if err := os.WriteFile(filename, []byte(text), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	providers, err := plugins.OpenHost(ctx, t.TempDir(), false)
+	providers, err := plugins.OpenHost(t.Context(), t.TempDir(), false)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer providers.CloseScope("")
+	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
+	defer cancel()
 	session := indexedDiagramFixture(t, ctx, providers.Classify, root)
 	rows, err := session.Catalog.List(ctx, library.Query{RootID: root.ID, Directory: "."})
 	if err != nil || len(rows) != 1 {

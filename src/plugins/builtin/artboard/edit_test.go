@@ -26,8 +26,6 @@ const editableBoard = "preview 1\n" +
 	"screen second \"Second\" size=640x480 at=1940,0\n"
 
 func TestArtboardEditTools(t *testing.T) {
-	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
-	defer cancel()
 	root := library.Root{ID: "drawing", Path: t.TempDir()}
 	assetRoot := library.Root{ID: "asset", Path: t.TempDir()}
 	path := filepath.Join(root.Path, "screen.uipreview")
@@ -39,11 +37,13 @@ func TestArtboardEditTools(t *testing.T) {
 		t.Fatal(err)
 	}
 	workspace := library.Workspace{ID: rand.Text(), Roots: []library.Root{root, assetRoot}}
-	providers, err := plugins.OpenHost(ctx, t.TempDir(), false)
+	providers, err := plugins.OpenHost(t.Context(), t.TempDir(), false)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer providers.CloseScope("")
+	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
+	defer cancel()
 	session, err := library.OpenSession(ctx, t.TempDir(), workspace, providers.Classify, nil)
 	if err != nil {
 		t.Fatal(err)

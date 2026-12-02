@@ -20,9 +20,7 @@ import (
 func TestDesktopLoopbackAccountSurvivesRestart(t *testing.T) {
 	state := t.TempDir()
 	connect := func() remote.Identity {
-		ctx, cancel := context.WithTimeout(t.Context(), 8*time.Second)
-		defer cancel()
-		runtime, err := host.Open(ctx, state, "unused", nil)
+		runtime, err := host.Open(t.Context(), state, "unused", nil)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -32,6 +30,8 @@ func TestDesktopLoopbackAccountSurvivesRestart(t *testing.T) {
 			t.Fatal(err)
 		}
 		defer server.Close()
+		ctx, cancel := context.WithTimeout(t.Context(), 8*time.Second)
+		defer cancel()
 		client, _, err := remote.ConnectLocal(ctx, server.Grant.Endpoint, server.Grant.Token, remote.Identity{})
 		if err != nil {
 			t.Fatal(err)
