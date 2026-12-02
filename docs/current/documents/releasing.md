@@ -22,7 +22,7 @@ Each commit serves one clear objective. Use separate commits for separate object
 
 | Team action | Trigger and selected revision | Publication |
 | --- | --- | --- |
-| Open or update a topic PR into `dev` | Documentation-only topics use local checks. **Linux full suite** checks the prospective merge for other topics. Use **Rebase and merge** after verification. | Source integration. |
+| Open or update a topic PR into `dev` | Documentation-only topics use local checks. **Linux full suite** checks the prospective merge for other topics. Use **Rebase and merge** after verification. | Source integration and [post-merge branch cleanup](development.md#post-merge-branch-cleanup). |
 | Request a preview | Dispatch [GAsset Development Release](../../../.github/workflows/release-development.yml) on `dev`. It uses the selected `dev` commit. | GAsset Dev packages on the runner. Select `publish` for a `dev-v<version>-dev.<run number>` Pre-release. |
 | Promote `dev` into `main` | Review the whole `dev` snapshot and wait for **Linux full suite**. Use **Create a merge commit**. [GAsset Stable Release](../../../.github/workflows/release-stable.yml) selects this PR's actual merge SHA. | Automatically publish the verified GAsset packages as `v<version>`. The newest stable version is marked Latest. |
 | Retry or publish a production hotfix | Dispatch **GAsset Stable Release** on `main`. Select the verified full SHA for a retry. | Select `publish` to complete the stable release. |

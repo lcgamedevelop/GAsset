@@ -16,7 +16,7 @@ Use one requirement record from discussion through closure. Keep its current ste
 4. **Verify the feature.** Exercise the real entry points. Compare the implemented UI with the artboards and the covered behavior with the mind map. Record discrepancies, fixes, and retest results. [Testing](testing.md)
 5. **Verify the package.** Package the same verified source snapshot and run the final artifact with isolated state on the target under test. Repeat the key feature paths and check affected bundled dependencies. Record the version, source snapshot, target, artifact path, and result. [Building and packaging](building.md)
 
-After the two acceptance steps pass, move accepted artifacts to their official subdirectories and repair the references before closing the requirement. Keep unfinished scope in the plan. [Documentation layout and migration](#documentation-layout-and-migration)
+After the two acceptance steps pass, move accepted artifacts to their official subdirectories and repair the references. Keep unfinished scope in the plan. When the topic PR merges, complete local and remote branch cleanup before closing delivery. [Documentation layout and migration](#documentation-layout-and-migration) · [Post-merge branch cleanup](#post-merge-branch-cleanup)
 
 ## Build and Validation
 
@@ -27,7 +27,6 @@ Use the Go version pinned in `go.mod`, Node.js, and the viewer lockfile. Build t
 - Start ordinary topics from `dev` and target `dev` in the pull request. Use rebase and merge for short-lived topics. Give each commit one objective and keep the base version for ordinary work. [Commit and version rules](releasing.md)
 - Before merging a documentation-only PR, check its local validation. For other PRs, compare the successful self-hosted **Linux full suite** to the current head and base. Refresh the test when either changes. Maintainers verify the applicable checks. [Pull request validation](testing.md#pull-request-validation)
 - Open `dev` into `main` when the complete `dev` candidate is ready. Use **Create a merge commit** to preserve its ancestry and trigger the automatic stable release. Keep both long-lived branches. Production hotfixes use a `hotfix/` topic from `main`, the same pre-merge check, the manual stable entry, and a synchronization back to `dev`. [Release workflow](releasing.md#build-and-publish)
-- After a short-lived topic merges, verify its tip against the merged pull request's head, then delete the topic locally and remotely.
 - Commits, pushes, merges, and rewrites of pushed history require explicit authorization. Use `--force-with-lease` with a verified old commit when authorized to rewrite.
 - Pin Go dependencies in `go.mod` and `go.sum`. Use the viewer lockfile for Node.js dependencies and pin CI actions to full commits.
 - Keep artifacts, generated code, credentials, machine paths, and raw results out of Git.
@@ -35,6 +34,14 @@ Use the Go version pinned in `go.mod`, Node.js, and the viewer lockfile. Build t
 The setup PR enabled the release workflow at merge commit `44bc0e4` after **Linux full suite** passed on `GSVPS2`. The team created `dev` from that verified commit. The first topic PR into `dev` passed the same suite and merged through the ordinary topic path. [Setup PR](https://github.com/lcgamedevelop/GAsset/pull/75) · [Setup check](https://github.com/lcgamedevelop/GAsset/actions/runs/46367733250) · [Topic PR](https://github.com/lcgamedevelop/GAsset/pull/76) · [Topic check](https://github.com/lcgamedevelop/GAsset/actions/runs/46373721350)
 
 Live acceptance of the first preview and automatic stable promotion remains tracked in the plan. [Release workflow live acceptance](../../plans/documents/dev-main-release-rollout.md)
+
+### Post-Merge Branch Cleanup
+
+Clean up short-lived topic branches after their pull request merges. Keep long-lived branches such as `dev` and `main`.
+
+1. Confirm the pull request is merged and check the local and remote topic tips against the merged pull request head. Preserve and report any branch with work that the merge did not include.
+2. If the worktree is still on the topic, switch to its up-to-date target branch. Delete the verified remote topic branch if it still exists, then delete the verified local topic branch.
+3. Confirm the topic ref is absent both locally and on the remote. Refresh stale remote-tracking refs. An automatically deleted remote branch passes this check once its absence is verified. Record the cleanup result in the delivery handoff.
 
 ## Documentation
 

@@ -2,6 +2,8 @@
 
 Start a topic branch from `dev` and open a pull request into `dev`. Describe the change, link the affected entry points, and report the checks you ran. Documentation-only pull requests use local checks. For other pull requests, maintainers verify the self-hosted **Linux full suite** for the current merge candidate before merging. [Architecture constraints](docs/current/documents/architecture-constraints.md) · [Pull request validation](docs/current/documents/testing.md#pull-request-validation)
 
+Finish a merged short-lived topic by verifying and deleting its local and remote branches. [Post-merge branch cleanup](docs/current/documents/development.md#post-merge-branch-cleanup)
+
 ## Commit Messages
 
 Give each commit one clear objective. Use multiple small commits when the work covers several objectives. Write a specific English subject and a body that lists the changes and verification. Preserve the individual commits when merging the pull request. [Commit and release rules](docs/current/documents/releasing.md#commit-messages)
