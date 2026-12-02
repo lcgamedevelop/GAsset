@@ -1,0 +1,404 @@
+preview 1
+# Requirement docs/plans/documents/on-demand-resource-thumbnails.md
+
+screen local-files "Local Files · Content Thumbnails" size=1090x534 at=0,0
+  rect window rect=0,0,1090,534 fill=role:window
+  rect nav rect=0,0,178,534 fill=role:sidebar
+  rect nav.rule rect=177,0,1,534 fill=role:divider
+  text nav.heading rect=12,8,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  rect nav.files rect=6,38,166,30 fill=role:selected radius=4
+  icon nav.files.icon rect=14,45,16,16 name=folder color=#88BFF1
+  text nav.files.label rect=38,38,96,30 value="Files" fontSize=13 color=role:text
+  text nav.workspaces rect=12,94,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.site.icon rect=14,130,16,16 name=folder color=#90C7AA
+  text nav.site.label rect=38,123,136,30 value="Art Library" fontSize=13 color=role:text
+  icon nav.settings.icon rect=14,505,16,16 name=settings color=role:text_muted
+  text nav.settings rect=38,499,104,28 value="Settings" fontSize=13 color=role:text_muted
+  rect toolbar rect=178,0,912,48 fill=role:surface
+  rect toolbar.rule rect=178,47,912,1 fill=role:divider
+  text path rect=191,6,605,34 value="Art Library / Search" fontSize=13 color=role:text fontRole=medium
+  rect info rect=816,10,72,28 fill=role:selected radius=4
+  icon info.glyph rect=825,17,14,14 name=CUI_ICON_INFO color=role:text
+  text info.label rect=844,10,37,28 value="Info" fontSize=13 color=role:text
+  rect view.details rect=898,10,74,28 fill=role:raised radius=4
+  text view.details.label rect=898,10,74,28 value="Details" fontSize=13 color=role:text alignment=center
+  rect view.thumbnails rect=978,10,99,28 fill=role:selected radius=4
+  text view.thumbnails.label rect=978,10,99,28 value="Thumbnails" fontSize=13 color=role:text alignment=center
+  rect footer rect=178,492,912,42 fill=role:surface
+  rect footer.rule rect=178,492,912,1 fill=role:divider
+  rect footer.tasks rect=980,499,98,28 fill=role:raised radius=4
+  text footer.tasks.label rect=980,499,98,28 value="Task Center" fontSize=13 color=role:text alignment=center
+  text footer.items rect=191,499,500,26 value="8 files" fontSize=13 color=role:text
+  rect art rect=193,63,148,144 fill=role:selected radius=6
+  rect art.thumb.base rect=199,69,136,92 fill=#1E3344 radius=4
+  rect art.thumb.fog rect=199,117,136,44 fill=#3A5461
+  rect art.thumb.hill rect=199,129,136,32 fill=#264850
+  rect art.thumb.path rect=233,145,63,16 fill=#416B6A
+  rect art.thumb.sky rect=286,84,16,14 fill=#E7AA6D radius=7
+  rect art.thumb.ruin-left rect=244,100,13,46 fill=#42545A
+  rect art.thumb.ruin-right rect=286,100,14,46 fill=#48575B
+  rect art.thumb.ruin-top rect=253,98,37,14 fill=#626064 radius=7
+  rect art.thumb.ruin-inset rect=260,110,23,35 fill=#283E4D radius=5
+  rect art.thumb.lit-stone rect=251,112,5,19 fill=#966E55 radius=2
+  text art.name rect=202,164,130,20 value="gate.psd" fontSize=13 color=role:text fontRole=medium
+  text art.detail rect=202,185,130,18 value="Environments" fontSize=11 color=role:text_muted
+  rect sprite rect=352,63,148,144 fill=role:surface radius=6
+  rect sprite.thumb.base rect=358,69,136,92 fill=#364457 radius=4
+  rect sprite.thumb.checker-0-0 rect=358,69,23,23 fill=#455368
+  rect sprite.thumb.checker-0-2 rect=403,69,23,23 fill=#455368
+  rect sprite.thumb.checker-0-4 rect=449,69,22,23 fill=#455368
+  rect sprite.thumb.checker-1-1 rect=381,92,22,23 fill=#455368
+  rect sprite.thumb.checker-1-3 rect=426,92,23,23 fill=#455368
+  rect sprite.thumb.checker-1-5 rect=471,92,23,23 fill=#455368
+  rect sprite.thumb.checker-2-0 rect=358,115,23,23 fill=#455368
+  rect sprite.thumb.checker-2-2 rect=403,115,23,23 fill=#455368
+  rect sprite.thumb.checker-2-4 rect=449,115,22,23 fill=#455368
+  rect sprite.thumb.checker-3-1 rect=381,138,22,23 fill=#455368
+  rect sprite.thumb.checker-3-3 rect=426,138,23,23 fill=#455368
+  rect sprite.thumb.checker-3-5 rect=471,138,23,23 fill=#455368
+  rect sprite.thumb.leaf-one rect=392,93,24,37 fill=#6BBD83 radius=8
+  rect sprite.thumb.leaf-two rect=415,83,27,38 fill=#81CB96 radius=8
+  rect sprite.thumb.leaf-three rect=434,93,27,39 fill=#498D75 radius=8
+  rect sprite.thumb.stem rect=423,109,6,41 fill=#B99A69 radius=2
+  text sprite.name rect=361,164,130,20 value="fern.tga" fontSize=13 color=role:text fontRole=medium
+  text sprite.detail rect=361,185,130,18 value="Sprites" fontSize=11 color=role:text_muted
+  rect normal rect=511,63,148,144 fill=role:surface radius=6
+  rect normal.thumb.base rect=517,69,136,92 fill=#6868BD radius=4
+  rect normal.thumb.stone-0-0 rect=517,72,27,17 fill=#8092DC radius=3
+  rect normal.thumb.stone-0-1 rect=547,72,27,17 fill=#6F80CB radius=3
+  rect normal.thumb.stone-0-2 rect=577,72,27,17 fill=#7D8FD6 radius=3
+  rect normal.thumb.stone-0-3 rect=607,72,27,17 fill=#8092DC radius=3
+  rect normal.thumb.stone-0-4 rect=637,72,16,17 fill=#6F80CB radius=3
+  rect normal.thumb.stone-1-0 rect=517,95,16,17 fill=#9A80CD radius=3
+  rect normal.thumb.stone-1-1 rect=536,95,27,17 fill=#B178B8 radius=3
+  rect normal.thumb.stone-1-2 rect=566,95,27,17 fill=#7365B2 radius=3
+  rect normal.thumb.stone-1-3 rect=596,95,27,17 fill=#9A80CD radius=3
+  rect normal.thumb.stone-1-4 rect=626,95,27,17 fill=#B178B8 radius=3
+  rect normal.thumb.stone-2-0 rect=517,118,27,17 fill=#6F80CB radius=3
+  rect normal.thumb.stone-2-1 rect=547,118,27,17 fill=#7D8FD6 radius=3
+  rect normal.thumb.stone-2-2 rect=577,118,27,17 fill=#8092DC radius=3
+  rect normal.thumb.stone-2-3 rect=607,118,27,17 fill=#6F80CB radius=3
+  rect normal.thumb.stone-2-4 rect=637,118,16,17 fill=#7D8FD6 radius=3
+  rect normal.thumb.stone-3-0 rect=517,141,16,17 fill=#B178B8 radius=3
+  rect normal.thumb.stone-3-1 rect=536,141,27,17 fill=#7365B2 radius=3
+  rect normal.thumb.stone-3-2 rect=566,141,27,17 fill=#9A80CD radius=3
+  rect normal.thumb.stone-3-3 rect=596,141,27,17 fill=#B178B8 radius=3
+  rect normal.thumb.stone-3-4 rect=626,141,27,17 fill=#7365B2 radius=3
+  text normal.name rect=520,164,130,20 value="stone-normal.dds" fontSize=13 color=role:text fontRole=medium
+  text normal.detail rect=520,185,130,18 value="Textures" fontSize=11 color=role:text_muted
+  rect copy rect=670,63,148,144 fill=role:surface radius=6
+  rect copy.thumb.base rect=676,69,136,92 fill=#6868BD radius=4
+  rect copy.thumb.stone-0-0 rect=676,72,27,17 fill=#8092DC radius=3
+  rect copy.thumb.stone-0-1 rect=706,72,27,17 fill=#6F80CB radius=3
+  rect copy.thumb.stone-0-2 rect=736,72,27,17 fill=#7D8FD6 radius=3
+  rect copy.thumb.stone-0-3 rect=766,72,27,17 fill=#8092DC radius=3
+  rect copy.thumb.stone-0-4 rect=796,72,16,17 fill=#6F80CB radius=3
+  rect copy.thumb.stone-1-0 rect=676,95,16,17 fill=#9A80CD radius=3
+  rect copy.thumb.stone-1-1 rect=695,95,27,17 fill=#B178B8 radius=3
+  rect copy.thumb.stone-1-2 rect=725,95,27,17 fill=#7365B2 radius=3
+  rect copy.thumb.stone-1-3 rect=755,95,27,17 fill=#9A80CD radius=3
+  rect copy.thumb.stone-1-4 rect=785,95,27,17 fill=#B178B8 radius=3
+  rect copy.thumb.stone-2-0 rect=676,118,27,17 fill=#6F80CB radius=3
+  rect copy.thumb.stone-2-1 rect=706,118,27,17 fill=#7D8FD6 radius=3
+  rect copy.thumb.stone-2-2 rect=736,118,27,17 fill=#8092DC radius=3
+  rect copy.thumb.stone-2-3 rect=766,118,27,17 fill=#6F80CB radius=3
+  rect copy.thumb.stone-2-4 rect=796,118,16,17 fill=#7D8FD6 radius=3
+  rect copy.thumb.stone-3-0 rect=676,141,16,17 fill=#B178B8 radius=3
+  rect copy.thumb.stone-3-1 rect=695,141,27,17 fill=#7365B2 radius=3
+  rect copy.thumb.stone-3-2 rect=725,141,27,17 fill=#9A80CD radius=3
+  rect copy.thumb.stone-3-3 rect=755,141,27,17 fill=#B178B8 radius=3
+  rect copy.thumb.stone-3-4 rect=785,141,27,17 fill=#7365B2 radius=3
+  text copy.name rect=679,164,130,20 value="stone-normal.dds" fontSize=13 color=role:text fontRole=medium
+  text copy.detail rect=679,185,130,18 value="Environment Kit" fontSize=11 color=role:text_muted
+  rect hdr rect=193,219,148,144 fill=role:surface radius=6
+  rect hdr.thumb.base rect=199,225,136,92 fill=#566B91 radius=4
+  rect hdr.thumb.sun rect=293,240,13,14 fill=#EED4A5 radius=6
+  rect hdr.thumb.skyline rect=199,277,48,20 fill=#343A5D
+  rect hdr.thumb.skyline-b rect=278,272,57,25 fill=#4E567C
+  rect hdr.thumb.ground rect=199,294,136,23 fill=#2C4E5F
+  rect hdr.thumb.water-mirror rect=277,295,42,11 fill=#647E9C radius=5
+  text hdr.name rect=202,320,130,20 value="courtyard.exr" fontSize=13 color=role:text fontRole=medium
+  text hdr.detail rect=202,341,130,18 value="Lighting" fontSize=11 color=role:text_muted
+  rect sound rect=352,219,148,144 fill=role:surface radius=6
+  rect sound.thumb.base rect=358,225,136,92 fill=#24334D radius=4
+  rect sound.thumb.axis rect=366,270,120,1 fill=#557A92
+  rect sound.thumb.sample-0 rect=366,268,3,6 fill=#66B9C9 radius=1
+  rect sound.thumb.sample-1 rect=372,265,2,12 fill=#66B9C9 radius=1
+  rect sound.thumb.sample-2 rect=378,260,2,22 fill=#66B9C9 radius=1
+  rect sound.thumb.sample-3 rect=384,249,2,44 fill=#66B9C9 radius=1
+  rect sound.thumb.sample-4 rect=390,256,2,30 fill=#66B9C9 radius=1
+  rect sound.thumb.sample-5 rect=395,245,3,52 fill=#66B9C9 radius=1
+  rect sound.thumb.sample-6 rect=401,261,3,20 fill=#66B9C9 radius=1
+  rect sound.thumb.sample-7 rect=407,265,3,12 fill=#66B9C9 radius=1
+  rect sound.thumb.sample-8 rect=413,258,2,26 fill=#66B9C9 radius=1
+  rect sound.thumb.sample-9 rect=419,247,2,48 fill=#83E0D6 radius=1
+  rect sound.thumb.sample-10 rect=425,239,2,64 fill=#83E0D6 radius=1
+  rect sound.thumb.sample-11 rect=430,255,3,32 fill=#83E0D6 radius=1
+  rect sound.thumb.sample-12 rect=436,263,3,16 fill=#83E0D6 radius=1
+  rect sound.thumb.sample-13 rect=442,252,3,38 fill=#83E0D6 radius=1
+  rect sound.thumb.sample-14 rect=448,247,2,48 fill=#83E0D6 radius=1
+  rect sound.thumb.sample-15 rect=454,258,2,26 fill=#66B9C9 radius=1
+  rect sound.thumb.sample-16 rect=460,245,2,52 fill=#66B9C9 radius=1
+  rect sound.thumb.sample-17 rect=466,252,2,38 fill=#66B9C9 radius=1
+  rect sound.thumb.sample-18 rect=471,260,3,22 fill=#66B9C9 radius=1
+  rect sound.thumb.sample-19 rect=477,266,3,10 fill=#66B9C9 radius=1
+  rect sound.thumb.sample-20 rect=483,269,3,4 fill=#66B9C9 radius=1
+  text sound.name rect=361,320,130,20 value="waterfall.ogg" fontSize=13 color=role:text fontRole=medium
+  text sound.detail rect=361,341,130,18 value="Audio" fontSize=11 color=role:text_muted
+  rect video rect=511,219,148,144 fill=role:surface radius=6
+  rect video.thumb.base rect=517,225,136,92 fill=#55517F radius=4
+  rect video.thumb.sun rect=611,240,13,14 fill=#F0AF80 radius=6
+  rect video.thumb.skyline rect=517,277,48,20 fill=#343A5D
+  rect video.thumb.skyline-b rect=596,272,57,25 fill=#4E567C
+  rect video.thumb.ground rect=517,294,136,23 fill=#384862
+  rect video.thumb.water-mirror rect=595,295,42,11 fill=#8A7195 radius=5
+  text video.name rect=520,320,130,20 value="intro.webm" fontSize=13 color=role:text fontRole=medium
+  text video.detail rect=520,341,130,18 value="Cinematics" fontSize=11 color=role:text_muted
+  rect deferred rect=670,219,148,144 fill=role:surface radius=6
+  rect deferred.thumb.base rect=676,225,136,92 fill=role:raised radius=4
+  icon deferred.thumb.generate rect=728,255,32,32 name=CUI_ICON_LOADER_CIRCLE color=#6E9DDB
+  text deferred.name rect=679,320,130,20 value="evening.hdr" fontSize=13 color=role:text fontRole=medium
+  text deferred.detail rect=679,341,130,18 value="Generating preview" fontSize=11 color=role:text_muted
+  rect inspector rect=841,48,249,444 fill=role:surface
+  rect inspector.edge rect=841,48,1,444 fill=role:divider
+  text inspector.title rect=854,58,190,28 value="File Information" fontSize=13 color=role:text fontRole=medium
+  icon inspector.close rect=1064,66,12,12 name=close color=role:text_muted
+  rect inspector.rule rect=853,92,224,1 fill=role:divider
+  rect inspector.preview.base rect=854,105,223,150 fill=#1E3344 radius=4
+  rect inspector.preview.fog rect=854,183,223,72 fill=#3A5461
+  rect inspector.preview.hill rect=854,203,223,52 fill=#264850
+  rect inspector.preview.path rect=910,230,102,25 fill=#416B6A
+  rect inspector.preview.sky rect=997,129,26,23 fill=#E7AA6D radius=8
+  rect inspector.preview.ruin-left rect=928,156,22,75 fill=#42545A
+  rect inspector.preview.ruin-right rect=997,156,22,75 fill=#48575B
+  rect inspector.preview.ruin-top rect=943,152,60,24 fill=#626064 radius=7
+  rect inspector.preview.ruin-inset rect=954,173,38,57 fill=#283E4D radius=5
+  rect inspector.preview.lit-stone rect=939,176,9,30 fill=#966E55 radius=2
+  text inspector.name rect=854,264,218,25 value="gate.psd" fontSize=15 color=role:text fontRole=medium
+  text inspector.type rect=854,292,218,21 value="Photoshop document" fontSize=13 color=role:text_muted
+  text inspector.status rect=854,320,218,22 value="3840 × 2560 px" fontSize=13 color=role:text fontRole=medium
+
+screen remote-files "Remote Files · Syncing, Cancellation, and Retry" size=1090x534 at=1146,0
+  rect window rect=0,0,1090,534 fill=role:window
+  rect nav rect=0,0,178,534 fill=role:sidebar
+  rect nav.rule rect=177,0,1,534 fill=role:divider
+  text nav.heading rect=12,8,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  rect nav.files rect=6,38,166,30 fill=role:selected radius=4
+  icon nav.files.icon rect=14,45,16,16 name=folder color=#88BFF1
+  text nav.files.label rect=38,38,96,30 value="Files" fontSize=13 color=role:text
+  text nav.workspaces rect=12,94,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.site.icon rect=14,130,16,16 name=folder color=#A5ACF5
+  text nav.site.label rect=38,123,136,30 value="Studio Server" fontSize=13 color=role:text
+  icon nav.settings.icon rect=14,505,16,16 name=settings color=role:text_muted
+  text nav.settings rect=38,499,104,28 value="Settings" fontSize=13 color=role:text_muted
+  rect toolbar rect=178,0,912,48 fill=role:surface
+  rect toolbar.rule rect=178,47,912,1 fill=role:divider
+  text path rect=191,6,605,34 value="Studio Server / Game Assets" fontSize=13 color=role:text fontRole=medium
+  rect info rect=816,10,72,28 fill=role:selected radius=4
+  icon info.glyph rect=825,17,14,14 name=CUI_ICON_INFO color=role:text
+  text info.label rect=844,10,37,28 value="Info" fontSize=13 color=role:text
+  rect view.details rect=898,10,74,28 fill=role:raised radius=4
+  text view.details.label rect=898,10,74,28 value="Details" fontSize=13 color=role:text alignment=center
+  rect view.thumbnails rect=978,10,99,28 fill=role:selected radius=4
+  text view.thumbnails.label rect=978,10,99,28 value="Thumbnails" fontSize=13 color=role:text alignment=center
+  rect footer rect=178,492,912,42 fill=role:surface
+  rect footer.rule rect=178,492,912,1 fill=role:divider
+  rect footer.tasks rect=980,499,98,28 fill=role:raised radius=4
+  text footer.tasks.label rect=980,499,98,28 value="Task Center" fontSize=13 color=role:text alignment=center
+  text footer.items rect=191,499,500,26 value="5 files" fontSize=13 color=role:text
+  rect art rect=193,63,148,144 fill=role:surface radius=6
+  rect art.thumb.base rect=199,69,136,92 fill=#1E3344 radius=4
+  rect art.thumb.fog rect=199,117,136,44 fill=#3A5461
+  rect art.thumb.hill rect=199,129,136,32 fill=#264850
+  rect art.thumb.path rect=233,145,63,16 fill=#416B6A
+  rect art.thumb.sky rect=286,84,16,14 fill=#E7AA6D radius=7
+  rect art.thumb.ruin-left rect=244,100,13,46 fill=#42545A
+  rect art.thumb.ruin-right rect=286,100,14,46 fill=#48575B
+  rect art.thumb.ruin-top rect=253,98,37,14 fill=#626064 radius=7
+  rect art.thumb.ruin-inset rect=260,110,23,35 fill=#283E4D radius=5
+  rect art.thumb.lit-stone rect=251,112,5,19 fill=#966E55 radius=2
+  text art.name rect=202,164,130,20 value="gate.psd" fontSize=13 color=role:text fontRole=medium
+  text art.detail rect=202,185,130,18 value="Environment" fontSize=11 color=role:text_muted
+  rect video rect=352,63,148,144 fill=role:surface radius=6
+  rect video.thumb.base rect=358,69,136,92 fill=#55517F radius=4
+  rect video.thumb.sun rect=452,84,13,14 fill=#F0AF80 radius=6
+  rect video.thumb.skyline rect=358,121,48,20 fill=#343A5D
+  rect video.thumb.skyline-b rect=437,116,57,25 fill=#4E567C
+  rect video.thumb.ground rect=358,138,136,23 fill=#384862
+  rect video.thumb.water-mirror rect=436,139,42,11 fill=#8A7195 radius=5
+  text video.name rect=361,164,130,20 value="intro.mp4" fontSize=13 color=role:text fontRole=medium
+  text video.detail rect=361,185,130,18 value="Video" fontSize=11 color=role:text_muted
+  rect pending rect=511,63,148,144 fill=role:surface radius=6
+  rect pending.thumb.base rect=517,69,136,92 fill=role:raised radius=4
+  icon pending.thumb.fallback rect=572,102,26,26 name=image color=#87A8DF
+  text pending.name rect=520,164,130,20 value="evening.hdr" fontSize=13 color=role:text fontRole=medium
+  text pending.detail rect=520,185,130,18 value="Queued" fontSize=11 color=role:text_muted
+  rect cancelled rect=670,63,148,144 fill=role:selected radius=6
+  rect cancelled.thumb.base rect=676,69,136,92 fill=role:raised radius=4
+  icon cancelled.thumb.fallback rect=731,102,26,26 name=box color=role:text_muted
+  text cancelled.name rect=679,164,130,20 value="stone-normal.dds" fontSize=13 color=role:text fontRole=medium
+  text cancelled.detail rect=679,185,130,18 value="Preview cancelled" fontSize=11 color=role:text_muted
+  rect syncing rect=193,219,148,144 fill=role:surface radius=6
+  rect syncing.thumb rect=199,225,136,92 fill=role:raised radius=4
+  icon syncing.download rect=255,245,24,24 name=CUI_ICON_DOWNLOAD color=#6AAFA3
+  rect syncing.track rect=217,280,100,4 fill=role:divider radius=2
+  rect syncing.progress rect=217,280,58,4 fill=#6AAFA3 radius=2
+  text syncing.name rect=202,320,130,20 value="courtyard.exr" fontSize=13 color=role:text fontRole=medium
+  text syncing.detail rect=202,341,130,18 value="Syncing preview · 58%" fontSize=11 color=role:text_muted
+  rect inspector rect=841,48,249,444 fill=role:surface
+  rect inspector.edge rect=841,48,1,444 fill=role:divider
+  text inspector.title rect=854,58,190,28 value="File Information" fontSize=13 color=role:text fontRole=medium
+  icon inspector.close rect=1064,66,12,12 name=close color=role:text_muted
+  rect inspector.rule rect=853,92,224,1 fill=role:divider
+  rect inspector.preview.base rect=854,105,223,150 fill=role:raised radius=4
+  icon inspector.preview.fallback rect=953,167,26,26 name=box color=role:text_muted
+  text inspector.name rect=854,264,218,25 value="stone-normal.dds" fontSize=15 color=role:text fontRole=medium
+  text inspector.type rect=854,292,218,21 value="DDS texture" fontSize=13 color=role:text_muted
+  text inspector.status rect=854,320,218,22 value="Preview cancelled" fontSize=13 color=role:text fontRole=medium
+  text inspector.reason rect=854,347,223,38 value="Retry to request the preview\nfrom Studio Server." fontSize=12 color=role:text_muted
+  rect inspector.retry rect=854,395,111,28 fill=role:raised radius=4
+  text inspector.retry.label rect=854,395,111,28 value="Retry preview" fontSize=13 color=role:text alignment=center
+
+screen legacy "Compact Remote Files · Thumbnail Service Unavailable" size=760x361 at=0,588
+  rect window rect=0,0,760,361 fill=role:window
+  rect nav rect=0,0,148,361 fill=role:sidebar
+  rect nav.rule rect=147,0,1,361 fill=role:divider
+  text nav.heading rect=12,8,130,24 value="Plugins" fontSize=13 color=role:text_muted
+  rect nav.files rect=6,38,136,30 fill=role:selected radius=4
+  icon nav.files.icon rect=14,45,16,16 name=folder color=#88BFF1
+  text nav.files.label rect=38,38,96,30 value="Files" fontSize=13 color=role:text
+  text nav.workspaces rect=12,94,130,24 value="Workspaces" fontSize=13 color=role:text_muted
+  icon nav.site.icon rect=14,130,16,16 name=folder color=#A5ACF5
+  text nav.site.label rect=38,123,106,30 value="Studio Server" fontSize=13 color=role:text
+  icon nav.settings.icon rect=14,332,16,16 name=settings color=role:text_muted
+  text nav.settings rect=38,326,104,28 value="Settings" fontSize=13 color=role:text_muted
+  rect toolbar rect=148,0,612,48 fill=role:surface
+  rect toolbar.rule rect=148,47,612,1 fill=role:divider
+  text path rect=161,6,372,34 value="Studio Server / Art" fontSize=13 color=role:text fontRole=medium
+  rect view.details rect=568,10,74,28 fill=role:selected radius=4
+  text view.details.label rect=568,10,74,28 value="Details" fontSize=13 color=role:text alignment=center
+  rect view.thumbnails rect=648,10,99,28 fill=role:raised radius=4
+  text view.thumbnails.label rect=648,10,99,28 value="Thumbnails" fontSize=13 color=role:text_muted alignment=center
+  rect footer rect=148,319,612,42 fill=role:surface
+  rect footer.rule rect=148,319,612,1 fill=role:divider
+  rect footer.tasks rect=650,326,98,28 fill=role:raised radius=4
+  text footer.tasks.label rect=650,326,98,28 value="Task Center" fontSize=13 color=role:text alignment=center
+  text limit rect=162,56,500,27 value="Thumbnails require a server with preview support." fontSize=13 color=role:text_muted
+  rect files.head rect=160,91,588,30 fill=role:raised radius=4
+  text files.name.head rect=174,91,318,30 value="Name" fontSize=13 color=role:text
+  text files.size.head rect=653,91,75,30 value="Size" fontSize=13 color=role:text alignment=center
+  icon row.0.glyph rect=173,131,15,15 name=file color=role:text_muted
+  text row.0.name rect=196,122,360,34 value="gate.psd" fontSize=13 color=role:text
+  text row.0.size rect=648,122,78,34 value="12.4 MB" fontSize=13 color=role:text_muted alignment=center
+  rect row.0.rule rect=160,156,588,1 fill=role:divider
+  icon row.1.glyph rect=173,165,15,15 name=file color=role:text_muted
+  text row.1.name rect=196,156,360,34 value="intro.webm" fontSize=13 color=role:text
+  text row.1.size rect=648,156,78,34 value="22.7 MB" fontSize=13 color=role:text_muted alignment=center
+  rect row.1.rule rect=160,190,588,1 fill=role:divider
+  text footer.items rect=161,327,345,26 value="2 files" fontSize=13 color=role:text
+
+screen task-center "Existing Task Center · Local and Remote Jobs" size=1010x322 at=816,588
+  rect window rect=0,0,1010,322 fill=role:window
+  rect dialog rect=40,26,930,270 fill=role:surface radius=8
+  text title rect=58,41,710,30 value="Task Center" fontSize=18 color=role:text fontRole=medium
+  rect close rect=870,42,80,28 fill=role:raised radius=4
+  text close.label rect=870,42,80,28 value="Close" fontSize=13 color=role:text alignment=center
+  rect table.border rect=58,85,894,196 fill=role:divider radius=5
+  rect table.body rect=59,86,892,194 fill=role:surface radius=4
+  rect table.head rect=59,86,892,32 fill=role:raised
+  text head.task rect=69,86,166,32 value="Task" fontSize=13 color=role:text
+  text head.target rect=244,86,276,32 value="Workspace or target" fontSize=13 color=role:text
+  text head.phase rect=530,86,126,32 value="Phase" fontSize=13 color=role:text
+  text head.progress rect=665,86,84,32 value="Progress" fontSize=13 color=role:text
+  text head.elapsed rect=755,86,73,32 value="Elapsed" fontSize=13 color=role:text
+  text head.actions rect=836,86,104,32 value="Actions" fontSize=13 color=role:text
+  text task.0.name rect=69,120,168,42 value="Generate thumbnail" fontSize=13 color=role:text
+  text task.0.target rect=244,120,276,42 value="Game Assets / stone-normal.dds" fontSize=13 color=role:text
+  text task.0.phase rect=530,120,125,42 value="Queued" fontSize=13 color=role:text
+  text task.0.progress rect=665,120,83,42 value="—" fontSize=13 color=role:text
+  text task.0.elapsed rect=755,120,75,42 value="00:00" fontSize=13 color=role:text
+  rect task.0.action rect=836,127,103,28 fill=role:raised radius=4
+  text task.0.action.label rect=836,127,103,28 value="Cancel task" fontSize=13 color=role:text alignment=center
+  rect task.0.rule rect=59,162,892,1 fill=role:divider
+  text task.1.name rect=69,163,168,42 value="Generate thumbnail" fontSize=13 color=role:text
+  text task.1.target rect=244,163,276,42 value="Studio Server / evening.hdr" fontSize=13 color=role:text
+  text task.1.phase rect=530,163,125,42 value="Rendering" fontSize=13 color=role:text
+  text task.1.progress rect=665,163,83,42 value="◌" fontSize=13 color=role:text
+  text task.1.elapsed rect=755,163,75,42 value="00:02" fontSize=13 color=role:text
+  rect task.1.action rect=836,170,103,28 fill=role:raised radius=4
+  text task.1.action.label rect=836,170,103,28 value="Cancel task" fontSize=13 color=role:text alignment=center
+  rect task.1.rule rect=59,205,892,1 fill=role:divider
+  text task.2.name rect=69,206,168,42 value="Generate thumbnail" fontSize=13 color=role:text
+  text task.2.target rect=244,206,276,42 value="Studio Server / stone-normal.dds" fontSize=13 color=role:text
+  text task.2.phase rect=530,206,125,42 value="Cancelling" fontSize=13 color=role:text
+  text task.2.progress rect=665,206,83,42 value="◌" fontSize=13 color=role:text
+  text task.2.elapsed rect=755,206,75,42 value="00:04" fontSize=13 color=role:text
+  rect task.2.rule rect=59,248,892,1 fill=role:divider
+
+screen task-idle "Task Center · Cache Hits Leave No Work" size=1010x252 at=816,950
+  rect window rect=0,0,1010,252 fill=role:window
+  rect dialog rect=40,26,930,200 fill=role:surface radius=8
+  text title rect=58,41,710,30 value="Task Center" fontSize=18 color=role:text fontRole=medium
+  rect close rect=870,42,80,28 fill=role:raised radius=4
+  text close.label rect=870,42,80,28 value="Close" fontSize=13 color=role:text alignment=center
+  rect table.border rect=58,85,894,126 fill=role:divider radius=5
+  rect table.body rect=59,86,892,124 fill=role:surface radius=4
+  rect table.head rect=59,86,892,32 fill=role:raised
+  text head.task rect=69,86,166,32 value="Task" fontSize=13 color=role:text
+  text head.target rect=244,86,276,32 value="Workspace or target" fontSize=13 color=role:text
+  text head.phase rect=530,86,126,32 value="Phase" fontSize=13 color=role:text
+  text head.progress rect=665,86,84,32 value="Progress" fontSize=13 color=role:text
+  text head.elapsed rect=755,86,73,32 value="Elapsed" fontSize=13 color=role:text
+  text head.actions rect=836,86,104,32 value="Actions" fontSize=13 color=role:text
+  text table.idle rect=59,119,892,76 value="No active tasks" fontSize=13 color=role:text_muted alignment=center
+
+screen unsupported "Compact File Information · Unsupported Codec" size=760x361 at=0,990
+  rect window rect=0,0,760,361 fill=role:window
+  rect sidebar rect=0,0,148,361 fill=role:sidebar
+  rect sidebar.rule rect=147,0,1,361 fill=role:divider
+  text sidebar.files rect=15,42,105,28 value="Files" fontSize=13 color=role:text
+  text sidebar.workspace rect=15,105,123,28 value="Studio Server" fontSize=13 color=role:text_muted
+  rect toolbar rect=148,0,612,48 fill=role:surface
+  rect toolbar.rule rect=148,47,612,1 fill=role:divider
+  icon back.icon rect=161,16,15,15 name=CUI_ICON_CHEVRON_LEFT color=role:text
+  text back.label rect=184,6,185,34 value="File Information" fontSize=13 color=role:text fontRole=medium
+  rect preview rect=161,68,214,130 fill=role:raised radius=4
+  icon preview.icon rect=253,117,30,30 name=file color=role:text_muted
+  text file.name rect=392,73,345,27 value="capture.mov" fontSize=15 color=role:text fontRole=medium
+  text file.type rect=392,107,345,24 value="QuickTime movie" fontSize=13 color=role:text_muted
+  text file.status rect=392,143,345,25 value="Preview unavailable" fontSize=13 color=role:text fontRole=medium
+  text file.reason rect=392,173,345,25 value="The server cannot decode this video codec." fontSize=12 color=role:text_muted
+
+screen retention "Cache and Cleanup · Preview Retention" size=895x487 at=1872,588
+  rect window rect=0,0,895,487 fill=role:window
+  rect sidebar rect=0,0,208,487 fill=role:sidebar
+  rect sidebar.rule rect=207,0,1,487 fill=role:divider
+  text settings rect=14,14,176,32 value="Settings" fontSize=16 color=role:text fontRole=medium
+  text category rect=14,56,182,30 value="Performance and maintenance" fontSize=12 color=role:text_muted
+  rect current rect=8,91,192,31 fill=role:selected radius=4
+  text current.label rect=17,91,176,31 value="Cache and cleanup" fontSize=13 color=role:text
+  text task.nav rect=17,128,176,29 value="Resource tasks" fontSize=13 color=role:text_muted
+  text page rect=227,14,560,35 value="Cache and cleanup" fontSize=18 color=role:text fontRole=medium
+  text policy rect=227,71,560,24 value="Thumbnail retention" fontSize=14 color=role:text fontRole=medium
+  rect policy.rule rect=227,106,649,1 fill=role:divider
+  text generated.label rect=227,121,430,23 value="Generated thumbnails" fontSize=13 color=role:text fontRole=medium
+  text generated.hint rect=227,147,520,23 value="Days since last use on this host" fontSize=12 color=role:text_muted
+  rect generated.input rect=755,127,68,31 fill=role:raised radius=4
+  text generated.value rect=755,127,68,31 value="30" fontSize=13 color=role:text alignment=center
+  text generated.unit rect=831,127,45,31 value="days" fontSize=12 color=role:text_muted
+  rect generated.rule rect=227,181,649,1 fill=role:divider
+  text received.label rect=227,195,430,23 value="Downloaded thumbnails" fontSize=13 color=role:text fontRole=medium
+  text received.hint rect=227,221,520,23 value="Days since last use on this desktop" fontSize=12 color=role:text_muted
+  rect received.input rect=755,201,68,31 fill=role:raised radius=4
+  text received.value rect=755,201,68,31 value="7" fontSize=13 color=role:text alignment=center
+  text received.unit rect=831,201,45,31 value="days" fontSize=12 color=role:text_muted
+  rect received.rule rect=227,255,649,1 fill=role:divider
+  text eviction.label rect=227,267,649,27 value="Unused previews are removed after the retention period." fontSize=12 color=role:text_muted
+  text usage.title rect=227,313,260,25 value="Local thumbnail usage" fontSize=14 color=role:text fontRole=medium
+  text usage.generated rect=227,348,430,21 value="Generated thumbnails" fontSize=13 color=role:text
+  text usage.generated.value rect=697,348,179,21 value="54.5 MB" fontSize=13 color=role:text alignment=right
+  text usage.downloaded rect=227,374,430,21 value="Downloaded thumbnails" fontSize=13 color=role:text
+  text usage.downloaded.value rect=697,374,179,21 value="13.7 MB" fontSize=13 color=role:text alignment=right
+  rect usage.rule rect=227,405,649,1 fill=role:divider
+  rect clean rect=227,421,137,31 fill=role:raised radius=4
+  text clean.label rect=227,421,137,31 value="Clean unused cache" fontSize=13 color=role:text alignment=center

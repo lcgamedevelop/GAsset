@@ -1,0 +1,107 @@
+classDiagram
+  accTitle: Local and Remote Thumbnail Delivery
+  class FilesView {
+    +ObserveViewport(view, visibleCells)
+    +OpenFileInformation(asset)
+    +RetryPreview(asset)
+    +ClosePreview()
+  }
+  class ThumbnailPresentation {
+    +RequestVisible(view, resource)
+    +RequestExplicit(view, resource)
+    +ReleaseView(view)
+    +ApplyCurrentState(view, revision, state)
+  }
+  class ThumbnailState {
+    +Phase
+    +ReceivedBytes
+    +TotalBytes
+    +Reason
+    +PNG
+  }
+  class ThumbnailClient {
+    <<interface>>
+    +Request(context, resource, intent)
+    +Release(context, request)
+  }
+  class LocalThumbnailClient
+  class RemoteThumbnailClient {
+    +CheckCapability(workspace)
+    +ValidateCached(context, previewRevision)
+    +Poll(context, ticket)
+    +Fetch(context, key, bytes)
+  }
+  class ThumbnailService {
+    +Request()
+    +Status()
+    +Release()
+    +Acquire()
+  }
+  class WorkspaceThumbnailTools {
+    +request_thumbnail(request)
+    +read_thumbnail(key, offset, limit)
+  }
+  class RemoteThumbnailRequest {
+    +ID
+    +Bounds
+    +Revision
+    +KnownPreviewRevision
+    +Async
+    +Ticket
+    +Release
+  }
+  class RemoteThumbnailReply {
+    +State
+    +Phase
+    +Ticket
+    +Key
+    +Bytes
+    +PreviewRevision
+    +Reason
+  }
+  class DownloadedCache {
+    +LookupCandidate(scope, revision, rendition)
+    +ReadValidated(context, previewRevision)
+    +Stage(context, delivery)
+    +PublishVerified(context, png)
+    +Expire(context, now)
+  }
+  class DownloadBinding {
+    +ServerIdentity
+    +AccountID
+    +GrantRevision
+    +Workspace
+    +Mount
+    +ResourceID
+    +RelativePath
+    +ResourceRevision
+    +PreviewRevision
+    +Rendition
+    +LastUsed
+  }
+  class CacheSettings {
+    +ReadRetention()
+    +ApplyRetention(generatedDays, downloadedDays)
+  }
+  class CachePolicy
+  class TaskCenter
+  class RemoteTaskFeed
+  class Registry["Live Task Registry"]
+
+  FilesView *-- ThumbnailPresentation : owns current view demand
+  ThumbnailPresentation --> ThumbnailClient : requests and releases asynchronously
+  ThumbnailPresentation --> ThumbnailState : publishes only current updates
+  LocalThumbnailClient ..|> ThumbnailClient
+  RemoteThumbnailClient ..|> ThumbnailClient
+  LocalThumbnailClient --> ThumbnailService : reads local generation and cache
+  RemoteThumbnailClient --> WorkspaceThumbnailTools : requests and reads scoped PNGs
+  WorkspaceThumbnailTools --> RemoteThumbnailRequest : shares one request schema
+  WorkspaceThumbnailTools --> RemoteThumbnailReply : preserves ready fields
+  WorkspaceThumbnailTools --> ThumbnailService : uses the server pipeline
+  RemoteThumbnailClient --> DownloadedCache : reuses validated local bytes
+  DownloadedCache *-- DownloadBinding : binds persisted bytes to active access
+  DownloadedCache --> CachePolicy : applies desktop download expiry
+  CacheSettings --> CachePolicy : saves independent retention values
+  TaskCenter --> Registry : lists and stops local work
+  TaskCenter --> RemoteTaskFeed : lists and stops connected work
+  RemoteTaskFeed --> Registry : uses the existing authorized task tools

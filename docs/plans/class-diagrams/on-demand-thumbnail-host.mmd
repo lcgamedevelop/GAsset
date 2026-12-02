@@ -1,0 +1,128 @@
+classDiagram
+  accTitle: On-Demand Thumbnails and Host Cache
+  class Session {
+    +CheckProcessing(context, entry)
+    +BeginWork()
+    +StartTask(context, spec, cancel)
+  }
+  class ThumbnailService {
+    +Request(context, scope, resource, intent) PreviewTicket
+    +Status(context, ticket) PreviewState
+    +Release(context, ticket)
+    +ValidatePreview(context, scope, alias, previewRevision)
+    +Acquire(context, deliveryKey) ArtifactLease
+    +Get(context, scope, resource, bounds) Artifact
+  }
+  class PreviewTicket {
+    +ID
+    +Scope
+    +GrantRevision
+    +HostStartup
+    +WorkspaceGeneration
+    +ResourceID
+    +ResourceRevision
+    +ExpiresAt
+  }
+  class PreviewScheduler {
+    +Admit(scope, intent)
+    +Resolve(snapshot, plan) ContentJob
+    +Release(ticket)
+    +CancelAuthorizedDemand(observer, task)
+  }
+  class ContentJob {
+    +ContentKey
+    +Phase
+    +Attach(ticket)
+    +ResumeFromVerifiedAlias()
+    +Cancel()
+  }
+  class Registry["Live Task Registry"] {
+    +Start(spec, cancel)
+    +Snapshot(observer)
+    +Stop(task, observer)
+  }
+  class ThumbnailTaskAccess {
+    +VisibleTarget(observer, job)
+    +StopDemand(observer, job)
+  }
+  class ProviderHost {
+    +ResolvePreview(type, generation)
+    +CallOwned(context, owner, action, input, output)
+  }
+  class PreviewCapability {
+    +TypeIDs
+    +Action
+    +OptionalPlanAction
+  }
+  class ThumbnailProvider {
+    <<interface>>
+    +Plan(context, resource) PreviewPlan
+    +Render(context, snapshot, output, slot) PreviewResult
+  }
+  class ProductionMediaProvider
+  class RegisteredPreviewAdapter
+  class PreviewPlan {
+    +RecipeVersion
+    +InputReferences
+    +OutputSettings
+  }
+  class PreviewSourceResolver {
+    +ResolveCurrent(scope, reference)
+    +Snapshot(context, scope, references)
+    +Verify(context, scope, snapshot)
+  }
+  class GeneratedCache {
+    +Read(context, alias) ArtifactLease
+    +Stage(context, contentKey)
+    +Publish(context, stagedPNG, aliases)
+    +Expire(context, now)
+  }
+  class PreviewAlias {
+    +Workspace
+    +Mount
+    +ResourceID
+    +RelativePath
+    +AssetRevision
+    +Rendition
+    +PreviewRevision
+    +ContentKey
+  }
+  class CachedPNG {
+    +ContentKey
+    +Bytes
+    +LastUsed
+  }
+  class CachePolicy {
+    +QuotaBytes
+    +GeneratedRetentionDays
+    +DownloadedRetentionDays
+    +CleanupIntervalSeconds
+  }
+  class ArtifactLease {
+    +Read(offset, limit)
+    +ExpiresAt
+    +Close()
+  }
+
+  Session --> ThumbnailService : supplies scoped source authority
+  ThumbnailService *-- PreviewScheduler : schedules background work
+  ThumbnailService --> PreviewSourceResolver : validates each requested reference
+  ThumbnailService *-- GeneratedCache : owns generated files and aliases
+  PreviewScheduler o-- PreviewTicket : tracks authorized demand
+  PreviewScheduler *-- ContentJob : one active render per content key
+  PreviewScheduler --> ProviderHost : dispatches scoped work
+  PreviewScheduler --> Registry : reports one render and its phase
+  Registry --> ThumbnailTaskAccess : applies observer and stop permissions
+  ThumbnailTaskAccess --> ContentJob : resolves visible demand and cancellation
+  ProviderHost --> ThumbnailProvider : uses the registered capability
+  ProviderHost --> PreviewCapability : resolves actions in one generation
+  RegisteredPreviewAdapter ..|> ThumbnailProvider
+  ProductionMediaProvider ..|> ThumbnailProvider
+  ThumbnailProvider --> PreviewPlan : declares recipe and dependencies
+  PreviewPlan --> PreviewSourceResolver : supplies required inputs
+  ContentJob --> GeneratedCache : publishes validated staging output
+  GeneratedCache *-- PreviewAlias : indexes individual resources
+  PreviewAlias --> CachedPNG : refers to reusable content
+  GeneratedCache *-- CachedPNG : owns PNG files
+  GeneratedCache --> CachePolicy : checks retention and quota
+  GeneratedCache --> ArtifactLease : pins data for a valid read
