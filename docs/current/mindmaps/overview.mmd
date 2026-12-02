@@ -76,6 +76,11 @@ mindmap
      Show metadata on hover by default
      Open Details within the selected item when hover is disabled
      Keep the inspector available in narrow panes
+    Content thumbnails
+     Generate only for visible grid previews and explicit requests
+     Show fitted previews for production artwork, textures, HDR, audio, and video
+     Retry unavailable or cancelled content from File Information
+     Keep type icons and file actions while previews load
     Quick Look and Open Viewer
     Open a document in its viewer and return to the same pane
     Context menus
@@ -186,6 +191,10 @@ mindmap
     Mark the current host and workspace in the menu
     List local workspaces under one Local entry
    Remote Files
+    Switch between Details and Thumbnails when supported
+    Inspect a selected file and return to it
+    Revalidate saved preview revisions before displaying downloaded PNGs
+    Show separate generation and download status
     Workspace and mount chooser
     Browse, search, sort, and filter
     Create folders, rename, delete, copy, move, and undo with a write grant
@@ -289,7 +298,9 @@ mindmap
     Use counts or a percentage when known
     Show a spinner while the total is unknown
    Task owners report attempts independently
-    Index and prepare caches
+    Index and maintain caches
+    Report one queued or rendering attempt per content recipe
+    Cancel each requesting scope through its visible task target
     Import, change files, and export
     Compare, transfer, and synchronize
    Clear rows on worker exit
@@ -321,6 +332,13 @@ mindmap
     Restore bundled provider
    Common Thumbnails
     Formats, size, and decode limits
+   Production Media
+    PSD, TGA, DDS, EXR, and Radiance HDR
+    Audio waveform and representative video frame
+   Cache and cleanup
+    Independent generated and downloaded retention
+    Expire inactive previews and protect active delivery leases
+    Rebuild lazily within the selected workspace
    Resource Explorer
     Sort, files, and browse preferences
    Unity

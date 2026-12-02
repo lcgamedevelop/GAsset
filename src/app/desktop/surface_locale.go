@@ -68,6 +68,8 @@ func builtinPluginLabel(locale, id, fallback string) string {
 		key = "gasset.diagram.mindmap.name"
 	case "git":
 		key = "gasset.git.name"
+	case "production-media":
+		key = "gasset.app.production_media"
 	case "image-thumbnails":
 		key = "gasset.thumbnail.common.settings.title"
 	case "dcc":
@@ -89,6 +91,9 @@ func fileTypeLabel(c *ui.Context, entry library.Entry) string {
 			return "FILE"
 		}
 		return strings.TrimPrefix(entry.Type.Label, ".")
+	}
+	if entry.Type.Provider == "production-media" {
+		return surfaceLabel(c.Locale(), "gasset.app.type."+entry.Type.ID)
 	}
 	if entry.Type.Provider == "image-thumbnails" {
 		const imageLabel = "gasset.thumbnail.common.type."

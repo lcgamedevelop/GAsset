@@ -304,8 +304,9 @@ func (d *Desktop) results(c *ui.Context, pane *browser, width float32) {
 		tile := float32(d.pluginUI.settings.fileSizes().tile)
 		cover := float32(math.Round(float64(tile) * 0.62))
 		colors := paletteColors(c)
-		keys := fileResultsKeys{handle: &pane.grid.Handle, width: width, tile: tile, height: cover + 42}
-		grid := ui.GridView(c.Key("grid"), &pane.grid, len(pane.rows), tile, cover+42, func(index int) {
+		tileHeight := cover + 54
+		keys := fileResultsKeys{handle: &pane.grid.Handle, width: width, tile: tile, height: tileHeight}
+		grid := ui.GridView(c.Key("grid"), &pane.grid, len(pane.rows), tile, tileHeight, func(index int) {
 			d.dispatchFileResultsKeys(c, pane, &keys)
 			entry := d.entryAt(pane, index)
 			selectTile := func(mods ui.Modifiers) {
@@ -341,18 +342,19 @@ func (d *Desktop) results(c *ui.Context, pane *browser, width float32) {
 				if entry.Directory {
 					display.Background(colors.raised)
 				}
+				visible := display.InView()
+				var preview assetInspection
+				if visible {
+					preview, _ = d.localThumbnail(pane, entry, false)
+				}
 				display.Children(func() {
-					if !isHistoryDocument(entry) {
-						if inspected := d.inspectAsset(pane, entry, true); inspected.bitmap != nil {
-							ui.Image(c, inspected.bitmap).Fit(ui.Contain).Size(cover, cover)
-							return
+					d.thumbnailBody(c, preview, entry.Name, func() {
+						iconSize := cover * 0.62
+						if entry.Directory {
+							iconSize = cover * 0.49
 						}
-					}
-					iconSize := cover * 0.62
-					if entry.Directory {
-						iconSize = cover * 0.49
-					}
-					d.drawAssetIcon(c, entry, iconSize)
+						d.drawAssetIcon(c, entry, iconSize)
+					}, cover)
 				})
 				ui.Row(c).FillWidth().Height(30).AlignItems(ui.Center).Children(func() {
 					name := ui.Text(c, entry.Name).SingleLine().TextAlign(ui.Center).Grow(1).MinWidth(0)
@@ -361,6 +363,13 @@ func (d *Desktop) results(c *ui.Context, pane *browser, width float32) {
 					}
 					d.fileDetailsAction(c, pane, entry, chosen && pane.selected == index)
 				})
+				caption := thumbnailStatus(c, preview)
+				if caption == "" && pane.search != "" {
+					caption = entry.Relative
+				}
+				if caption != "" {
+					ui.Text(c, caption).SingleLine().TextAlign(ui.Center).TextColor(colors.muted).FontSize(11).FillWidth()
+				}
 			})
 		}).Grow(1).Padding(4, 8).OnSubmit(submit).OnChange(func() { d.focusFilePane(pane) })
 		d.fileResultContextMenu(c, grid, pane)

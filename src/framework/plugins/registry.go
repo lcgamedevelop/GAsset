@@ -60,16 +60,21 @@ func (h *Host) ResourceType(providerID, typeID string) (sdk.ResourceType, Packag
 }
 
 func (h *Host) CapabilityAction(providerID, typeID, capabilityID string) (string, bool) {
+	capability, ok := h.ResourceCapability(providerID, typeID, capabilityID)
+	return capability.Action, ok
+}
+
+func (h *Host) ResourceCapability(providerID, typeID, capabilityID string) (sdk.Capability, bool) {
 	provider, ok := h.Find(providerID)
 	if !ok {
-		return "", false
+		return sdk.Capability{}, false
 	}
 	for _, capability := range provider.Capabilities {
 		if capability.ID == capabilityID && (len(capability.Types) == 0 || slices.Contains(capability.Types, typeID)) {
-			return capability.Action, true
+			return capability, true
 		}
 	}
-	return "", false
+	return sdk.Capability{}, false
 }
 
 func (h *Host) ScopeAvailable(scope string) bool {

@@ -6,12 +6,12 @@ classDiagram
     +StartTask(context, spec, cancel)
   }
   class ThumbnailService {
-    +Request(context, scope, resource, intent) PreviewTicket
-    +Status(context, ticket) PreviewState
-    +Release(context, ticket)
-    +ValidatePreview(context, scope, alias, previewRevision)
-    +Acquire(context, deliveryKey) ArtifactLease
-    +Get(context, scope, resource, bounds) Artifact
+    +Preview(context, session, entry, request, phase) Artifact
+    +PreviewCover(context, session, entry, request, style, phase)
+    +PreviewDiagram(context, session, entry, locator, request, phase)
+    +ReadBound(context, scope, binding, key, offset, limit)
+    +ReleaseDelivery(scope, binding, key)
+    +Get(context, session, entry, bounds) Artifact
   }
   class PreviewTicket {
     +ID
@@ -37,9 +37,9 @@ classDiagram
     +Cancel()
   }
   class Registry["Live Task Registry"] {
-    +Start(spec, cancel)
-    +Snapshot(observer)
-    +Stop(task, observer)
+    +StartShared(spec, cancel, project)
+    +SnapshotFor(allowed)
+    +Stop(id, allowed)
   }
   class ThumbnailTaskAccess {
     +VisibleTarget(observer, job)

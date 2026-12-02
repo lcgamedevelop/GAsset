@@ -17,6 +17,8 @@ General controls the application language. Browsing and display controls file pr
 
 History, image-thumbnail, and Unity settings belong to this computer's plugins. They remain in the directory when a resource server is selected, with a local-only explanation in place of editable local values. Their parameters and resets are omitted from remote search and category restore. Missing plugins show an availability explanation. Local and remote package management retain separate state and authority. [Package boundaries](plugin-boundaries.md)
 
+**Performance and maintenance → Cache and cleanup** shows generated and downloaded thumbnail storage with independent last-use retention. Defaults are 30 days for generated previews and 7 days for downloads. The retention sweep also runs when quota cleanup is off. [Thumbnail cache](plugins/thumbnail-plugin.md#cache-and-scheduling)
+
 ## Search and Navigation
 
 **Search menus** filters category and page names. Matching branches open temporarily; clearing the query restores their normal expansion state. **Search settings** matches labels and descriptions in English and Simplified Chinese across the entire directory. Individual preference results use the same controls and current values; dedicated forms have a **Locate** action.

@@ -27,6 +27,7 @@ func TestInstalledSettingsPluginIconsKeepTheirColors(t *testing.T) {
 		"artboards":        {0x925331, 0xe7aa82},
 		"git":              {0xa84631, 0xef9b87},
 		"image-thumbnails": {0x275f72, 0x87ced8},
+		"production-media": {0x275f72, 0x87ced8},
 		"dcc":              {0x79521a, 0xe6b76b},
 		"unity":            {0x574187, 0xbdadf2},
 	}

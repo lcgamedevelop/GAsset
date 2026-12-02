@@ -4,6 +4,8 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/lcgamedevelop/GAsset/src/plugins/builtin/previewmedia"
+
 	"github.com/lcgamedevelop/GAsset/src/sdk"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
@@ -17,8 +19,16 @@ func Run(id string) error {
 				result, err := inspect(ctx, id, request)
 				return nil, result, err
 			})
+	case "production-media":
 	default:
 		return fmt.Errorf("unknown provider %q", id)
+	}
+	if id == "image-thumbnails" || id == "production-media" {
+		mcp.AddTool(server, &mcp.Tool{Name: sdk.ThumbnailCapability, Description: "Render a bounded PNG into a host staging slot."},
+			func(ctx context.Context, _ *mcp.CallToolRequest, request sdk.ThumbnailRequest) (*mcp.CallToolResult, sdk.ThumbnailResult, error) {
+				result, err := previewmedia.Render(ctx, request, id == "image-thumbnails")
+				return nil, result, err
+			})
 	}
 	if renderer := comparisonRenderer(id); renderer != "" {
 		mcp.AddTool(server, &mcp.Tool{Name: sdk.ComparisonCapability, Description: "Choose the presentation for two captured resource versions."},

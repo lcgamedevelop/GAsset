@@ -123,7 +123,7 @@ func TestRemoteFilesFolderCreationFollowsWorkspaceCapability(t *testing.T) {
 		page: remote.Page{Complete: true, Sortable: true}}
 	key := remoteViewKey(profile, workspace)
 	d := &Desktop{remote: remoteState{active: key, views: map[string]remoteBrowser{key: view}}}
-	tester := ui.NewTester(d.remoteFiles, 1000, 650)
+	tester := ui.NewTester(func(c *ui.Context) { d.remoteFiles(c, 1000) }, 1000, 650)
 	tester.SetLocale("en")
 	if _, found := tester.Access("New folder"); found {
 		t.Fatal("a read-only remote workspace offered folder creation")

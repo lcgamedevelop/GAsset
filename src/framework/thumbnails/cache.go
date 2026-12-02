@@ -17,7 +17,7 @@ import (
 const cacheItemLimit = 1 << 20
 const cacheItemCount = 4096
 
-func validPixels(pixels []byte, bounds int) bool {
+func ValidPNG(pixels []byte, bounds int) bool {
 	config, err := png.DecodeConfig(bytes.NewReader(pixels))
 	if err != nil || len(pixels) > cacheItemLimit || config.Width <= 0 ||
 		config.Height <= 0 || config.Width > bounds || config.Height > bounds {
@@ -55,7 +55,7 @@ func (s *Service) readCache(ctx context.Context, workspace, name string, generat
 		return nil, errors.New("thumbnail cache entry changed")
 	}
 	pixels, err := io.ReadAll(io.LimitReader(file, cacheItemLimit+1))
-	if err != nil || !validPixels(pixels, bounds) {
+	if err != nil || !ValidPNG(pixels, bounds) {
 		return nil, errors.New("thumbnail cache entry is invalid")
 	}
 	if err := ctx.Err(); err != nil {

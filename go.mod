@@ -10,6 +10,7 @@ require (
 	github.com/ebitengine/purego v0.11.1
 	github.com/egoist/mygo v0.10.0
 	github.com/go-git/go-git/v5 v5.19.3
+	github.com/kaiser-chris/dds-go v1.0.0
 	github.com/modelcontextprotocol/go-sdk v1.8.0
 	github.com/pkg/sftp v1.13.13
 	golang.org/x/crypto v0.57.0

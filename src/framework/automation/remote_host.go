@@ -293,12 +293,13 @@ type remoteBrowseRequest struct {
 }
 
 type remoteEntry struct {
-	Kind     string `json:"kind"`
-	Name     string `json:"name"`
-	Path     string `json:"path"`
-	Bytes    int64  `json:"bytes"`
-	AssetID  int64  `json:"asset_id,omitempty"`
-	Revision string `json:"revision,omitempty"`
+	Type     library.FileType `json:"type,omitzero"`
+	Kind     string           `json:"kind"`
+	Name     string           `json:"name"`
+	Path     string           `json:"path"`
+	Bytes    int64            `json:"bytes"`
+	AssetID  int64            `json:"asset_id,omitempty"`
+	Revision string           `json:"revision,omitempty"`
 }
 
 type remotePage struct {
@@ -407,7 +408,7 @@ func registerRemoteWorkspace(server *mcp.Server, id remoteIdentity, b *transferB
 				if row.Directory {
 					kind = "directory"
 				}
-				entry := remoteEntry{Kind: kind, Name: row.Name, Path: row.Relative, Bytes: row.Size}
+				entry := remoteEntry{Kind: kind, Name: row.Name, Path: row.Relative, Bytes: row.Size, Type: row.Type}
 				if permitsRemoteMutation(session.Workspace, b.stateDirectory, row) {
 					entry.AssetID, entry.Revision = row.ID, revisionOf(row)
 				}

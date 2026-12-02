@@ -64,12 +64,13 @@ type Root struct {
 }
 
 type Entry struct {
-	Kind     string `json:"kind"`
-	Name     string `json:"name"`
-	Path     string `json:"path"`
-	Bytes    int64  `json:"bytes"`
-	AssetID  int64  `json:"asset_id,omitempty"`
-	Revision string `json:"revision,omitempty"`
+	Type     library.FileType `json:"type,omitzero"`
+	Kind     string           `json:"kind"`
+	Name     string           `json:"name"`
+	Path     string           `json:"path"`
+	Bytes    int64            `json:"bytes"`
+	AssetID  int64            `json:"asset_id,omitempty"`
+	Revision string           `json:"revision,omitempty"`
 }
 
 type Page struct {

@@ -90,7 +90,7 @@ func TestProviderAdministrationWireContracts(t *testing.T) {
 	if err := json.Unmarshal(data, &details); err != nil {
 		t.Fatal(err)
 	}
-	if len(details.Providers) != 8 {
+	if len(details.Providers) != 9 {
 		t.Fatalf("provider details: %+v", details)
 	}
 	var explorer ProviderInfo

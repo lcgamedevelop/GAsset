@@ -3,6 +3,7 @@ import { mkdir, mkdtemp, rename, rm } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import { prepareMediaDecoder } from "./media-decoder.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const go = promisify(execFile);
@@ -14,6 +15,7 @@ delete env.GOOS;
 delete env.GOARCH;
 const options = { cwd: root, windowsHide: true, env };
 
+await prepareMediaDecoder(root, goos + "-" + goarch);
 await mkdir(directory, { recursive: true });
 const stage = await mkdtemp(join(directory, ".gasset-"));
 try {

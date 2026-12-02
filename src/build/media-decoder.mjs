@@ -1,0 +1,99 @@
+import { execFile } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { basename, dirname, join } from "node:path";
+import { promisify } from "node:util";
+import { gunzipSync } from "node:zlib";
+
+const mograph = "https://github.com/mt-mograph/ffmpeg-lgpl/releases/download/8.1.2";
+const btbn = "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-11-30-12-45";
+const btbnPrefix = "ffmpeg-n9.1-7-gb19b76de55-";
+const mographSource = "FFmpeg 8.1.2, LGPL-2.1-or-later.\n" +
+    "Corresponding source: " + mograph + "/ffmpeg-8.1.2.tar.xz\n" +
+    "Build recipe: https://github.com/mt-mograph/ffmpeg-lgpl/tree/296ef9dbdbc150c863886d8f3669c02a396a9946\n";
+const btbnSource = "FFmpeg 9.1-7-gb19b76de55, LGPL build.\n" +
+    "Corresponding source: https://github.com/FFmpeg/FFmpeg/tree/b19b76de55\n" +
+    "Build recipe: https://github.com/FFmpeg-Builds/FFmpeg-Builds/tree/c749f2e6531ef8ff4b83c5babe7af739d5243aa6\n";
+const releases = {
+    "darwin-arm64": [mograph + "/ffmpeg-darwin-arm64.gz", "0c6dd6d1d0197048be12263ad34afc7f99464ea18679abca7aa111a94107b3c4", mographSource],
+    "darwin-amd64": [mograph + "/ffmpeg-darwin-x64.gz", "6e03487ac953e64a39d9372fbfa883cbdf756be14dd88aeb85a37b6562e25196", mographSource],
+    "windows-amd64": [mograph + "/ffmpeg-win32-x64.gz", "3b54a9c2107cc1e4044c48ff3ea534b59e44869650a9326835c36fde5e8444cd", mographSource],
+    "windows-arm64": [btbn + "/" + btbnPrefix + "winarm64-lgpl-9.1.zip", "9567d114632dff266a5a28af73f2a75aed3f363543f40c67b3286c37c436deb3", btbnSource],
+    "linux-amd64": [btbn + "/" + btbnPrefix + "linux64-lgpl-9.1.tar.xz", "bf268ec74d429d326b1aabcce78012d463f383ada0a2d1c438f9343a753cb1d6", btbnSource],
+    "linux-arm64": [btbn + "/" + btbnPrefix + "linuxarm64-lgpl-9.1.tar.xz", "73e935cda863b75a3b6d7ff9e4ce69c6a07620de345f6bca4d4a1052ae011f34", btbnSource],
+};
+
+const exec = promisify(execFile);
+const digestOf = (bytes) => createHash("sha256").update(bytes).digest("hex");
+
+async function readIfPresent(path) {
+    try {
+        return await readFile(path);
+    } catch (error) {
+        if (error.code === "ENOENT") return null;
+        throw error;
+    }
+}
+
+export async function prepareMediaDecoder(root, platform) {
+    const release = releases[platform];
+    if (!release) throw new Error("Missing preview decoder for " + platform);
+    const [url, digest, source] = release;
+    const directory = join(root, "src/plugins/builtin/previewmedia/payload", platform);
+    const executable = platform.startsWith("windows-") ? "ffmpeg.exe" : "ffmpeg";
+    const notices = await readFile(join(root, "src/plugins/builtin/previewmedia/COPYING.LGPLv2.1"), "utf8");
+    const cache = join(root, "build", "media-decoder");
+    const suffix = basename(url);
+    const archivePath = join(cache, digest + "-" + suffix);
+    const preparedPath = join(directory, executable);
+    const prepared = await readIfPresent(preparedPath);
+    const record = await readIfPresent(join(directory, "build.txt"));
+    const provenance = source + "Archive: " + url + "\nSHA-256: " + digest + "\n";
+    if (prepared && record?.toString().startsWith(provenance + "Executable SHA-256: " + digestOf(prepared) + "\n")) return;
+
+    await mkdir(cache, { recursive: true });
+    const stage = await mkdtemp(join(cache, "unpack-"));
+    try {
+        let archive = await readIfPresent(archivePath);
+        if (!archive || digestOf(archive) !== digest) {
+            const response = await fetch(url, { signal: AbortSignal.timeout(120_000) });
+            if (!response.ok) throw new Error("Preview decoder download returned " + response.status + " for " + platform);
+            archive = Buffer.from(await response.arrayBuffer());
+            if (digestOf(archive) !== digest) throw new Error("Preview decoder checksum mismatch for " + platform);
+            const pending = join(stage, suffix);
+            await writeFile(pending, archive);
+            await rename(pending, archivePath);
+        }
+        let bytes;
+        let upstream = "";
+        if (url.endsWith(".gz")) {
+            bytes = gunzipSync(archive, { maxOutputLength: 160 << 20 });
+        } else {
+            // The pinned upstream archives put the decoder and licenses in a
+            // single top-level directory.
+            const zip = url.endsWith(".zip") && process.platform !== "win32";
+            const program = zip ? "unzip" : "tar";
+            const options = { cwd: stage, windowsHide: true, maxBuffer: 2 << 20 };
+            const listing = await exec(program, zip ? ["-Z1", archivePath] : ["-tf", archivePath], options);
+            const names = listing.stdout.split(/\r?\n/).filter((name) => /^[\w.-]+\/[\w./-]+$/.test(name) &&
+                !name.split("/").includes(".."));
+            const binary = names.find((name) => name.endsWith("/bin/" + executable));
+            if (!binary) throw new Error("Preview archive is missing its executable for " + platform);
+            const licenseFiles = names.filter((name) => /\/(LICENSE|COPYING|README|NOTICE)[\w.-]*$/i.test(name));
+            const selected = [...licenseFiles, binary];
+            await exec(program, zip ? ["-q", archivePath, ...selected] : ["-xf", archivePath, ...selected], options);
+            bytes = await readFile(join(stage, binary));
+            upstream = (await Promise.all(licenseFiles.map(async (name) => "\n" + name + "\n" +
+                await readFile(join(stage, name), "utf8")))).join("");
+        }
+        if (!bytes.length || bytes.length > 160 << 20) throw new Error("Invalid preview decoder size for " + platform);
+        await mkdir(dirname(preparedPath), { recursive: true });
+        const pending = join(stage, executable);
+        await writeFile(pending, bytes, { mode: 0o755 });
+        await rename(pending, preparedPath);
+        await writeFile(join(directory, "build.txt"), provenance + "Executable SHA-256: " + digestOf(bytes) + "\n" +
+            "Executable bytes: " + bytes.length + "\n\n" + notices + upstream);
+    } finally {
+        await rm(stage, { force: true, recursive: true });
+    }
+}

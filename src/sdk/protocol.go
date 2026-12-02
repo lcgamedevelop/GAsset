@@ -13,9 +13,10 @@ type ResourceType struct {
 }
 
 type Capability struct {
-	ID     string   `json:"id"`
-	Action string   `json:"action"`
-	Types  []string `json:"types,omitempty"`
+	PlanAction string   `json:"planAction,omitempty"`
+	ID         string   `json:"id"`
+	Action     string   `json:"action"`
+	Types      []string `json:"types,omitempty"`
 }
 
 type UIContribution struct {

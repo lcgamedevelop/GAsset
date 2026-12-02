@@ -319,6 +319,7 @@ func newWorkspaceRoute(session *library.Session, files *library.Files, providers
 		registerMounts(commands, options.ChangeMount)
 	}
 	registerBrowsing(commands, session, providers, options, writes)
+	closeThumbnails := registerThumbnails(commands, session, options, identity)
 	registerIcons(commands, options)
 	if withHostTools {
 		registerDesktopSettings(commands, options)
@@ -341,7 +342,7 @@ func newWorkspaceRoute(session *library.Session, files *library.Files, providers
 	}
 	var registrations sync.Mutex
 	route := &workspaceRoute{
-		session: session, views: views, handler: mcpHandler(commands), close: func() {},
+		session: session, views: views, handler: mcpHandler(commands), close: closeThumbnails,
 		refresh: func() {
 			if providers != nil {
 				registrations.Lock()
@@ -380,6 +381,7 @@ func newWorkspaceRoute(session *library.Session, files *library.Files, providers
 		maintenance, stop := context.WithCancel(session.Context)
 		go transfers.start(maintenance)
 		route.close = sync.OnceFunc(func() {
+			closeThumbnails()
 			stop()
 			transfers.close()
 		})

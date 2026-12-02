@@ -17,7 +17,7 @@ func (d *Desktop) pluginIcon(c *ui.Context, id string, builtin bool) ui.Element 
 			role = "file"
 		case "git":
 			role = "git"
-		case "image-thumbnails":
+		case "image-thumbnails", "production-media":
 			role = "image"
 		case "dcc":
 			role = "box"
