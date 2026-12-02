@@ -11,7 +11,7 @@ GAsset is a game asset manager for local and remote workspaces, built with Go, M
 
 ## Quick Start
 
-GAsset releases support Windows, macOS, and Linux on x64 and ARM64. Extract the Windows download and run `GAsset.exe`, open `GAsset.app` on macOS, or use the Linux `install.sh` with the downloaded archive. GAsset Dev can be installed alongside GAsset. [Release downloads](https://github.com/lcgamedevelop/GAsset/releases) · [Build targets](docs/current/building.md#build-targets)
+GAsset releases support Windows, macOS, and Linux on x64 and ARM64. Extract the Windows download and run `GAsset.exe`, open `GAsset.app` on macOS, or use the Linux `install.sh` with the downloaded archive. GAsset Dev can be installed alongside GAsset. [Release downloads](https://github.com/lcgamedevelop/GAsset/releases) · [Build targets](docs/current/documents/building.md#build-targets)
 
 To build the Windows x64 package from source, install Node.js 24 and the Go version pinned in [go.mod](go.mod). Run these commands from the repository root.
 
@@ -20,16 +20,16 @@ npm --prefix src/viewer ci
 node src/build/package.mjs --target windows-amd64
 ```
 
-Open `build/go-port-packages/windows-amd64/GAsset.exe`. Choose `--target darwin-arm64` for Apple Silicon, `--target darwin-amd64` for Intel, or the Linux target for your architecture. [Build and run](docs/current/building.md)
+Open `build/go-port-packages/windows-amd64/GAsset.exe`. Choose `--target darwin-arm64` for Apple Silicon, `--target darwin-amd64` for Intel, or the Linux target for your architecture. [Build and run](docs/current/documents/building.md)
 
 ## Documentation
 
-- [Workspaces and files](docs/current/filesystem.md) · [Settings](docs/current/settings.md) · [Keyboard shortcuts](docs/current/keyboard-shortcuts.md)
-- [Headless and remote MCP](docs/current/mcp-host.md) · [Plugins and SDK](docs/current/plugin-boundaries.md)
-- [Architecture](docs/current/architecture.md) · [Documentation index](docs/README.md)
+- [Workspaces and files](docs/current/documents/filesystem.md) · [Settings](docs/current/documents/settings.md) · [Keyboard shortcuts](docs/current/documents/keyboard-shortcuts.md)
+- [Headless and remote MCP](docs/current/documents/mcp-host.md) · [Plugins and SDK](docs/current/documents/plugin-boundaries.md)
+- [Architecture](docs/current/documents/architecture.md) · [Documentation index](docs/README.md)
 
 ## Contributing and License
 
-Start a topic branch from `dev` and open a pull request into `dev`. The contribution and release guides cover pre-merge checks, on-demand previews, and stable releases from `main`. [Contributing](CONTRIBUTING.md) · [Versioning and releases](docs/current/releasing.md) · [Security](SECURITY.md)
+Start a topic branch from `dev` and open a pull request into `dev`. The contribution and release guides cover pre-merge checks, on-demand previews, and stable releases from `main`. [Contributing](CONTRIBUTING.md) · [Versioning and releases](docs/current/documents/releasing.md) · [Security](SECURITY.md)
 
 GAsset is licensed under MIT. Bundled components carry their own licenses. [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

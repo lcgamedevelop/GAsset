@@ -1,10 +1,10 @@
 # Contributing to GAsset
 
-Start a topic branch from `dev` and open a pull request into `dev`. Describe the change, link the affected entry points, and report the checks you ran. Maintainers verify the self-hosted **Linux full suite** for the current merge candidate before merging. [Architecture constraints](docs/current/architecture-constraints.md) · [Development guide](docs/current/development.md)
+Start a topic branch from `dev` and open a pull request into `dev`. Describe the change, link the affected entry points, and report the checks you ran. Documentation-only pull requests use local checks. For other pull requests, maintainers verify the self-hosted **Linux full suite** for the current merge candidate before merging. [Architecture constraints](docs/current/documents/architecture-constraints.md) · [Pull request validation](docs/current/documents/testing.md#pull-request-validation)
 
 ## Commit Messages
 
-Give each commit one clear objective. Use multiple small commits when the work covers several objectives. Write a specific English subject and a body that lists the changes and verification. Preserve the individual commits when merging the pull request. [Commit and release rules](docs/current/releasing.md#commit-messages)
+Give each commit one clear objective. Use multiple small commits when the work covers several objectives. Write a specific English subject and a body that lists the changes and verification. Preserve the individual commits when merging the pull request. [Commit and release rules](docs/current/documents/releasing.md#commit-messages)
 
 ```text
 fix: keep file selection after a tree refresh
@@ -19,6 +19,6 @@ Validation
 
 ## Verification
 
-Use Node.js 24 and the Go version pinned in [go.mod](go.mod). Build the viewer before Go tests. Run the relevant tests, the consolidated suite, and MyGo vet for application changes. Check local links, documented entry points, Mermaid sources, and affected artboards for documentation changes. [Build and run](docs/current/building.md) · [Testing and acceptance](docs/current/testing.md)
+Use Node.js 24 and the Go version pinned in [go.mod](go.mod). Build the viewer before Go tests. Run the relevant tests, the consolidated suite, and MyGo vet for application changes. Check local links, documented entry points, Mermaid sources, and affected artboards for documentation changes. [Build and run](docs/current/documents/building.md) · [Testing and acceptance](docs/current/documents/testing.md)
 
-Update both language editions when changing the project README. Write other documents and diagram labels in English. Keep application UI translations in locale resources. Prepare the stable version and changelog for a `dev` promotion or production hotfix. [Documentation index](docs/README.md) · [Version rules](docs/current/releasing.md#version-number)
+Update both language editions when changing the project README. Write other documents and diagram labels in English. Keep application UI translations in locale resources. Prepare the stable version and changelog for a `dev` promotion or production hotfix. [Documentation index](docs/README.md) · [Version rules](docs/current/documents/releasing.md#version-number)

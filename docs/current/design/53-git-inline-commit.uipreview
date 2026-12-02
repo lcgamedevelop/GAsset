@@ -16,7 +16,7 @@ screen inline "Git · File changes and commit message" size=1240x720 at=0,0
   rect unstaged.heading rect=192,88,553,30 fill=role:raised radius=2
   text unstaged.title rect=201,93,140,20 value="Unstaged" color=role:text fontSize=13 fontRole=medium alignment=left
   icon unstaged.row.0.icon rect=201,128,15,15 name=file color=role:text_muted
-  text unstaged.row.0.path rect=223,125,335,20 value="docs/current/plugins/git.md" color=role:text fontSize=13 fontRole=body alignment=left
+  text unstaged.row.0.path rect=223,125,335,20 value="docs/current/documents/plugins/git.md" color=role:text fontSize=13 fontRole=body alignment=left
   text unstaged.row.0.state rect=580,125,84,20 value="Modified" color=role:text_muted fontSize=12 fontRole=body alignment=left
   rect unstaged.row.0.action.surface rect=668,122,69,28 fill=role:raised radius=4
   text unstaged.row.0.action.text rect=672,126,61,20 value="Stage" color=role:text fontSize=13 fontRole=body alignment=center
@@ -72,7 +72,7 @@ screen review "Git · Review staged files" size=1240x720 at=1280,0
   rect unstaged.heading rect=192,88,553,30 fill=role:raised radius=2
   text unstaged.title rect=201,93,140,20 value="Unstaged" color=role:text fontSize=13 fontRole=medium alignment=left
   icon unstaged.row.0.icon rect=201,128,15,15 name=file color=role:text_muted
-  text unstaged.row.0.path rect=223,125,335,20 value="docs/current/plugins/git.md" color=role:text fontSize=13 fontRole=body alignment=left
+  text unstaged.row.0.path rect=223,125,335,20 value="docs/current/documents/plugins/git.md" color=role:text fontSize=13 fontRole=body alignment=left
   text unstaged.row.0.state rect=580,125,84,20 value="Modified" color=role:text_muted fontSize=12 fontRole=body alignment=left
   rect unstaged.row.0.action.surface rect=668,122,69,28 fill=role:raised radius=4
   text unstaged.row.0.action.text rect=672,126,61,20 value="Stage" color=role:text fontSize=13 fontRole=body alignment=center
@@ -143,7 +143,7 @@ screen stale "Git · Staged snapshot changed" size=1240x720 at=2560,0
   rect unstaged.heading rect=192,88,553,30 fill=role:raised radius=2
   text unstaged.title rect=201,93,140,20 value="Unstaged" color=role:text fontSize=13 fontRole=medium alignment=left
   icon unstaged.row.0.icon rect=201,128,15,15 name=file color=role:text_muted
-  text unstaged.row.0.path rect=223,125,335,20 value="docs/current/plugins/git.md" color=role:text fontSize=13 fontRole=body alignment=left
+  text unstaged.row.0.path rect=223,125,335,20 value="docs/current/documents/plugins/git.md" color=role:text fontSize=13 fontRole=body alignment=left
   text unstaged.row.0.state rect=580,125,84,20 value="Modified" color=role:text_muted fontSize=12 fontRole=body alignment=left
   rect unstaged.row.0.action.surface rect=668,122,69,28 fill=role:raised radius=4
   text unstaged.row.0.action.text rect=672,126,61,20 value="Stage" color=role:text fontSize=13 fontRole=body alignment=center
@@ -217,7 +217,7 @@ screen compact "Git · Compact file changes" size=950x540 at=3840,0
   rect unstaged.heading rect=160,88,426,30 fill=role:raised radius=2
   text unstaged.title rect=169,93,140,20 value="Unstaged" color=role:text fontSize=13 fontRole=medium alignment=left
   icon unstaged.row.0.icon rect=169,128,15,15 name=file color=role:text_muted
-  text unstaged.row.0.path rect=191,125,208,20 value="docs/current/plugins/git.md" color=role:text fontSize=13 fontRole=body alignment=left
+  text unstaged.row.0.path rect=191,125,208,20 value="docs/…/plugins/git.md" color=role:text fontSize=13 fontRole=body alignment=left
   text unstaged.row.0.state rect=421,125,84,20 value="Modified" color=role:text_muted fontSize=12 fontRole=body alignment=left
   rect unstaged.row.0.action.surface rect=509,122,69,28 fill=role:raised radius=4
   text unstaged.row.0.action.text rect=513,126,61,20 value="Stage" color=role:text fontSize=13 fontRole=body alignment=center
@@ -273,7 +273,7 @@ screen status-read-failed "Git · Stage succeeded and refresh failed" size=1240x
   rect unstaged.heading rect=192,88,553,30 fill=role:raised radius=2
   text unstaged.title rect=201,93,140,20 value="Unstaged" color=role:text fontSize=13 fontRole=medium alignment=left
   icon unstaged.row.0.icon rect=201,128,15,15 name=file color=role:text_muted
-  text unstaged.row.0.path rect=223,125,335,20 value="docs/current/plugins/git.md" color=role:text fontSize=13 fontRole=body alignment=left
+  text unstaged.row.0.path rect=223,125,335,20 value="docs/current/documents/plugins/git.md" color=role:text fontSize=13 fontRole=body alignment=left
   text unstaged.row.0.state rect=580,125,84,20 value="Modified" color=role:text_muted fontSize=12 fontRole=body alignment=left
   rect unstaged.row.0.action.surface rect=668,122,69,28 fill=role:raised radius=4
   text unstaged.row.0.action.text rect=672,126,61,20 value="Stage" color=role:text fontSize=13 fontRole=body alignment=center

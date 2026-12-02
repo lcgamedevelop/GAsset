@@ -1,30 +1,27 @@
 ---
 name: gasset-plan
-description: Plan GAsset features and changes to interaction, architecture, or release workflows. Review the proposal independently and deliver the applicable diagrams and acceptance scope for confirmation.
+description: Plan GAsset features and changes to interaction, architecture, or release workflows. Open the requirement, align artboards and the feature mind map before updating class diagrams, and review the design for confirmation.
 ---
 
 # Plan a GAsset Change
 
-Use the requested outcome, current code, and contracts to establish scope. Check supported entry points, reusable behavior, and affected callers. If the user asks to discuss first, narrow options and decisions in conversation and save drafts as requested. [Repository instructions](../../../AGENTS.md) · [Architecture constraints](../../../docs/current/architecture-constraints.md)
+Own steps 1 and 2 of the [requirement delivery workflow](../../../docs/current/documents/development.md#requirement-delivery). Write the requirement and all design artifacts in English. [Repository instructions](../../../AGENTS.md) · [Architecture constraints](../../../docs/current/documents/architecture-constraints.md)
 
-## Starting Point
+## 1. Analyze, Discuss, and Open the Requirement
 
-- UI changes start with a feature map branch for pages, dialogs, controls, menus, and states, then GAsset artboards for the action paths. Record goals, scope, and constraints in Markdown from the first pass, then add data behavior and acceptance when interaction settles. [Artboard guide](../../../docs/current/ui-design.md)
-- Foundation or interface changes start with Markdown covering input, output, state, failures, and affected callers. Add corresponding user entry points to the feature map.
-- For branching and release plans, inspect the active branch rules and workflow files. Specify which event tests the merge candidate, which event packages or publishes an exact commit, how versions and notes are selected, where the runner stores files, and how retries resume. Include the instructions, contributor guides, and skills affected by the rollout. [Current development rules](../../../docs/current/development.md) · [Current release rules](../../../docs/current/releasing.md)
+Check the current entry points, reusable behavior, and affected callers. Discuss the problem, usage scenarios, intended outcome, scope, and constraints. Open one Markdown requirement in `docs/plans/documents/` and link it from the [plan index](../../../docs/README.md#plans). Update that record with the current step, artifact links, decisions, and acceptance items. When asked to discuss first, narrow options in conversation and save drafts as requested.
 
-## Save the Plan
+For branching and release plans, inspect the active branch rules and workflow files. Specify the events and paths that test the merge candidate, which event packages or publishes an exact commit, how versions and notes are selected, where the runner stores files, and how retries resume. Include the instructions, contributor guides, and skills affected by the rollout. [Git and dependencies](../../../docs/current/documents/development.md#git-and-dependencies) · [Release rules](../../../docs/current/documents/releasing.md)
 
-Use English for all materials. Keep Markdown in `docs/plans/` and class diagrams and artboards in its `class-diagrams/` and `design/` subdirectories. Add proposed UI branches under **Planned Features** in the [feature map](../../../docs/current/mindmaps/overview.mmd). Add links in the [plan index](../../../docs/README.md#plans). Keep local drafts, findings, and evidence in `build/`.
+## 2. Design, Review, and Confirm
 
-## Review and Iterate
+Produce artboards for affected UI paths in `docs/plans/design/` and a proposed feature mind map in `docs/plans/mindmaps/`. Use the artboards to show actions and visible states. Use the mind map to cover rules, outcomes, and failure paths. Cross-check both before drafting or revising the class diagrams. For changes without UI, trace the caller's inputs, outputs, states, and errors through the proposal and mind map. Link the design sources from the requirement. [Artboard guide](../../../docs/current/documents/ui-design.md) · [Directory layout](../../../docs/current/documents/development.md#documentation-layout-and-migration)
 
 Use two independent review rounds by default, with different people or independent AI conversations. Give each reviewer the requirement, current draft, relevant code, and contracts. Record findings, impact, and revisions.
 
-1. **Product and interaction.** Walk entry to result, including controls, back, empty, pending, failure, and cancel. For foundations, review inputs, outputs, and usage limits from a caller's perspective. Update the feature map branch, artboards, and prose.
-2. **Architecture and contracts.** Trace actual callers and verify Go package and MyGo ownership, supported entry reuse, ownership, consistency, and UI/MCP. Update the plan, then class diagrams.
-3. **Acceptance review when needed.** Check affected scenarios and evidence for cross-module work, data migration, performance targets, and key decision changes. Resolve findings before finalizing.
+1. **Product and interaction.** Walk the artboards from entry to result and match each path to the mind map. Check relevant back, empty, pending, failure, and cancel states. Review usage limits from the caller's perspective for foundation changes. Reconcile gaps in the proposal, artboards, and mind map.
+2. **Architecture and contracts.** Derive the class diagrams from the reconciled design. Save standalone Mermaid `classDiagram` sources in `docs/plans/class-diagrams/`. Review responsibilities, ownership, dependencies, and key interfaces against the real Go and MyGo entry points, reused contracts, and UI and MCP callers. If this review reveals a missing function or state, update the artboards and mind map before revising the diagrams again.
 
-## Implementation Handoff
+Add an acceptance review when cross-module work, migration, performance targets, or significant decisions need one. Record the verifiable acceptance items and review conclusions on the requirement. Keep raw findings and evidence in `build/`.
 
-Deliver standalone Mermaid `classDiagram` sources with responsibilities, ownership, dependencies, and key interfaces. Include the matching plan, feature map branch, artboards, verifiable acceptance scope, and completed review results. Proceed with [implementation](../gasset-implement/SKILL.md) after user confirmation of that version and scope.
+Hand off the same requirement and its linked artboards, mind map, class diagrams, and acceptance items after the user confirms the design version and scope. [Implementation skill](../gasset-implement/SKILL.md)

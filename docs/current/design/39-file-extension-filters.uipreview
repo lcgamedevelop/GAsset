@@ -1,5 +1,5 @@
 preview 1
-# docs/current/file-extension-filters.md
+# docs/current/documents/file-extension-filters.md
 
 screen filter-providers "Filter · Categories and Suffixes" size=1920x1080 at=0,0
   rect window rect=0,0,1920,1080 fill=role:window

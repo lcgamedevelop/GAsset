@@ -1,5 +1,5 @@
 preview 1
-# Guide docs/current/git-resource-comparison.md
+# Guide docs/current/documents/git-resource-comparison.md
 
 screen visual "Git · Visual comparison" size=1080x590 at=0,0
   rect window rect=0,0,1080,590 fill=role:window

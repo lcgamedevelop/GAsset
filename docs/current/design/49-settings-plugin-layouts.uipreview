@@ -1,5 +1,5 @@
 preview 1
-# Guide docs/current/settings.md
+# Guide docs/current/documents/settings.md
 
 screen provider-history "Document history" size=1280x850 at=0,0
   rect background rect=0,0,1280,850 fill=role:window

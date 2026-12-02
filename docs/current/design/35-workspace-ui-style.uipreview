@@ -1,5 +1,5 @@
 preview 1
-# Layout docs/current/workspace-ui-style.md
+# Layout docs/current/documents/workspace-ui-style.md
 # Class diagram docs/current/class-diagrams/workspace-ui-style.mmd
 # Sample workspace data. Use the project Graphite palette.
 
@@ -357,7 +357,7 @@ screen git-changes "Git · File changes" size=1440x844 at=0,894
   rect repo.unstaged.2.rule rect=211,259,406,1 fill=role:divider
   text repo.changes.staged rect=222,268,268,21 value="Staged" fontSize=12 color=role:text_muted alignment=left fontRole=body
   icon repo.staged.0.icon rect=222,299,14,14 name=file color=role:text_muted
-  text repo.staged.0.path rect=243,297,277,21 value="docs/current/ui-bindings.md" fontSize=13 color=role:text alignment=left fontRole=body
+  text repo.staged.0.path rect=243,297,277,21 value="docs/current/documents/ui-bindings.md" fontSize=13 color=role:text alignment=left fontRole=body
   text repo.staged.0.status rect=524,297,84,21 value="Modified" fontSize=12 color=role:text_muted alignment=left fontRole=body
   rect repo.staged.0.rule rect=211,320,406,1 fill=role:divider
   icon repo.staged.1.icon rect=222,328,14,14 name=file color=role:text_muted
@@ -529,7 +529,7 @@ screen git-history "Git · Commit history" size=1440x844 at=1490,894
   text repo.history.files.2.status rect=524,616,84,21 value="Modified" fontSize=12 color=role:text_muted alignment=left fontRole=body
   rect repo.history.files.2.rule rect=211,639,406,1 fill=role:divider
   icon repo.history.files.3.icon rect=222,647,14,14 name=file color=role:text_muted
-  text repo.history.files.3.path rect=243,645,277,21 value="docs/current/ui-bindings.md" fontSize=13 color=role:text alignment=left fontRole=body
+  text repo.history.files.3.path rect=243,645,277,21 value="docs/current/documents/ui-bindings.md" fontSize=13 color=role:text alignment=left fontRole=body
   text repo.history.files.3.status rect=524,645,84,21 value="Modified" fontSize=12 color=role:text_muted alignment=left fontRole=body
   rect repo.history.files.3.rule rect=211,668,406,1 fill=role:divider
   rect repo.diff.edge rect=626,111,806,725 fill=role:divider radius=4

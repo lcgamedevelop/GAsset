@@ -1,27 +1,28 @@
 ---
 name: gasset-implement
-description: Implement confirmed GAsset feature, architecture, and release workflow plans. Migrate affected guides and skills and validate the active behavior.
+description: Deliver confirmed GAsset feature, architecture, and release changes. Implement the approved design, verify the feature and package, and move accepted artifacts into the official documentation.
 ---
 
 # Implement a GAsset Change
 
-Use the confirmed plan, diagrams, and acceptance scope. Reuse confirmation from the current task. If implementation requires changing approved behavior, public contracts, or architecture boundaries, explain the impact and confirm the affected decision. [Repository instructions](../../../AGENTS.md) · [Architecture constraints](../../../docs/current/architecture-constraints.md)
+Own steps 3 through 5 of the [requirement delivery workflow](../../../docs/current/documents/development.md#requirement-delivery). Continue the same requirement in `docs/plans/documents/`, using its confirmed design and acceptance scope. Reuse confirmation from the current task. [Repository instructions](../../../AGENTS.md) · [Architecture constraints](../../../docs/current/documents/architecture-constraints.md)
 
-## 1. Implement
+## 3. Implement the Confirmed Design
 
-Check branch, working tree, actual entry points, and callers. Use Go for application and provider behavior, MyGo for native UI, and bundled web resources for documents. Publish discoverable MCP for changed business commands and share handlers with UI and shortcuts. Synchronize callers, SDK, schemas, and bindings.
+Check branch, working tree, actual entry points, and callers. Implement responsibilities and interfaces from the class diagrams, interaction and layout from the artboards, and feature coverage from the mind map. Use Go for application and provider behavior, MyGo for native UI, and bundled web resources for documents. Publish discoverable MCP for changed business commands and share handlers with UI and shortcuts. Synchronize callers, SDK, schemas, and bindings.
 
-## 2. Update Official Documentation
+If the work reveals a missing function or state, align the artboards and mind map before updating the class diagrams and code. Explain the impact and confirm the affected decision if it changes approved behavior, public contracts, or architecture boundaries.
 
-Use current code, SDK, TS UI, and English locale resources. Keep repository documentation and diagrams in English.
+## 4. Verify the Feature
 
-1. Move implemented class diagrams and artboards into their [official directories](../../../docs/current/development.md#documentation-layout-and-migration). Update the [feature map](../../../docs/current/mindmaps/overview.mmd) by moving implemented entries from **Planned Features** to the current branches. Merge existing topics and remove migrated plan sources.
-2. Promote behavior, instructions, parameters, limits, MCP contracts, and acceptance methods into `docs/current/`. Check diagrams, guides, and indexes for cross-links.
-3. Remove completed plan Markdown and index entries when the official docs cover them. Keep pending scope and sources for partial plans. Store review and one-off evidence in `build/`.
-4. For branch or release workflow changes, synchronize repository instructions, contributor entry points, the development, testing, building, and release guides, and the skills that route work through them. Document the active behavior after its matching validation. [Git and documentation ownership](../../../docs/current/development.md)
+Run the relevant repository checks. Have the reviewer exercise the real entry points, capture the affected UI states, and compare them with the confirmed artboards. Walk the mind map to verify each in-scope behavior, result, and recovery path through desktop or MCP as applicable. Record discrepancies, fixes, and retest results on the requirement. Keep raw screenshots and test output under `build/`. [Testing and acceptance](../../../docs/current/documents/testing.md)
 
-## 3. Validate and Deliver
+## 5. Verify the Package and Close
 
-Validate the matching implementation against confirmed scope. Have the reviewer follow key paths from the updated docs and check entry, result, and MCP behavior. Run the repository's relevant builds and checks and report implementation, acceptance, and open verification separately. Follow repository authorization for Git and CI. [Testing and acceptance](../../../docs/current/testing.md) · [Development and maintenance](../../../docs/current/development.md)
+Package the source snapshot that passed feature acceptance. Use the documented targets and build command. Launch the produced package with isolated state on the target under test, repeat the key feature paths, and verify the affected bundled files, providers, and dependencies. Record the source snapshot, version, target, artifact path, and result on the requirement. If package verification requires source changes, repeat the affected feature checks before rebuilding and retesting the package. [Build and package](../../../docs/current/documents/building.md) · [Native and packaged checks](../../../docs/current/documents/testing.md)
 
-For authorized branch or release changes, verify the current pull request head, base, and tested merge tree against the successful self-hosted test before merging. Trace each affected trigger to the selected commit, runner-local output, and publication result. A test-only trigger completes at verification. Inspect the actual release and its tag for authorized publications. [Release acceptance](../../../docs/current/testing.md#release-acceptance)
+Validate documentation-only PRs locally. For PRs that trigger CI, verify the current head, base, and tested merge tree against the successful self-hosted test before merging. For authorized branch or release changes, trace each affected trigger to the selected commit, runner-local output, and publication result. A test-only trigger completes at verification. Inspect the actual release and its tag for authorized publications. Follow existing Git, CI, and release authorization. [Pull request validation](../../../docs/current/documents/testing.md#pull-request-validation) · [Release acceptance](../../../docs/current/documents/testing.md#release-acceptance)
+
+After feature and package acceptance, move accepted artifacts from `docs/plans/` to the matching `documents/`, `mindmaps/`, `class-diagrams/`, and `design/` subdirectories in `docs/current/`. Write official material in English from the active code, SDK, UI, and locale resources. Integrate it into the existing guide or [feature map](../../../docs/current/mindmaps/overview.mmd) where that already owns the topic. Update indexes and cross-links, remove superseded plan files and entries, and keep unfinished scope in the proposed subdirectories. Close the accepted scope after migration and link checks. [Documentation layout and migration](../../../docs/current/documents/development.md#documentation-layout-and-migration)
+
+For branch or release workflow changes, synchronize repository instructions, contributor entry points, the development, testing, building, and release guides, and the skills that route work through them. Report feature acceptance, package acceptance, and remaining verification separately.

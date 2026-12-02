@@ -2,15 +2,17 @@
 
 The project overview explains installation and the desktop and headless modes. [English overview](../README.md) · [Simplified Chinese overview](../README.zh-CN.md)
 
+The two delivery skills share one requirement workflow and artifact layout. [Requirement delivery](current/documents/development.md#requirement-delivery) · [Directory layout and migration](current/documents/development.md#documentation-layout-and-migration)
+
 ## Current Implementation
 
 | Area | Guides |
 | --- | --- |
-| Runtime and development | [Architecture](current/architecture.md) · [Constraints](current/architecture-constraints.md) · [Build and run](current/building.md) · [Development](current/development.md) · [Testing](current/testing.md) |
-| Contribution and release | [Contributing](../CONTRIBUTING.md) · [Versioning and releases](current/releasing.md) · [Stable and development packages](current/building.md#build-targets) · [Signed desktop updates](current/desktop-updates.md) · [Changelog](../CHANGELOG.md) · [Security reporting](../SECURITY.md) · [Third-party notices](../THIRD_PARTY_NOTICES.md) |
-| Files, automation, and settings | [Directories and files](current/filesystem.md) · [Incremental Files Tree](current/incremental-files-tree.md) · [Files table alignment](current/file-table-alignment.md) · [Extension filters](current/file-extension-filters.md) · [Live Task Center](current/task-center.md) · [Shared services and MCP](current/systems.md) · [MCP host and Version Control](current/mcp-host.md) · [Application settings](current/settings.md) · [Resource types](current/resource-types.md) |
-| UI | [MyGo UI and commands](current/ui-bindings.md) · [Keyboard shortcuts](current/keyboard-shortcuts.md) · [Control standard](current/ui-style.md) · [UI artboards](current/ui-design.md) · [Workspace sidebar](current/workspace-sidebar-collapse.md) · [Files and Version Control workspace layout](current/workspace-ui-style.md) · [Workspace terminal](current/workspace-terminal.md) · [Themes and palettes](current/ui-theme.md) · [Icons](current/icons.md) · [Window close](current/window-close.md) · [Window theme](current/window-theme.md) |
-| Providers | [Packages and SDK](current/plugin-boundaries.md) · [Document history](current/document-history.md) · [Diagrams](current/plugins/diagram-plugins.md) · [UI Preview](current/plugins/ui-preview.md) · [Version Control](current/plugins/version-control.md) · [Git operations](current/plugins/git.md) · [Thumbnails](current/plugins/thumbnail-plugin.md) · [Unity](current/plugins/unity-types.md) · [DCC](current/plugins/dcc-types.md) |
+| Runtime and development | [Architecture](current/documents/architecture.md) · [Constraints](current/documents/architecture-constraints.md) · [Build and run](current/documents/building.md) · [Development](current/documents/development.md) · [Testing](current/documents/testing.md) |
+| Contribution and release | [Contributing](../CONTRIBUTING.md) · [Versioning and releases](current/documents/releasing.md) · [Stable and development packages](current/documents/building.md#build-targets) · [Signed desktop updates](current/documents/desktop-updates.md) · [Changelog](../CHANGELOG.md) · [Security reporting](../SECURITY.md) · [Third-party notices](../THIRD_PARTY_NOTICES.md) |
+| Files, automation, and settings | [Directories and files](current/documents/filesystem.md) · [Incremental Files Tree](current/documents/incremental-files-tree.md) · [Files table alignment](current/documents/file-table-alignment.md) · [Extension filters](current/documents/file-extension-filters.md) · [Live Task Center](current/documents/task-center.md) · [Shared services and MCP](current/documents/systems.md) · [MCP host and Version Control](current/documents/mcp-host.md) · [Application settings](current/documents/settings.md) · [Resource types](current/documents/resource-types.md) |
+| UI | [MyGo UI and commands](current/documents/ui-bindings.md) · [Keyboard shortcuts](current/documents/keyboard-shortcuts.md) · [Control standard](current/documents/ui-style.md) · [UI artboards](current/documents/ui-design.md) · [Artboard sources](current/design/) · [Workspace sidebar](current/documents/workspace-sidebar-collapse.md) · [Files and Version Control workspace layout](current/documents/workspace-ui-style.md) · [Workspace terminal](current/documents/workspace-terminal.md) · [Themes and palettes](current/documents/ui-theme.md) · [Icons](current/documents/icons.md) · [Window close](current/documents/window-close.md) · [Window theme](current/documents/window-theme.md) |
+| Providers | [Packages and SDK](current/documents/plugin-boundaries.md) · [Document history](current/documents/document-history.md) · [Diagrams](current/documents/plugins/diagram-plugins.md) · [UI Preview](current/documents/plugins/ui-preview.md) · [Version Control](current/documents/plugins/version-control.md) · [Git operations](current/documents/plugins/git.md) · [Thumbnails](current/documents/plugins/thumbnail-plugin.md) · [Unity](current/documents/plugins/unity-types.md) · [DCC](current/documents/plugins/dcc-types.md) |
 
 ## Feature Mind Map
 
@@ -24,14 +26,14 @@ The project overview explains installation and the desktop and headless modes. [
 - [Files table alignment](current/class-diagrams/file-table-alignment.mmd)
 - [File extension filters](current/class-diagrams/file-extension-filters.mmd)
 - [Live Task Center](current/class-diagrams/task-center.mmd)
-- [Git resource comparison](current/class-diagrams/git-resource-comparison.mmd) and [workflow](current/git-resource-comparison.md)
+- [Git resource comparison](current/class-diagrams/git-resource-comparison.mmd) and [workflow](current/documents/git-resource-comparison.md)
 - [Viewer export menu and diagram SVG export](current/class-diagrams/diagram-svg-export.mmd)
 - [Document history and viewer returns](current/class-diagrams/document-history.mmd)
 - [Workspace terminal](current/class-diagrams/workspace-terminal.mmd)
 - [Workspace sidebar layout](current/class-diagrams/workspace-sidebar-collapse.mmd)
 - [Application and plugin icon colors](current/class-diagrams/compact-sidebar-icon-colors.mmd)
 - [Files and Git workspace layout](current/class-diagrams/workspace-ui-style.mmd)
-- [Settings navigation and search](current/class-diagrams/settings-navigation.mmd) · [Six categories and eighteen pages](current/settings.md#settings-directory)
+- [Settings navigation and search](current/class-diagrams/settings-navigation.mmd) · [Six categories and eighteen pages](current/documents/settings.md#settings-directory)
 - [Settings field and record layouts](current/class-diagrams/settings-row-columns.mmd) · [Plugin settings artboard](current/design/49-settings-plugin-layouts.uipreview)
 - [Settings headers, scoped defaults, and live updates](current/class-diagrams/settings-defaults.mmd)
 - [Signed desktop updates](current/class-diagrams/desktop-updates.mmd)
@@ -51,4 +53,6 @@ The project overview explains installation and the desktop and headless modes. [
 
 Proposals enter this index during review. [Planning workflow](../.agents/skills/gasset-plan/SKILL.md)
 
-- [Dev and main release workflow rollout](plans/dev-main-release-rollout.md)
+[Documents](plans/documents/) · [Mind maps](plans/mindmaps/) · [Class diagrams](plans/class-diagrams/) · [UI artboards](plans/design/)
+
+- [Dev and main release workflow live acceptance](plans/documents/dev-main-release-rollout.md)

@@ -104,7 +104,7 @@ screen list "Git · Changed files list" size=1240x720 at=0,0
   text files.column.path rect=203,483,150,20 value="Path" color=role:text_muted fontSize=13 fontRole=body alignment=left
   text files.column.status rect=732,483,78,20 value="Change" color=role:text_muted fontSize=13 fontRole=body alignment=left
   icon files.row.0.icon rect=203,513,14,14 name=file color=role:text_muted
-  text files.row.0.path rect=223,510,500,20 value="docs/current/plugins/git.md" color=role:text fontSize=13 fontRole=body alignment=left
+  text files.row.0.path rect=223,510,500,20 value="docs/current/documents/plugins/git.md" color=role:text fontSize=13 fontRole=body alignment=left
   text files.row.0.status rect=732,510,78,20 value="Changed" color=role:text_muted fontSize=13 fontRole=body alignment=left
   rect files.row.1.selected rect=198,534,620,26 fill=role:selected radius=3
   icon files.row.1.icon rect=203,540,14,14 name=file color=role:text_muted

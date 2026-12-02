@@ -1,5 +1,5 @@
 preview 1
-# docs/current/building.md, Go headless transfers
+# docs/current/documents/building.md, Go headless transfers
 
 screen transfer-settings "Server Host · Transfer settings" size=800x740 at=0,0
   rect window rect=0,0,800,740 fill=role:window
