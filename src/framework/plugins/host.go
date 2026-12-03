@@ -18,6 +18,7 @@ import (
 	"time"
 
 	"github.com/lcgamedevelop/GAsset/src/framework/library"
+	"github.com/lcgamedevelop/GAsset/src/framework/plugins/bundles"
 	"github.com/lcgamedevelop/GAsset/src/sdk"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
@@ -30,7 +31,7 @@ type Host struct {
 	packages     []Package
 	revision     string
 	pending      []CleanupRecord
-	bundles      []packageBundle
+	bundles      bundles.Source
 	workers      map[workerKey]*worker
 	closedScopes map[string]bool
 	unity        *UnityService
@@ -105,7 +106,7 @@ type Candidate struct {
 	digest             [sha256.Size]byte
 }
 
-const archiveLimit = packageLimit + (16 << 20)
+const archiveLimit = bundles.ArchiveLimit
 
 func ReadPackage(path string) (Candidate, error) {
 	file, err := os.Open(path)
@@ -296,9 +297,12 @@ func (h *Host) setEnabled(id, generation string, enabled bool) error {
 		if !current.Builtin && current.Protocol != sdk.ProtocolVersion {
 			return errors.New("plugin needs a matching SDK package")
 		}
-		checked, reason := h.checkStartupPackage(current)
+		checked, reason, notice := h.checkStartupPackage(current)
 		if reason != "" {
 			return fmt.Errorf("plugin activation failed: %s", reason)
+		}
+		if notice != nil && notice.Disposition == CandidateUnavailable {
+			return fmt.Errorf("plugin activation failed: %s", notice.Reason)
 		}
 		if checked.InstallationID != current.InstallationID {
 			retired = cleanupFor(current)

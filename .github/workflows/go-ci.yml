@@ -12,18 +12,10 @@ on:
       previous_release:
         type: string
         default: ''
-      signed_updates:
-        type: boolean
-        default: false
-      public_key:
-        type: string
-        default: ''
       publish:
         type: boolean
         default: false
     secrets:
-      update_signing_key:
-        required: false
       release_token:
         required: false
 
@@ -49,7 +41,7 @@ jobs:
         run: |
           export DEBIAN_FRONTEND=noninteractive
           apt-get update
-          packages=(ca-certificates git zip)
+          packages=(ca-certificates git zip unzip)
           if [[ "$RELEASE_PUBLISH" == true || "$CHANNEL" == stable ]]; then packages+=(gh); fi
           apt-get install -y --no-install-recommends "${packages[@]}"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -129,28 +121,22 @@ jobs:
           SOURCE: ${{ steps.source.outputs.source }}
           REVISION: ${{ steps.source.outputs.revision }}
           PREVIOUS_RELEASE: ${{ inputs.previous_release }}
-          SIGNED_UPDATES: ${{ inputs.signed_updates }}
-          GASSET_UPDATE_PUBLIC_KEY: ${{ inputs.signed_updates && inputs.channel == 'stable' && inputs.public_key || '' }}
-          GASSET_DEV_UPDATE_PUBLIC_KEY: ${{ inputs.signed_updates && inputs.channel == 'development' && inputs.public_key || '' }}
-          MYGO_UPDATER_PRIVATE_KEY: ${{ inputs.signed_updates && inputs.channel == 'stable' && secrets.update_signing_key || '' }}
-          MYGO_DEV_UPDATER_PRIVATE_KEY: ${{ inputs.signed_updates && inputs.channel == 'development' && secrets.update_signing_key || '' }}
         run: |
           output="$GASSET_CI_ROOT/releases/$CHANNEL/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          args=(--channel "$CHANNEL" --revision "$REVISION" --previous-release "$PREVIOUS_RELEASE")
+          args=(--project "$SOURCE" --channel "$CHANNEL" --revision "$REVISION" --previous-release "$PREVIOUS_RELEASE")
           if [[ "$CHANNEL" == stable ]]; then args+=(--published-tags "$GASSET_PUBLISHED_STABLE_TAGS"); fi
-          if [[ "$SIGNED_UPDATES" == true ]]; then args+=(--signed-updates); fi
           reused=false
           for ((attempt=GITHUB_RUN_ATTEMPT-1; attempt>0; attempt--)); do
             previous="$GASSET_CI_ROOT/releases/$CHANNEL/$GITHUB_RUN_ID-$attempt"
-            if [[ -d "$previous" ]] && node src/build/release.mjs verify "${args[@]}" --output "$previous"; then
+            if [[ -d "$previous" ]] && node "$SOURCE/src/build/release.mjs" verify "${args[@]}" --output "$previous"; then
               output="$previous"
               reused=true
               break
             fi
           done
           if [[ "$reused" == false ]]; then
-            node src/build/release.mjs assemble --project "$SOURCE" "${args[@]}" --output "$output"
-            node src/build/release.mjs verify "${args[@]}" --output "$output"
+            node "$SOURCE/src/build/release.mjs" assemble "${args[@]}" --output "$output"
+            node "$SOURCE/src/build/release.mjs" verify "${args[@]}" --output "$output"
           fi
           printf 'directory=%s\n' "$output" >> "$GITHUB_OUTPUT"
           printf '### Verified packages on the self-hosted runner\n\n`%s`\n' "$output" >> "$GITHUB_STEP_SUMMARY"
@@ -160,9 +146,8 @@ jobs:
           GH_TOKEN: ${{ secrets.release_token || github.token }}
           CHANNEL: ${{ inputs.channel }}
           REVISION: ${{ steps.source.outputs.revision }}
-          SIGNED_UPDATES: ${{ inputs.signed_updates }}
+          SOURCE: ${{ steps.source.outputs.source }}
           PACKAGE_DIRECTORY: ${{ steps.packages.outputs.directory }}
         run: |
-          args=(--channel "$CHANNEL" --revision "$REVISION" --output "$PACKAGE_DIRECTORY")
-          if [[ "$SIGNED_UPDATES" == true ]]; then args+=(--signed-updates); fi
-          node src/build/release.mjs publish "${args[@]}"
+          node "$SOURCE/src/build/release.mjs" publish --project "$SOURCE" --channel "$CHANNEL" \
+            --revision "$REVISION" --output "$PACKAGE_DIRECTORY"

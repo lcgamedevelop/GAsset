@@ -66,7 +66,7 @@ func (d *Desktop) initializeUpdates(executable string) {
 }
 
 func desktopUpdateAvailability(executable string, installation *host.Installation) error {
-	if installation == nil || !mygo.Updater.Enabled() {
+	if (runtime.GOOS != "windows" && runtime.GOOS != "darwin") || installation == nil || !mygo.Updater.Enabled() {
 		return mygo.ErrUpdatesDisabled
 	}
 	if runtime.GOOS == "windows" {

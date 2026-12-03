@@ -103,6 +103,11 @@ func (f *Files) executeLocked(ctx context.Context, request FileRequest) (Receipt
 	if !createsEntry && !undoRootAllowed(request.Session, request.SourceRoot) {
 		return Receipt{}, errors.New("source root is outside the active workspace")
 	}
+	if !createsEntry && request.Action != Copy {
+		if err := CheckInstallationWrite(filepath.Join(request.SourceRoot.Path, filepath.FromSlash(request.Source.Relative))); err != nil {
+			return Receipt{}, err
+		}
+	}
 	if createsEntry || request.Action == Copy || request.Action == Move {
 		if !undoRootAllowed(request.Session, request.DestinationRoot) {
 			return Receipt{}, errors.New("destination root is outside the active workspace")
@@ -145,6 +150,9 @@ func (f *Files) executeLocked(ctx context.Context, request FileRequest) (Receipt
 			return Receipt{}, errors.New("enter a valid file name")
 		}
 		to := filepath.Join(filepath.Dir(from), request.Name)
+		if err := CheckInstallationWrite(filepath.Join(request.SourceRoot.Path, to)); err != nil {
+			return Receipt{}, err
+		}
 		if from == to {
 			return Receipt{Action: Rename, Path: filepath.Join(request.SourceRoot.Path, from)}, nil
 		}
@@ -210,6 +218,9 @@ func (f *Files) writeTo(ctx context.Context, source *os.Root, request FileReques
 	}
 	to, err := availableName(destination, directory, name, request.KeepBoth)
 	if err != nil {
+		return Receipt{}, err
+	}
+	if err := CheckInstallationWrite(filepath.Join(request.DestinationRoot.Path, to)); err != nil {
 		return Receipt{}, err
 	}
 	receipt := Receipt{Action: request.Action, Path: filepath.Join(request.DestinationRoot.Path, to)}

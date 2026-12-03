@@ -272,7 +272,7 @@
   "updates.current_version": "当前版本",
   "updates.check": "检查更新",
   "updates.retry": "重试",
-  "updates.unavailable": "此安装当前无法在应用内更新。",
+  "updates.unavailable": "请从发布页下载匹配的宿主、运行库、资源和插件文件来更新。",
   "updates.rename": "请将程序文件命名为 %s 后再更新。",
   "updates.checking": "正在检查更新…",
   "updates.current": "GAsset 已是最新版本。",

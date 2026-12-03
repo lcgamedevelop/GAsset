@@ -272,7 +272,7 @@
   "updates.current_version": "Current version",
   "updates.check": "Check for updates",
   "updates.retry": "Retry",
-  "updates.unavailable": "Updates are unavailable for this installation.",
+  "updates.unavailable": "Get matching host, runtime, assets, and plugin files from the releases page to update this installation.",
   "updates.rename": "Use the name %s to update this installation.",
   "updates.checking": "Checking for updates…",
   "updates.current": "GAsset is up to date.",

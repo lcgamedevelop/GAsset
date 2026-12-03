@@ -2,71 +2,102 @@ package runtimeassets
 
 import (
 	"crypto/sha256"
-	"embed"
 	"encoding/hex"
-	"errors"
 	"fmt"
 	"io/fs"
 	"os"
 	"path/filepath"
 	"runtime"
+	"sync/atomic"
 
-	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ffi"
+	"github.com/egoist/mygo/plugins/sqlite"
+	"github.com/egoist/mygo/plugins/terminal"
+	"github.com/lcgamedevelop/GAsset/src/framework/assets"
 	"github.com/lcgamedevelop/GAsset/src/framework/library"
 )
 
-//go:embed payload
-var payload embed.FS
+type nativeFile struct {
+	Name   string `json:"name"`
+	SHA256 string `json:"sha256"`
+}
 
-func Prepare() error {
-	filename := "Sqlitecore.dll"
-	switch runtime.GOOS {
-	case "darwin":
-		filename = "libSqlitecore.dylib"
-	case "linux":
-		filename = "libSqlitecore.so"
-	}
-	return prepareEmbedded("SQLite", filename, ffi.EnvVar("Sqlitecore"))
+type runtimeIndex struct {
+	LayoutVersion int                   `json:"layout_version"`
+	Target        string                `json:"target"`
+	Channel       string                `json:"channel"`
+	Files         map[string]nativeFile `json:"files"`
+}
+
+var activeLayout atomic.Pointer[Layout]
+
+func (l *Layout) prepareSQLite() error {
+	return l.loadNative("sqlite", ffi.EnvVar("Sqlitecore"), sqlite.Load)
 }
 
 func PrepareTerminal() error {
-	if runtime.GOOS != "windows" {
-		return nil
+	if layout := activeLayout.Load(); layout != nil {
+		return layout.loadNative("terminal", "MYGO_GHOSTTY_VT", terminal.Load)
 	}
-	return prepareEmbedded("Ghostty terminal", "ghostty-vt.dll", "MYGO_GHOSTTY_VT")
+	return nil
 }
 
-func prepareEmbedded(name, filename, environment string) error {
-	data, err := payload.ReadFile("payload/" + runtime.GOOS + "-" + runtime.GOARCH + "/" + filename)
-	if errors.Is(err, fs.ErrNotExist) && !mygo.App.IsPackaged() {
+func (l *Layout) loadNative(id, environment string, load func() error) error {
+	spec, ok := l.native.Files[id]
+	digestBytes, digestErr := hex.DecodeString(spec.SHA256)
+	if !ok || !library.ValidName(spec.Name) || digestErr != nil || len(digestBytes) != sha256.Size {
+		return fmt.Errorf("invalid %s entry in %s for %s", id, filepath.Join(l.files.root, "runtime", "runtime.json"), assets.Target())
+	}
+	relative := "runtime/" + spec.Name
+	path := filepath.Join(l.files.root, filepath.FromSlash(relative))
+	return l.Installation.WithCurrentRead(func() error {
+		data, err := fs.ReadFile(l.files, relative)
+		if err != nil {
+			return fmt.Errorf("required %s library for %s: %w", id, assets.Target(), err)
+		}
+		digest := sha256.Sum256(data)
+		if hex.EncodeToString(digest[:]) != spec.SHA256 {
+			return fmt.Errorf("library %s does not match the %s runtime digest", path, assets.Target())
+		}
+		loadPath := path
+		if runtime.GOOS == "windows" {
+			loadPath, err = cachedNativeLibrary(spec, data, digest)
+			if err != nil {
+				return fmt.Errorf("prepare %s: %w", path, err)
+			}
+		}
+		if err := os.Setenv(environment, loadPath); err != nil {
+			return err
+		}
+		if err := load(); err != nil {
+			return fmt.Errorf("load %s library %s for %s: %w", id, path, assets.Target(), err)
+		}
 		return nil
-	}
-	if err != nil {
-		return fmt.Errorf("read embedded %s runtime: %w", name, err)
-	}
-	digest := sha256.Sum256(data)
+	})
+}
+
+func cachedNativeLibrary(spec nativeFile, data []byte, digest [sha256.Size]byte) (string, error) {
 	cache, err := os.UserCacheDir()
 	if err != nil {
-		return err
+		return "", err
 	}
-	directory := filepath.Join(cache, "GAsset", "runtime", hex.EncodeToString(digest[:]))
+	directory := filepath.Join(cache, "GAsset", "runtime", spec.SHA256)
 	if err := os.MkdirAll(directory, 0o700); err != nil {
-		return err
+		return "", err
 	}
-	target := filepath.Join(directory, filename)
+	target := filepath.Join(directory, spec.Name)
 	valid := func() bool {
-		stored, readErr := os.ReadFile(target)
-		return readErr == nil && sha256.Sum256(stored) == digest
+		stored, err := os.ReadFile(target)
+		return err == nil && sha256.Sum256(stored) == digest
 	}
 	if !valid() {
-		err := library.ReplaceFile(target, func(file *os.File) error {
+		err = library.ReplaceFile(target, func(file *os.File) error {
 			_, err := file.Write(data)
 			return err
 		})
 		if err != nil && !valid() {
-			return fmt.Errorf("prepare embedded %s runtime: %w", name, err)
+			return "", err
 		}
 	}
-	return os.Setenv(environment, target)
+	return target, nil
 }

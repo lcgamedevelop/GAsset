@@ -47,6 +47,9 @@ func (f *Files) ReplaceSource(ctx context.Context, root Root, relative, revision
 	}
 	defer mount.Close()
 	path := filepath.FromSlash(relative)
+	if err := CheckInstallationWrite(filepath.Join(root.Path, path)); err != nil {
+		return SourceSnapshot{}, err
+	}
 	parent, name := filepath.Dir(path), filepath.Base(path)
 	if err := verifyScanDirectory(mount, filepath.ToSlash(parent)); err != nil {
 		return SourceSnapshot{}, err

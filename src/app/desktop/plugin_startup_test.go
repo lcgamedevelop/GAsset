@@ -26,11 +26,49 @@ func TestPluginStartupNoticeListsBothOriginsAndOpensManagement(t *testing.T) {
 			t.Fatalf("startup dialog lacks %q", text)
 		}
 	}
+	recordPluginStartupImage(t, "plugin-startup-failures.png", tester)
+	if err := tester.Click("Manage Plugins"); err != nil {
+		t.Fatal(err)
+	}
+	if open || !managed {
+		t.Fatal("management did not dismiss the startup report")
+	}
+}
+
+func TestPluginRefreshNoticeShowsPreviousInstallationKept(t *testing.T) {
+	open := true
+	report := plugins.StartupReport{Refreshes: []plugins.RefreshNotice{
+		{ID: "unity", Name: "Unity", Reason: plugins.TargetMismatch, Disposition: plugins.PreviousKept},
+	}}
+	tester := ui.NewTesterWith(func(c *ui.Context) { pluginStartupNotice(c, &open, report, nil) }, 950, 620, ui.TesterOptions{Dark: true})
+	tester.SetLocale("en")
+	for _, text := range []string{
+		"Plugin startup notice", "Unity", "Built-in plugin", "Reason", "Target does not match",
+		"Previous installation kept", "Manage Plugins", "Continue",
+	} {
+		if !tester.HasText(text) {
+			t.Fatalf("refresh notice lacks %q", text)
+		}
+	}
+	if tester.HasText("Disabled") || tester.HasText("Paused this launch") {
+		t.Fatal("a rejected refresh was presented as an installed worker failure")
+	}
+	recordPluginStartupImage(t, "plugin-refresh-previous-kept.png", tester)
+	if err := tester.Click("Continue"); err != nil {
+		t.Fatal(err)
+	}
+	if open {
+		t.Fatal("Continue did not close the refresh notice")
+	}
+}
+
+func recordPluginStartupImage(t *testing.T, name string, tester *ui.Tester) {
+	t.Helper()
 	if directory := os.Getenv("GASSET_TEST_ARTIFACTS"); directory != "" {
 		if err := os.MkdirAll(directory, 0o700); err != nil {
 			t.Fatal(err)
 		}
-		file, err := os.Create(filepath.Join(directory, "plugin-startup-failures.png"))
+		file, err := os.Create(filepath.Join(directory, name))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -38,12 +76,6 @@ func TestPluginStartupNoticeListsBothOriginsAndOpensManagement(t *testing.T) {
 		if encodeErr != nil || closeErr != nil {
 			t.Fatalf("save startup dialog: %v, %v", encodeErr, closeErr)
 		}
-	}
-	if err := tester.Click("Manage Plugins"); err != nil {
-		t.Fatal(err)
-	}
-	if open || !managed {
-		t.Fatal("management did not dismiss the startup report")
 	}
 }
 

@@ -173,6 +173,9 @@ func CreateDirectoryContext(ctx context.Context, path string, populate func(*os.
 }
 
 func createRootDirectory(ctx context.Context, parent *os.Root, name string, populate func(*os.Root) error, check func() error) error {
+	if err := CheckInstallationWrite(filepath.Join(parent.Name(), name)); err != nil {
+		return err
+	}
 	if _, err := parent.Lstat(name); err == nil {
 		return ErrConflict
 	} else if !errors.Is(err, fs.ErrNotExist) {
@@ -238,6 +241,9 @@ func writeRootFileContext(ctx context.Context, directory *os.Root, name string, 
 }
 
 func writeRootFileChecked(ctx context.Context, directory *os.Root, name string, write func(*os.File) error, replace bool, check func() error) error {
+	if err := CheckInstallationWrite(filepath.Join(directory.Name(), name)); err != nil {
+		return err
+	}
 	if !ValidName(name) {
 		return errors.New("invalid staged destination name")
 	}

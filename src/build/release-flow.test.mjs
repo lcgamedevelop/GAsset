@@ -139,20 +139,13 @@ test("stable release notes select a published ancestor and include individual de
     await assert.rejects(releaseNotes(git, profile, revision, "v0.1.9", published), /ancestor/);
 });
 
-test("retry verification accepts the original uploaded package set and its optional deltas", () => {
+test("retry verification accepts exactly the original uploaded components", () => {
     const profile = releaseProfile(config, "stable");
     const required = ["SHA256SUMS", ...desktopTargets.map(target => downloadName(profile, target))];
     const file = name => ({ name, size: 42, state: "uploaded", digest: `sha256:${"a".repeat(64)}` });
     const uploaded = required.map(file);
-    assert.equal(publishedAssetsComplete(profile, uploaded, required), true);
-    assert.equal(publishedAssetsComplete(profile, uploaded.slice(1), required), false);
-    const signed = new Set(required);
-    for (const target of desktopTargets) {
-        signed.add(`update-${target}.json`);
-        signed.add(`gasset-0.1.1-${target}.tar.gz`);
-    }
-    signed.add("previous-update.delta");
-    assert.equal(publishedAssetsComplete(profile, [...signed].map(file), required), true);
-    signed.delete("update-linux-arm64.json");
-    assert.equal(publishedAssetsComplete(profile, [...signed].map(file), required), false);
+    assert.equal(publishedAssetsComplete(uploaded, required), true);
+    assert.equal(publishedAssetsComplete(uploaded.slice(1), required), false);
+    assert.equal(publishedAssetsComplete([...uploaded, uploaded[0]], required), false);
+    assert.equal(publishedAssetsComplete([...uploaded, file("update-linux-arm64.json")], required), false);
 });

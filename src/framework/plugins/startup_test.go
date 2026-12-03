@@ -1,12 +1,83 @@
 package plugins
 
 import (
+	"encoding/json"
+	"io"
 	"os"
 	"path/filepath"
 	"testing"
+	"testing/fstest"
 
+	"github.com/lcgamedevelop/GAsset/src/framework/assets"
+	"github.com/lcgamedevelop/GAsset/src/framework/plugins/bundles"
 	"github.com/lcgamedevelop/GAsset/src/sdk"
 )
+
+func TestSeparateOfficialArchiveBecomesAvailableAndKeepsHealthyPredecessor(t *testing.T) {
+	development, err := developmentBundles()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var entry bundles.Entry
+	for _, candidate := range development.Roster.Packages {
+		if candidate.ID == ExplorerID {
+			entry = candidate
+		}
+	}
+	if entry.ID == "" {
+		t.Fatal("prepare the development layout before testing official archives")
+	}
+	target := assets.Target()
+	data, err := json.Marshal(bundles.Roster{LayoutVersion: 1, Target: target, Channel: "stable", Packages: []bundles.Entry{entry}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	files := fstest.MapFS{bundles.RosterPath: {Data: data}}
+	source, err := bundles.Open(files, target, "stable")
+	if err != nil {
+		t.Fatal(err)
+	}
+	state := t.TempDir()
+	open := func() *Host {
+		t.Helper()
+		host, err := OpenHost(t.Context(), state, false, source)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return host
+	}
+	host := open()
+	if len(host.Packages()) != 0 || host.StartupReport().HasNotice() || !host.reserved(entry.ID) {
+		t.Fatal("missing optional archive changed installation or reservation")
+	}
+	archive, err := development.Archive(entry)
+	if err != nil {
+		t.Fatal(err)
+	}
+	data, err = io.ReadAll(archive)
+	_ = archive.Close()
+	if err != nil {
+		t.Fatal(err)
+	}
+	name := "plugins/" + entry.ID + "-" + target + ".zip"
+	files[name] = &fstest.MapFile{Data: data}
+	installed, ok := open().Find(entry.ID)
+	if !ok || installed.InstallationID == "" || !installed.Enabled {
+		t.Fatal("first valid ZIP did not activate")
+	}
+	files[name] = &fstest.MapFile{Data: []byte("invalid ZIP")}
+	host = open()
+	current, ok := host.Find(entry.ID)
+	report := host.StartupReport()
+	if !ok || current.Generation != installed.Generation || current.InstallationID != installed.InstallationID ||
+		len(report.Refreshes) != 1 || report.Refreshes[0].Disposition != PreviousKept || len(report.Failures) != 0 {
+		t.Fatalf("rejected refresh changed the active installation: %+v", report)
+	}
+	_, interrupted, err := host.readAttempt()
+	if err != nil || interrupted {
+		t.Fatalf("rejected refresh changed the startup journal: %v", err)
+	}
+}
 
 func TestStartupDisablesEachFailedPackageByOrigin(t *testing.T) {
 	state := t.TempDir()

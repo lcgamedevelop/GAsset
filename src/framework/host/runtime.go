@@ -6,12 +6,12 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"runtime"
 	"sync"
 
 	"github.com/lcgamedevelop/GAsset/src/framework/documents"
 	"github.com/lcgamedevelop/GAsset/src/framework/library"
 	"github.com/lcgamedevelop/GAsset/src/framework/plugins"
+	"github.com/lcgamedevelop/GAsset/src/framework/plugins/bundles"
 	"github.com/lcgamedevelop/GAsset/src/framework/preferences"
 	"github.com/lcgamedevelop/GAsset/src/framework/rendering"
 	"github.com/lcgamedevelop/GAsset/src/framework/tasks"
@@ -42,25 +42,44 @@ type Runtime struct {
 }
 
 func Open(parent context.Context, stateDir, executable string, compilers documents.Compilers, safeMode ...bool) (*Runtime, error) {
-	var installation *Installation
-	if (runtime.GOOS == "windows" || runtime.GOOS == "darwin") && filepath.IsAbs(executable) {
-		cache, err := os.UserCacheDir()
-		if err != nil {
-			return nil, err
-		}
-		installation, err = inspectInstallation(executable, cache)
+	startup := Startup{SafeMode: len(safeMode) != 0 && safeMode[0]}
+	if filepath.IsAbs(executable) {
+		installation, err := IdentifyInstallation(executable)
 		if err != nil {
 			return nil, fmt.Errorf("identify the GAsset installation before opening the host: %w", err)
 		}
-		executable = installation.Executable()
+		startup.Installation = installation
 	}
-	ownership, err := AcquireOwnership(stateDir)
-	if err != nil {
-		return nil, err
+	return OpenPrepared(parent, stateDir, compilers, startup)
+}
+
+type Startup struct {
+	Installation *Installation
+	Packages     *bundles.Source
+	SafeMode     bool
+}
+
+func OpenPrepared(parent context.Context, stateDir string, compilers documents.Compilers, startup Startup) (*Runtime, error) {
+	var ownership *os.File
+	var store *library.Workspaces
+	openState := func() error {
+		var err error
+		ownership, err = AcquireOwnership(stateDir)
+		if err == nil {
+			store, err = library.OpenWorkspaces(stateDir)
+			if err != nil {
+				_ = ownership.Close()
+			}
+		}
+		return err
 	}
-	store, err := library.OpenWorkspaces(stateDir)
+	var err error
+	if startup.Installation != nil {
+		err = startup.Installation.WithCurrentRead(openState)
+	} else {
+		err = openState()
+	}
 	if err != nil {
-		_ = ownership.Close()
 		return nil, err
 	}
 	files := library.NewFiles(stateDir)
@@ -71,7 +90,11 @@ func Open(parent context.Context, stateDir, executable string, compilers documen
 	}
 	live := tasks.New()
 	ctx, cancel := context.WithCancel(tasks.WithRegistry(parent, live))
-	providers, err := plugins.OpenHost(ctx, stateDir, len(safeMode) != 0 && safeMode[0])
+	var sources []bundles.Source
+	if startup.Packages != nil {
+		sources = append(sources, *startup.Packages)
+	}
+	providers, err := plugins.OpenHost(ctx, stateDir, startup.SafeMode, sources...)
 	if err != nil {
 		cancel()
 		_ = ownership.Close()
@@ -85,7 +108,7 @@ func Open(parent context.Context, stateDir, executable string, compilers documen
 		History:         documents.OpenHistorySettings(stateDir),
 		Icons:           preferences.OpenIcons(stateDir),
 		DesktopSettings: preferences.OpenDesktop(stateDir),
-		Installation:    installation,
+		Installation:    startup.Installation,
 		Tasks:           live,
 		ownership:       ownership,
 	}, nil

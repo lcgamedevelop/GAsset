@@ -1,9 +1,11 @@
-import { execFile } from "node:child_process";
+import { execFile, spawn } from "node:child_process";
+import { createWriteStream } from "node:fs";
 import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 import { promisify } from "node:util";
 import { gunzipSync } from "node:zlib";
+import { pipeline } from "node:stream/promises";
 
 const mograph = "https://github.com/mt-mograph/ffmpeg-lgpl/releases/download/8.1.2";
 const btbn = "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-11-30-12-45";
@@ -39,10 +41,10 @@ export async function prepareMediaDecoder(root, platform) {
     const release = releases[platform];
     if (!release) throw new Error("Missing preview decoder for " + platform);
     const [url, digest, source] = release;
-    const directory = join(root, "src/plugins/builtin/previewmedia/payload", platform);
     const executable = platform.startsWith("windows-") ? "ffmpeg.exe" : "ffmpeg";
     const notices = await readFile(join(root, "src/plugins/builtin/previewmedia/COPYING.LGPLv2.1"), "utf8");
     const cache = join(root, "build", "media-decoder");
+    const directory = join(cache, platform);
     const suffix = basename(url);
     const archivePath = join(cache, digest + "-" + suffix);
     const preparedPath = join(directory, executable);
@@ -74,14 +76,15 @@ export async function prepareMediaDecoder(root, platform) {
             const zip = url.endsWith(".zip") && process.platform !== "win32";
             const program = zip ? "unzip" : "tar";
             const options = { cwd: stage, windowsHide: true, maxBuffer: 2 << 20 };
-            const listing = await exec(program, zip ? ["-Z1", archivePath] : ["-tf", archivePath], options);
+            const input = url.endsWith(".xz") ? await expandTar(archivePath, stage) : archivePath;
+            const listing = await exec(program, zip ? ["-Z1", input] : ["-tf", input], options);
             const names = listing.stdout.split(/\r?\n/).filter((name) => /^[\w.-]+\/[\w./-]+$/.test(name) &&
                 !name.split("/").includes(".."));
             const binary = names.find((name) => name.endsWith("/bin/" + executable));
             if (!binary) throw new Error("Preview archive is missing its executable for " + platform);
             const licenseFiles = names.filter((name) => /\/(LICENSE|COPYING|README|NOTICE)[\w.-]*$/i.test(name));
             const selected = [...licenseFiles, binary];
-            await exec(program, zip ? ["-q", archivePath, ...selected] : ["-xf", archivePath, ...selected], options);
+            await exec(program, zip ? ["-q", input, ...selected] : ["-xf", input, ...selected], options);
             bytes = await readFile(join(stage, binary));
             upstream = (await Promise.all(licenseFiles.map(async (name) => "\n" + name + "\n" +
                 await readFile(join(stage, name), "utf8")))).join("");
@@ -97,4 +100,21 @@ export async function prepareMediaDecoder(root, platform) {
         await rm(stage, { force: true, recursive: true });
     }
     return directory;
+}
+
+async function expandTar(archive, stage) {
+    const tar = join(stage, "decoder.tar");
+    const decoder = spawn("xz", ["-dc", archive], {
+        stdio: ["ignore", "pipe", "inherit"], windowsHide: true, signal: AbortSignal.timeout(120_000),
+    });
+    const exited = new Promise((resolve, reject) => {
+        decoder.once("error", reject);
+        decoder.once("close", code => code === 0 ? resolve() : reject(new Error(`xz exited with code ${code}`)));
+    });
+    try {
+        await Promise.all([pipeline(decoder.stdout, createWriteStream(tar)), exited]);
+    } finally {
+        if (decoder.exitCode === null && decoder.signalCode === null) decoder.kill();
+    }
+    return tar;
 }

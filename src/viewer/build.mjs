@@ -2,12 +2,12 @@ import { build } from "esbuild";
 import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import "../build/prepare-runtime.mjs";
-import "../build/prepare-providers.mjs";
 
 const source = dirname(fileURLToPath(import.meta.url));
-const output = resolve(source, "../../build/viewer");
-const renderAssets = resolve(source, "../framework/rendering/assets");
+const assetDirectory = process.argv[2];
+if (!assetDirectory) throw new Error("Expected a staged assets directory");
+const output = resolve(assetDirectory, "viewer");
+const renderAssets = resolve(assetDirectory, "rendering");
 const cjkDirectory = "diagram-cjk";
 const fontPack = await readFile(resolve(source, "fonts/diagram-cjk.woffpack"));
 const fontBuckets = JSON.parse(await readFile(resolve(source, "fonts/cjk-buckets.json"), "utf8"));

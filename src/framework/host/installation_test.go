@@ -20,12 +20,12 @@ func TestInstallationBlocksStaleEmbeddedWorkerStarts(t *testing.T) {
 		t.Error("a conflicting operation started")
 		return nil
 	}
-	err := old.withEmbeddedStart(func() error {
+	err := old.WithCurrentRead(func() error {
 		if lock, err := other.Install(unexpected); err == nil {
 			_ = lock.Close()
 			t.Error("replacement acquired the running launch lock")
 		}
-		return other.withEmbeddedStart(start)
+		return other.WithCurrentRead(start)
 	})
 	if err != nil {
 		t.Fatalf("simultaneous launches need shared access: %v", err)
@@ -42,17 +42,17 @@ func TestInstallationBlocksStaleEmbeddedWorkerStarts(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := other.withEmbeddedStart(unexpected); err == nil {
+	if err := other.WithCurrentRead(unexpected); err == nil {
 		t.Error("another profile launched during replacement")
 	}
 	if err := lock.Close(); err != nil {
 		t.Fatal(err)
 	}
-	if err := other.withEmbeddedStart(unexpected); err == nil {
+	if err := other.WithCurrentRead(unexpected); err == nil {
 		t.Fatal("a stale profile launched a worker from the new executable")
 	}
 	current := installationFixture(t, executable, dir)
-	if err := current.withEmbeddedStart(start); err != nil {
+	if err := current.WithCurrentRead(start); err != nil {
 		t.Fatalf("the new profile could not launch embedded workers: %v", err)
 	}
 }
@@ -81,7 +81,7 @@ func TestInstallationGuardsThePostExitBundleHandoff(t *testing.T) {
 	if err := lock.Close(); err != nil {
 		t.Fatal(err)
 	}
-	if err := app.withEmbeddedStart(func() error { return nil }); err == nil {
+	if err := app.WithCurrentRead(func() error { return nil }); err == nil {
 		t.Fatal("another profile launched before the prepared bundle swap")
 	}
 	if next, err := app.Install(func() error { return nil }); err == nil {
@@ -91,7 +91,7 @@ func TestInstallationGuardsThePostExitBundleHandoff(t *testing.T) {
 	if err := os.Remove(stagedBundle); err != nil {
 		t.Fatal(err)
 	}
-	if err := app.withEmbeddedStart(func() error { return nil }); err != nil {
+	if err := app.WithCurrentRead(func() error { return nil }); err != nil {
 		t.Fatalf("a completed or rolled back handoff kept workers paused: %v", err)
 	}
 }
