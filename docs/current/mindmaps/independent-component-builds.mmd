@@ -1,0 +1,62 @@
+mindmap
+  root((Independent build and delivery))
+    Local development
+      Select component and target
+        Host uses MyGo and platform metadata
+        MyGo resolves native prerequisites in private stage
+        Windows main package is staged for host packaging
+        Runtime uses pinned native libraries
+        Assets use viewer and shared resource inputs
+        Plugin uses one worker and its dependencies
+        Host imports remain host inputs
+      Preserve unaffected outputs
+      Stage and validate before replacing
+      Missing input or failed build preserves prior output
+    Full CI packaging
+      Test selected merge candidate
+      Build all components and six targets
+      Preserve stable and preview release identity
+      Verify artifact hashes and complete target inventory
+      Verify all release asset pages
+      Retry exact source and publish verified assets
+    Installed layout
+      Host executable or application bundle
+      Platform runtime files
+      Viewer render export and locale assets
+      Separate plugin ZIPs by target
+      State directory owns databases and installations
+    Startup
+      Resolve trusted install root
+      Verify target channel and layout version
+      Retain one identity from preflight through state admission
+      Required file missing or incompatible
+        Desktop native error and close
+        Hidden or headless error and nonzero exit
+      Load shared external files
+        Windows native cache reads installed DLLs
+        Ghostty errors appear in the terminal
+        Shared install guard checks bounded reads and ZIP snapshots
+      Discover official candidates with reserved identifiers
+      Guard installation files from workspace writes
+      Absent optional package remains uninstalled
+        Core starts with any subset
+        First valid drop-in uses saved or default enablement
+      Validate and stage one package generation
+        Activate and preserve saved settings
+        Disabled worker waits for explicit Enable
+        Candidate rejected and previous installation kept
+        Refresh notice does not enter the failure journal
+        Installed worker failure enters existing recovery
+      Safe Mode pauses activation and refresh
+    Update
+      Manual components keep the same target
+      Select the matching release channel and target
+      Verify separate release files with checksums
+      Keep the install layout and state on replacement
+      Old profile cannot read the replacement layout
+      Linux installer stages components before replacing them
+    Acceptance
+      Measure a local plugin and resource rebuild
+      Verify six target inventories and external assets
+      Exercise native launch and headless startup
+      Upgrade a prior profile and reject an invalid candidate

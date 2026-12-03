@@ -2,18 +2,29 @@
 
 ## Go Desktop and Headless
 
-Install Node.js 24 and the Go version pinned in `go.mod`. On Linux build hosts, install `xz-utils` to extract the decoder's TAR.XZ archives and `unzip` to prepare the Windows ARM64 decoder. Run these commands from the repository root.
+Install Node.js 24 and the Go version pinned in `go.mod`. Put `xz` and `tar` on the build host's PATH when preparing the Linux Production Media decoder. On Linux use `xz-utils` and install `unzip` to prepare the Windows ARM64 decoder. Run these commands from the repository root.
 
 ```sh
 npm --prefix src/viewer ci
 node src/build/package.mjs
 ```
 
-The package script uses the pinned MyGo CLI, builds the viewer and the built-in plugin ZIPs for the target, and verifies the SQLite and Ghostty runtimes. It builds for the current platform by default. Pass `--target` to select a package. Install `svn` on the host that owns any SVN working copies. [Package script](../../../src/build/package.mjs) · [Plugin archive build](../../../src/build/prepare-providers.mjs) · [Version Control](plugins/version-control.md)
+The package command builds a complete install directory for the current target. Choose `--target` to cross-build. The host executable contains the application code and platform metadata. SQLite, Ghostty, the viewer, other application assets, and the built-in plugin ZIPs are separate files. Install `svn` on the host that owns any SVN working copies. [Package script](../../../src/build/package.mjs) · [Plugin archive build](../../../src/build/prepare-providers.mjs) · [Version Control](plugins/version-control.md)
+
+## Local Component Builds
+
+```sh
+node src/build/package.mjs --target windows-amd64 --component plugin --plugin unity
+node src/build/package.mjs --target windows-amd64 --component host
+node src/build/package.mjs --target windows-amd64 --component runtime
+node src/build/package.mjs --target windows-amd64 --component assets
+```
+
+Use the plugin ID from the official roster or its manifest. A plugin build compiles its worker and writes just its target ZIP. Replace the matching ZIP under `plugins/` and restart the existing host. A host build runs the pinned MyGo tool in private staging and publishes only the host files. The native runtime and application resource entries refresh `runtime/` or `assets/` respectively. Use the actual Go imports and resource dependencies for edits shared by multiple components. `npm --prefix src/viewer run build` prepares the runtime, viewer assets, and plugin fixtures for source runs and Go tests under `build/development-layout/`. [Component build](../../../src/build/component-build.mjs) · [Testing](testing.md)
 
 ## Reuse Build Artifacts
 
-Prefer one build artifact for each set of source inputs, target platform and architecture, release channel, and build options. Before building again, check the existing artifact and its source snapshot, embedded assets, and build configuration. Reuse a matching artifact for local desktop and headless checks, MCP artboard exports, and repeated acceptance runs. Give each run its own isolated state directory when it needs different settings or fixtures.
+Prefer one build artifact for each set of component inputs, target platform and architecture, release channel, and build options. Before building again, check the existing host and its matching companion files. Reuse a matching installation for local desktop and headless checks, MCP artboard exports, and repeated acceptance runs. Give each run its own isolated state directory when it needs different settings or fixtures.
 
 Use a new build when a required input or target changes, or when the matching artifact is unavailable. Package and CI checks use the exact candidate and targets required by their workflows. Record the reused artifact path in the existing validation notes. Save the evidence from a temporary build under `build/`, then clear the temporary build when its checks are finished. [Testing and acceptance](testing.md) · [Release workflow](releasing.md#build-and-publish)
 
@@ -21,25 +32,15 @@ Use a new build when a required input or target changes, or when the matching ar
 
 | Platform | Targets | Delivery |
 | --- | --- | --- |
-| Windows | `windows-amd64`, `windows-arm64` | ZIP with a standalone executable inside its channel's installation directory. |
-| macOS | `darwin-amd64`, `darwin-arm64` | TAR.GZ with the channel's `.app` bundle. |
-| Linux | `linux-amd64`, `linux-arm64` | TAR.GZ with the application and its native libraries. Install it with `sh install.sh ./<download>.tar.gz`. |
+| Windows | `windows-amd64`, `windows-arm64` | Target-qualified host EXE and separate ZIP files. Place `GAsset.exe` or `GAsset Dev.exe` beside the extracted directories. |
+| macOS | `darwin-amd64`, `darwin-arm64` | Host TAR.GZ and separate ZIP files. Place the extracted `.app` beside `runtime/`, `assets/`, and `plugins/`. |
+| Linux | `linux-amd64`, `linux-arm64` | Host TAR.GZ and separate ZIP files. Use `sh install.sh <download-directory> [stable\|development]` with `tar`, `unzip`, `sha256sum`, and `flock` available. |
 
-Find local stable packages under `build/go-port-packages/<target>/`. A local development package uses `--channel development --dev-build <number>` and writes to `build/go-port-packages/dev/<target>/`. The Windows executable extracts SQLite and Ghostty into a per-user native cache. The host installs the target's built-in plugin workers and assets into its provider store. Desktop and headless share the selected application's Go profile. Use `--state-dir` for an isolated run. Use `--safe-mode` to start either entry point with plugin activation paused. [Workspace terminal](workspace-terminal.md) · [Startup recovery](plugin-boundaries.md#startup-recovery)
+Find local stable packages under `build/go-port-packages/<target>/`. A local preview uses `--channel development --dev-build <number>` and writes to `build/go-port-packages/dev/<target>/`. For a release download, extract the matching runtime and assets ZIPs into the host folder, then place each desired plugin ZIP in `plugins/`. Close programs sharing the installation before replacing the host or its companion files. Confirm downloads with `SHA256SUMS`. [Release inventory](releasing.md#split-downloads)
 
-Install the Windows ZIPs into their separate `GAsset` and `GAsset Dev` folders. On macOS, keep `GAsset.app` and `GAsset Dev.app` as separate bundles. The Linux installers register `gasset` and `gasset-dev` as separate user commands and desktop entries. Linux desktop use requires GTK 3 and WebKitGTK 4.1 or 4.0. [MyGo platform requirements](https://github.com/egoist/mygo/tree/v0.10.0#supported-platforms)
+The host reads companion files from its resolved install folder. Windows loads a digest-checked cache copy of each required installed DLL. The source files remain required even with a warm cache. Workspace catalogs live under `<state-dir>/catalogs/`. The host installs validated workers under `<state-dir>/providers/`. Keep the stable and preview installations and profiles separate. Use `--state-dir` for isolated runs and `--safe-mode` to pause plugin activation. Linux desktop use requires GTK 3 and WebKitGTK 4.1 or 4.0. [Workspace terminal](workspace-terminal.md) · [Startup recovery](plugin-boundaries.md#startup-recovery) · [MyGo platform requirements](https://github.com/egoist/mygo/tree/v0.10.0#supported-platforms)
 
 **GAsset Development Release** builds previews on demand from `dev`. **GAsset Stable Release** runs after a verified `dev` promotion into `main` and accepts a manual dispatch from `main` for a retry or hotfix. Both build six targets on the team's Linux self-hosted runner. The Debian job container supplies Pango/Cairo for native tests and Chromium for document rendering. The runner requires Docker. Developer ID signing and notarization for macOS bundles require their own credentials and tooling. [Headless document thumbnails](#headless-document-thumbnails) · [Release workflows](releasing.md#build-and-publish)
-
-## Signed Desktop Packages
-
-Enable `signed_updates` for manual runs or `GASSET_STABLE_SIGNED_UPDATES` for automatic stable publishing to include MyGo update assets. The local package command accepts the same channel configuration for source-build checks. [Signing configuration](releasing.md#signed-desktop-updates)
-
-```sh
-node src/build/package.mjs --target windows-amd64 --signed-updates --release-notes build/release-notes.md
-```
-
-The supplied notes file provides the release's complete entries. A signed stable package can also use the matching section of `CHANGELOG.md`. A signed development package needs `--release-notes`. Signed packages produce `update-<target>.json`, a signed `.tar.gz` archive, and any available deltas in addition to the application. [Signing configuration](releasing.md#signed-desktop-updates)
 
 ## Headless MCP
 

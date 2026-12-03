@@ -9,7 +9,7 @@ Own steps 3 through 5 of the [requirement delivery workflow](../../../docs/curre
 
 ## 3. Implement the Confirmed Design
 
-Check branch, working tree, actual entry points, and callers. Implement responsibilities and interfaces from the class diagrams, interaction and layout from the artboards, and feature coverage from the mind map. Use Go for application and provider behavior, MyGo for native UI, and bundled web resources for documents. Publish discoverable MCP for changed business commands and share handlers with UI and shortcuts. Synchronize callers, SDK, schemas, and bindings.
+Check the branch and working tree in the primary checkout, then inspect the actual entry points and callers. Implement responsibilities and interfaces from the class diagrams, interaction and layout from the artboards, and feature coverage from the mind map. Use Go for application and provider behavior, MyGo for native UI, and the installed web resources for documents. Publish discoverable MCP for changed business commands and share handlers with UI and shortcuts. Synchronize callers, SDK, schemas, and bindings.
 
 If the work reveals a missing function or state, align the artboards and mind map before updating the class diagrams and code. Explain the impact and confirm the affected decision if it changes approved behavior, public contracts, or architecture boundaries.
 
@@ -17,7 +17,7 @@ If the work reveals a missing function or state, align the artboards and mind ma
 
 Run the relevant repository checks. Have the reviewer exercise the real entry points, capture the affected UI states, and compare them with the confirmed artboards. Walk the mind map to verify each in-scope behavior, result, and recovery path through desktop or MCP as applicable. Record discrepancies, fixes, and retest results on the requirement. Keep raw screenshots and test output under `build/`. [Testing and acceptance](../../../docs/current/documents/testing.md)
 
-Reuse the existing build for matching source inputs, target, channel, and build options throughout feature and package checks. Record its artifact path. Clear temporary builds after recording their evidence and exercise the required package and CI candidates. [Build reuse](../../../docs/current/documents/building.md#reuse-build-artifacts)
+Build the affected component for local iteration and reuse a matching host and companion files across feature checks. Record the tested paths. Clear temporary builds after recording their evidence and use a full target package for acceptance. Release CI builds the complete component set for all six targets. [Local component builds](../../../docs/current/documents/building.md#local-component-builds) · [Build reuse](../../../docs/current/documents/building.md#reuse-build-artifacts)
 
 ## 5. Verify the Package and Close
 

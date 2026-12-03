@@ -11,7 +11,7 @@ GAsset is a game asset manager for local and remote workspaces, built with Go, M
 
 ## Quick Start
 
-GAsset releases support Windows, macOS, and Linux on x64 and ARM64. Extract the Windows download and run `GAsset.exe`, open `GAsset.app` on macOS, or use the Linux `install.sh` with the downloaded archive. GAsset Dev can be installed alongside GAsset. [Release downloads](https://github.com/lcgamedevelop/GAsset/releases) · [Build targets](docs/current/documents/building.md#build-targets)
+GAsset releases support Windows, macOS, and Linux on x64 and ARM64. Get the matching host, runtime, assets, and plugin files for your target. Keep the Windows executable or macOS app beside the companion directories. On Linux, pass the download directory to `install.sh`. GAsset Dev can be installed alongside GAsset. [Release downloads](https://github.com/lcgamedevelop/GAsset/releases) · [Build targets](docs/current/documents/building.md#build-targets)
 
 To build the Windows x64 package from source, install Node.js 24 and the Go version pinned in [go.mod](go.mod). Run these commands from the repository root.
 
@@ -20,7 +20,7 @@ npm --prefix src/viewer ci
 node src/build/package.mjs --target windows-amd64
 ```
 
-Open `build/go-port-packages/windows-amd64/GAsset.exe`. Choose `--target darwin-arm64` for Apple Silicon, `--target darwin-amd64` for Intel, or the Linux target for your architecture. [Build and run](docs/current/documents/building.md)
+Open `build/go-port-packages/windows-amd64/GAsset.exe` beside the generated `runtime/`, `assets/`, and `plugins/` directories. Choose `--target darwin-arm64` for Apple Silicon, `--target darwin-amd64` for Intel, or the Linux target for your architecture. [Build and run](docs/current/documents/building.md)
 
 ## Documentation
 

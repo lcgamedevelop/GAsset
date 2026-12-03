@@ -1,5 +1,16 @@
 preview 1
-# Software update states in the General settings page.
+# Split download instructions and legacy feed states in General settings.
+
+screen split "Split Release Downloads" size=780x270 at=800,304
+  rect background rect=0,0,780,270 fill=role:window
+  text title rect=24,16,732,36 value="Application preferences / General" fontSize=16 fontRole=medium color=role:text
+  rect divider rect=24,61,732,1 fill=role:divider
+  text heading rect=24,78,732,28 value="Software updates" fontSize=14 fontRole=medium color=role:text
+  rect heading.divider rect=24,108,732,1 fill=role:divider
+  text version rect=24,113,732,30 value="Current version 0.1.1" fontSize=13 color=role:text
+  text downloads rect=24,146,732,52 value="Get matching host, runtime, assets, and plugin files from the releases page to update this installation." fontSize=13 color=role:text_muted
+  rect check rect=606,216,150,34 radius=4 fill=role:raised
+  text check.label rect=606,216,150,34 value="Check for updates" fontSize=13 alignment=center color=role:text_muted
 
 screen available "Software Update Available" size=780x284 at=0,0
   rect background rect=0,0,780,284 fill=role:window

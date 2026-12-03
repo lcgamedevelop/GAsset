@@ -257,11 +257,10 @@ mindmap
     Keep navigation and unrelated drafts
    Application preferences
     General includes startup, close behavior, language, and software updates
-    Signed desktop updates
-     Check the latest official release and review its notes
-     Install through MyGo signature verification
-     Drain the desktop host before restarting
-     Expose updates through local application MCP
+    Desktop updates
+     Obtain the matching channel and target component files
+     Preserve the profile on replacement
+     Expose running version and availability through local application MCP
     Appearance and colors includes theme, font, number format, and palettes
     Custom icons
     Editable keyboard shortcuts
@@ -318,9 +317,11 @@ mindmap
    Build development previews from dev on demand
    Verify the dev promotion before releasing its main merge
    One Linux self-hosted build for six Windows macOS and Linux targets
+   Build one affected component for local iteration
+   Publish separate host, runtime, assets and plugin files for each target
    Publish the verified packages as Release or Pre-release
    Install GAsset and GAsset Dev side by side
-    Separate application profiles and fixed update feeds
+    Separate installation folders and application profiles
   window_close[Window Close and Quit]
    Quit application or Minimize window
    Confirm unsaved palette changes
@@ -333,6 +334,7 @@ mindmap
     Reserve built-in IDs
    Recover from startup failures
     Check enabled packages before publishing contributions
+    Keep the previous healthy generation when a candidate ZIP is rejected
     Disable failed packages and retain their installations
     List failures in one dialog and expose headless readiness
     Keep the core and mounted folders available in safe mode

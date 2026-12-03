@@ -9,7 +9,7 @@ The two delivery skills share one requirement workflow and artifact layout. [Req
 | Area | Guides |
 | --- | --- |
 | Runtime and development | [Architecture](current/documents/architecture.md) · [Constraints](current/documents/architecture-constraints.md) · [Build and run](current/documents/building.md) · [Development](current/documents/development.md) · [Testing](current/documents/testing.md) |
-| Contribution and release | [Contributing](../CONTRIBUTING.md) · [Versioning and releases](current/documents/releasing.md) · [Stable and development packages](current/documents/building.md#build-targets) · [Signed desktop updates](current/documents/desktop-updates.md) · [Changelog](../CHANGELOG.md) · [Security reporting](../SECURITY.md) · [Third-party notices](../THIRD_PARTY_NOTICES.md) |
+| Contribution and release | [Contributing](../CONTRIBUTING.md) · [Versioning and releases](current/documents/releasing.md) · [Independent builds and split artifacts](current/documents/independent-component-builds.md) · [Stable and development packages](current/documents/building.md#build-targets) · [Desktop updates](current/documents/desktop-updates.md) · [Changelog](../CHANGELOG.md) · [Security reporting](../SECURITY.md) · [Third-party notices](../THIRD_PARTY_NOTICES.md) |
 | Files, automation, and settings | [Directories and files](current/documents/filesystem.md) · [Incremental Files Tree](current/documents/incremental-files-tree.md) · [Files table alignment](current/documents/file-table-alignment.md) · [Extension filters](current/documents/file-extension-filters.md) · [Live Task Center](current/documents/task-center.md) · [Shared services and MCP](current/documents/systems.md) · [MCP host and Version Control](current/documents/mcp-host.md) · [Application settings](current/documents/settings.md) · [Resource types](current/documents/resource-types.md) |
 | UI | [MyGo UI and commands](current/documents/ui-bindings.md) · [Keyboard shortcuts](current/documents/keyboard-shortcuts.md) · [Control standard](current/documents/ui-style.md) · [UI artboards](current/documents/ui-design.md) · [Artboard sources](current/design/) · [Workspace sidebar](current/documents/workspace-sidebar-collapse.md) · [Files and Version Control workspace layout](current/documents/workspace-ui-style.md) · [Workspace terminal](current/documents/workspace-terminal.md) · [Themes and palettes](current/documents/ui-theme.md) · [Icons](current/documents/icons.md) · [Window close](current/documents/window-close.md) · [Window theme](current/documents/window-theme.md) |
 | Providers | [Packages and SDK](current/documents/plugin-boundaries.md) · [Plugin registration delivery](current/documents/plugin-registration.md) · [Document history](current/documents/document-history.md) · [Diagrams](current/documents/plugins/diagram-plugins.md) · [UI Preview](current/documents/plugins/ui-preview.md) · [Version Control](current/documents/plugins/version-control.md) · [Git operations](current/documents/plugins/git.md) · [Thumbnails](current/documents/plugins/thumbnail-plugin.md) · [Unity](current/documents/plugins/unity-types.md) · [DCC](current/documents/plugins/dcc-types.md) |
@@ -19,6 +19,7 @@ The two delivery skills share one requirement workflow and artifact layout. [Req
 - [GAsset feature map](current/mindmaps/overview.mmd)
 - [Resource thumbnail feature map](current/mindmaps/on-demand-resource-thumbnails.mmd)
 - [Plugin registration and startup recovery feature map](current/mindmaps/plugin-registration.mmd)
+- [Independent build and delivery feature map](current/mindmaps/independent-component-builds.mmd)
 
 ## Class Diagrams
 
@@ -39,7 +40,8 @@ The two delivery skills share one requirement workflow and artifact layout. [Req
 - [Settings navigation and search](current/class-diagrams/settings-navigation.mmd) · [Settings directory](current/documents/settings.md#settings-directory)
 - [Settings field and record layouts](current/class-diagrams/settings-row-columns.mmd) · [Plugin settings artboard](current/design/49-settings-plugin-layouts.uipreview)
 - [Settings headers, scoped defaults, and live updates](current/class-diagrams/settings-defaults.mmd)
-- [Signed desktop updates](current/class-diagrams/desktop-updates.mmd)
+- [Desktop update status and installation](current/class-diagrams/desktop-updates.mmd)
+- [Component builds and release assembly](current/class-diagrams/independent-component-builds.mmd) · [Installed runtime and plugins](current/class-diagrams/installed-runtime-and-plugins.mmd) · [Startup artboards](current/design/independent-component-builds.uipreview)
 - [Dev and main release workflow](current/class-diagrams/dev-main-release-flow.mmd)
 - [Desktop shortcut editing and dispatch](current/class-diagrams/desktop-shortcuts.mmd)
 - [Provider packages and workers](current/class-diagrams/plugin-boundaries.mmd)
@@ -60,3 +62,4 @@ Proposals enter this index during review. [Planning workflow](../.agents/skills/
 [Documents](plans/documents/) · [Mind maps](plans/mindmaps/) · [Class diagrams](plans/class-diagrams/) · [UI artboards](plans/design/)
 
 - [Dev and main release workflow live acceptance](plans/documents/dev-main-release-rollout.md)
+- [Split package platform acceptance](plans/documents/split-package-platform-acceptance.md)
