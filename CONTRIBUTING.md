@@ -1,6 +1,6 @@
 # Contributing to GAsset
 
-Start a topic branch from `dev` and open a pull request into `dev`. Describe the change, link the affected entry points, and report the checks you ran. Documentation-only pull requests use local checks. For other pull requests, maintainers verify the self-hosted **Linux full suite** for the current merge candidate before merging. [Architecture constraints](docs/current/documents/architecture-constraints.md) · [Pull request validation](docs/current/documents/testing.md#pull-request-validation)
+Start a topic branch from the fetched `dev` in your primary checkout and open a pull request into `dev`. Use the affected component's local build when iterating. Describe the change, link the affected entry points, and report the checks you ran. Documentation-only pull requests use local checks. For other pull requests, maintainers verify the self-hosted **Linux full suite** for the current merge candidate before merging. [Local builds](docs/current/documents/building.md#local-component-builds) · [Architecture constraints](docs/current/documents/architecture-constraints.md) · [Pull request validation](docs/current/documents/testing.md#pull-request-validation)
 
 Finish a merged short-lived topic by verifying and deleting its local and remote branches. [Post-merge branch cleanup](docs/current/documents/development.md#post-merge-branch-cleanup)
 

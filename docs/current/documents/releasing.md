@@ -45,7 +45,7 @@ The automatic stable job accepts a merged `dev` PR from this repository into `ma
 
 The self-hosted runner retains packages at `$RUNNER_TOOL_CACHE/gasset-ci/releases/<channel>/<run-id>-<attempt>` and caches under `$RUNNER_TOOL_CACHE/gasset-ci/cache`. The run summary reports the package path. A retry of the same run can reuse an earlier attempt's verified files. Build-only runs keep their downloads, notes, licensing information, and SHA-256 checksums on the runner. [Third-party notices](../../../THIRD_PARTY_NOTICES.md)
 
-Publication reads the verified files directly from runner disk. It checks the checksum list and candidate revision, uploads the complete set to a draft, and verifies the uploaded assets before publishing. Rerun the original job to resume a failed publication. If dispatching a recovery manually, select the same SHA and signing settings as the original run. A completed release for the same tag and revision reports its existing URL. A tag pointing to another revision fails validation.
+Publication reads the verified files directly from runner disk. It checks the component inventory, checksum list, and candidate revision, uploads the complete set to a draft, and verifies all pages of uploaded assets before publishing. Rerun the original job to resume a failed publication. A manual recovery uses the same SHA. A completed release for the same tag and revision reports its existing URL. A tag pointing to another revision fails validation.
 
 The publish step uses the repository's `GASSET_RELEASE_TOKEN` secret when configured and otherwise uses the built-in Actions token. GitHub requires a repository-scoped token with Contents and Workflows write access when the selected candidate has different workflow files from the default branch. Build-only dispatches need no release token. [GitHub release permissions](https://docs.github.com/en/rest/releases/releases#create-a-release)
 
@@ -55,7 +55,7 @@ A manual dispatch can select a full historical SHA reachable from `main`. The wo
 
 Stable notes cover the full commit range from the highest earlier published stable tag reachable from the selected revision. This includes individual topic commits introduced through the promotion's second parent. Each entry carries the subject, body, and SHA. The first release starts at the root.
 
-The stable job selects the earlier published tag automatically. A manual dispatch can override it with a published stable ancestor through `previous_release`. Development previews use the selected commit's notes. The release directory includes `release-notes.md`, which becomes the Release body. Signed update manifests carry the same entries.
+The stable job selects the earlier published tag automatically. A manual dispatch can override it with a published stable ancestor through `previous_release`. Development previews use the selected commit's notes. The release directory includes `release-notes.md`, which becomes the Release body.
 
 To generate the file locally, use the previous published tag and the revision to release. The upper end can be the candidate commit before it receives its tag.
 
@@ -67,11 +67,6 @@ git log --reverse --topo-order --format='### %s%n%nCommit `%H`%n%n%b' \
 
 For the first release, pass only the candidate revision as the revision argument. Verify that the notes cover the complete commit range and use the resulting file as the GitHub Release body. Record the release in the [changelog](../../../CHANGELOG.md).
 
-## Signed Desktop Updates
+## Split Downloads
 
-| Channel | GitHub Actions public-key variable | GitHub Actions private-key secret |
-| --- | --- | --- |
-| Stable | `GASSET_UPDATE_PUBLIC_KEY` | `MYGO_UPDATER_PRIVATE_KEY` |
-| Development | `GASSET_DEV_UPDATE_PUBLIC_KEY` | `MYGO_DEV_UPDATER_PRIVATE_KEY` |
-
-Use a MyGo key pair per channel and keep it consistent across that channel's signed releases. Enable `signed_updates` for a manual run. Set the repository variable `GASSET_STABLE_SIGNED_UPDATES` to `true` to sign automatic stable publications. Each signed run produces six update manifests, their signed archives, and any deltas. The updater needs access to public feed assets. A private repository supports manual downloads by authorized users. An unsigned release at the head of a channel provides manual downloads until a newer signed release supplies update manifests. [MyGo signing keys](https://github.com/egoist/mygo/blob/v0.10.0/docs/updates.md#set-up) · [Desktop updates](desktop-updates.md) · [Local package command](building.md#signed-desktop-packages)
+Every release packages the host, runtime ZIP, assets ZIP, and one ZIP per shipped plugin for every supported desktop target. Windows downloads the raw EXE. The macOS and Linux host archives carry the app or executable and platform launcher metadata. `release.json` on the runner records each component's target, path, digest, and byte count with the selected release revision and channel. `SHA256SUMS` accompanies the downloads. Update a split installation with the corresponding files from its channel. [Installation layout](building.md#build-targets) · [Desktop update instructions](desktop-updates.md)

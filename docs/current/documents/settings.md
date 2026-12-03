@@ -61,7 +61,7 @@ Open **Tools and connections → Automation and MCP** with a local workspace sel
 
 ## Software Updates
 
-Open **Application preferences → General → Software updates** for the running version. Signed Windows, macOS, and Linux builds check their fixed stable or development feed, show release notes, and can install the update before restarting. The update acts on the application running this Settings window. [Update states and MCP commands](desktop-updates.md)
+Open **Application preferences → General → Software updates** for the running version and instructions for getting matching split release files. Keep the application profile when replacing installation files. [Update instructions and MCP status](desktop-updates.md)
 
 ## Acceptance
 

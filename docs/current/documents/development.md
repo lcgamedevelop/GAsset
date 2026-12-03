@@ -2,7 +2,7 @@
 
 ## Workflow
 
-Check the active branch, worktree, and the entry point affected by the change. Follow [repository instructions](../../../AGENTS.md), [architecture constraints](architecture-constraints.md), and [acceptance](testing.md). Use Go and MyGo for native behavior. Use the bundled viewer for the document surface.
+Use the primary checkout and check its active branch and the affected entry point. Follow [repository instructions](../../../AGENTS.md), [architecture constraints](architecture-constraints.md), and [acceptance](testing.md). Use Go and MyGo for native behavior. Use the installed viewer assets for the document surface.
 
 Keep source under `src/`. Use `app` for composition, `framework` for shared services, `plugins` for providers, `sdk` for public contracts, `viewer` for browser resources, and `build` for packaging. Use `gofmt`. Test through public operations where practical. Keep user labels in locale resources.
 
@@ -20,7 +20,7 @@ After the two acceptance steps pass, move accepted artifacts to their official s
 
 ## Build and Validation
 
-Use the Go version pinned in `go.mod`, Node.js, and the viewer lockfile. Build the viewer, run affected tests while developing, and run the consolidated suite and MyGo vet after implementation. Reuse matching build artifacts across checks and use isolated state for each fixture. Record native platform acceptance and keep artifacts under ignored `build/`. [Build](building.md) · [Build reuse](building.md#reuse-build-artifacts) · [Testing](testing.md)
+Use the Go version pinned in `go.mod`, Node.js, and the viewer lockfile. Prepare the viewer and development layout before tests. Use component builds for local iteration and the complete target package for acceptance. Run the consolidated suite and MyGo vet after implementation. Record native platform acceptance and keep artifacts under ignored `build/`. [Build](building.md) · [Build reuse](building.md#reuse-build-artifacts) · [Testing](testing.md)
 
 ## Git and Dependencies
 

@@ -1,0 +1,71 @@
+classDiagram
+    class PackageCommand {
+        +run(args) BuildResult
+        +parse(args) BuildRequest
+    }
+    class BuildRequest {
+        +target
+        +channel
+        +component
+        +pluginID
+        +outputDirectory
+    }
+    class ComponentBuild {
+        +execute(request) ArtifactSet
+        +validateInputs(request)
+        +publishStaged(result, outputDirectory)
+    }
+    class HostBuild {
+        +compile(target, channel) HostArtifact
+        +stageMyGoConfig()
+        +projectManualHost(myGoStage) HostArtifact
+    }
+    class RuntimeBuild {
+        +preparePinnedLibraries(target) RuntimeFiles
+        +writeRuntimeArchive(files) Artifact
+    }
+    class AssetBuild {
+        +buildViewer() ViewerFiles
+        +stageCoreAssets(target, channel) AssetFiles
+        +writeAssetsArchive(files) Artifact
+    }
+    class PluginBuild {
+        +resolveManifest(pluginID) Manifest
+        +buildWorker(pluginID, target) WorkerFile
+        +writePluginArchive(manifest, worker) Artifact
+    }
+    class Artifact {
+        +target
+        +component
+        +pluginID
+        +path
+        +sha256
+    }
+    class ReleaseAssembler {
+        +assemble(revision, channel) ReleaseReceipt
+        +verify(receipt)
+        +publish(receipt)
+    }
+    class ReleaseReceipt {
+        +revision
+        +channel
+        +version
+        +layoutVersion
+        +artifacts
+    }
+    class MyGoPackager {
+        +buildHost(config, target) HostArtifact
+        +prepareWindowsMain(source, stage)
+    }
+
+    PackageCommand ..> BuildRequest : parses
+    PackageCommand --> ComponentBuild : dispatches
+    ComponentBuild ..> HostBuild : host request
+    ComponentBuild ..> RuntimeBuild : runtime request
+    ComponentBuild ..> AssetBuild : assets request
+    ComponentBuild ..> PluginBuild : plugin request
+    ComponentBuild ..> Artifact : validates and publishes
+    HostBuild ..> MyGoPackager : compiles without frontend embedding
+    ReleaseAssembler --> ComponentBuild : builds every target and component
+    ReleaseAssembler --> ReleaseReceipt : writes and verifies
+    ReleaseReceipt *-- Artifact : complete inventory

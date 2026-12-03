@@ -98,7 +98,7 @@ gasset --mcp http://127.0.0.1:9080/mcp --token-file /srv/gasset/state/headless-t
 
 `gasset.framework.view.open` returns a `view_session_id`, and `view.state` and `view.close` take that ID under the same workspace grant. View sessions expire after 30 minutes idle, with up to 128 open views per grant and workspace generation. Version Control project selection uses the provided logical view. Each MCP terminal tab opens its own logical view when needed. The repository registrations remain shared within the workspace. A workspace close retires its view sessions. Provider removal invalidates view state owned by the retired activation generation. [Logical views](../../../src/framework/library/view_sessions.go)
 
-The local desktop application scope also exposes signed update status, check, and installation through `call --host`. Installation requires the version returned by the update check and may restart the desktop. [Desktop update commands](desktop-updates.md#desktop-mcp)
+The local desktop application scope exposes update status through `call --host`. A split installation reports that updates use the matching release files. [Desktop update commands](desktop-updates.md#desktop-mcp)
 
 ## Logical Files Views and Reviewed Paste
 

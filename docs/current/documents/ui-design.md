@@ -53,11 +53,12 @@ The canvases contain editable artboards with sample data. Choose Current, Light,
 | [47 Live Task Center](../design/47-live-task-center.uipreview) | 2 | Active task table and empty state |
 | [48 Git Resource Comparison](../design/48-git-resource-comparison.uipreview) | 2 | Linked visual panes and a missing version |
 | [49 Settings Plugin Layouts](../design/49-settings-plugin-layouts.uipreview) | 4 | Independent history saves, thumbnail groups, Unity rules, and plugin management |
-| [50 Software Updates](../design/50-desktop-updates.uipreview) | 3 | Available release, installation progress, and retry in General |
+| [50 Software Updates](../design/50-desktop-updates.uipreview) | 4 | Split download instructions in General and the legacy feed states |
 | [51 Git Branch History](../design/51-git-history-branches.uipreview) | 4 | Branch selector, graph, branch labels, and compact history |
 | [52 Git Changed Files](../design/52-git-commit-file-views.uipreview) | 3 | List, directory tree, and compact tree with a retained diff |
 | [53 Git Staging and Commit](../design/53-git-inline-commit.uipreview) | 5 | File actions, inline draft, snapshot review, compact layout, and successful staging with a failed status read |
 | [54 Version Control](../design/54-version-control.uipreview) | 12 | Git and SVN projects, working changes, SVN scopes, selected commit, subtree review, Switch, conflict, and receipts |
+| [Split Package Startup](../design/independent-component-builds.uipreview) | 2 | Required-file diagnostic and previous plugin installation kept |
 
 Use canvas 32 for current toolbar widths, canvas 35 for Files layout and canvas 54 for Version Control, canvas 02 for default close settings and host status, and canvas 43 for current Settings navigation. File and folder dialogs and PNG save use native pickers. Artboards show their application entry points. [File pane toolbar](ui-bindings.md#file-pane-toolbar) · [Workspace layout](workspace-ui-style.md) · [Startup](architecture.md#go-desktop-and-headless)
 
