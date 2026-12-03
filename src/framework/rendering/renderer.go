@@ -2,7 +2,6 @@ package rendering
 
 import (
 	"context"
-	"embed"
 	"encoding/base64"
 	"encoding/json"
 	"errors"
@@ -21,10 +20,8 @@ import (
 
 	cdpruntime "github.com/chromedp/cdproto/runtime"
 	"github.com/chromedp/chromedp"
+	"github.com/lcgamedevelop/GAsset/src/framework/assets"
 )
-
-//go:embed assets
-var assets embed.FS
 
 type Source struct {
 	Kind            string `json:"kind"`
@@ -97,9 +94,9 @@ func (r *Renderer) start() (*browserGeneration, error) {
 		r.generation.stop()
 		r.generation = nil
 	}
-	bundle, err := assets.ReadFile("assets/thumbnail.js")
+	bundle, err := assets.Read("rendering/thumbnail.js")
 	if err != nil {
-		return nil, errors.New("build the offline renderer before requesting document thumbnails")
+		return nil, fmt.Errorf("read the offline renderer: %w", err)
 	}
 	executable, err := browserPath()
 	if err != nil {
@@ -127,7 +124,7 @@ func (r *Renderer) start() (*browserGeneration, error) {
 				return
 			}
 			w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
-			http.ServeFileFS(w, request, assets, "assets"+fontPrefix+name)
+			http.ServeFileFS(w, request, assets.Files(), "rendering"+fontPrefix+name)
 		}
 	})
 	server := &http.Server{Handler: mux, ReadHeaderTimeout: 3 * time.Second}

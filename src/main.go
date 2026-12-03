@@ -17,6 +17,8 @@ import (
 	"github.com/lcgamedevelop/GAsset/src/app/runtimeassets"
 	"github.com/lcgamedevelop/GAsset/src/framework/automation"
 	"github.com/lcgamedevelop/GAsset/src/framework/documents"
+	"github.com/lcgamedevelop/GAsset/src/framework/host"
+	"github.com/lcgamedevelop/GAsset/src/framework/library"
 	"github.com/lcgamedevelop/GAsset/src/plugins/builtin/artboard"
 )
 
@@ -62,9 +64,16 @@ func main() {
 		}
 		return
 	}
-	if err := runtimeassets.Prepare(); err != nil {
-		log.Fatal(err)
+	executable, err := os.Executable()
+	if err != nil {
+		startupError(err, *withoutGUI || *hidden)
 	}
+	layout, err := runtimeassets.Open(executable)
+	if err != nil {
+		startupError(err, *withoutGUI || *hidden)
+	}
+	startup := host.Startup{Installation: layout.Installation, Packages: &layout.Packages, SafeMode: *safeMode}
+	library.ProtectInstallation(layout.Protected)
 	directory := *stateDir
 	if directory == "" {
 		path, err := mygo.App.Path(mygo.PathUserData)
@@ -73,13 +82,16 @@ func main() {
 		}
 		directory = filepath.Join(path, "mygo-library")
 	}
+	if err := library.CheckInstallationWrite(directory); err != nil {
+		startupError(err, *withoutGUI || *hidden)
+	}
 	compilers := documents.Compilers{"uipreview": artboard.Compile}
 	if *withoutGUI {
 		ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 		err := headless.Run(ctx, headless.Options{
 			StateDir: directory, Mounts: mounts, Workspace: *workspace, Listen: *listen,
 			TokenFile: *tokenFile, ReadyFile: *readyFile, Writes: *writes, Certificate: *certificate,
-			Key: *key, Administration: *administration, AllowHTTP: *allowHTTP, SFTPConfig: *sftpConfig, SafeMode: *safeMode,
+			Key: *key, Administration: *administration, AllowHTTP: *allowHTTP, SFTPConfig: *sftpConfig, Startup: &startup,
 		}, compilers)
 		stop()
 		if err != nil {
@@ -90,7 +102,7 @@ func main() {
 	bridge := documents.NewBridge()
 	var startupErr error
 	mygo.App.WhenReady(func() {
-		desktop.Open(directory, bridge, compilers, *hidden, *safeMode, func(err error) {
+		desktop.Open(directory, bridge, compilers, *hidden, startup, func(err error) {
 			if err != nil {
 				startupErr = err
 				mygo.App.Quit()
@@ -103,6 +115,23 @@ func main() {
 	if startupErr != nil {
 		log.Fatal(startupErr)
 	}
+}
+
+func startupError(err error, background bool) {
+	log.Print(err)
+	if !background {
+		mygo.App.WhenReady(func() {
+			go func() {
+				_, _ = mygo.Dialog.Message(mygo.MessageOptions{
+					Title: "GAsset could not start", Message: err.Error(),
+					Detail: "Restore the matching installation files and reopen GAsset.",
+				})
+				mygo.App.Quit()
+			}()
+		})
+		_ = mygo.App.Run()
+	}
+	os.Exit(1)
 }
 
 type pathsFlag []string

@@ -244,6 +244,14 @@ func (f *Files) transferSelection(ctx context.Context, source ImportSource, targ
 	if source.info == nil || target.info == nil || target.session == nil {
 		return Receipt{}, errors.New("invalid file import")
 	}
+	if err := CheckInstallationWrite(filepath.Join(target.Path(), source.Name())); err != nil {
+		return Receipt{}, err
+	}
+	if action == Move {
+		if err := CheckInstallationWrite(filepath.Join(source.parent.Path, source.Name())); err != nil {
+			return Receipt{}, err
+		}
+	}
 	acrossWorkspaces := action == Move && source.session != nil && source.session != target.session && options.requestKey != "" && options.proof != ""
 	if action != Copy && (action != Move || source.session != target.session && !acrossWorkspaces) {
 		return Receipt{}, errors.New("moving the selected item requires the same workspace session")

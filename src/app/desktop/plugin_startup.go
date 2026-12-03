@@ -23,8 +23,10 @@ func pluginStartupNotice(c *ui.Context, open *bool, report plugins.StartupReport
 	ui.Modal(c.Key("plugin-startup"), open, func() {
 		ui.Column(c).Width(min(width-32, 764)).Padding(20).Gap(10).Children(func() {
 			title := t("title")
-			if len(report.Failures) == 0 {
+			if len(report.Failures) == 0 && len(report.Refreshes) == 0 {
 				title = t("safe_mode")
+			} else if len(report.Failures) == 0 {
+				title = t("refresh_title")
 			}
 			ui.Text(c.Key("heading"), title).FontSize(19).Bold().Wrap()
 			if report.Interrupted {
@@ -43,8 +45,10 @@ func pluginStartupNotice(c *ui.Context, open *bool, report plugins.StartupReport
 					}
 				}
 				ui.Text(c.Key("summary"), fmt.Sprintf(t("summary"), disabled, len(report.Failures)-disabled)).Wrap()
+			}
+			if count := len(report.Failures) + len(report.Refreshes); count != 0 {
 				startupFailureRow(c.Key("columns"), t("package"), t("origin"), t("reason"), t("result"))
-				ui.Scroll(c.Key("failures")).FillWidth().Height(min(float32(48*len(report.Failures)), max(88, height-290))).Children(func() {
+				ui.Scroll(c.Key("failures")).FillWidth().Height(min(float32(48*count), max(88, height-290))).Children(func() {
 					for _, failure := range report.Failures {
 						name := failure.Name
 						if failure.BuiltIn {
@@ -59,7 +63,15 @@ func pluginStartupNotice(c *ui.Context, open *bool, report plugins.StartupReport
 						}
 						startupFailureRow(c.Key(failure.Generation), name, origin, t(string(failure.Reason)), result)
 					}
+					for _, notice := range report.Refreshes {
+						name := builtinPluginLabel(c.Locale(), notice.ID, notice.Name)
+						startupFailureRow(c.Key("refresh-"+notice.ID), name, appLabel(c, "plugins.builtin"),
+							t(string(notice.Reason)), t(string(notice.Disposition)))
+					}
 				})
+			}
+			if len(report.Refreshes) != 0 {
+				ui.Text(c.Key("refresh-help"), t("refresh_help")).Wrap()
 			}
 			ui.Row(c.Key("actions")).FillWidth().Gap(8).AlignItems(ui.Center).Children(func() {
 				ui.Spacer(c)
@@ -76,9 +88,9 @@ func pluginStartupNotice(c *ui.Context, open *bool, report plugins.StartupReport
 func startupFailureRow(c *ui.Context, name, origin, reason, result string) {
 	ui.Row(c).FillWidth().MinHeight(44).Gap(8).AlignItems(ui.Center).Padding(4, 6).Children(func() {
 		ui.Text(c.Key("name"), name).MinWidth(0).Grow(2).Wrap()
-		ui.Text(c.Key("origin"), origin).MinWidth(0).Grow(1).Wrap()
-		ui.Text(c.Key("reason"), reason).MinWidth(0).Grow(3).Wrap()
-		ui.Text(c.Key("result"), result).MinWidth(0).Grow(1.5).Wrap()
+		ui.Text(c.Key("origin"), origin).MinWidth(0).Grow(1.5).Wrap()
+		ui.Text(c.Key("reason"), reason).MinWidth(0).Grow(2.5).Wrap()
+		ui.Text(c.Key("result"), result).MinWidth(0).Grow(3).Wrap()
 	})
 }
 

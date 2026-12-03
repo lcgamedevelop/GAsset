@@ -5,6 +5,7 @@ import (
 	"crypto/rand"
 	"encoding/json"
 	"errors"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"slices"
@@ -12,6 +13,7 @@ import (
 	"sync"
 
 	"github.com/lcgamedevelop/GAsset/src/framework/library"
+	"github.com/lcgamedevelop/GAsset/src/framework/plugins/bundles"
 	"github.com/lcgamedevelop/GAsset/src/sdk"
 )
 
@@ -21,6 +23,7 @@ const (
 	PackageUnavailable       StartupReason = "package_unavailable"
 	WorkerStartFailed        StartupReason = "worker_start_failed"
 	ProtocolMismatch         StartupReason = "protocol_mismatch"
+	TargetMismatch           StartupReason = "target_mismatch"
 	ReservedID               StartupReason = "reserved_id"
 	StartupRecordUnavailable StartupReason = "startup_record_unavailable"
 	RegistrySaveFailed       StartupReason = "registry_save_failed"
@@ -41,15 +44,31 @@ type StartupReport struct {
 	Interrupted bool             `json:"interrupted"`
 	Problem     StartupReason    `json:"problem,omitempty"`
 	Failures    []StartupFailure `json:"failures,omitempty"`
+	Refreshes   []RefreshNotice  `json:"refresh_notices,omitempty"`
+}
+
+type RefreshDisposition string
+
+const (
+	PreviousKept         RefreshDisposition = "previous_kept"
+	CandidateUnavailable RefreshDisposition = "candidate_unavailable"
+)
+
+type RefreshNotice struct {
+	ID          string             `json:"id"`
+	Name        string             `json:"name"`
+	Reason      StartupReason      `json:"reason"`
+	Disposition RefreshDisposition `json:"disposition"`
 }
 
 func (report StartupReport) HasNotice() bool {
-	return report.SafeMode || report.Problem != "" || len(report.Failures) != 0
+	return report.SafeMode || report.Problem != "" || len(report.Failures) != 0 || len(report.Refreshes) != 0
 }
 
 func (h *Host) StartupReport() StartupReport {
 	report := h.startup
 	report.Failures = slices.Clone(report.Failures)
+	report.Refreshes = slices.Clone(report.Refreshes)
 	return report
 }
 
@@ -58,7 +77,7 @@ type startupAttempt struct {
 	Failures []StartupFailure `json:"failures,omitempty"`
 }
 
-func OpenHost(ctx context.Context, stateDir string, safeMode bool) (*Host, error) {
+func OpenHost(ctx context.Context, stateDir string, safeMode bool, source ...bundles.Source) (*Host, error) {
 	directory, err := filepath.Abs(filepath.Join(stateDir, "providers"))
 	if err != nil {
 		return nil, err
@@ -68,7 +87,11 @@ func OpenHost(ctx context.Context, stateDir string, safeMode bool) (*Host, error
 	}
 	host := &Host{ctx: ctx, directory: directory, workers: make(map[workerKey]*worker), closedScopes: make(map[string]bool)}
 	host.unity = openUnityService(stateDir, host)
-	host.bundles, err = readBundles()
+	if len(source) != 0 {
+		host.bundles = source[0]
+	} else {
+		host.bundles, err = developmentBundles()
+	}
 	if err != nil {
 		host.startup.Problem = PackageUnavailable
 		host.startup.SafeMode = true
@@ -123,6 +146,7 @@ func OpenHost(ctx context.Context, stateDir string, safeMode bool) (*Host, error
 		}
 	}()
 	if !host.startup.SafeMode {
+		uninstalled := make(map[string]bool)
 		for check := range host.checkStartupPackages(packages) {
 			pkg := packages[check.index]
 			if check.reason == "" && check.pkg.InstallationID != pkg.InstallationID {
@@ -130,6 +154,13 @@ func OpenHost(ctx context.Context, stateDir string, safeMode bool) (*Host, error
 			}
 			if ctx.Err() != nil {
 				continue
+			}
+			if check.notice != nil {
+				host.startup.Refreshes = append(host.startup.Refreshes, *check.notice)
+				if pkg.Source == "" && pkg.Builtin {
+					uninstalled[pkg.ID] = true
+					changed = true
+				}
 			}
 			if check.reason == "" {
 				packages[check.index] = check.pkg
@@ -154,6 +185,7 @@ func OpenHost(ctx context.Context, stateDir string, safeMode bool) (*Host, error
 			_ = host.writeAttempt(startupAttempt{Failures: attempt.Failures})
 			return nil, err
 		}
+		packages = slices.DeleteFunc(packages, func(pkg Package) bool { return pkg.Builtin && uninstalled[pkg.ID] })
 	}
 	slices.SortFunc(attempt.Failures, func(a, b StartupFailure) int {
 		if a.BuiltIn != b.BuiltIn {
@@ -170,11 +202,13 @@ func OpenHost(ctx context.Context, stateDir string, safeMode bool) (*Host, error
 		revision = rand.Text()
 		if err := host.save(packages, revision, pending); err != nil {
 			host.startup.Problem = RegistrySaveFailed
+			host.retainPriorReplacements(packages, registry.Packages)
 			packages, pending, revision = host.unsavedStartup(packages, registry)
 		} else {
 			committed = true
 		}
 	}
+	slices.SortFunc(host.startup.Refreshes, func(a, b RefreshNotice) int { return strings.Compare(a.ID, b.ID) })
 	if host.startup.SafeMode {
 		for index := range packages {
 			packages[index].paused = true
@@ -241,10 +275,13 @@ func (h *Host) reconcileBundles(packages []Package, fresh bool, version int, cha
 			}
 		}
 	}
-	for _, bundle := range h.bundles {
-		index := packageIndex(packages, bundle.manifest.ID)
-		if index < 0 && (fresh || len(packages) != 0 || version < registryVersion) {
-			packages = append(packages, Package{Manifest: bundle.manifest, Builtin: true, Enabled: fresh || replaced[bundle.manifest.ID], Generation: rand.Text()})
+	if h.startup.SafeMode {
+		return packages, changed
+	}
+	for _, entry := range h.bundles.Roster.Packages {
+		if packageIndex(packages, entry.ID) < 0 && h.bundles.HasArchive(entry) {
+			manifest := sdk.Manifest{ID: entry.ID, Name: entry.Name, Protocol: sdk.ProtocolVersion}
+			packages = append(packages, Package{Manifest: manifest, Builtin: true, Enabled: fresh || version == registryVersion || replaced[entry.ID], Generation: rand.Text()})
 			changed = true
 		}
 	}
@@ -255,6 +292,7 @@ type startupCheck struct {
 	index  int
 	pkg    Package
 	reason StartupReason
+	notice *RefreshNotice
 }
 
 func (h *Host) checkStartupPackages(packages []Package) <-chan startupCheck {
@@ -262,7 +300,7 @@ func (h *Host) checkStartupPackages(packages []Package) <-chan startupCheck {
 	jobs := make(chan startupCheck, len(packages))
 	results := make(chan startupCheck, len(packages))
 	for index, pkg := range packages {
-		if pkg.Active() || pkg.Builtin && !pkg.Enabled && pkg.Source != "" {
+		if pkg.Active() {
 			jobs <- startupCheck{index: index, pkg: pkg}
 		}
 	}
@@ -274,11 +312,7 @@ func (h *Host) checkStartupPackages(packages []Package) <-chan startupCheck {
 				if h.ctx.Err() != nil {
 					return
 				}
-				if check.pkg.Active() {
-					check.pkg, check.reason = h.checkStartupPackage(check.pkg)
-				} else {
-					check.pkg = h.refreshDisabledBundle(check.pkg)
-				}
+				check.pkg, check.reason, check.notice = h.checkStartupPackage(check.pkg)
 				results <- check
 			}
 		})
@@ -290,41 +324,61 @@ func (h *Host) checkStartupPackages(packages []Package) <-chan startupCheck {
 	return results
 }
 
-func (h *Host) refreshDisabledBundle(pkg Package) Package {
-	bundle, found := h.bundle(pkg.ID)
-	if !found || bundle.err != nil || pkg.BundleDigest == bundle.digest {
-		return pkg
+func (h *Host) checkStartupPackage(pkg Package) (Package, StartupReason, *RefreshNotice) {
+	var notice *RefreshNotice
+	if entry, found := h.officialEntry(pkg.ID); pkg.Builtin && found {
+		candidate := openBundle(h.bundles, entry)
+		if candidate.err == nil && (pkg.Source == "" || pkg.BundleDigest != candidate.digest) {
+			staged, err := h.stagePackage(candidate.archive, candidate.manifest, true, true)
+			if err == nil {
+				staged.BundleDigest = candidate.digest
+				return staged, "", nil
+			}
+			candidate.err = err
+		}
+		if candidate.err != nil && (!errors.Is(candidate.err, fs.ErrNotExist) || pkg.Source == "") {
+			notice = &RefreshNotice{ID: pkg.ID, Name: pkg.Name, Reason: startupErrorReason(candidate.err), Disposition: CandidateUnavailable}
+		}
 	}
-	replacement, err := h.stagePackage(bundle.archive, bundle.manifest, true, false)
-	if err != nil {
-		return pkg
+	if pkg.Builtin && pkg.Source == "" {
+		if notice == nil {
+			notice = &RefreshNotice{ID: pkg.ID, Name: pkg.Name, Reason: PackageUnavailable, Disposition: CandidateUnavailable}
+		}
+		return pkg, "", notice
 	}
-	replacement.BundleDigest = bundle.digest
-	return replacement
+	reason := h.validateInstalled(&pkg)
+	if notice != nil && reason == "" {
+		notice.Disposition = PreviousKept
+	}
+	return pkg, reason, notice
 }
 
-func (h *Host) checkStartupPackage(pkg Package) (Package, StartupReason) {
-	if pkg.Builtin {
-		bundle, found := h.bundle(pkg.ID)
-		if !found || bundle.err != nil {
-			return pkg, PackageUnavailable
+func (h *Host) validateInstalled(pkg *Package) StartupReason {
+	if pkg.Protocol != sdk.ProtocolVersion {
+		return ProtocolMismatch
+	}
+	if err := h.loadInstalled(pkg); err != nil {
+		return PackageUnavailable
+	}
+	if err := h.probe(*pkg); err != nil {
+		return WorkerStartFailed
+	}
+	return ""
+}
+
+func (h *Host) retainPriorReplacements(attempted, saved []Package) {
+	for index, replacement := range attempted {
+		prior := packageIndex(saved, replacement.ID)
+		if prior < 0 || !replacement.Builtin || replacement.InstallationID == saved[prior].InstallationID {
+			continue
 		}
-		if pkg.Source == "" || pkg.BundleDigest != bundle.digest {
-			staged, err := h.stagePackage(bundle.archive, bundle.manifest, true, true)
-			if err != nil {
-				return pkg, startupErrorReason(err)
-			}
-			staged.BundleDigest = bundle.digest
-			return staged, ""
+		previous := saved[prior]
+		if previous.Source != "" && h.validateInstalled(&previous) == "" {
+			attempted[index] = previous
+			h.startup.Refreshes = append(h.startup.Refreshes, RefreshNotice{ID: previous.ID, Name: previous.Name,
+				Reason: RegistrySaveFailed, Disposition: PreviousKept})
 		}
 	}
-	if err := h.loadInstalled(&pkg); err != nil {
-		return pkg, PackageUnavailable
-	}
-	if err := h.probe(pkg); err != nil {
-		return pkg, WorkerStartFailed
-	}
-	return pkg, ""
 }
 
 func disableStartupPackage(pkg *Package, reason StartupReason) {

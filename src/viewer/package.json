@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node ../build/prepare-development.mjs"
   },
   "dependencies": {
     "@mermaid-js/layout-tidy-tree": "1.0.1",

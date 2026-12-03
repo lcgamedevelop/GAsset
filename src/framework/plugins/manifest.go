@@ -22,6 +22,9 @@ import (
 
 const packageLimit = 256 << 20
 
+var errPackageTarget = errors.New("package has no executable for this platform")
+var errPackageProtocol = errors.New("plugin manifest uses an unsupported protocol")
+
 type Package struct {
 	sdk.Manifest
 	Builtin        bool
@@ -106,13 +109,15 @@ func manifestFromArchive(archive *zip.Reader) (sdk.Manifest, error) {
 	if err := decoder.Decode(&manifest); err != nil {
 		return sdk.Manifest{}, err
 	}
-	if !validID(manifest.ID) || strings.TrimSpace(manifest.Name) == "" ||
-		!library.ValidName(manifest.Version) || manifest.Protocol != sdk.ProtocolVersion {
-		return sdk.Manifest{}, errors.New("plugin manifest is missing a supported ID, version, or protocol")
+	if !validID(manifest.ID) || strings.TrimSpace(manifest.Name) == "" || !library.ValidName(manifest.Version) {
+		return sdk.Manifest{}, errors.New("plugin manifest is missing a supported ID or version")
+	}
+	if manifest.Protocol != sdk.ProtocolVersion {
+		return sdk.Manifest{}, errPackageProtocol
 	}
 	executable := manifest.Executables[platform()]
 	if !safeZIPPath(executable) {
-		return sdk.Manifest{}, errors.New("package has no executable for this platform")
+		return sdk.Manifest{}, errPackageTarget
 	}
 	for _, action := range manifest.Actions {
 		if strings.ContainsAny(action, "/\\") || strings.IndexFunc(action, unicode.IsSpace) >= 0 || action == "" {

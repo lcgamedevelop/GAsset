@@ -166,14 +166,11 @@ type browser struct {
 	cancel             context.CancelFunc
 }
 
-func Open(stateDir string, bridge *documents.Bridge, compilers documents.Compilers, hidden, safeMode bool, ready func(error)) {
+func Open(stateDir string, bridge *documents.Bridge, compilers documents.Compilers, hidden bool, startup host.Startup, ready func(error)) {
 	go func() {
 		ctx, cancel := context.WithCancel(context.Background())
-		executable, err := os.Executable()
-		var core *host.Runtime
-		if err == nil {
-			core, err = host.Open(ctx, stateDir, executable, compilers, safeMode)
-		}
+		executable := startup.Installation.Executable()
+		core, err := host.OpenPrepared(ctx, stateDir, compilers, startup)
 		mygo.RunOnMain(func() {
 			if err != nil {
 				cancel()

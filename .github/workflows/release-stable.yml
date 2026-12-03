@@ -15,10 +15,6 @@ on:
       previous_release:
         description: Previous published stable tag for release notes (empty selects it automatically)
         type: string
-      signed_updates:
-        description: Include signed stable updates
-        type: boolean
-        default: false
       publish:
         description: Publish the verified packages as a stable GitHub Release
         type: boolean
@@ -44,9 +40,6 @@ jobs:
       channel: stable
       revision: ${{ github.event_name == 'pull_request' && github.event.pull_request.merge_commit_sha || inputs.revision || '' }}
       previous_release: ${{ inputs.previous_release || '' }}
-      signed_updates: ${{ (github.event_name == 'pull_request' && vars.GASSET_STABLE_SIGNED_UPDATES == 'true') || inputs.signed_updates == true }}
-      public_key: ${{ vars.GASSET_UPDATE_PUBLIC_KEY }}
       publish: ${{ github.event_name == 'pull_request' || inputs.publish == true }}
     secrets:
-      update_signing_key: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
       release_token: ${{ (github.event_name == 'pull_request' || inputs.publish == true) && secrets.GASSET_RELEASE_TOKEN || '' }}

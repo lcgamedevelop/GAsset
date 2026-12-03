@@ -101,7 +101,17 @@ func TestBundledGitUpgradeKeepsEnabledStateAndRetiresOldInstallation(t *testing.
 			defer upgraded.CloseScope("")
 			packages = upgraded.Packages()
 			current := packages[packageIndex(packages, "git")]
-			if current.Version != bundledVersion || current.Enabled != fixture.enabled || !sdk.SupportsSVN(current.Actions) ||
+			if !fixture.enabled {
+				if current.Enabled || current.Generation != old.Generation || current.Source != old.Source {
+					t.Fatalf("disabled plugin changed before enablement: %+v", current)
+				}
+				if err := upgraded.SetEnabled("git", true); err != nil {
+					t.Fatal(err)
+				}
+				packages = upgraded.Packages()
+				current = packages[packageIndex(packages, "git")]
+			}
+			if current.Version != bundledVersion || !current.Enabled || !sdk.SupportsSVN(current.Actions) ||
 				!sdk.SupportsGitComparison(current.Actions) || !slices.Contains(current.Actions, sdk.GitBranchesAction) || current.Generation == old.Generation || current.Source == old.Source {
 				t.Fatalf("invalid bundled worker migration: %+v", current)
 			}
@@ -151,13 +161,17 @@ func TestExplorerAddedToOldRegistryOnlyOnce(t *testing.T) {
 	if err := os.Mkdir(filepath.Dir(registry), 0o700); err != nil {
 		t.Fatal(err)
 	}
-	bundles, err := readBundles()
+	source, err := developmentBundles()
 	if err != nil {
 		t.Fatal(err)
 	}
 	var legacy []Package
-	for _, bundle := range bundles {
-		if bundle.manifest.ID != ExplorerID {
+	for _, entry := range source.Roster.Packages {
+		if entry.ID != ExplorerID {
+			bundle := openBundle(source, entry)
+			if bundle.err != nil {
+				t.Fatal(bundle.err)
+			}
 			legacy = append(legacy, Package{Manifest: bundle.manifest, Builtin: true, Enabled: true})
 		}
 	}

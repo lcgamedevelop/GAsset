@@ -113,6 +113,9 @@ func (f *Files) ReplaceTransfer(ctx context.Context, source ImportSource, target
 	}
 	name := source.Name()
 	relative := filepath.ToSlash(filepath.Join(target.directory, name))
+	if err := CheckInstallationWrite(filepath.Join(target.root.Path, filepath.FromSlash(relative))); err != nil {
+		return Receipt{}, err
+	}
 	mount, err := openPhysicalMount(target.root)
 	if err != nil {
 		return Receipt{}, err
@@ -205,6 +208,9 @@ func (record operationRecord) completeTransferReplacement(ctx context.Context, s
 // ReplaceFile writes a verified revision into the selected local folder.
 func (d *TransferDestination) ReplaceFile(ctx context.Context, relative, parentIdentity, oldDigest, newDigest string,
 	write func(*os.File) error) (string, error) {
+	if err := CheckInstallationWrite(filepath.Join(d.Path(), filepath.FromSlash(relative))); err != nil {
+		return "", err
+	}
 	parent, name, err := d.parent(relative)
 	if err != nil {
 		return "", err

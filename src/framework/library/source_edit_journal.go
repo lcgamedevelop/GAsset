@@ -258,6 +258,9 @@ func indexedSourceEditTarget(ctx context.Context, session *Session, resourceID i
 func (f *Files) prepareWorkspaceEditTarget(ctx context.Context, session *Session, workspace *os.Root, target sourceEditTarget,
 	revision string, body []byte, limit int, requestKey string, id UndoToken) (operationRecord, error) {
 	root, relative := target.root, target.relative
+	if err := CheckInstallationWrite(filepath.Join(root.Path, filepath.FromSlash(relative))); err != nil {
+		return operationRecord{}, err
+	}
 	mount, err := openPhysicalMount(root)
 	if err != nil {
 		return operationRecord{}, err

@@ -6,6 +6,5 @@
   "main": "./src",
   "icon": "src/resources/icon.png",
   "bindings": "src/viewer/mygo.ts",
-  "frontendDist": "build/viewer",
   "buildCommand": "npm --prefix src/viewer run build"
 }

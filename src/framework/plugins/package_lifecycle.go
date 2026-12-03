@@ -7,13 +7,14 @@ import (
 	"crypto/sha256"
 	"errors"
 	"fmt"
+	"io"
+	"io/fs"
 	"os"
 	"path/filepath"
-	"reflect"
 	"slices"
 	"strings"
-	"sync"
 
+	"github.com/lcgamedevelop/GAsset/src/framework/assets"
 	"github.com/lcgamedevelop/GAsset/src/framework/plugins/bundles"
 	"github.com/lcgamedevelop/GAsset/src/sdk"
 )
@@ -25,53 +26,69 @@ type packageBundle struct {
 	err      error
 }
 
-var readBundles = sync.OnceValues(readBundleCatalog)
-
-func readBundleCatalog() ([]packageBundle, error) {
-	data, err := bundles.Read()
+func developmentBundles() (bundles.Source, error) {
+	directory, err := assets.DevelopmentInstall()
 	if err != nil {
-		return nil, err
+		return bundles.Source{}, err
 	}
-	var result []packageBundle
-	for _, spec := range data {
-		bundle := packageBundle{manifest: spec.Manifest, err: spec.Err}
-		if bundle.err == nil {
-			bundle.archive, bundle.err = zip.NewReader(bytes.NewReader(spec.Data), int64(len(spec.Data)))
-		}
-		if bundle.err == nil {
-			manifest, err := manifestFromArchive(bundle.archive)
-			bundle.err = err
-			if err == nil && !reflect.DeepEqual(manifest, spec.Manifest) {
-				bundle.err = errors.New("built-in package does not match its catalog entry")
-			}
-		}
-		if bundle.err == nil {
-			bundle.digest = fmt.Sprintf("%x", sha256.Sum256(spec.Data))
-		}
-		result = append(result, bundle)
+	source, err := bundles.Open(os.DirFS(directory), assets.Target(), "stable")
+	if errors.Is(err, fs.ErrNotExist) {
+		return bundles.Source{}, nil
 	}
-	return result, nil
+	return source, err
 }
 
-func (h *Host) bundle(id string) (packageBundle, bool) {
-	for _, bundle := range h.bundles {
-		if bundle.manifest.ID == id {
-			return bundle, true
+func (h *Host) officialEntry(id string) (bundles.Entry, bool) {
+	for _, entry := range h.bundles.Roster.Packages {
+		if entry.ID == id {
+			return entry, true
 		}
 	}
-	return packageBundle{}, false
+	return bundles.Entry{}, false
+}
+
+func openBundle(source bundles.Source, entry bundles.Entry) packageBundle {
+	file, err := source.Archive(entry)
+	if err != nil {
+		return packageBundle{err: err}
+	}
+	defer file.Close()
+	data, err := io.ReadAll(io.LimitReader(file, archiveLimit+1))
+	if err != nil {
+		return packageBundle{err: err}
+	}
+	if len(data) > archiveLimit {
+		return packageBundle{err: errors.New("official package exceeds the archive size limit")}
+	}
+	archive, err := zip.NewReader(bytes.NewReader(data), int64(len(data)))
+	if err != nil {
+		return packageBundle{err: err}
+	}
+	manifest, err := manifestFromArchive(archive)
+	if err != nil {
+		return packageBundle{err: err}
+	}
+	if manifest.ID != entry.ID || !slices.Equal(manifest.Bindings, entry.Bindings) {
+		return packageBundle{err: errors.New("official package does not match its reserved identifier and bindings")}
+	}
+	return packageBundle{archive: archive, manifest: manifest, digest: fmt.Sprintf("%x", sha256.Sum256(data))}
 }
 
 func (h *Host) reserved(id string) bool {
-	_, reserved := h.bundle(id)
+	_, reserved := h.officialEntry(id)
 	return reserved
 }
 
 var errWorkerStart = errors.New("plugin worker did not start")
 
 func startupErrorReason(err error) StartupReason {
-	if errors.Is(err, errWorkerStart) {
+	switch {
+	case errors.Is(err, errWorkerStart):
 		return WorkerStartFailed
+	case errors.Is(err, errPackageProtocol):
+		return ProtocolMismatch
+	case errors.Is(err, errPackageTarget):
+		return TargetMismatch
 	}
 	return PackageUnavailable
 }

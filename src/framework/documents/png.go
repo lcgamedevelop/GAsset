@@ -4,7 +4,6 @@ import (
 	"compress/zlib"
 	"context"
 	"crypto/rand"
-	_ "embed"
 	"encoding/json"
 	"errors"
 	"image"
@@ -17,6 +16,7 @@ import (
 	"sync"
 
 	"github.com/egoist/mygo"
+	"github.com/lcgamedevelop/GAsset/src/framework/assets"
 	"github.com/lcgamedevelop/GAsset/src/framework/library"
 )
 
@@ -25,12 +25,6 @@ const (
 	stripRows   = 256
 	stripBudget = MaxSide * stripRows * 4
 )
-
-//go:embed export.html
-var exportHTML []byte
-
-//go:embed export.js
-var exportScript []byte
 
 type PNGJob struct {
 	id            string
@@ -93,11 +87,9 @@ func (b *Bridge) servePNG(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-store")
 	switch {
 	case r.Method == http.MethodGet && r.URL.Path == "/":
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		w.Write(exportHTML)
+		serveExportAsset(w, job, "export/export.html", "text/html; charset=utf-8")
 	case r.Method == http.MethodGet && r.URL.Path == "/export.js":
-		w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
-		w.Write(exportScript)
+		serveExportAsset(w, job, "export/export.js", "text/javascript; charset=utf-8")
 	case r.Method == http.MethodGet && r.URL.Path == "/job":
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(map[string]any{
@@ -113,6 +105,17 @@ func (b *Bridge) servePNG(w http.ResponseWriter, r *http.Request) {
 	default:
 		http.NotFound(w, r)
 	}
+}
+
+func serveExportAsset(w http.ResponseWriter, job *PNGJob, path, contentType string) {
+	data, err := assets.Read(path)
+	if err != nil {
+		job.Fail(err)
+		http.Error(w, "Export asset is unavailable", http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Content-Type", contentType)
+	_, _ = w.Write(data)
 }
 
 func (j *PNGJob) acceptStrip(w http.ResponseWriter, r *http.Request) {

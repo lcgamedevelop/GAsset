@@ -10,6 +10,7 @@ import (
 	"io"
 	"io/fs"
 	"os"
+	"path/filepath"
 	"runtime"
 	"time"
 	"unicode/utf8"
@@ -267,6 +268,9 @@ func (record operationRecord) publishReplaceInverse(ctx context.Context, session
 // original was already retired use their exclusive publication path.
 func (placement replacePlacement) publish(ctx context.Context, session *Session, output, stage *os.Root,
 	name string) (bool, error) {
+	if err := CheckInstallationWrite(filepath.Join(output.Name(), name)); err != nil {
+		return false, err
+	}
 	_, backupErr := stage.Lstat(replaceBackup)
 	if backupErr != nil && !errors.Is(backupErr, fs.ErrNotExist) {
 		return false, backupErr

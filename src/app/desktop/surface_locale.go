@@ -1,27 +1,24 @@
 package desktop
 
 import (
-	"embed"
 	"encoding/json"
 	"path/filepath"
 	"strings"
+	"sync"
 
 	"github.com/egoist/mygo/ui"
+	"github.com/lcgamedevelop/GAsset/src/framework/assets"
 	"github.com/lcgamedevelop/GAsset/src/framework/library"
 	"github.com/lcgamedevelop/GAsset/src/framework/plugins"
 )
 
-//go:embed locales/surface-*.json
-var surfaceLocaleFiles embed.FS
-
-var surfaceLabels = map[string]map[string]string{
-	"en":      loadSurfaceLabels("en"),
-	"zh-Hans": loadSurfaceLabels("zh-Hans"),
-}
+var surfaceLabels = sync.OnceValue(func() map[string]map[string]string {
+	return map[string]map[string]string{"en": loadSurfaceLabels("en"), "zh-Hans": loadSurfaceLabels("zh-Hans")}
+})
 
 func loadSurfaceLabels(tag string) map[string]string {
 	var labels map[string]string
-	data, err := surfaceLocaleFiles.ReadFile("locales/surface-" + tag + ".json")
+	data, err := assets.Read("locales/surface-" + tag + ".json")
 	if err != nil {
 		panic(err)
 	}
@@ -33,11 +30,11 @@ func loadSurfaceLabels(tag string) map[string]string {
 
 func surfaceLabel(locale, key string) string {
 	if strings.HasPrefix(locale, "zh") {
-		if label := surfaceLabels["zh-Hans"][key]; label != "" {
+		if label := surfaceLabels()["zh-Hans"][key]; label != "" {
 			return label
 		}
 	}
-	if label := surfaceLabels["en"][key]; label != "" {
+	if label := surfaceLabels()["en"][key]; label != "" {
 		return label
 	}
 	return key

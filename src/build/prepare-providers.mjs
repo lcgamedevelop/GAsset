@@ -1,39 +1,35 @@
 import { execFile } from "node:child_process";
-import { mkdir, mkdtemp, readdir, rename, rm } from "node:fs/promises";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { mkdir, mkdtemp, rm } from "node:fs/promises";
+import { join } from "node:path";
 import { promisify } from "node:util";
 import { prepareMediaDecoder } from "./media-decoder.mjs";
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const go = promisify(execFile);
-const goos = process.env.GOOS || ({ win32: "windows", darwin: "darwin", linux: "linux" })[process.platform];
-const goarch = process.env.GOARCH || ({ x64: "amd64", arm64: "arm64" })[process.arch];
-const directory = join(root, "src/framework/plugins/bundles/payload", goos + "-" + goarch);
-const env = { ...process.env, CGO_ENABLED: "0" };
-delete env.GOOS;
-delete env.GOARCH;
-const options = { cwd: root, windowsHide: true, env };
 
-const decoder = await prepareMediaDecoder(root, goos + "-" + goarch);
-await mkdir(directory, { recursive: true });
-const scratch = join(root, "build", "provider-bundles");
-await mkdir(scratch, { recursive: true });
-const stage = await mkdtemp(join(scratch, "build-"));
-try {
-    const worker = join(stage, "worker");
-    const git = join(stage, "git-worker");
-    const archives = join(stage, "archives");
-    await mkdir(archives);
-    const target = { ...options, env: { ...env, GOOS: goos, GOARCH: goarch } };
-    // Host libraries used by format handlers must not embed the host's package archives in a worker.
-    await go("go", ["build", "-tags", "gasset_worker", "-trimpath", "-ldflags=-s -w", "-o", worker, "./src/plugins/builtin/cmd"], target);
-    await go("go", ["build", "-trimpath", "-ldflags=-s -w", "-o", git, "./src/plugins/gitworker/cmd"], target);
-    await go("go", ["run", "./src/build/provider-bundle", goos + "/" + goarch, archives, worker, git, decoder], options);
-    for (const name of await readdir(archives)) {
-        if (name !== "catalog.json") await rename(join(archives, name), join(directory, name));
+export async function officialRoster(root, target, channel, env) {
+    const { stdout } = await go("go", ["run", "./src/build/provider-bundle", "roster", target, channel], {
+        cwd: root, windowsHide: true, env,
+    });
+    return JSON.parse(stdout);
+}
+
+export async function prepareProvider(root, target, id, destination, scratch, env) {
+    await mkdir(destination, { recursive: true });
+    const stage = await mkdtemp(join(scratch, "worker-"));
+    try {
+        const [GOOS, GOARCH] = target.split("-");
+        const worker = join(stage, GOOS === "windows" ? "worker.exe" : "worker");
+        const entry = id === "git" ? "./src/plugins/gitworker/cmd" : `./src/plugins/builtin/cmd/${id}`;
+        const options = { cwd: root, windowsHide: true, env };
+        console.log(`Build ${entry} for ${target}`);
+        await go("go", ["build", "-trimpath", "-ldflags=-s -w", "-o", worker, entry], {
+            ...options, env: { ...env, GOOS, GOARCH },
+        });
+        const decoder = id === "production-media" ? await prepareMediaDecoder(root, target) : stage;
+        const archive = join(destination, `${id}-${target}.zip`);
+        await go("go", ["run", "./src/build/provider-bundle", "archive", `${GOOS}/${GOARCH}`, id, archive, worker, decoder], options);
+        return archive;
+    } finally {
+        await rm(stage, { recursive: true, force: true });
     }
-    await rename(join(archives, "catalog.json"), join(directory, "catalog.json"));
-} finally {
-    await rm(stage, { recursive: true, force: true });
 }

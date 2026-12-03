@@ -29,6 +29,7 @@ type Options struct {
 	AllowHTTP      bool
 	SFTPConfig     string
 	SafeMode       bool
+	Startup        *host.Startup
 }
 
 type Readiness struct {
@@ -41,11 +42,16 @@ type Readiness struct {
 }
 
 func Run(ctx context.Context, options Options, compilers documents.Compilers) (err error) {
-	executable, err := os.Executable()
-	if err != nil {
-		return err
+	var core *host.Runtime
+	if options.Startup != nil {
+		core, err = host.OpenPrepared(ctx, options.StateDir, compilers, *options.Startup)
+	} else {
+		var executable string
+		executable, err = os.Executable()
+		if err == nil {
+			core, err = host.Open(ctx, options.StateDir, executable, compilers, options.SafeMode)
+		}
 	}
-	core, err := host.Open(ctx, options.StateDir, executable, compilers, options.SafeMode)
 	if err != nil {
 		return err
 	}

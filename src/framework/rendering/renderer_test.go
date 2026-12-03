@@ -11,6 +11,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/lcgamedevelop/GAsset/src/framework/assets"
 )
 
 func TestConfiguredRenderingBrowser(t *testing.T) {
@@ -33,7 +35,7 @@ func TestConfiguredRenderingBrowser(t *testing.T) {
 }
 
 func TestDocumentThumbnailUsesRealContent(t *testing.T) {
-	if _, err := assets.ReadFile("assets/thumbnail.js"); err != nil {
+	if _, err := assets.Read("rendering/thumbnail.js"); err != nil {
 		t.Skip("build the offline renderer before renderer acceptance")
 	}
 	ctx, cancel := context.WithTimeout(t.Context(), 40*time.Second)
@@ -111,7 +113,7 @@ func TestDocumentThumbnailUsesRealContent(t *testing.T) {
 }
 
 func TestMermaidValidationPreservesSourceLocation(t *testing.T) {
-	if _, err := assets.ReadFile("assets/thumbnail.js"); err != nil {
+	if _, err := assets.Read("rendering/thumbnail.js"); err != nil {
 		t.Skip("build the offline renderer before renderer acceptance")
 	}
 	ctx, cancel := context.WithTimeout(t.Context(), 40*time.Second)
@@ -154,7 +156,7 @@ func TestMermaidValidationPreservesSourceLocation(t *testing.T) {
 }
 
 func TestClassTitleFrameKeepsRetainedDefaultAndExplicitMargin(t *testing.T) {
-	if _, err := assets.ReadFile("assets/thumbnail.js"); err != nil {
+	if _, err := assets.Read("rendering/thumbnail.js"); err != nil {
 		t.Skip("build the offline renderer before renderer acceptance")
 	}
 	ctx, cancel := context.WithTimeout(t.Context(), 40*time.Second)
