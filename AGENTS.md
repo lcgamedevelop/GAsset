@@ -4,6 +4,7 @@ Applies throughout the repository. GAsset uses Go and MyGo for the desktop and h
 
 ## Collaboration and Delivery
 
+- Perform local repository work in the primary checkout. Fetch the target branch and create or switch topic branches in that checkout. Do not create separate Git worktrees.
 - Check source, branch, and working tree before editing. Protect existing changes and follow the [architecture constraints](docs/current/documents/architecture-constraints.md).
 - Use the [planning skill](.agents/skills/gasset-plan/SKILL.md) for new features and interaction or architecture changes. Align the mind map and applicable UI artboards before drafting or updating class diagrams. Review and confirm the design before handing off the same requirement to the [implementation skill](.agents/skills/gasset-implement/SKILL.md). [Requirement delivery workflow](docs/current/documents/development.md#requirement-delivery)
 - Follow [Development and Maintenance](docs/current/documents/development.md) for dependencies, Git, and documentation. Commits, pushes, merges, and remote history rewrites require explicit authorization.

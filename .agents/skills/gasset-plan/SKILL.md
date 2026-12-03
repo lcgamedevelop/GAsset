@@ -9,7 +9,7 @@ Own steps 1 and 2 of the [requirement delivery workflow](../../../docs/current/d
 
 ## 1. Analyze, Discuss, and Open the Requirement
 
-Check the current entry points, reusable behavior, and affected callers. Discuss the problem, usage scenarios, intended outcome, scope, and constraints. Open one Markdown requirement in `docs/plans/documents/` and link it from the [plan index](../../../docs/README.md#plans). Update that record with the current step, artifact links, decisions, and acceptance items. When asked to discuss first, narrow options in conversation and save drafts as requested.
+Check the current entry points, reusable behavior, and affected callers in the primary checkout. Discuss the problem, usage scenarios, intended outcome, scope, and constraints. Open one Markdown requirement in `docs/plans/documents/` and link it from the [plan index](../../../docs/README.md#plans). Update that record with the current step, artifact links, decisions, and acceptance items. When asked to discuss first, narrow options in conversation and save drafts as requested.
 
 For branching and release plans, inspect the active branch rules and workflow files. Specify the events and paths that test the merge candidate, which event packages or publishes an exact commit, how versions and notes are selected, where the runner stores files, and how retries resume. Include local and remote topic cleanup after merge. Update instructions, contributor guides, and skills affected by the rollout. [Git and dependencies](../../../docs/current/documents/development.md#git-and-dependencies) · [Post-merge branch cleanup](../../../docs/current/documents/development.md#post-merge-branch-cleanup) · [Release rules](../../../docs/current/documents/releasing.md)
 
