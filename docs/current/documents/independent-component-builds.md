@@ -125,7 +125,7 @@ Update by replacing the matching host, runtime, resource, and plugin files from 
 | Six-target inventory | The local release layout build produced Windows, macOS, and Linux on x64 and ARM64. Each target has its matching host, runtime, asset set, and nine plugin ZIPs. Host Go build metadata, runtime digests, and the official roster matched the targets. Release verification tests covered the split inventory, channel, and changed or missing assets. |
 | Test status | Release tests and MyGo vet passed. The Windows Go suite had one failure in `TestGitWorkspaceKeepsBackAndProjectActionsAtTerminalMinimum`. The same row-height discrepancy reproduced on `7509b68`. The suite passed with that case excluded. |
 
-The Mermaid sources and startup artboards were checked with the project's renderer. Local package evidence is stored under `build/independent-component-builds/`. Native trials on the other five targets and live runner publication remain open. [Platform acceptance](../../plans/documents/split-package-platform-acceptance.md)
+The Mermaid sources and startup artboards were checked with the project's renderer. Local package evidence is stored under `build/independent-component-builds/`. Native trials on the other five targets and live runner publication remain open.
 
 ## Review Record
 
