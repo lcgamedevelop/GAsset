@@ -5,17 +5,132 @@ import (
 	"context"
 	"encoding/xml"
 	"fmt"
+	"image"
+	"image/color"
+	"image/png"
 	"io"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
+	"github.com/lcgamedevelop/GAsset/src/framework/assets"
 	"github.com/lcgamedevelop/GAsset/src/framework/documents"
 	"github.com/lcgamedevelop/GAsset/src/framework/library"
 	"github.com/lcgamedevelop/GAsset/src/framework/preferences"
+	"github.com/lcgamedevelop/GAsset/src/framework/rendering"
 	"golang.org/x/image/font/gofont/goregular"
 )
+
+func TestNineSliceKeepsCornerGeometryAndReusesTheBitmap(t *testing.T) {
+	var bitmap bytes.Buffer
+	if err := png.Encode(&bitmap, image.NewNRGBA(image.Rect(0, 0, 12, 10))); err != nil {
+		t.Fatal(err)
+	}
+	const source = `preview 1
+screen layout "Sliced images" size=240x120 at=0,0
+  image panel rect=10,15,80,60 src="panel.png" slice=3,2,4,3 sliceScale=2 tint=#FF804060
+  image narrow rect=110,10,7,5 src="panel.png" slice=3,2,4,3 sliceScale=2
+`
+	reads := 0
+	result, err := Compile(t.Context(), documents.CompileInput{Body: source,
+		ReadAsset: func(_ context.Context, _, path string, _ int) ([]byte, error) {
+			reads++
+			if path != "panel.png" {
+				t.Fatalf("unexpected asset path %q", path)
+			}
+			return bitmap.Bytes(), nil
+		}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if reads != 1 || strings.Count(result.Body, "data:image/png;base64,") != 1 ||
+		strings.Count(result.Body, `<use href="#bitmap-0"/>`) != 13 {
+		t.Fatalf("expected one shared asset and thirteen visible tiles: %s", result.Body)
+	}
+	for _, fragment := range []string{
+		`x="10" y="15" width="6" height="4" viewBox="0 0 3 2"`,
+		`x="16" y="19" width="66" height="50" viewBox="3 2 5 5"`,
+		`x="82" y="69" width="8" height="6" viewBox="8 7 4 3"`,
+		`x="110" y="10" width="3" height="2" viewBox="0 0 3 2"`,
+		`<feFuncA type="linear" slope="0.3764705882352941"`,
+	} {
+		if !strings.Contains(result.Body, fragment) {
+			t.Errorf("missing %s from rendered SVG", fragment)
+		}
+	}
+}
+
+func TestRejectInvalidSliceAttributes(t *testing.T) {
+	const source = "preview 1\nscreen test \"Test\" size=20x20 at=0,0\n" +
+		"  image panel rect=0,0,20,20 src=\"panel.png\" "
+	for _, value := range []string{"sliceScale=2", "slice=1,2,3", "slice=-1,2,3,4",
+		"slice=0,0,0,0", "slice=2.5,1,1,1", "slice=1,1,1,1 fit=cover", "slice=1,1,1,1 sliceScale=0", "tint=role:text"} {
+		if _, err := Parse(strings.NewReader(source + value)); err == nil {
+			t.Errorf("accepted %q", value)
+		}
+	}
+}
+
+func TestBrowserRendersSlicedCornersAndTint(t *testing.T) {
+	if _, err := assets.Read("rendering/thumbnail.js"); err != nil {
+		t.Skip("build the offline renderer before renderer acceptance")
+	}
+	picture := image.NewNRGBA(image.Rect(0, 0, 12, 12))
+	for y := range 12 {
+		for x := range 12 {
+			fill := color.NRGBA{G: 255, A: 255}
+			if y < 3 && x < 3 {
+				fill = color.NRGBA{R: 255, A: 255}
+			}
+			if y < 3 && x >= 9 {
+				fill = color.NRGBA{B: 255, A: 255}
+			}
+			picture.SetNRGBA(x, y, fill)
+		}
+	}
+	var bitmap bytes.Buffer
+	if err := png.Encode(&bitmap, picture); err != nil {
+		t.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(t.Context(), 40*time.Second)
+	defer cancel()
+	const source = `preview 1
+screen thumbnail "Sliced image" size=64x64 at=0,0
+  image panel rect=4,4,56,56 src="panel.png" slice=3,3,3,3 sliceScale=2 tint=#80FFFF
+`
+	result, err := Compile(ctx, documents.CompileInput{Body: source,
+		ReadAsset: func(context.Context, string, string, int) ([]byte, error) { return bitmap.Bytes(), nil }})
+	if err != nil {
+		t.Fatal(err)
+	}
+	renderer := rendering.New(t.Context())
+	defer renderer.Close()
+	raster, err := renderer.Render(ctx, rendering.Source{Kind: "svg", Body: result.Body}, 64)
+	if err != nil {
+		t.Fatal(err)
+	}
+	pngImage, err := png.Decode(bytes.NewReader(raster))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, point := range []struct {
+		x, y int
+		want color.NRGBA
+	}{
+		{6, 6, color.NRGBA{R: 128, A: 255}},
+		{57, 6, color.NRGBA{B: 255, A: 255}},
+		{14, 14, color.NRGBA{G: 255, A: 255}},
+	} {
+		got := color.NRGBAModel.Convert(pngImage.At(point.x, point.y)).(color.NRGBA)
+		closeChannel := func(a, b uint8) bool { return max(a, b)-min(a, b) <= 1 }
+		if !closeChannel(got.R, point.want.R) || !closeChannel(got.G, point.want.G) ||
+			!closeChannel(got.B, point.want.B) || got.A != point.want.A {
+			t.Errorf("pixel (%d,%d) = %v, want %v", point.x, point.y, got, point.want)
+		}
+	}
+}
 
 func TestCommittedArtboards(t *testing.T) {
 	root := filepath.Join("..", "..", "..", "..")
