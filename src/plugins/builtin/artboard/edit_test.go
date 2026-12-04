@@ -22,7 +22,7 @@ import (
 const editableBoard = "preview 1\n" +
 	"# Keep this comment and the quoted values.\n" +
 	"screen first \"Original\" size=1920x1080 at=0,0\n" +
-	"  image img rect=0,0,100,100 src=\"pictures/missing photo.png\" root=\"asset\"\n" +
+	"  image img rect=0,0,100,100 src=\"pictures/missing photo.png\" root=\"asset\" slice=4,5,6,7 sliceScale=0.5 tint=#DD9977\n" +
 	"screen second \"Second\" size=640x480 at=1940,0\n"
 
 func TestArtboardEditTools(t *testing.T) {
@@ -104,6 +104,29 @@ func TestArtboardEditTools(t *testing.T) {
 		page.Items[0] != (CanvasItem{ResourceID: strconv.FormatInt(entry.ID, 10), RootID: root.ID, Path: "screen.uipreview"}) ||
 		page.Cursor != "" {
 		t.Fatalf("unexpected read-only canvas list: %+v, %v", page, err)
+	}
+	layout, err := readOnly.CallTool(ctx, &mcp.CallToolParams{Name: toolPrefix + "export_layout",
+		Arguments: readInput{ResourceID: strconv.FormatInt(entry.ID, 10)}})
+	if err != nil || layout.IsError {
+		t.Fatalf("read-only layout export: %+v, %v", layout, err)
+	}
+	rawLayout, err := json.Marshal(layout.StructuredContent)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var exported LayoutExport
+	if err := json.Unmarshal(rawLayout, &exported); err != nil {
+		t.Fatal(err)
+	}
+	if exported.Version != 1 || exported.FileRevision == "" || exported.RootID != root.ID ||
+		len(exported.Canvas.Screens) != 2 || len(exported.Canvas.Screens[0].Layers) != 1 {
+		t.Fatalf("unexpected layout exported: %+v", exported)
+	}
+	image := exported.Canvas.Screens[0].Layers[0]
+	if image.Asset != (Asset{Root: "asset", Path: "pictures/missing photo.png"}) || image.Tint != "#DD9977" ||
+		image.Fit != "stretch" || image.Slice == nil ||
+		*image.Slice != (NineSlice{Left: 4, Top: 5, Right: 6, Bottom: 7, Scale: .5}) {
+		t.Fatalf("layout lost the original asset or slice styles: %+v", image)
 	}
 	call := func(tool string, input any, result any, failure bool) {
 		t.Helper()

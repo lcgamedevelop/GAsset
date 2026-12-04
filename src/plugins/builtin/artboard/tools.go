@@ -41,7 +41,7 @@ func RegisterTools(server *mcp.Server, session *library.Session, files *library.
 		provider, enabled := providers.Binding(sdk.BindingArtboards)
 		if !enabled || !provider.Builtin {
 			if registered != "" {
-				server.RemoveTools(toolPrefix+"list", toolPrefix+"read", toolPrefix+"validate", toolPrefix+"replace")
+				server.RemoveTools(toolPrefix+"list", toolPrefix+"read", toolPrefix+"export_layout", toolPrefix+"validate", toolPrefix+"replace")
 				registered = ""
 			}
 			return
@@ -85,6 +85,21 @@ func registerSourceTools(server *mcp.Server, session *library.Session, files *li
 				return nil, EditSource{}, err
 			}
 			result, err := ReadEditSource(ctx, session, id)
+			return nil, result, err
+		})
+	mcp.AddTool(server, &mcp.Tool{Name: toolPrefix + "export_layout", Description: "Read the canvas as versioned layout data with original asset references."},
+		func(ctx context.Context, _ *mcp.CallToolRequest, input readInput) (*mcp.CallToolResult, LayoutExport, error) {
+			if err := available(); err != nil {
+				return nil, LayoutExport{}, err
+			}
+			id, err := parseResourceID(input.ResourceID)
+			if err != nil {
+				return nil, LayoutExport{}, err
+			}
+			result, err := ExportLayout(ctx, session, id)
+			if err == nil {
+				err = available()
+			}
 			return nil, result, err
 		})
 	mcp.AddTool(server, &mcp.Tool{Name: toolPrefix + "validate", Description: "Validate preview 1 source and its workspace asset mount references."},

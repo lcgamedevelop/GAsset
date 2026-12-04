@@ -27,37 +27,53 @@ const (
 )
 
 type Canvas struct {
-	Screens []Screen
+	Screens []Screen `json:"screens"`
 }
 
 type Screen struct {
-	ID            string
-	Name          string
-	X, Y          float64
-	Width, Height float64
-	Layers        []Layer
+	ID     string  `json:"id"`
+	Name   string  `json:"name"`
+	X      float64 `json:"x"`
+	Y      float64 `json:"y"`
+	Width  float64 `json:"width"`
+	Height float64 `json:"height"`
+	Layers []Layer `json:"layers"`
 }
 
 type Asset struct {
-	Root string
-	Path string
+	Root string `json:"root_id,omitempty"`
+	Path string `json:"path"`
+}
+
+type NineSlice struct {
+	Left   float64 `json:"left"`
+	Top    float64 `json:"top"`
+	Right  float64 `json:"right"`
+	Bottom float64 `json:"bottom"`
+	Scale  float64 `json:"scale"`
 }
 
 type Layer struct {
-	Kind, ID      string
-	X, Y          float64
-	Width, Height float64
-	Opacity       float64
-	Color         string
-	Radius        float64
-	Asset         Asset
-	Fit           string
-	Icon          string
-	Text          string
-	Font          string
-	FontSize      float64
-	Align         string
-	line          int
+	Kind       string     `json:"kind"`
+	ID         string     `json:"id"`
+	X          float64    `json:"x"`
+	Y          float64    `json:"y"`
+	Width      float64    `json:"width"`
+	Height     float64    `json:"height"`
+	Opacity    float64    `json:"opacity"`
+	Color      string     `json:"color,omitempty"`
+	Radius     float64    `json:"radius,omitempty"`
+	Asset      Asset      `json:"asset,omitzero"`
+	Fit        string     `json:"fit,omitempty"`
+	Slice      *NineSlice `json:"slice,omitempty"`
+	Tint       string     `json:"tint,omitempty"`
+	Icon       string     `json:"icon,omitempty"`
+	Text       string     `json:"text,omitempty"`
+	Font       string     `json:"font_role,omitempty"`
+	FontSize   float64    `json:"font_size,omitempty"`
+	FontWeight string     `json:"font_weight,omitempty"`
+	Align      string     `json:"alignment,omitempty"`
+	line       int
 }
 
 type token struct {
@@ -361,11 +377,11 @@ func parseLayer(tokens []token) (Layer, error) {
 	case "rect":
 		keys = append(keys, "fill", "radius")
 	case "image":
-		keys = append(keys, "src", "root", "fit")
+		keys = append(keys, "src", "root", "fit", "slice", "sliceScale", "tint")
 	case "icon":
 		keys = append(keys, "name", "color")
 	case "text":
-		keys = append(keys, "value", "font", "fontRoot", "fontRole", "fontSize", "color", "alignment")
+		keys = append(keys, "value", "font", "fontRoot", "fontRole", "fontSize", "fontWeight", "color", "alignment")
 	default:
 		return Layer{}, invalid(tokens[0], "unknown element "+layer.Kind)
 	}
@@ -391,10 +407,7 @@ func parseLayer(tokens []token) (Layer, error) {
 			layer.Radius, err = num(fields["radius"], "radius", 0, min(layer.Width, layer.Height)/2, 0)
 		}
 	case "image":
-		layer.Asset, err = asset(fields["src"], fields["root"])
-		if err == nil {
-			layer.Fit, err = choose(fields["fit"], "fit", "contain", "cover", "stretch")
-		}
+		err = parseImage(&layer, fields)
 	case "icon":
 		name := fields["name"]
 		if !identifier.MatchString(name.value) {
@@ -406,6 +419,45 @@ func parseLayer(tokens []token) (Layer, error) {
 		err = parseText(&layer, fields)
 	}
 	return layer, err
+}
+
+func parseImage(layer *Layer, fields map[string]token) error {
+	var err error
+	if layer.Asset, err = asset(fields["src"], fields["root"]); err != nil {
+		return err
+	}
+	if tint := fields["tint"]; tint.column != 0 {
+		if !literalColor.MatchString(tint.value) {
+			return invalid(tint, "invalid image tint")
+		}
+		layer.Tint = strings.ToUpper(tint.value)
+	}
+	slice, scale := fields["slice"], fields["sliceScale"]
+	if slice.column == 0 {
+		if scale.column != 0 {
+			return invalid(scale, "sliceScale requires slice")
+		}
+		layer.Fit, err = choose(fields["fit"], "fit", "contain", "cover", "stretch")
+		return err
+	}
+	if fit := fields["fit"]; fit.column != 0 && fit.value != "stretch" {
+		return invalid(fit, "sliced images require stretch fit")
+	}
+	borders, err := numbers(slice, "slice borders", ",", 4)
+	if err != nil {
+		return err
+	}
+	if slices.ContainsFunc(borders, func(v float64) bool { return v < 0 || v > maxSize || v != math.Trunc(v) }) ||
+		(borders[0]+borders[1]+borders[2]+borders[3] == 0) {
+		return invalid(slice, "slice requires nonnegative integer borders with at least one positive border")
+	}
+	factor, err := num(scale, "slice scale", 0.000001, maxSize, 1)
+	if err != nil {
+		return err
+	}
+	layer.Fit = "stretch"
+	layer.Slice = &NineSlice{Left: borders[0], Top: borders[1], Right: borders[2], Bottom: borders[3], Scale: factor}
+	return nil
 }
 
 func parseText(layer *Layer, fields map[string]token) error {
@@ -433,6 +485,11 @@ func parseText(layer *Layer, fields map[string]token) error {
 	}
 	if layer.Color, err = readColor(fields["color"], "#FFFFFF"); err != nil {
 		return err
+	}
+	if weight := fields["fontWeight"]; weight.column != 0 {
+		if layer.FontWeight, err = choose(weight, "font weight", "normal", "bold"); err != nil {
+			return err
+		}
 	}
 	layer.Align, err = choose(fields["alignment"], "alignment", "left", "center", "right")
 	return err

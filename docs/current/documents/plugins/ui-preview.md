@@ -27,6 +27,13 @@ screen pause "Pause" size=1920x1080 at=1984,0
 - Text centers vertically in its `rect`. Explicit lines that fit are centered as one block. A short rectangle keeps at least the first line and clips at its bounds. Horizontal `alignment` accepts `left`, `center`, and `right` and defaults to `left`.
 - `fill` accepts RGB/RGBA hex. Default `opacity` is 1 and `radius` is 0. Images default to `fit=contain`. Text defaults to white. `fill` and `color` accept roles such as `role:surface`. Choose active, light, or dark for role-based boards. Exports pin palette and revision. Literal colors and media keep original values. [Theme roles](../ui-theme.md)
 - Assets are PNG, JPEG, BMP, GIF stills, and single TTF or OTF fonts. Limit 16 MiB per asset, 8,847,360 source pixels per bitmap, and 2048 px on the longest preview texture side. Missing, inaccessible, or failed assets display their relative path.
+- Set `slice=left,top,right,bottom` in source pixels to preserve image corners. The source must have a positive center. Use `sliceScale` to convert the source border sizes to design pixels. The default is one design pixel per source pixel. The sides and center stretch, and opposite borders shrink proportionally on an axis if the destination is too small. Slicing uses stretch fit.
+- Use `tint=#RRGGBB` or `tint=#RRGGBBAA` to multiply the image color and opacity. Use `fontWeight=normal` or `fontWeight=bold` on text. Mounted font outlines use a synthetic stroke for bold. Mount the bold font itself to use its exact glyph outlines.
+
+```text
+  image panel rect=32,32,880,480 src="Unity/Assets/UI/Panel.png" slice=23,23,23,23 sliceScale=0.869565
+  image shadow rect=24,24,896,496 src="Unity/Assets/UI/Glow.png" tint=#00000080
+```
 
 The Go parser resolves assets within mounted roots. The WebView renders the prepared scene and shares its font, icon, and layout definitions with export.
 
@@ -60,4 +67,6 @@ Use `file_operation_history` to find the `replace` receipt. Pass its token to `f
 
 Validation checks explicit image and font mount references. Missing assets can still be saved and appear as placeholders in the preview. Replacement writes the supplied text verbatim, including comments and line endings. Editing uses the source file or the MCP commands, and the native viewer consumes the published result.
 
-A screen defines design dimensions and layer ID, type, rect, zero-based `z`, opacity, and styles. Resolved colors include original `fill_role` or `color_role` where applicable. Role-based export returns `theme.id`, `theme.mode`, and `theme.revision`. Image records give path, root, and fit. Text records give content, size, color, alignment, and font. Assets are `ready` if indexed and readable, `missing` if absent, or `unavailable` if excluded or temporarily unavailable.
+Call `gasset.ui.preview.export_layout(resource_id)` to get versioned layout JSON from the indexed canvas. The read-only result includes `version`, `root_id`, `path`, `file_revision`, and `canvas.screens`. Each screen lists its layers in back-to-front order. Image layers carry `asset.path`, an optional `asset.root_id`, `fit`, optional `slice` borders and scale, and optional `tint`. Text layers carry content, size, alignment, color, and font. Color roles remain symbolic.
+
+The export preserves references to the original mounted assets. Save or pass the JSON to the consumer and resolve each asset relative to its recorded mount. For a canvas that references images or fonts in a mounted Unity project, use those same project assets when authoring the engine layout.

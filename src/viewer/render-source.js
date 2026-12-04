@@ -116,8 +116,10 @@ export async function validateMermaid(kind, body) {
 }
 
 function sanitizeSVG(body, mermaidSource) {
+    const rasterHref = /^data:image\/(png|jpeg|gif|webp);base64,/i;
     const safe = DOMPurify.sanitize(body, {
         USE_PROFILES: { svg: true, svgFilters: true },
+        ADD_TAGS: ["use"],
         FORBID_TAGS: ["foreignObject", "script", "a", "animate", "set", ...(mermaidSource ? [] : ["style"])],
         FORBID_ATTR: mermaidSource ? [] : ["style"]
     });
@@ -129,7 +131,7 @@ function sanitizeSVG(body, mermaidSource) {
         for (const attribute of [...element.attributes]) {
             if (attribute.localName === "href") {
                 const value = attribute.value;
-                if (!value.startsWith("#") && !/^data:image\/(png|jpeg|gif|webp);base64,/i.test(value)) {
+                if (!value.startsWith("#") && !rasterHref.test(value)) {
                     element.removeAttribute(attribute.name);
                 }
             } else {
@@ -138,6 +140,14 @@ function sanitizeSVG(body, mermaidSource) {
                     element.removeAttribute(attribute.name);
                 }
             }
+        }
+    }
+    for (const use of parsed.querySelectorAll("use")) {
+        const href = use.getAttribute("href");
+        const target = href?.startsWith("#") && parsed.getElementById(href.slice(1));
+        if (use.hasAttributeNS("http://www.w3.org/1999/xlink", "href") ||
+            target?.localName !== "image" || !rasterHref.test(target.getAttribute("href") || "")) {
+            use.remove();
         }
     }
     return document.importNode(parsed.documentElement, true);
