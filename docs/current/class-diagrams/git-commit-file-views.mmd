@@ -21,12 +21,12 @@ classDiagram
         +reveal(path)
         +selectFile(key)
     }
-    class gitCommitFileTree {
+    class gitFileTree {
         +roots
         +children(key)
         +change(key)
     }
-    class gitCommitFileKey {
+    class gitFileKey {
         +path
         +directory
     }
@@ -43,10 +43,10 @@ classDiagram
 
     Desktop *-- gitState : window and active repository
     gitState *-- gitCommitFilesView : commit file controls
-    gitCommitFilesView *-- gitCommitFileTree : in-memory paths
+    gitCommitFilesView *-- gitFileTree : shares file tree with File changes
     gitCommitFilesView *-- ListState : flat rows
-    gitCommitFilesView *-- OutlineState : disclosed folders
-    gitCommitFileTree --> gitCommitFileKey : stable exact path and kind
-    gitCommitFileTree --> Change : original status and path
+    gitFileTree *-- OutlineState : disclosed folders
+    gitFileTree --> gitFileKey : stable exact path and kind
+    gitFileTree --> Change : original status and path
     Desktop --> Client : existing MCP and cancellation
     Client --> Change : authorized commit files

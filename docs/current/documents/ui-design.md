@@ -56,7 +56,7 @@ The canvases contain editable artboards with sample data. Choose Current, Light,
 | [50 Software Updates](../design/50-desktop-updates.uipreview) | 4 | Split download instructions in General and the legacy feed states |
 | [51 Git Branch History](../design/51-git-history-branches.uipreview) | 4 | Branch selector, graph, branch labels, and compact history |
 | [52 Git Changed Files](../design/52-git-commit-file-views.uipreview) | 3 | List, directory tree, and compact tree with a retained diff |
-| [53 Git Staging and Commit](../design/53-git-inline-commit.uipreview) | 5 | File actions, inline draft, snapshot review, compact layout, and successful staging with a failed status read |
+| [53 Git Staging and Commit](../design/53-git-inline-commit.uipreview) | 7 | List and Tree for file changes, compact and read-only trees, inline draft, snapshot review, and staging with a failed status read |
 | [54 Version Control](../design/54-version-control.uipreview) | 12 | Git and SVN projects, working changes, SVN scopes, selected commit, subtree review, Switch, conflict, and receipts |
 | [Split Package Startup](../design/independent-component-builds.uipreview) | 2 | Required-file diagnostic and previous plugin installation kept |
 

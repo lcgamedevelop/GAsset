@@ -51,7 +51,7 @@ The two delivery skills share one requirement workflow and artifact layout. [Req
 - [Version Control with Git and SVN](current/class-diagrams/version-control.mmd) · [Artboards](current/design/54-version-control.uipreview)
 - [Git branch history](current/class-diagrams/git-history-branches.mmd) · [Commit history artboards](current/design/51-git-history-branches.uipreview)
 - [Git changed files list and tree](current/class-diagrams/git-commit-file-views.mmd) · [Changed files artboards](current/design/52-git-commit-file-views.uipreview)
-- [Git staging and inline commit](current/class-diagrams/git-inline-commit.mmd) · [File changes and commit artboards](current/design/53-git-inline-commit.uipreview)
+- [Git file changes and inline commit](current/class-diagrams/git-inline-commit.mmd) · [List, Tree, and commit artboards](current/design/53-git-inline-commit.uipreview)
 - [Direct Git operations](current/class-diagrams/git-direct-operations.mmd) · [Operation artboards](current/design/53-git-inline-commit.uipreview)
 - [MCP Files views and reviewed paste](current/class-diagrams/mcp-files-view.mmd)
 
@@ -62,4 +62,3 @@ Proposals enter this index during review. [Planning workflow](../.agents/skills/
 [Documents](plans/documents/) · [Mind maps](plans/mindmaps/) · [Class diagrams](plans/class-diagrams/) · [UI artboards](plans/design/)
 
 - [Dev and main release workflow live acceptance](plans/documents/dev-main-release-rollout.md)
-- [List and tree views for Git File changes](plans/documents/git-worktree-file-views.md) · [#101](https://github.com/lcgamedevelop/GAsset/issues/101)
