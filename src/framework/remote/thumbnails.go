@@ -97,11 +97,19 @@ func (c *Client) fetchThumbnail(ctx context.Context, workspace Workspace, reques
 		var ignored thumbnails.ToolResult
 		_ = c.CallTool(release, "request_thumbnail", workspace, thumbnails.ToolRequest{Ticket: ticket, Release: true}, &ignored)
 	}()
+	const pollInterval = 125 * time.Millisecond
+	delay, nextDelay := pollInterval, pollInterval
+	if reply.Phase == thumbnails.Checking {
+		// Check once for a warm preview before the regular polling interval.
+		const cacheCheckDelay = 20 * time.Millisecond
+		delay, nextDelay = cacheCheckDelay, pollInterval-cacheCheckDelay
+	}
 	for reply.State == "pending" {
 		if update != nil {
 			update(PreviewState{Phase: reply.Phase})
 		}
-		timer := time.NewTimer(125 * time.Millisecond)
+		timer := time.NewTimer(delay)
+		delay, nextDelay = nextDelay, pollInterval
 		select {
 		case <-ctx.Done():
 			timer.Stop()
