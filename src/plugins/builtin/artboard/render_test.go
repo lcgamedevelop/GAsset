@@ -73,7 +73,7 @@ func TestRejectInvalidSliceAttributes(t *testing.T) {
 	}
 }
 
-func TestBrowserRendersSlicedCornersAndTint(t *testing.T) {
+func TestBrowserRendersSharedImagesWithFittingAndTint(t *testing.T) {
 	if _, err := assets.Read("rendering/thumbnail.js"); err != nil {
 		t.Skip("build the offline renderer before renderer acceptance")
 	}
@@ -97,17 +97,24 @@ func TestBrowserRendersSlicedCornersAndTint(t *testing.T) {
 	ctx, cancel := context.WithTimeout(t.Context(), 40*time.Second)
 	defer cancel()
 	const source = `preview 1
+screen fitting "Image fitting" size=64x64 at=64,0
+  image contained rect=2,4,44,16 src="panel.png"
+  image covered rect=2,24,44,16 src="panel.png" fit=cover
+  image stretched rect=2,44,44,16 src="panel.png" fit=stretch
 screen thumbnail "Sliced image" size=64x64 at=0,0
   image panel rect=4,4,56,56 src="panel.png" slice=3,3,3,3 sliceScale=2 tint=#80FFFF
 `
-	result, err := Compile(ctx, documents.CompileInput{Body: source,
+	result, err := Compile(ctx, documents.CompileInput{Body: source, CompileOptions: documents.CompileOptions{AllScreens: true},
 		ReadAsset: func(context.Context, string, string, int) ([]byte, error) { return bitmap.Bytes(), nil }})
 	if err != nil {
 		t.Fatal(err)
 	}
+	if strings.Count(result.Body, "data:image/png;base64,") != 1 || strings.Count(result.Body, `<use href="#bitmap-0"/>`) != 12 {
+		t.Fatal("both screens must reference one embedded bitmap")
+	}
 	renderer := rendering.New(t.Context())
 	defer renderer.Close()
-	raster, err := renderer.Render(ctx, rendering.Source{Kind: "svg", Body: result.Body}, 64)
+	raster, err := renderer.Render(ctx, rendering.Source{Kind: "svg", Body: result.Body, CoverBackground: "#fff"}, 128)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -122,6 +129,12 @@ screen thumbnail "Sliced image" size=64x64 at=0,0
 		{6, 6, color.NRGBA{R: 128, A: 255}},
 		{57, 6, color.NRGBA{B: 255, A: 255}},
 		{14, 14, color.NRGBA{G: 255, A: 255}},
+		{68, 11, color.NRGBA{R: 255, G: 255, B: 255, A: 255}},
+		{88, 11, color.NRGBA{G: 255, A: 255}},
+		{70, 21, color.NRGBA{R: 255, G: 255, B: 255, A: 255}},
+		{70, 30, color.NRGBA{G: 255, A: 255}},
+		{70, 45, color.NRGBA{R: 255, A: 255}},
+		{106, 53, color.NRGBA{G: 255, A: 255}},
 	} {
 		got := color.NRGBAModel.Convert(pngImage.At(point.x, point.y)).(color.NRGBA)
 		closeChannel := func(a, b uint8) bool { return max(a, b)-min(a, b) <= 1 }

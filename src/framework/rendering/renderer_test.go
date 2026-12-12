@@ -83,7 +83,12 @@ func TestDocumentThumbnailUsesRealContent(t *testing.T) {
 	}
 	cover, err := renderer.Render(ctx, Source{
 		Kind: "svg", CoverBackground: "#202020",
-		Body: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 40"><rect x="10" y="10" width="20" height="10" fill="#df2639"/></svg>`,
+		Body: `<!-- cover -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 40">
+  <defs><rect id="shape" width="10" height="10" fill="red"/></defs>
+  <use href="#shape"/>
+  <rect x="10" y="10" width="20" height="10" fill="#df2639"/>
+</svg>`,
 	}, 128)
 	if err != nil {
 		t.Fatal(err)
@@ -96,12 +101,19 @@ func TestDocumentThumbnailUsesRealContent(t *testing.T) {
 		x, y  int
 		color [3]uint32
 	}{
-		{0, 0, [3]uint32{32, 32, 32}},
+		{5, 5, [3]uint32{32, 32, 32}},
 		{30, 24, [3]uint32{223, 38, 57}},
 	} {
 		r, g, b, a := image.At(point.x, point.y).RGBA()
 		if rgb := [3]uint32{r >> 8, g >> 8, b >> 8}; rgb != point.color || a != 65535 {
 			t.Fatalf("unexpected document cover pixel at %d,%d: %v, alpha %d", point.x, point.y, rgb, a)
+		}
+	}
+	const emptySVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"/>`
+	for _, invalid := range []string{"outside the graphic" + emptySVG, emptySVG + emptySVG} {
+		_, err := renderer.Render(ctx, Source{Kind: "svg", Body: invalid}, 128)
+		if err == nil || !strings.Contains(err.Error(), "no valid SVG root") {
+			t.Fatalf("expected the renderer to reject multiple top-level nodes, got %v", err)
 		}
 	}
 	renderer.generation.stop()
