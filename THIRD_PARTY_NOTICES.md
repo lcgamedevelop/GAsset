@@ -4,9 +4,9 @@ GAsset distributes third-party code, native runtimes, and artwork under their re
 
 | Component | Source and terms |
 | --- | --- |
-| MyGo desktop framework and bundled native bindings | [MyGo v0.10.0 license](https://github.com/egoist/mygo/blob/v0.10.0/LICENSE) |
-| SQLite and its native MyGo wrapper | [SQLite copyright and public domain notice](https://sqlite.org/copyright.html) · [MyGo license](https://github.com/egoist/mygo/blob/v0.10.0/LICENSE) |
-| Ghostty terminal runtime | [Ghostty source and license](https://github.com/ghostty-org/ghostty/blob/main/LICENSE) · [Pinned runtime manifest](https://github.com/egoist/mygo/blob/v0.10.0/plugins/terminal/mygo-plugin.json) |
+| MyGo desktop framework and bundled native bindings | [MyGo v0.11.1 license](https://github.com/egoist/mygo/blob/v0.11.1/LICENSE) |
+| SQLite and its native MyGo wrapper | [SQLite copyright and public domain notice](https://sqlite.org/copyright.html) · [MyGo license](https://github.com/egoist/mygo/blob/v0.11.1/LICENSE) |
+| Ghostty terminal runtime | [Ghostty source and license](https://github.com/ghostty-org/ghostty/blob/main/LICENSE) · [Pinned runtime manifest](https://github.com/egoist/mygo/blob/v0.11.1/plugins/terminal/mygo-plugin.json) |
 | Mermaid, tidy-tree layout, DOMPurify, D3 Selection, and D3 Zoom | [Viewer dependency versions](src/viewer/package.json) · [Viewer dependency sources](src/viewer/package-lock.json) |
 | GAsset Diagram subsets of Noto Sans SC and KR | [Font provenance](src/viewer/fonts/README.md) · [SIL Open Font License](src/viewer/fonts/OFL.txt) |
 | Inter | [Inter font license](src/viewer/fonts/LICENSE-Inter.txt) |

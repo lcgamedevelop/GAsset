@@ -171,10 +171,11 @@ func TestClassTitleFrameKeepsRetainedDefaultAndExplicitMargin(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		var extent struct {
+		type thumbnailExtent struct {
 			Height float64 `json:"height"`
 		}
-		if err := renderer.evaluate(ctx, "renderThumbnail", string(body)+", 128", &extent); err != nil {
+		extent, err := evaluate[thumbnailExtent](ctx, renderer, "renderThumbnail", string(body)+", 128")
+		if err != nil {
 			t.Fatal(err)
 		}
 		return extent.Height

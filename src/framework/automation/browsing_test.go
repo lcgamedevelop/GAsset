@@ -1,6 +1,7 @@
 package automation
 
 import (
+	"encoding/json"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -60,16 +61,24 @@ func TestHiddenBrowseHTTPRetainsLocalAndRemoteScopes(t *testing.T) {
 			if published["browse_files"] == remote {
 				t.Fatalf("incorrect local browse tool registration: %v", published["browse_files"])
 			}
-			call := func(name string, arguments any, rejected bool) map[string]any {
+			call := func(name string, arguments any, rejected bool) BrowseResult {
 				t.Helper()
 				result, err := connection.CallTool(ctx, &mcp.CallToolParams{Name: name, Arguments: arguments})
 				if err != nil || result.IsError != rejected {
 					t.Fatalf("%s: got %+v (%v), rejection expected=%v", name, result, err, rejected)
 				}
 				if rejected {
-					return nil
+					return BrowseResult{}
 				}
-				return result.StructuredContent.(map[string]any)
+				data, err := json.Marshal(result.StructuredContent)
+				if err != nil {
+					t.Fatal(err)
+				}
+				var body BrowseResult
+				if err := json.Unmarshal(data, &body); err != nil {
+					t.Fatal(err)
+				}
+				return body
 			}
 			if remote {
 				call("resolve_folder", FolderPathRequest{Root: root.ID, Path: ".", Hidden: true}, true)
@@ -77,25 +86,25 @@ func TestHiddenBrowseHTTPRetainsLocalAndRemoteScopes(t *testing.T) {
 				return
 			}
 			body := call("browse_files", BrowseRequest{Root: root.ID}, false)
-			regular := body["entries"].([]any)
-			if len(regular) != 1 || regular[0].(map[string]any)["name"] != "visible.txt" {
+			regular := body.Entries
+			if len(regular) != 1 || regular[0].Name != "visible.txt" {
 				t.Fatalf("standard browse: %+v", regular)
 			}
-			regularTotals := body["totals"].(map[string]any)
-			if regularTotals["files"] != float64(3) || body["matched"] != float64(1) {
+			regularTotals := body.Totals
+			if regularTotals.Files != 3 || body.Matched != 1 {
 				t.Fatalf("regular browse totals: %+v", body)
 			}
 			body = call("browse_files", BrowseRequest{Root: root.ID, Hidden: true, Search: "ignored"}, false)
-			rows := body["entries"].([]any)
-			if len(rows) != 1 || rows[0].(map[string]any)["ignored"] != true {
+			rows := body.Entries
+			if len(rows) != 1 || !rows[0].Ignored {
 				t.Fatalf("hidden browse lost its ignore marker: %+v", rows)
 			}
 			exact := call("browse_files", BrowseRequest{Root: root.ID, Hidden: true, Extensions: []string{".txt"}}, false)
-			if len(exact["entries"].([]any)) != 2 || exact["matched"] != float64(2) {
+			if len(exact.Entries) != 2 || exact.Matched != 2 {
 				t.Fatalf("local exact suffix match: %+v", exact)
 			}
 			call("browse_files", BrowseRequest{Root: root.ID, Extensions: []string{"txt"}}, true)
-			if body["totals"].(map[string]any)["bytes"] != regularTotals["bytes"] || body["matched"] != float64(1) {
+			if body.Totals.Bytes != regularTotals.Bytes || body.Matched != 1 {
 				t.Fatalf("search or visibility changed independent totals: %+v", body)
 			}
 			call("browse_files", BrowseRequest{Root: "ungranted", Hidden: true}, true)

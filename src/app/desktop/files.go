@@ -459,7 +459,7 @@ func (d *Desktop) fileTableCell(c *ui.Context, pane *browser, item library.Entry
 				} else {
 					drawApplicationIcon(c, d.customIcons(), "folder", folderArtwork, fileTableIconSize)
 				}
-				name := ui.Text(c, item.Name).SingleLine().MinWidth(0)
+				name := ui.Text(c, item.Name).NoWrap().MaxLines(1).MinWidth(0)
 				if item.Ignored {
 					name.TextColor(c.Theme().TextMuted)
 				}
