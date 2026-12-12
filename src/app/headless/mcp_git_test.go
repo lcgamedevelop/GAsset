@@ -7,15 +7,16 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
 	"time"
 
 	git "github.com/go-git/go-git/v5"
+	"github.com/go-git/go-git/v5/plumbing"
 	"github.com/lcgamedevelop/GAsset/src/framework/automation"
 	"github.com/lcgamedevelop/GAsset/src/framework/library"
-	"github.com/lcgamedevelop/GAsset/src/framework/plugins"
 	"github.com/lcgamedevelop/GAsset/src/framework/remote"
 	"github.com/lcgamedevelop/GAsset/src/plugins/builtin/gitproject"
 	"github.com/lcgamedevelop/GAsset/src/sdk"
@@ -95,6 +96,21 @@ func TestHostWorkspaceScopesAndIndependentGitLifecycle(t *testing.T) {
 	if err != nil || receipt.RequestID != requestID || receipt.Effects != "committed" {
 		t.Fatalf("commit receipt: %+v, %v", receipt, err)
 	}
+	remoteRef := "refs/remotes/origin/fixture"
+	if err := repository.Storer.SetReference(plumbing.NewHashReference(plumbing.ReferenceName(remoteRef), plumbing.NewHash(receipt.CommitOID))); err != nil {
+		t.Fatal(err)
+	}
+	branches, err := gitClient.Branches(ctx, project.ID, "", nil)
+	if err != nil || branches.HeadOID != receipt.CommitOID || !slices.ContainsFunc(branches.Branches, func(ref sdk.GitBranch) bool {
+		return ref.Ref == remoteRef && ref.TipOID == receipt.CommitOID
+	}) {
+		t.Fatalf("branch discovery through the Git worker: %+v, %v", branches, err)
+	}
+	history, err := gitClient.History(ctx, project.ID, "", nil, remoteRef)
+	if err != nil || history.BranchRevision != branches.Revision || history.Revision == "" ||
+		len(history.Commits) != 1 || history.Commits[0].OID != receipt.CommitOID {
+		t.Fatalf("reference history through workspace MCP: %+v, %v", history, err)
+	}
 	repeated, err := gitClient.Commit(ctx, requestID, project.ID, review.Revision, "Review fixture")
 	if err != nil || repeated.CommitOID != receipt.CommitOID {
 		t.Fatalf("commit was not deduplicated: %+v, %v", repeated, err)
@@ -130,7 +146,8 @@ func TestHostWorkspaceScopesAndIndependentGitLifecycle(t *testing.T) {
 	}
 	callTestTool(t, ctx, client, remote.Workspace{}, "set_provider_enabled",
 		automation.ProviderToggle{ID: "git", Generation: before.Generation, Enabled: false}, &map[string]bool{})
-	if toolAvailable(t, ctx, client, a, "gasset.git.status") || toolAvailable(t, ctx, client, b, "gasset.git.status") {
+	if toolAvailable(t, ctx, client, a, "gasset.git.status") || toolAvailable(t, ctx, client, b, "gasset.git.status") ||
+		toolAvailable(t, ctx, client, a, gitproject.BranchesTool) {
 		t.Fatal("disabled Git command remained listed")
 	}
 	disabled := gitProvider(t, ctx, client)
@@ -141,14 +158,12 @@ func TestHostWorkspaceScopesAndIndependentGitLifecycle(t *testing.T) {
 	if outcome.State != "completed" || outcome.Result["commit_oid"] != receipt.CommitOID {
 		t.Fatalf("receipt was unavailable after disabling Git: %+v", outcome)
 	}
-	var removal plugins.Removal
-	callTestTool(t, ctx, client, remote.Workspace{}, "remove_provider",
-		automation.ProviderRequest{ID: "git", Generation: disabled.Generation}, &removal)
-	if !removal.Removed || removal.CleanupPending {
-		t.Fatalf("uninstall did not clean the package: %+v", removal)
+	if err := client.CallTool(ctx, "remove_provider", remote.Workspace{},
+		automation.ProviderRequest{ID: "git", Generation: disabled.Generation}, &map[string]any{}); err == nil {
+		t.Fatal("built-in Git could be uninstalled")
 	}
-	if _, err := os.Stat(dir); !errors.Is(err, os.ErrNotExist) {
-		t.Fatalf("uninstalled directory still exists: %v", err)
+	if _, err := os.Stat(dir); err != nil {
+		t.Fatalf("built-in installation was lost: %v", err)
 	}
 	if _, err := client.Roots(ctx, b); err != nil {
 		t.Fatalf("closing the first workspace affected the second: %v", err)
@@ -160,20 +175,22 @@ func TestHostWorkspaceScopesAndIndependentGitLifecycle(t *testing.T) {
 		t.Fatal(err)
 	}
 	if toolAvailable(t, ctx, client, a, "gasset.git.status") {
-		t.Fatal("removed Git package reappeared after restart")
+		t.Fatal("disabled Git package activated after restart")
 	}
 	callTestTool(t, ctx, client, a, "gasset.framework.operation.get", map[string]string{"request_id": requestID}, &outcome)
 	if outcome.State != "completed" || outcome.Result["commit_oid"] != receipt.CommitOID {
 		t.Fatalf("receipt did not survive restart: %+v", outcome)
 	}
-	callTestTool(t, ctx, client, remote.Workspace{}, "restore_bundled_provider", map[string]string{"id": "git"}, &map[string]bool{})
+	disabled = gitProvider(t, ctx, client)
+	callTestTool(t, ctx, client, remote.Workspace{}, "set_provider_enabled",
+		automation.ProviderToggle{ID: "git", Generation: disabled.Generation, Enabled: true}, &map[string]bool{})
 	if !toolAvailable(t, ctx, client, a, "gasset.git.status") {
-		t.Fatal("restored Git commands were not published")
+		t.Fatal("re-enabled Git commands were not published")
 	}
 	gitClient.Connection, gitClient.Workspace, gitClient.ViewID = client, a, ""
 	gitClient.Generation = before.Generation
 	if _, err := gitClient.Status(ctx, project.ID, ""); !errors.Is(err, sdk.GitStaleOwner) {
-		t.Fatalf("a retired Git binding executed against the restored package: %v", err)
+		t.Fatalf("a retired Git binding executed against the re-enabled package: %v", err)
 	}
 	gitClient.Generation = ""
 	status, err := gitClient.Status(ctx, project.ID, "")
@@ -190,6 +207,8 @@ func startTestMCP(t *testing.T, ctx context.Context, state string) (*remote.Clie
 func startTestMCPWithOptions(t *testing.T, ctx context.Context, options Options,
 	connect func(context.Context, string, string, remote.Identity) (*remote.Client, []remote.Workspace, error)) (*remote.Client, func()) {
 	t.Helper()
+	readyCtx, readyCancel := context.WithTimeout(ctx, 45*time.Second)
+	defer readyCancel()
 	run, cancel := context.WithCancel(ctx)
 	done := make(chan error, 1)
 	options.ReadyFile = filepath.Join(t.TempDir(), "ready.json")
@@ -224,7 +243,7 @@ func startTestMCPWithOptions(t *testing.T, ctx context.Context, options Options,
 			if ready.StartupID == "" || strings.Contains(string(data), string(token)) {
 				t.Fatal("incorrect readiness credentials boundary")
 			}
-			client, _, err := connect(ctx, ready.Endpoint, string(token),
+			client, _, err := connect(readyCtx, ready.Endpoint, string(token),
 				remote.Identity{ServerID: ready.ServerID, StartupID: ready.StartupID})
 			if err != nil {
 				t.Fatal(err)
@@ -236,8 +255,8 @@ func startTestMCPWithOptions(t *testing.T, ctx context.Context, options Options,
 		case err := <-done:
 			done <- err
 			t.Fatalf("headless startup failed: %v", err)
-		case <-ctx.Done():
-			t.Fatal(ctx.Err())
+		case <-readyCtx.Done():
+			t.Fatal(readyCtx.Err())
 		case <-time.After(20 * time.Millisecond):
 		}
 	}

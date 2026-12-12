@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
-	"os"
 	"testing"
 	"time"
 
@@ -35,17 +34,13 @@ func (transport authorizedTransport) RoundTrip(request *http.Request) (*http.Res
 }
 
 func TestProviderAdministrationWireContracts(t *testing.T) {
-	ctx, cancel := context.WithTimeout(t.Context(), 8*time.Second)
-	defer cancel()
-	executable, err := os.Executable()
-	if err != nil {
-		t.Fatal(err)
-	}
-	providers, err := plugins.OpenHost(ctx, t.TempDir(), executable)
+	providers, err := plugins.OpenHost(t.Context(), t.TempDir(), false)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer providers.CloseScope("")
+	ctx, cancel := context.WithTimeout(t.Context(), 8*time.Second)
+	defer cancel()
 	session := &library.Session{Workspace: library.Workspace{ID: "fixture", Name: "Fixture"}, Context: ctx}
 	stopped := make(chan struct{}, 1)
 	settings, err := library.OpenWorkspaces(t.TempDir())
@@ -90,13 +85,17 @@ func TestProviderAdministrationWireContracts(t *testing.T) {
 	if err := json.Unmarshal(data, &details); err != nil {
 		t.Fatal(err)
 	}
-	if len(details.Providers) != 8 {
+	if len(details.Providers) != 9 {
 		t.Fatalf("provider details: %+v", details)
 	}
 	var explorer ProviderInfo
 	for _, provider := range details.Providers {
 		if provider.Manifest.ID == "image-thumbnails" {
-			call("remove_provider", map[string]any{"id": provider.Manifest.ID, "generation": provider.Generation})
+			denied, err := connection.CallTool(ctx, &mcp.CallToolParams{Name: "remove_provider",
+				Arguments: ProviderRequest{ID: provider.Manifest.ID, Generation: provider.Generation}})
+			if err != nil || !denied.IsError {
+				t.Fatalf("built-in package was removable: %+v, %v", denied, err)
+			}
 		}
 		if provider.Manifest.ID == plugins.ExplorerID {
 			explorer = provider
@@ -139,7 +138,6 @@ func TestProviderAdministrationWireContracts(t *testing.T) {
 	if settings.Snapshot().Sort != sort {
 		t.Fatal("provider lifecycle lost the saved sort")
 	}
-	call("restore_bundled_provider", map[string]any{"id": "image-thumbnails"})
 	call("stop_host", struct{}{})
 	select {
 	case <-stopped:

@@ -47,6 +47,15 @@ type ReplaceResult struct {
 	UndoToken    library.UndoToken `json:"undo_token,omitempty"`
 }
 
+type LayoutExport struct {
+	Version      int    `json:"version"`
+	ResourceID   string `json:"resource_id"`
+	RootID       string `json:"root_id"`
+	Path         string `json:"path"`
+	FileRevision string `json:"file_revision"`
+	Canvas       Canvas `json:"canvas"`
+}
+
 // Validate checks the original source grammar and explicit asset mount IDs.
 // Missing assets remain valid and appear as placeholders during rendering.
 func Validate(workspace library.Workspace, rootID, text string) Validation {
@@ -97,6 +106,32 @@ func ReadEditSource(ctx context.Context, session *library.Session, id int64) (Ed
 	text := string(snapshot.Body)
 	return EditSource{ResourceID: strconv.FormatInt(entry.ID, 10), RootID: root.ID, Path: entry.Relative, Contents: text,
 		FileRevision: snapshot.Revision, Validation: Validate(session.Workspace, root.ID, text)}, nil
+}
+
+// ExportLayout reads the same indexed revision as source editing and returns references to the original assets.
+func ExportLayout(ctx context.Context, session *library.Session, id int64) (LayoutExport, error) {
+	source, err := ReadEditSource(ctx, session, id)
+	if err != nil {
+		return LayoutExport{}, err
+	}
+	if !source.Valid {
+		problem := source.Diagnostics[0]
+		return LayoutExport{}, Diagnostic{Line: problem.Line, Column: problem.Column, Message: problem.Message}
+	}
+	canvas, err := Parse(strings.NewReader(source.Contents))
+	if err != nil {
+		return LayoutExport{}, err
+	}
+	if len(canvas.Screens) == 0 {
+		return LayoutExport{}, errors.New("the UI Preview canvas has no screens")
+	}
+	for i := range canvas.Screens {
+		if canvas.Screens[i].Layers == nil {
+			canvas.Screens[i].Layers = []Layer{}
+		}
+	}
+	return LayoutExport{Version: 1, ResourceID: source.ResourceID, RootID: source.RootID, Path: source.Path,
+		FileRevision: source.FileRevision, Canvas: canvas}, ctx.Err()
 }
 
 func ReplaceEditSource(ctx context.Context, session *library.Session, files *library.Files,

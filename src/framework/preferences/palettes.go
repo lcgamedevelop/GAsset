@@ -2,7 +2,6 @@ package preferences
 
 import (
 	"context"
-	_ "embed"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -12,7 +11,9 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+	"sync"
 
+	"github.com/lcgamedevelop/GAsset/src/framework/assets"
 	"github.com/lcgamedevelop/GAsset/src/framework/library"
 )
 
@@ -83,34 +84,40 @@ type paletteFile struct {
 	Values  PaletteSettings `json:"values"`
 }
 
-//go:embed builtin-palettes.json
-var builtinPaletteJSON []byte
-
-var builtinPaletteProfiles = func() [2]PaletteProfile {
+var builtinPaletteProfiles = sync.OnceValue(func() [2]PaletteProfile {
+	data, err := assets.Read("builtin-palettes.json")
+	if err != nil {
+		panic(err)
+	}
 	var values [2]PaletteProfile
-	if err := json.Unmarshal(builtinPaletteJSON, &values); err != nil {
+	if err := json.Unmarshal(data, &values); err != nil {
 		panic(err)
 	}
 	return values
-}()
+})
 
-var builtinPalettes = [2]Palette{builtinPaletteProfiles[0].Resolve(), builtinPaletteProfiles[1].Resolve()}
+var builtinPalettes = sync.OnceValue(func() [2]Palette {
+	profiles := builtinPaletteProfiles()
+	return [2]Palette{profiles[0].Resolve(), profiles[1].Resolve()}
+})
 
 func DefaultPaletteSettings() PaletteSettings {
-	return PaletteSettings{LightID: builtinPaletteProfiles[0].ID, DarkID: builtinPaletteProfiles[1].ID}
+	profiles := builtinPaletteProfiles()
+	return PaletteSettings{LightID: profiles[0].ID, DarkID: profiles[1].ID}
 }
 
 func DefaultPalette(dark bool) Palette {
 	if dark {
-		return builtinPalettes[1]
+		return builtinPalettes()[1]
 	}
-	return builtinPalettes[0]
+	return builtinPalettes()[0]
 }
 
 func DefaultPaletteProfile(dark bool) PaletteProfile {
-	value := builtinPaletteProfiles[0]
+	profiles := builtinPaletteProfiles()
+	value := profiles[0]
 	if dark {
-		value = builtinPaletteProfiles[1]
+		value = profiles[1]
 	}
 	value.Lightness = maps.Clone(value.Lightness)
 	return value
@@ -121,7 +128,7 @@ func (settings PaletteSettings) Resolve(dark bool) Palette {
 	if dark {
 		index, id = 1, settings.DarkID
 	}
-	builtin := builtinPalettes[index]
+	builtin := builtinPalettes()[index]
 	for _, profile := range settings.Profiles {
 		if profile.ID == id && profile.Mode == builtin.Mode {
 			return profile.Resolve()

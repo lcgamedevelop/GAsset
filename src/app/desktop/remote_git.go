@@ -8,13 +8,29 @@ import (
 	"github.com/lcgamedevelop/GAsset/src/framework/automation"
 	"github.com/lcgamedevelop/GAsset/src/framework/remote"
 	"github.com/lcgamedevelop/GAsset/src/plugins/builtin/gitproject"
+	"github.com/lcgamedevelop/GAsset/src/sdk"
 )
 
 type remoteGitCapability struct {
+	files             bool
 	generation        string
 	writes            bool
 	batchRegistration bool
 	comparison        bool
+	branchHistory     bool
+	svn               svnCapabilities
+}
+
+type svnCapabilities struct {
+	available, comparison, batch, register, remove, commit, add, update, switchLocation bool
+}
+
+func localSVNCapabilities(actions []string) svnCapabilities {
+	if !sdk.SupportsSVN(actions) {
+		return svnCapabilities{}
+	}
+	return svnCapabilities{available: true, comparison: true, batch: true, register: true,
+		remove: true, commit: true, add: true, update: true, switchLocation: true}
 }
 
 func readRemoteGit(ctx context.Context, client *remote.Client, workspace remote.Workspace) (remoteGitCapability, []automation.ProviderRequest, error) {
@@ -24,9 +40,11 @@ func readRemoteGit(ctx context.Context, client *remote.Client, workspace remote.
 	}
 	var capability remoteGitCapability
 	for _, view := range catalog.Views {
+		if view.Kind == "files" {
+			capability.files = true
+		}
 		if view.Kind == "repository" && view.Owner.ProviderID == gitproject.ProviderID {
 			capability.generation = view.Owner.Generation
-			break
 		}
 	}
 	if capability.generation == "" {
@@ -37,19 +55,47 @@ func readRemoteGit(ctx context.Context, client *remote.Client, workspace remote.
 		return remoteGitCapability{}, nil, err
 	}
 	var hasStatus, discovers, registers, compares, readsComparison bool
+	var svnDiscovers, svnRegisters, svnCompares, svnReadsComparison bool
 	for _, tool := range tools {
 		hasStatus = hasStatus || tool.Name == "gasset.git.status"
+		capability.branchHistory = capability.branchHistory || tool.Name == gitproject.BranchesTool
 		capability.writes = capability.writes || tool.Name == "gasset.git.commit"
 		discovers = discovers || tool.Name == gitproject.DiscoverRepositoriesTool
 		registers = registers || tool.Name == gitproject.RegisterRepositoriesTool
 		compares = compares || tool.Name == gitproject.CompareTool
 		readsComparison = readsComparison || tool.Name == gitproject.ReadComparisonTool
+		switch tool.Name {
+		case gitproject.SVNStatusTool:
+			capability.svn.available = true
+		case gitproject.SVNDiscoverTool:
+			svnDiscovers = true
+		case gitproject.SVNRegisterManyTool:
+			svnRegisters = true
+		case gitproject.SVNCompareTool:
+			svnCompares = true
+		case gitproject.SVNReadComparisonTool:
+			svnReadsComparison = true
+		case gitproject.SVNCommitTool:
+			capability.svn.commit = true
+		case "gasset.svn.add":
+			capability.svn.add = true
+		case "gasset.svn.update":
+			capability.svn.update = true
+		case "gasset.svn.switch":
+			capability.svn.switchLocation = true
+		case "gasset.svn.register_repository":
+			capability.svn.register = true
+		case "gasset.svn.unregister_repository":
+			capability.svn.remove = true
+		}
 	}
 	if !hasStatus {
-		return remoteGitCapability{}, catalog.ComparisonProviders, nil
+		return remoteGitCapability{files: capability.files}, catalog.ComparisonProviders, nil
 	}
 	capability.batchRegistration = discovers && registers
 	capability.comparison = compares && readsComparison
+	capability.svn.batch = svnDiscovers && svnRegisters
+	capability.svn.comparison = svnCompares && svnReadsComparison
 	return capability, catalog.ComparisonProviders, nil
 }
 
@@ -85,6 +131,8 @@ func (d *Desktop) remoteGitScope(view remoteBrowser) gitScope {
 		Generation: view.git.generation, ReadOnly: !view.git.writes, Site: view.profile.Name,
 		BatchRegistration: view.git.batchRegistration,
 		Comparison:        view.git.comparison,
+		BranchHistory:     view.git.branchHistory,
+		svn:               view.git.svn,
 	}
 }
 
@@ -96,6 +144,9 @@ func (d *Desktop) selectRemoteFeature(id string) bool {
 	}
 	switch id {
 	case "files":
+		if !view.git.files {
+			return false
+		}
 		d.closeGitPage()
 	case "git":
 		if !d.openRemoteGit(view) {
@@ -137,12 +188,15 @@ func (d *Desktop) scheduleRemoteCatalog() {
 				}
 				current := state.views[key]
 				if current.git != git {
+					filesRetired := current.git.files && !git.files && (current.feature == "" || current.feature == "files")
 					current.git = git
 					if current.feature == "git" && git.generation == "" {
 						d.closeGitPage()
-						current.feature = "files"
+						current.feature = workspaceOverviewPage
 					} else if current.feature == "git" {
 						d.openRemoteGit(current)
+					} else if filesRetired {
+						current.feature = workspaceOverviewPage
 					}
 					state.views[key] = current
 				}

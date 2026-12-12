@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"testing"
 
 	"github.com/lcgamedevelop/GAsset/src/framework/library"
@@ -74,6 +75,45 @@ func TestGitCommitRejectsRestagingAndPreservesWorktree(t *testing.T) {
 	_, second, err := gitCommit(t.Context(), nil, req)
 	if err != nil || second.Effects != "committed" || second.PreviousHead != receipt.CommitOID {
 		t.Fatalf("existing branch commit receipt = %+v, %v", second, err)
+	}
+}
+
+func TestGitStageReportsSuccessfulWriteWhenStatusFails(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("the temporary Git wrapper uses a POSIX shell")
+	}
+	req := gitWriteFixture(t)
+	req.File = "file.txt"
+	if err := os.WriteFile(filepath.Join(req.Root, req.File), []byte("staged content\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	git, err := exec.LookPath("git")
+	if err != nil {
+		t.Fatal(err)
+	}
+	bin := t.TempDir()
+	const wrapper = `#!/bin/sh
+"$GASSET_FIXTURE_GIT" "$@" || exit $?
+if [ "$2" = add ]; then
+	mv .git/index .git/fixture-index || exit $?
+	printf 'invalid index' >.git/index || exit $?
+fi
+`
+	if err := os.WriteFile(filepath.Join(bin, "git"), []byte(wrapper), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("GASSET_FIXTURE_GIT", git)
+	t.Setenv("PATH", bin+string(os.PathListSeparator)+os.Getenv("PATH"))
+	_, status, err := gitStage(t.Context(), nil, req)
+	if err != nil || status.StatusProblem == "" {
+		t.Fatalf("stage result with failed status read: %+v, %v", status, err)
+	}
+	if err := os.Rename(filepath.Join(req.Root, ".git", "fixture-index"), filepath.Join(req.Root, ".git", "index")); err != nil {
+		t.Fatal(err)
+	}
+	_, status, err = gitStatus(t.Context(), nil, req)
+	if err != nil || len(status.Changes) != 1 || status.Changes[0].Path != req.File || !status.Changes[0].Staged {
+		t.Fatalf("recovered staged status: %+v, %v", status, err)
 	}
 }
 

@@ -96,8 +96,12 @@ func (d *Desktop) cacheWorkspaceRows(c *ui.Context, owners []library.Workspace) 
 		return
 	}
 	ui.Row(c).FillWidth().MinHeight(36).Gap(settingsRowGap).AlignItems(ui.Center).Children(func() {
-		settingsLine(c, appLabel(c, "setting.cache_size")).Grow(1)
-		settingsLine(c.Key("cache-usage"), byteSize(state.status.StoredBytes))
+		settingsLine(c, appLabel(c, "setting.generated_preview_usage")).Grow(1)
+		settingsLine(c.Key("cache-usage"), byteSize(state.status.GeneratedBytes))
+	})
+	ui.Row(c).FillWidth().MinHeight(36).Gap(settingsRowGap).AlignItems(ui.Center).Children(func() {
+		settingsLine(c, appLabel(c, "setting.downloaded_preview_usage")).Grow(1)
+		settingsLine(c.Key("downloaded-preview-usage"), byteSize(state.status.DownloadedBytes))
 	})
 	row := ui.Row(c.Key("cache.actions")).FillWidth().MinHeight(36).Wrap().Gap(8).AlignItems(ui.Center)
 	if d.pluginUI.settings.focusedField == "cache.actions" {
@@ -166,6 +170,25 @@ func (d *Desktop) cachePolicyRows(c *ui.Context, policy thumbnails.Policy) {
 			})
 		})
 	}})
+	for _, field := range []struct {
+		key  string
+		days int
+		set  func(*thumbnails.Policy, int)
+	}{
+		{"generated_retention_days", policy.GeneratedRetentionDays, func(next *thumbnails.Policy, days int) { next.GeneratedRetentionDays = days }},
+		{"downloaded_retention_days", policy.DownloadedRetentionDays, func(next *thumbnails.Policy, days int) { next.DownloadedRetentionDays = days }},
+	} {
+		rows = append(rows, settingField{field.key, func() {
+			days := float64(field.days)
+			ui.NumberInput(c.Key(field.key), &days, 1, thumbnails.MaxRetentionDays, 1).
+				Width(180).Label(appLabel(c, "setting."+field.key)).Disabled(disabled).OnChange(func() {
+				d.configureCache(func(next thumbnails.Policy) thumbnails.Policy {
+					field.set(&next, int(math.Round(days)))
+					return next
+				})
+			})
+		}})
+	}
 	d.settingsRows(c, rows...)
 }
 
@@ -229,13 +252,6 @@ func (d *Desktop) changeCacheContents(locale string, rebuild bool) {
 				state.err = err
 				if err == nil {
 					state.status, state.note = status, note
-					if rebuild {
-						for key, inspection := range d.inspections {
-							if key.workspace == session.Scope() && !inspection.pending {
-								delete(d.inspections, key)
-							}
-						}
-					}
 				}
 			}
 		})

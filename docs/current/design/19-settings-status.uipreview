@@ -5,7 +5,7 @@ screen tasks-idle "Resource Tasks · Idle" size=1920x1080 at=0,0
   rect background rect=0,0,1920,1080 fill=role:window
   rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
   icon settings.back.icon rect=19,14,15,15 name=back color=role:text
-  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=role:text
+  text settings.back.text rect=39,10,80,23 value="Back to files" fontSize=13 color=role:text
   rect settings.sidebar-top rect=7,47,192,1 fill=role:divider
   text settings.pane-heading rect=8,55,120,24 value="Settings" fontSize=13 color=role:text fontRole=medium
   rect settings.search.outline rect=8,78,191,28 fill=role:control_border radius=4
@@ -83,7 +83,7 @@ screen tasks-failed "Resource Tasks · Failed and Retry" size=1920x1080 at=1984,
   rect background rect=0,0,1920,1080 fill=role:window
   rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
   icon settings.back.icon rect=19,14,15,15 name=back color=role:text
-  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=role:text
+  text settings.back.text rect=39,10,80,23 value="Back to files" fontSize=13 color=role:text
   rect settings.sidebar-top rect=7,47,192,1 fill=role:divider
   text settings.pane-heading rect=8,55,120,24 value="Settings" fontSize=13 color=role:text fontRole=medium
   rect settings.search.outline rect=8,78,191,28 fill=role:control_border radius=4
@@ -171,7 +171,7 @@ screen cache-no-workspace "Cache · No Open Workspace" size=1920x1080 at=0,1152
   rect background rect=0,0,1920,1080 fill=role:window
   rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
   icon settings.back.icon rect=19,14,15,15 name=back color=role:text
-  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=role:text
+  text settings.back.text rect=39,10,80,23 value="Back to files" fontSize=13 color=role:text
   rect settings.sidebar-top rect=7,47,192,1 fill=role:divider
   text settings.pane-heading rect=8,55,120,24 value="Settings" fontSize=13 color=role:text fontRole=medium
   rect settings.search.outline rect=8,78,191,28 fill=role:control_border radius=4
@@ -250,13 +250,13 @@ screen cache-no-workspace "Cache · No Open Workspace" size=1920x1080 at=0,1152
   rect setting.auto_cleanup.track rect=1860,169,36,20 fill=role:track radius=10
   rect setting.auto_cleanup.knob rect=1863,171,16,16 fill=role:text radius=8
   rect setting.auto_cleanup.line rect=222,207,1674,1 fill=role:divider
-  text cache.tasks.label rect=222,224,89,24 value="Resource tasks" fontSize=13 color=role:text alignment=center
+  text cache.tasks.label rect=219,224,97,24 value="Resource tasks" fontSize=13 color=role:text alignment=center
 
 screen plugin-list-empty "Plugin Management · No Installed Plugins" size=1920x1080 at=1984,1152
   rect background rect=0,0,1920,1080 fill=role:window
   rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
   icon settings.back.icon rect=19,14,15,15 name=back color=role:text
-  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=role:text
+  text settings.back.text rect=39,10,80,23 value="Back to files" fontSize=13 color=role:text
   rect settings.sidebar-top rect=7,47,192,1 fill=role:divider
   text settings.pane-heading rect=8,55,120,24 value="Settings" fontSize=13 color=role:text fontRole=medium
   rect settings.search.outline rect=8,78,191,28 fill=role:control_border radius=4

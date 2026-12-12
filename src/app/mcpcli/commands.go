@@ -93,7 +93,8 @@ func (r *Runner) Execute(ctx context.Context, line string, output io.Writer) err
 	}
 	fileViewTool := strings.HasPrefix(tool, "gasset.framework.view.files.")
 	if (fileViewTool || tool == "gasset.framework.view.state" || tool == "gasset.git.select_repository" ||
-		tool == "gasset.git.list_repositories") && args["view_session_id"] == nil {
+		tool == "gasset.git.list_repositories" || tool == "gasset.svn.select_repository" ||
+		tool == "gasset.svn.list_repositories") && args["view_session_id"] == nil {
 		view, err := r.view(ctx, target)
 		if err != nil {
 			return err
@@ -103,7 +104,7 @@ func (r *Runner) Execute(ctx context.Context, line string, output io.Writer) err
 			args["revision"], _ = json.Marshal(view.Revision)
 		}
 	}
-	if (tool == "gasset.git.commit" || tool == "gasset.framework.view.files.paste_confirm") && args["request_id"] == nil {
+	if journaledCommand(tool) && args["request_id"] == nil {
 		requestID := rand.Text()
 		if _, err := fmt.Fprintf(output, "Request ID %s\n", requestID); err != nil {
 			return err
@@ -116,6 +117,15 @@ func (r *Runner) Execute(ctx context.Context, line string, output io.Writer) err
 	}
 	_, err = fmt.Fprintln(output, string(result))
 	return err
+}
+
+func journaledCommand(tool string) bool {
+	switch tool {
+	case "gasset.git.commit", "gasset.framework.view.files.paste_confirm",
+		"gasset.svn.commit", "gasset.svn.add", "gasset.svn.update", "gasset.svn.switch":
+		return true
+	}
+	return false
 }
 
 func usesFileViewRevision(tool string, args map[string]json.RawMessage) bool {

@@ -34,7 +34,7 @@ func ValidTransferPath(relative string) bool {
 
 func protectedTransferComponent(component string) bool {
 	lower := strings.ToLower(component)
-	return lower == ".git" || strings.HasPrefix(lower, ".gasset")
+	return lower == ".git" || lower == ".svn" || strings.HasPrefix(lower, ".gasset")
 }
 
 // TransferSource pins a regular file's scope, location and revision.

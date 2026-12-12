@@ -106,6 +106,9 @@ func (f *Files) writeNewText(ctx context.Context, request FileRequest, admission
 		return Receipt{}, errors.New("enter a valid destination folder and file name")
 	}
 	directory = filepath.Clean(directory)
+	if err := CheckInstallationWrite(filepath.Join(request.DestinationRoot.Path, directory, request.Name)); err != nil {
+		return Receipt{}, err
+	}
 	var workspace *os.Root
 	var id UndoToken
 	var input string

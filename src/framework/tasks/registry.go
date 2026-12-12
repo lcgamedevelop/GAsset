@@ -39,7 +39,8 @@ type Record struct {
 
 type attempt struct {
 	Record
-	stop func()
+	stop    func()
+	project Project
 }
 
 type Registry struct {
@@ -95,7 +96,15 @@ type Task struct {
 	id       string
 }
 
+// Project selects an authorized view of a shared attempt. Its optional stop
+// closes that observer's demand. The registry owns global stopping.
+type Project func(Record, func(Record) bool) (Record, func(), bool)
+
 func (r *Registry) Start(spec Spec, stop func()) *Task {
+	return r.StartShared(spec, stop, nil)
+}
+
+func (r *Registry) StartShared(spec Spec, stop func(), project Project) *Task {
 	if r == nil {
 		return nil
 	}
@@ -106,7 +115,7 @@ func (r *Registry) Start(spec Spec, stop func()) *Task {
 	}
 	record := Record{Spec: spec, ID: rand.Text(), Started: time.Now().UTC()}
 	r.mu.Lock()
-	r.active[record.ID] = &attempt{Record: record, stop: stop}
+	r.active[record.ID] = &attempt{Record: record, stop: stop, project: project}
 	r.mu.Unlock()
 	return &Task{registry: r, id: record.ID}
 }
@@ -134,15 +143,29 @@ func (t *Task) Finish() {
 }
 
 func (r *Registry) Snapshot() []Record {
+	return r.SnapshotFor(nil)
+}
+
+func (r *Registry) SnapshotFor(allowed func(Record) bool) []Record {
 	rows := []Record{}
 	if r == nil {
 		return rows
 	}
 	r.mu.Lock()
+	attempts := make([]attempt, 0, len(r.active))
 	for _, current := range r.active {
-		rows = append(rows, current.Record)
+		attempts = append(attempts, *current)
 	}
 	r.mu.Unlock()
+	for _, current := range attempts {
+		if current.project != nil {
+			if record, _, visible := current.project(current.Record, allowed); visible {
+				rows = append(rows, record)
+			}
+		} else if allowed == nil || allowed(current.Record) {
+			rows = append(rows, current.Record)
+		}
+	}
 	slices.SortFunc(rows, func(a, b Record) int {
 		if order := a.Started.Compare(b.Started); order != 0 {
 			return order
@@ -160,7 +183,21 @@ func (r *Registry) Stop(id string, allowed func(Record) bool) bool {
 	}
 	r.mu.Lock()
 	current := r.active[id]
-	if current == nil || current.stop == nil || (allowed != nil && !allowed(current.Record)) {
+	if current == nil || current.stop == nil {
+		r.mu.Unlock()
+		return false
+	}
+	if current.project != nil && allowed != nil {
+		record, project := current.Record, current.project
+		r.mu.Unlock()
+		_, stop, visible := project(record, allowed)
+		if visible && stop != nil {
+			stop()
+			return true
+		}
+		return false
+	}
+	if allowed != nil && !allowed(current.Record) {
 		r.mu.Unlock()
 		return false
 	}

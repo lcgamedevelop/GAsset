@@ -2,7 +2,6 @@ package rendering
 
 import (
 	"context"
-	"embed"
 	"encoding/base64"
 	"encoding/json"
 	"errors"
@@ -19,12 +18,9 @@ import (
 	"sync"
 	"time"
 
-	cdpruntime "github.com/chromedp/cdproto/runtime"
 	"github.com/chromedp/chromedp"
+	"github.com/lcgamedevelop/GAsset/src/framework/assets"
 )
-
-//go:embed assets
-var assets embed.FS
 
 type Source struct {
 	Kind            string `json:"kind"`
@@ -97,9 +93,9 @@ func (r *Renderer) start() (*browserGeneration, error) {
 		r.generation.stop()
 		r.generation = nil
 	}
-	bundle, err := assets.ReadFile("assets/thumbnail.js")
+	bundle, err := assets.Read("rendering/thumbnail.js")
 	if err != nil {
-		return nil, errors.New("build the offline renderer before requesting document thumbnails")
+		return nil, fmt.Errorf("read the offline renderer: %w", err)
 	}
 	executable, err := browserPath()
 	if err != nil {
@@ -127,7 +123,7 @@ func (r *Renderer) start() (*browserGeneration, error) {
 				return
 			}
 			w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
-			http.ServeFileFS(w, request, assets, "assets"+fontPrefix+name)
+			http.ServeFileFS(w, request, assets.Files(), "rendering"+fontPrefix+name)
 		}
 	})
 	server := &http.Server{Handler: mux, ReadHeaderTimeout: 3 * time.Second}
@@ -153,7 +149,7 @@ func (r *Renderer) start() (*browserGeneration, error) {
 	go func() { _ = server.Serve(listener) }()
 	go func() {
 		timer := time.AfterFunc(20*time.Second, generation.stop)
-		if err := chromedp.Run(browser); err != nil {
+		if err := chromedp.Do(browser); err != nil {
 			generation.err = fmt.Errorf("start the document rendering browser: %w", err)
 		}
 		timer.Stop()
@@ -167,10 +163,10 @@ func (r *Renderer) Render(ctx context.Context, source Source, bounds int) ([]byt
 	if err != nil {
 		return nil, err
 	}
-	var result struct {
+	type thumbnail struct {
 		PNG string `json:"png"`
 	}
-	err = r.evaluate(ctx, "renderThumbnail", string(payload)+", "+strconv.Itoa(bounds), &result)
+	result, err := evaluate[thumbnail](ctx, r, "renderThumbnail", string(payload)+", "+strconv.Itoa(bounds))
 	if err != nil {
 		return nil, err
 	}
@@ -183,28 +179,27 @@ func (r *Renderer) ValidateMermaid(ctx context.Context, kind, body string) ([]Di
 	if err != nil {
 		return nil, err
 	}
-	var diagnostics []Diagnostic
-	err = r.evaluate(ctx, "validateMermaid", "..."+string(arguments), &diagnostics)
-	return diagnostics, err
+	return evaluate[[]Diagnostic](ctx, r, "validateMermaid", "..."+string(arguments))
 }
 
-func (r *Renderer) evaluate(ctx context.Context, function, arguments string, result any) error {
+func evaluate[T any](ctx context.Context, r *Renderer, function, arguments string) (T, error) {
+	var zero T
 	select {
 	case r.slots <- struct{}{}:
 		defer func() { <-r.slots }()
 	case <-ctx.Done():
-		return ctx.Err()
+		return zero, ctx.Err()
 	}
 	generation, err := r.start()
 	if err != nil {
-		return err
+		return zero, err
 	}
 	select {
 	case <-ctx.Done():
-		return ctx.Err()
+		return zero, ctx.Err()
 	case <-generation.ready:
 		if generation.err != nil {
-			return generation.err
+			return zero, generation.err
 		}
 	}
 	page, cancelPage := chromedp.NewContext(generation.context)
@@ -213,14 +208,11 @@ func (r *Renderer) evaluate(ctx context.Context, function, arguments string, res
 	defer cancel()
 	stop := context.AfterFunc(ctx, cancel)
 	defer stop()
-	return chromedp.Run(life,
-		chromedp.Navigate(generation.address),
-		chromedp.Poll("Boolean(window."+function+")", nil),
-		chromedp.Evaluate("window."+function+"("+arguments+")", result,
-			func(params *cdpruntime.EvaluateParams) *cdpruntime.EvaluateParams {
-				return params.WithAwaitPromise(true)
-			}),
-	)
+	if err := chromedp.Do(life, chromedp.Navigate(generation.address),
+		chromedp.Poll[chromedp.Void]("Boolean(window."+function+")")); err != nil {
+		return zero, err
+	}
+	return chromedp.Run(life, chromedp.Evaluate[T]("window."+function+"("+arguments+")", chromedp.EvalAwaitPromise))
 }
 
 func (r *Renderer) Close() {

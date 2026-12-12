@@ -47,7 +47,7 @@ func (h *Host) FileExtensionOptions(ctx context.Context, session *library.Sessio
 	snapshot := h.Snapshot()
 	registered := make(map[string]bool)
 	for _, plugin := range snapshot.Packages {
-		if plugin.Enabled {
+		if plugin.Active() {
 			for _, kind := range plugin.Types {
 				for _, extension := range kind.Extensions {
 					if registeredExtension(extension) {
@@ -95,7 +95,7 @@ func (h *Host) FileExtensionOptions(ctx context.Context, session *library.Sessio
 	}
 	slices.SortFunc(snapshot.Packages, func(a, b Package) int { return strings.Compare(a.ID, b.ID) })
 	for _, plugin := range snapshot.Packages {
-		if !plugin.Enabled {
+		if !plugin.Active() {
 			continue
 		}
 		group := FileExtensionGroup{PluginID: plugin.ID, Label: plugin.Name}

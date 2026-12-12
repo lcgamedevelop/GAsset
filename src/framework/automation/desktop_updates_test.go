@@ -34,13 +34,13 @@ func (f updateFixture) PrepareUpdateInstall(_ context.Context, version string) (
 }
 
 func TestDesktopUpdateToolsRequireTheLocalApplicationScope(t *testing.T) {
-	ctx, cancel := context.WithTimeout(t.Context(), 8*time.Second)
-	defer cancel()
-	core, err := host.Open(ctx, t.TempDir(), "unused", nil)
+	core, err := host.Open(t.Context(), t.TempDir(), "unused", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer core.Close()
+	ctx, cancel := context.WithTimeout(t.Context(), 8*time.Second)
+	defer cancel()
 	workspace, err := core.Store.Add("Assets", []string{t.TempDir()})
 	if err != nil {
 		t.Fatal(err)

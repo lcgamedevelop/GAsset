@@ -319,6 +319,7 @@ func newWorkspaceRoute(session *library.Session, files *library.Files, providers
 		registerMounts(commands, options.ChangeMount)
 	}
 	registerBrowsing(commands, session, providers, options, writes)
+	closeThumbnails := registerThumbnails(commands, session, options, identity)
 	registerIcons(commands, options)
 	if withHostTools {
 		registerDesktopSettings(commands, options)
@@ -334,6 +335,7 @@ func newWorkspaceRoute(session *library.Session, files *library.Files, providers
 	if session.Catalog != nil {
 		registerFileViewTools(commands, views, fileScope)
 	}
+	pluginCommands := registerPluginCommands(commands, session, providers, writes)
 	explorer := registerExplorerTools(commands, fileScope, views, files, providers, options, writes)
 	var workspace func()
 	if options.WorkspaceTools != nil {
@@ -341,7 +343,7 @@ func newWorkspaceRoute(session *library.Session, files *library.Files, providers
 	}
 	var registrations sync.Mutex
 	route := &workspaceRoute{
-		session: session, views: views, handler: mcpHandler(commands), close: func() {},
+		session: session, views: views, handler: mcpHandler(commands), close: closeThumbnails,
 		refresh: func() {
 			if providers != nil {
 				registrations.Lock()
@@ -357,6 +359,7 @@ func newWorkspaceRoute(session *library.Session, files *library.Files, providers
 				})
 			}
 			explorer()
+			pluginCommands()
 			if workspace != nil {
 				workspace()
 			}
@@ -380,6 +383,7 @@ func newWorkspaceRoute(session *library.Session, files *library.Files, providers
 		maintenance, stop := context.WithCancel(session.Context)
 		go transfers.start(maintenance)
 		route.close = sync.OnceFunc(func() {
+			closeThumbnails()
 			stop()
 			transfers.close()
 		})
@@ -509,7 +513,7 @@ func register(server *mcp.Server, session *library.Session, files *library.Files
 		func(context.Context, *mcp.CallToolRequest, struct{}) (*mcp.CallToolResult, ProviderResult, error) {
 			result := ProviderResult{Providers: []string{}}
 			for _, provider := range providers.Packages() {
-				if provider.Enabled {
+				if provider.Active() {
 					result.Providers = append(result.Providers, provider.Name)
 				}
 			}

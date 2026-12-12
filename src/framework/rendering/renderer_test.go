@@ -11,6 +11,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/lcgamedevelop/GAsset/src/framework/assets"
 )
 
 func TestConfiguredRenderingBrowser(t *testing.T) {
@@ -33,12 +35,12 @@ func TestConfiguredRenderingBrowser(t *testing.T) {
 }
 
 func TestDocumentThumbnailUsesRealContent(t *testing.T) {
-	if _, err := assets.ReadFile("assets/thumbnail.js"); err != nil {
+	if _, err := assets.Read("rendering/thumbnail.js"); err != nil {
 		t.Skip("build the offline renderer before renderer acceptance")
 	}
 	ctx, cancel := context.WithTimeout(t.Context(), 40*time.Second)
 	defer cancel()
-	renderer := New(ctx)
+	renderer := New(t.Context())
 	defer renderer.Close()
 	const classBody = "classDiagram\n class Asset\n class Preview\n Asset --> Preview"
 	for _, sample := range []struct {
@@ -81,7 +83,12 @@ func TestDocumentThumbnailUsesRealContent(t *testing.T) {
 	}
 	cover, err := renderer.Render(ctx, Source{
 		Kind: "svg", CoverBackground: "#202020",
-		Body: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 40"><rect x="10" y="10" width="20" height="10" fill="#df2639"/></svg>`,
+		Body: `<!-- cover -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 40">
+  <defs><rect id="shape" width="10" height="10" fill="red"/></defs>
+  <use href="#shape"/>
+  <rect x="10" y="10" width="20" height="10" fill="#df2639"/>
+</svg>`,
 	}, 128)
 	if err != nil {
 		t.Fatal(err)
@@ -94,7 +101,7 @@ func TestDocumentThumbnailUsesRealContent(t *testing.T) {
 		x, y  int
 		color [3]uint32
 	}{
-		{0, 0, [3]uint32{32, 32, 32}},
+		{5, 5, [3]uint32{32, 32, 32}},
 		{30, 24, [3]uint32{223, 38, 57}},
 	} {
 		r, g, b, a := image.At(point.x, point.y).RGBA()
@@ -102,14 +109,23 @@ func TestDocumentThumbnailUsesRealContent(t *testing.T) {
 			t.Fatalf("unexpected document cover pixel at %d,%d: %v, alpha %d", point.x, point.y, rgb, a)
 		}
 	}
+	const emptySVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"/>`
+	for _, invalid := range []string{"outside the graphic" + emptySVG, emptySVG + emptySVG} {
+		_, err := renderer.Render(ctx, Source{Kind: "svg", Body: invalid}, 128)
+		if err == nil || !strings.Contains(err.Error(), "no valid SVG root") {
+			t.Fatalf("expected the renderer to reject multiple top-level nodes, got %v", err)
+		}
+	}
 	renderer.generation.stop()
-	if _, err := renderer.Render(ctx, Source{Kind: "svg", Body: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="red"/></svg>`}, 128); err != nil {
+	recovery, stopRecovery := context.WithTimeout(t.Context(), 15*time.Second)
+	defer stopRecovery()
+	if _, err := renderer.Render(recovery, Source{Kind: "svg", Body: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="red"/></svg>`}, 128); err != nil {
 		t.Fatalf("renderer did not recover after browser shutdown: %v", err)
 	}
 }
 
 func TestMermaidValidationPreservesSourceLocation(t *testing.T) {
-	if _, err := assets.ReadFile("assets/thumbnail.js"); err != nil {
+	if _, err := assets.Read("rendering/thumbnail.js"); err != nil {
 		t.Skip("build the offline renderer before renderer acceptance")
 	}
 	ctx, cancel := context.WithTimeout(t.Context(), 40*time.Second)
@@ -152,7 +168,7 @@ func TestMermaidValidationPreservesSourceLocation(t *testing.T) {
 }
 
 func TestClassTitleFrameKeepsRetainedDefaultAndExplicitMargin(t *testing.T) {
-	if _, err := assets.ReadFile("assets/thumbnail.js"); err != nil {
+	if _, err := assets.Read("rendering/thumbnail.js"); err != nil {
 		t.Skip("build the offline renderer before renderer acceptance")
 	}
 	ctx, cancel := context.WithTimeout(t.Context(), 40*time.Second)
@@ -167,10 +183,11 @@ func TestClassTitleFrameKeepsRetainedDefaultAndExplicitMargin(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		var extent struct {
+		type thumbnailExtent struct {
 			Height float64 `json:"height"`
 		}
-		if err := renderer.evaluate(ctx, "renderThumbnail", string(body)+", 128", &extent); err != nil {
+		extent, err := evaluate[thumbnailExtent](ctx, renderer, "renderThumbnail", string(body)+", 128")
+		if err != nil {
 			t.Fatal(err)
 		}
 		return extent.Height

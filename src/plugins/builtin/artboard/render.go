@@ -1,15 +1,14 @@
 package artboard
 
 import (
-	"bytes"
 	"context"
 	"encoding/xml"
 	"errors"
 	"fmt"
+	"math"
 	"strings"
 
 	"github.com/lcgamedevelop/GAsset/src/framework/documents"
-	"github.com/lcgamedevelop/GAsset/src/framework/media"
 	"github.com/lcgamedevelop/GAsset/src/framework/preferences"
 	"golang.org/x/image/font"
 	"golang.org/x/image/font/sfnt"
@@ -55,7 +54,7 @@ func Compile(ctx context.Context, input documents.CompileInput) (documents.Compi
 	if palette.ID == "" {
 		palette = preferences.DefaultPalette(input.Dark)
 	}
-	drawing := screenDrawing{images: make(map[Asset]string), fonts: make(map[Asset]*sfnt.Font), colors: palette.Colors}
+	drawing := screenDrawing{images: make(map[Asset]imageSource), fonts: make(map[Asset]*sfnt.Font), colors: palette.Colors}
 	if input.AllScreens {
 		left, top := canvas.Screens[0].X, canvas.Screens[0].Y
 		right, bottom := left, top
@@ -83,7 +82,7 @@ func Compile(ctx context.Context, input documents.CompileInput) (documents.Compi
 }
 
 type screenDrawing struct {
-	images                map[Asset]string
+	images                map[Asset]imageSource
 	fonts                 map[Asset]*sfnt.Font
 	colors                [15]uint32
 	assetBytes, nextLayer int
@@ -119,36 +118,8 @@ func (drawing *screenDrawing) draw(ctx context.Context, input documents.CompileI
 			fmt.Fprintf(svg, `<rect x="%g" y="%g" width="%g" height="%g" rx="%g" fill="%s"/>`,
 				layer.X, layer.Y, layer.Width, layer.Height, layer.Radius, layer.Color)
 		case "image":
-			url, ok := drawing.images[layer.Asset]
-			if !ok {
-				if input.ReadAsset != nil && drawing.assetBytes < documents.SourceLimit {
-					data, err := input.ReadAsset(ctx, layer.Asset.Root, layer.Asset.Path, min(assetLimit, documents.SourceLimit-drawing.assetBytes))
-					if err == nil {
-						drawing.assetBytes += len(data)
-						if config, _, err := media.Dimensions(bytes.NewReader(data)); err == nil &&
-							int64(config.Width)*int64(config.Height) <= assetPixelLimit {
-							url, _ = media.DataURL(data)
-						}
-					}
-				}
-				drawing.images[layer.Asset] = url
-			}
-			if url == "" {
-				missingAsset(svg, index, layer, layer.Asset.Path)
-			} else {
-				fit := "xMidYMid meet"
-				if layer.Fit == "cover" {
-					fit = "xMidYMid slice"
-				} else if layer.Fit == "stretch" {
-					fit = "none"
-				}
-				fmt.Fprintf(svg, `<image x="%g" y="%g" width="%g" height="%g" preserveAspectRatio="%s" href="`,
-					layer.X, layer.Y, layer.Width, layer.Height, fit)
-				if svg.Len()+len(url)+8 > documents.SourceLimit {
-					return errors.New("the compiled artboard exceeds the SVG size limit")
-				}
-				svg.WriteString(url)
-				svg.WriteString(`"/>`)
+			if err := drawing.drawImage(ctx, input, svg, index, layer); err != nil {
+				return err
 			}
 		case "icon":
 			if !drawIcon(svg, layer) {
@@ -211,19 +182,40 @@ func drawText(svg *strings.Builder, index int, layer Layer, face *sfnt.Font) {
 	case "medium":
 		weight = 500
 	}
-	baseline := layer.Y + layer.FontSize
-	spacing := layer.FontSize * 1.2
-	for line := range strings.SplitSeq(layer.Text, "\n") {
-		if baseline-layer.FontSize > layer.Y+layer.Height {
-			break
+	switch layer.FontWeight {
+	case "normal":
+		weight = 400
+	case "bold":
+		weight = 700
+	}
+	lineHeight, baselineOffset := layer.FontSize, 0.0
+	if face != nil {
+		metrics, err := face.Metrics(nil, fixed.Int26_6(layer.FontSize*64), font.HintingNone)
+		if err != nil {
+			face = nil
+		} else {
+			lineHeight = max(lineHeight, real(metrics.Ascent+metrics.Descent))
+			// Mounted glyph outlines are relative to the alphabetic baseline.
+			baselineOffset = real(metrics.Ascent-metrics.Descent) / 2
 		}
-		if face == nil || !drawFontLine(svg, face, layer, line, x, baseline) {
-			fmt.Fprintf(svg, `<text x="%g" y="%g" text-anchor="%s" font-family="%s" font-weight="%d" font-size="%g" fill="%s" xml:space="preserve">`,
-				x, baseline, alignment, family, weight, layer.FontSize, layer.Color)
+	}
+	spacing := max(layer.FontSize*1.2, lineHeight)
+	// Allow for rounding when an exact decimal height fits the last line.
+	fitting := max(1, int(math.Floor((layer.Height-lineHeight)/spacing+1e-9))+1)
+	lines := min(strings.Count(layer.Text, "\n")+1, fitting)
+	center := layer.Y + (layer.Height-float64(lines-1)*spacing)/2
+	for line := range strings.SplitSeq(layer.Text, "\n") {
+		if face == nil || !drawFontLine(svg, face, layer, line, x, center+baselineOffset) {
+			fmt.Fprintf(svg, `<text x="%g" y="%g" text-anchor="%s" alignment-baseline="central" font-family="%s" font-weight="%d" font-size="%g" fill="%s" xml:space="preserve">`,
+				x, center, alignment, family, weight, layer.FontSize, layer.Color)
 			escapeText(svg, line)
 			svg.WriteString("</text>")
 		}
-		baseline += spacing
+		lines--
+		if lines == 0 {
+			break
+		}
+		center += spacing
 	}
 	svg.WriteString("</g>")
 }
@@ -274,7 +266,12 @@ func drawFontLine(svg *strings.Builder, face *sfnt.Font, layer Layer, line strin
 		}
 	}
 	if path.Len() != 0 {
-		fmt.Fprintf(svg, `<path fill="%s" d="%s"/>`, layer.Color, path.String())
+		fmt.Fprintf(svg, `<path fill="%s"`, layer.Color)
+		if layer.FontWeight == "bold" {
+			fmt.Fprintf(svg, ` stroke="%s" stroke-width="%g" stroke-linejoin="round" paint-order="stroke fill"`,
+				layer.Color, layer.FontSize/30)
+		}
+		fmt.Fprintf(svg, ` d="%s"/>`, path.String())
 	}
 	return true
 }

@@ -13,11 +13,22 @@ import (
 
 	git "github.com/go-git/go-git/v5"
 	"github.com/go-git/go-git/v5/plumbing"
+	"github.com/go-git/go-git/v5/plumbing/filemode"
 	"github.com/go-git/go-git/v5/plumbing/format/index"
 	"github.com/go-git/go-git/v5/plumbing/object"
+	"github.com/go-git/go-git/v5/storage"
 	"github.com/lcgamedevelop/GAsset/src/sdk"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
+
+type statusStore struct {
+	storage.Storer
+	staged *index.Index
+}
+
+func (s statusStore) Index() (*index.Index, error) {
+	return s.staged, nil
+}
 
 func gitStatus(ctx context.Context, _ *mcp.CallToolRequest, req sdk.RepositoryRequest) (*mcp.CallToolResult, sdk.RepositoryStatus, error) {
 	result := sdk.RepositoryStatus{Changes: []sdk.Change{}}
@@ -35,13 +46,24 @@ func gitStatus(ctx context.Context, _ *mcp.CallToolRequest, req sdk.RepositoryRe
 		if err != nil {
 			return nil, result, err
 		}
-		stats, err := commit.StatsContext(ctx)
+		changes, err := commitPathChanges(ctx, commit)
 		if err != nil {
 			return nil, result, err
 		}
-		for _, change := range stats[:min(len(stats), 500)] {
-			result.Changes = append(result.Changes, sdk.Change{Path: change.Name, Status: "Changed"})
+		if req.File != "" {
+			if !gitFilePath(req.File) {
+				return nil, result, sdk.GitInvalidPath
+			}
+			for _, change := range changes {
+				if change.Path == req.File {
+					result.Changes = append(result.Changes, change)
+					break
+				}
+			}
+			return nil, result, ctx.Err()
 		}
+		result.Truncated = len(changes) > 500
+		result.Changes = changes[:min(len(changes), 500)]
 		return nil, result, nil
 	}
 	worktree, err := repo.Worktree()
@@ -54,10 +76,17 @@ func gitStatus(ctx context.Context, _ *mcp.CallToolRequest, req sdk.RepositoryRe
 	} else if head, err := repo.Storer.Reference(plumbing.HEAD); err == nil {
 		result.Branch = head.Target().Short()
 	}
-	status, err := worktree.Status()
+	staged, err := repo.Storer.Index()
 	if err != nil {
 		return nil, result, err
 	}
+	// Both status comparisons and placeholder checks use one index snapshot.
+	repo.Storer = statusStore{Storer: repo.Storer, staged: staged}
+	status, err := statusWorktree(ctx, worktree, staged)
+	if err != nil {
+		return nil, result, err
+	}
+	normalizeSymlinkPlaceholders(ctx, repo, req.Root, staged, status)
 	for file, change := range status {
 		if change.Worktree != git.Unmodified {
 			result.Changes = append(result.Changes, sdk.Change{
@@ -79,6 +108,7 @@ func gitStatus(ctx context.Context, _ *mcp.CallToolRequest, req sdk.RepositoryRe
 		}
 		return strings.Compare(a.Path, b.Path)
 	})
+	result.Truncated = len(result.Changes) > 500
 	result.Changes = result.Changes[:min(len(result.Changes), 500)]
 	return nil, result, ctx.Err()
 }
@@ -128,7 +158,19 @@ func gitDiff(ctx context.Context, _ *mcp.CallToolRequest, req sdk.RepositoryRequ
 			var parent *object.Commit
 			parent, err = commit.Parent(0)
 			if err == nil {
-				before, err = committedFile(parent, req.File)
+				oldTree, treeErr := parent.Tree()
+				if treeErr != nil {
+					return nil, result, treeErr
+				}
+				newTree, treeErr := commit.Tree()
+				if treeErr != nil {
+					return nil, result, treeErr
+				}
+				previous, pathErr := previousCommitPath(ctx, oldTree, newTree, req.File)
+				if pathErr != nil {
+					return nil, result, pathErr
+				}
+				before, err = committedFile(parent, previous)
 			}
 		}
 	} else if req.Staged {
@@ -196,6 +238,13 @@ func indexedFile(repo *git.Repository, path string) ([]byte, error) {
 }
 
 func committedFile(commit *object.Commit, path string) ([]byte, error) {
+	tree, err := commit.Tree()
+	if err != nil {
+		return nil, err
+	}
+	if entry, err := tree.FindEntry(path); err == nil && entry.Mode == filemode.Submodule {
+		return []byte("Subproject commit " + entry.Hash.String() + "\n"), nil
+	}
 	file, err := commit.File(path)
 	if errors.Is(err, object.ErrFileNotFound) {
 		return nil, nil

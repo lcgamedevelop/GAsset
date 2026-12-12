@@ -11,7 +11,7 @@ import (
 )
 
 func TestBuiltInPluginNamesFollowDesktopLocale(t *testing.T) {
-	providers, err := plugins.OpenHost(t.Context(), t.TempDir(), "")
+	providers, err := plugins.OpenHost(t.Context(), t.TempDir(), false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -21,9 +21,9 @@ func TestBuiltInPluginNamesFollowDesktopLocale(t *testing.T) {
 		sidebar      [5]string
 		settingsOnly []string
 	}{
-		{"en", [5]string{"Files", "UI Preview", "Class Diagrams", "Mind Maps", "Git"},
+		{"en", [5]string{"Files", "UI Preview", "Class Diagrams", "Mind Maps", "Version Control"},
 			[]string{"Common Thumbnails", "DCC File Types", "Unity"}},
-		{"zh-Hans", [5]string{"文件", "效果图", "类图", "脑图", "Git"},
+		{"zh-Hans", [5]string{"文件", "效果图", "类图", "脑图", "版本控制"},
 			[]string{"通用缩略图", "DCC 文件类型", "Unity"}},
 	} {
 		t.Run(locale.tag, func(t *testing.T) {

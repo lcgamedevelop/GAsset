@@ -22,20 +22,26 @@ type configureCacheRequest struct {
 	QuotaBytes      string `json:"quota_bytes" jsonschema:"cache quota in bytes as a decimal string"`
 	AutoCleanup     bool   `json:"auto_cleanup" jsonschema:"run periodic workspace cache cleanup"`
 	IntervalSeconds int    `json:"interval_seconds" jsonschema:"automatic cleanup interval between 30 and 86400 seconds"`
+	GeneratedDays   *int   `json:"generated_retention_days,omitempty" jsonschema:"generated preview retention in whole days (1–3650)"`
+	DownloadedDays  *int   `json:"downloaded_retention_days,omitempty" jsonschema:"downloaded preview retention in whole days (1–3650)"`
 }
 
 type cacheSettingsReply struct {
 	QuotaBytes      string `json:"quota_bytes"`
 	AutoCleanup     bool   `json:"auto_cleanup"`
 	IntervalSeconds int    `json:"cleanup_interval_seconds"`
+	GeneratedDays   int    `json:"generated_retention_days"`
+	DownloadedDays  int    `json:"downloaded_retention_days"`
 }
 
 func cachePolicyReply(policy thumbnails.Policy) cacheSettingsReply {
-	return cacheSettingsReply{strconv.FormatInt(policy.QuotaBytes, 10), policy.AutoCleanup, policy.IntervalSeconds}
+	return cacheSettingsReply{strconv.FormatInt(policy.QuotaBytes, 10), policy.AutoCleanup, policy.IntervalSeconds, policy.GeneratedRetentionDays, policy.DownloadedRetentionDays}
 }
 
 type cacheStatsReply struct {
 	LogicalBytes        string                 `json:"logical_bytes"`
+	GeneratedBytes      string                 `json:"generated_bytes"`
+	DownloadedBytes     string                 `json:"downloaded_bytes"`
 	StoredBytes         string                 `json:"stored_bytes"`
 	Objects             string                 `json:"objects"`
 	Stages              string                 `json:"stages"`
@@ -62,16 +68,13 @@ func registerCache(server *mcp.Server, session *library.Session, options Options
 		stats, err := cache.Stats(ctx, session)
 		return nil, cacheStatsReply{
 			LogicalBytes: strconv.FormatInt(stats.LogicalBytes, 10), StoredBytes: strconv.FormatInt(stats.StoredBytes, 10),
+			GeneratedBytes: strconv.FormatInt(stats.GeneratedBytes, 10), DownloadedBytes: strconv.FormatInt(stats.DownloadedBytes, 10),
 			Objects: strconv.Itoa(stats.Objects), Stages: strconv.Itoa(stats.Stages), Leased: strconv.Itoa(stats.Leased),
 			RetainedBytes: strconv.FormatInt(stats.RetainedBytes, 10), Types: stats.Types,
 			AllocatedBytesKnown: stats.AllocatedBytesKnown,
 		}, err
 	})
-	mcp.AddTool(server, &mcp.Tool{
-		Name: "gasset.framework.cache.settings", Description: "Read the application cache quota and periodic cleanup settings.",
-	}, func(ctx context.Context, _ *mcp.CallToolRequest, _ struct{}) (*mcp.CallToolResult, cacheSettingsReply, error) {
-		return nil, cachePolicyReply(cache.Policy()), cache.PolicyError()
-	})
+	registerCachePolicy(server, options)
 	if writes {
 		mcp.AddTool(server, &mcp.Tool{
 			Name: "gasset.framework.cache.clean", Description: "Clear unleased derived cache for the current workspace.",
@@ -87,6 +90,18 @@ func registerCache(server *mcp.Server, session *library.Session, options Options
 			return nil, rebuilt, err
 		})
 	}
+}
+
+func registerCachePolicy(server *mcp.Server, options Options) {
+	cache := options.Thumbnails
+	if cache == nil {
+		return
+	}
+	mcp.AddTool(server, &mcp.Tool{
+		Name: "gasset.framework.cache.settings", Description: "Read the application cache quota and periodic cleanup settings.",
+	}, func(ctx context.Context, _ *mcp.CallToolRequest, _ struct{}) (*mcp.CallToolResult, cacheSettingsReply, error) {
+		return nil, cachePolicyReply(cache.Policy()), cache.PolicyError()
+	})
 	if options.Administration {
 		mcp.AddTool(server, &mcp.Tool{
 			Name: "gasset.framework.cache.configure", Description: "Persist application cache quota and periodic cleanup settings.",
@@ -95,13 +110,20 @@ func registerCache(server *mcp.Server, session *library.Session, options Options
 			if err != nil {
 				return nil, cacheSettingsReply{}, errors.New("cache quota must be a decimal byte count")
 			}
-			policy := thumbnails.Policy{QuotaBytes: quota, AutoCleanup: request.AutoCleanup,
-				IntervalSeconds: request.IntervalSeconds}
-			err = cache.Configure(ctx, policy)
+			err = cache.UpdatePolicy(ctx, func(policy thumbnails.Policy) thumbnails.Policy {
+				policy.QuotaBytes, policy.AutoCleanup, policy.IntervalSeconds = quota, request.AutoCleanup, request.IntervalSeconds
+				if request.GeneratedDays != nil {
+					policy.GeneratedRetentionDays = *request.GeneratedDays
+				}
+				if request.DownloadedDays != nil {
+					policy.DownloadedRetentionDays = *request.DownloadedDays
+				}
+				return policy
+			})
 			if err == nil {
 				options.notifySettingsChange()
 			}
-			return nil, cachePolicyReply(policy), err
+			return nil, cachePolicyReply(cache.Policy()), err
 		})
 	}
 }

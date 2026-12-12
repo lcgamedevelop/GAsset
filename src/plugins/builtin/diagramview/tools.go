@@ -11,6 +11,7 @@ import (
 	"github.com/lcgamedevelop/GAsset/src/framework/library"
 	"github.com/lcgamedevelop/GAsset/src/framework/plugins"
 	"github.com/lcgamedevelop/GAsset/src/framework/rendering"
+	"github.com/lcgamedevelop/GAsset/src/sdk"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
@@ -55,8 +56,8 @@ type ToolOptions struct {
 
 // RegisterTools reconciles the workspace source tools as their providers become available.
 func RegisterTools(server *mcp.Server, session *library.Session, providers *plugins.Host, options ToolOptions) func() {
-	type binding struct{ providerID, kind, generation string }
-	bindings := []binding{{providerID: "class-diagrams", kind: "class"}, {providerID: "mind-maps", kind: "mindmap"}}
+	type binding struct{ key, kind, generation string }
+	bindings := []binding{{key: sdk.BindingClassDiagrams, kind: "class"}, {key: sdk.BindingMindMaps, kind: "mindmap"}}
 	var registration sync.Mutex
 	refresh := func() {
 		registration.Lock()
@@ -64,7 +65,7 @@ func RegisterTools(server *mcp.Server, session *library.Session, providers *plug
 		for i := range bindings {
 			bound := &bindings[i]
 			prefix := "gasset.diagram." + bound.kind + "."
-			provider, enabled := providers.Find(bound.providerID)
+			provider, enabled := providers.Binding(bound.key)
 			if !enabled || !provider.Builtin {
 				if bound.generation != "" {
 					server.RemoveTools(prefix+"list", prefix+"read", prefix+"list_blocks", prefix+"read_block",

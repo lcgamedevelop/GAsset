@@ -5,11 +5,10 @@ import (
 	"context"
 	"image/png"
 	"slices"
-	"time"
 
 	"github.com/egoist/mygo/ui"
-	"github.com/lcgamedevelop/GAsset/src/framework/documents"
 	"github.com/lcgamedevelop/GAsset/src/framework/library"
+	"github.com/lcgamedevelop/GAsset/src/framework/remote"
 	"github.com/lcgamedevelop/GAsset/src/framework/thumbnails"
 	"github.com/lcgamedevelop/GAsset/src/plugins/builtin/diagramview"
 	"github.com/lcgamedevelop/GAsset/src/sdk"
@@ -101,54 +100,36 @@ func (d *Desktop) loadMetadataPage(pane *browser, column *fileColumn, rows []lib
 	}()
 }
 
-type assetKey struct {
-	workspace          string
-	id, revision       int64
-	size               int64
-	providerGeneration string
-	thumbnailRevision  uint64
-	policyGeneration   uint64
-	cover              thumbnails.CoverStyle
-	diagramProvider    string
-	diagram            documents.DiagramLocator
-}
-
 type assetInspection struct {
-	info    sdk.Inspection
-	bitmap  *ui.Bitmap
-	err     error
-	pending bool
-}
-
-func (d *Desktop) inspectAsset(pane *browser, entry library.Entry, thumbnail bool) assetInspection {
-	return d.inspectAssetThumbnail(pane, entry, thumbnails.CoverStyle{})
+	info     sdk.Inspection
+	bitmap   *ui.Bitmap
+	err      error
+	pending  bool
+	progress remote.PreviewState
 }
 
 func (d *Desktop) inspectAssetThumbnail(pane *browser, entry library.Entry, cover thumbnails.CoverStyle) assetInspection {
 	session := d.paneSession(pane)
-	if session == nil || entry.ID <= 0 || entry.Directory || entry.RootID == "" ||
-		entry.Type.Provider == "Unregistered" {
+	if session == nil || d.providers == nil || d.runtime == nil || entry.ID <= 0 || entry.Directory || entry.RootID == "" {
 		return assetInspection{}
 	}
 	provider, enabled := d.providers.Find(entry.Type.Provider)
 	if !enabled {
 		return assetInspection{}
 	}
-	key := assetKey{workspace: session.Scope(), id: entry.ID, revision: entry.Modified, size: entry.Size,
-		providerGeneration: provider.Generation, thumbnailRevision: d.runtime.Thumbnails.CommonRevision(),
-		policyGeneration: session.ProcessingGeneration(), cover: cover}
-	return d.queueAssetInspection(session, key, func(ctx context.Context) (thumbnails.Artifact, error) {
-		if cover.Background != "" {
-			return d.runtime.Thumbnails.GetDocumentCover(ctx, session, entry, 256, cover)
-		}
-		return d.runtime.Thumbnails.Get(ctx, session, entry, 256)
+	service := d.runtime.Thumbnails
+	id := d.localPreviewIdentity(session, entry, provider.Generation)
+	key := previewViewKey{previewIdentity: id, pane: pane, cover: cover}
+	return d.observeThumbnail(key, session.Context, func(ctx context.Context, update func(remote.PreviewState)) (thumbnails.Artifact, error) {
+		return service.PreviewCover(ctx, session, entry, thumbnails.Request{Bounds: 256, Visible: true}, cover,
+			func(phase thumbnails.Phase) { update(remote.PreviewState{Phase: phase}) })
 	})
 }
 
 func (d *Desktop) inspectDiagramThumbnail(pane *browser, item diagramview.CollectionItem) assetInspection {
 	session := d.paneSession(pane)
 	entry := item.Entry
-	if session == nil || entry.ID <= 0 || entry.Directory || item.Locator.BlockID == "" {
+	if session == nil || d.providers == nil || d.runtime == nil || entry.ID <= 0 || entry.Directory || item.Locator.BlockID == "" {
 		return assetInspection{}
 	}
 	provider, kind := pane.collectionProvider, pane.kind
@@ -156,46 +137,13 @@ func (d *Desktop) inspectDiagramThumbnail(pane *browser, item diagramview.Collec
 	if !enabled {
 		return assetInspection{}
 	}
-	key := assetKey{workspace: session.Scope(), id: entry.ID, revision: entry.Modified, size: entry.Size,
-		providerGeneration: owner.Generation, thumbnailRevision: d.runtime.Thumbnails.CommonRevision(),
-		policyGeneration: session.ProcessingGeneration(), diagramProvider: provider, diagram: item.Locator}
-	return d.queueAssetInspection(session, key, func(ctx context.Context) (thumbnails.Artifact, error) {
-		return d.runtime.Thumbnails.GetDiagram(ctx, session, entry, provider, kind, item.Locator, 256)
+	service := d.runtime.Thumbnails
+	id := d.localPreviewIdentity(session, entry, owner.Generation)
+	key := previewViewKey{previewIdentity: id, pane: pane, diagram: item.Locator}
+	return d.observeThumbnail(key, session.Context, func(ctx context.Context, update func(remote.PreviewState)) (thumbnails.Artifact, error) {
+		return service.PreviewDiagram(ctx, session, entry, provider, kind, item.Locator, thumbnails.Request{Bounds: 256, Visible: true},
+			func(phase thumbnails.Phase) { update(remote.PreviewState{Phase: phase}) })
 	})
-}
-
-func (d *Desktop) queueAssetInspection(session *library.Session, key assetKey,
-	fetch func(context.Context) (thumbnails.Artifact, error)) assetInspection {
-	if value, found := d.inspections[key]; found {
-		return value
-	}
-	if d.inspecting >= 4 {
-		return assetInspection{}
-	}
-	d.inspections[key] = assetInspection{pending: true}
-	d.inspectionQueue = append(d.inspectionQueue, key)
-	if len(d.inspectionQueue) > 192 {
-		delete(d.inspections, d.inspectionQueue[0])
-		d.inspectionQueue = d.inspectionQueue[1:]
-	}
-	d.inspecting++
-	go func() {
-		ctx, cancel := context.WithTimeout(session.Context, 30*time.Second)
-		defer cancel()
-		var result assetInspection
-		artifact, err := fetch(ctx)
-		result.info, result.err = artifact.Info, err
-		if err == nil && len(artifact.PNG) > 0 {
-			result.bitmap, result.err = decodePreviewBitmap(artifact.PNG)
-		}
-		d.window.Update(func() {
-			d.inspecting--
-			if _, tracked := d.inspections[key]; tracked && !d.closing {
-				d.inspections[key] = result
-			}
-		})
-	}()
-	return assetInspection{}
 }
 
 func decodePreviewBitmap(data []byte) (*ui.Bitmap, error) {
@@ -204,16 +152,4 @@ func decodePreviewBitmap(data []byte) (*ui.Bitmap, error) {
 		return nil, err
 	}
 	return ui.NewBitmap(bitmap), nil
-}
-
-func (d *Desktop) retryThumbnail(pane *browser, entry library.Entry) {
-	session := d.paneSession(pane)
-	if session == nil {
-		return
-	}
-	for key := range d.inspections {
-		if key.workspace == session.Scope() && key.id == entry.ID {
-			delete(d.inspections, key)
-		}
-	}
 }

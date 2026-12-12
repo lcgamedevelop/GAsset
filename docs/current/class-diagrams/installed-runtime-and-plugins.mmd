@@ -1,0 +1,97 @@
+classDiagram
+    class ApplicationEntry {
+        +runDesktop(options)
+        +runHeadless(options)
+        +reportStartupError(error)
+    }
+    class InstallLayout {
+        +resolve(installation, expectedIdentity) InstallLayout
+        +validateRequiredFiles()
+        +validateStatePath(stateDirectory)
+        +protectedPaths() PathList
+        +openAssets() FileSystem
+        +openRuntime() FileSystem
+        +openOfficialPackages() OfficialPackageSource
+    }
+    class InstallIdentity {
+        +target
+        +channel
+        +layoutVersion
+    }
+    class Installation {
+        +withCurrentRead(read)
+        +install(replace)
+    }
+    class NativeRuntime {
+        +prepareSQLite(layout)
+        +prepareTerminal(layout)
+        +prepareWindowsCachedCopy(file, digest) Path
+    }
+    class Runtime {
+        +open(context, stateDirectory, layout, resources, packages)
+        +close()
+    }
+    class StateDirectory {
+        +catalogs
+        +preferences
+        +providers
+    }
+    class RuntimeAssets {
+        +configureViewer(files)
+        +openSeekableSnapshot(path) File
+        +openRendererAssets() FileSystem
+        +readExportAssets() FileSystem
+        +readLocale(locale) Locale
+        +readPalettes() Palettes
+    }
+    class OfficialPackageSource {
+        +readRoster() OfficialRoster
+        +snapshot(id) ArchiveCandidate
+        +reserves(id) bool
+    }
+    class PluginHost {
+        +open(context, stateDirectory, source, safeMode)
+        +reconcileOfficial(id, installed) RefreshOutcome
+        +enable(id) RefreshOutcome
+        +validateInstalled(package)
+        +startupReport() StartupReport
+    }
+    class ProviderStore {
+        +stage(candidate) Package
+        +probe(package)
+        +commitReplacement(candidate, prior)
+        +discardStage(candidate)
+    }
+    class StartupReport {
+        +safeMode
+        +interrupted
+        +failures
+        +refreshNotices
+    }
+    class StartupAttempt {
+        +checkInstalledGeneration()
+        +recordConfirmedFailure(failure)
+    }
+    class RefreshNotice {
+        +id
+        +reason
+        +disposition
+    }
+
+    ApplicationEntry --> InstallLayout : resolves before opening state
+    ApplicationEntry --> Installation : captures once before preflight
+    ApplicationEntry --> NativeRuntime : checks required runtime
+    ApplicationEntry --> RuntimeAssets : configures desktop and headless
+    ApplicationEntry --> Runtime : starts after preflight
+    InstallLayout *-- InstallIdentity : verifies
+    InstallLayout --> Installation : guards reads by executable identity
+    InstallLayout ..> OfficialPackageSource : provides rooted access
+    NativeRuntime ..> InstallLayout : reads validated runtime files
+    RuntimeAssets ..> InstallLayout : reads validated assets
+    Runtime --> StateDirectory : owns mutable data
+    Runtime --> PluginHost : opens and closes
+    PluginHost --> OfficialPackageSource : reserves and stages official candidates
+    PluginHost --> ProviderStore : preserves or replaces generation
+    PluginHost --> StartupAttempt : records installed worker failures
+    PluginHost --> StartupReport : publishes readiness and notice
+    StartupReport *-- RefreshNotice : independent candidate result

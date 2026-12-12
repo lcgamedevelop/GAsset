@@ -17,7 +17,7 @@ import (
 )
 
 func TestDocumentViewersKeepWorkspaceSidebar(t *testing.T) {
-	providers, err := plugins.OpenHost(t.Context(), t.TempDir(), "")
+	providers, err := plugins.OpenHost(t.Context(), t.TempDir(), false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -225,7 +225,7 @@ func TestDiagramSVGPublication(t *testing.T) {
 
 func TestDiagramSVGToolsFollowProviderAndGrant(t *testing.T) {
 	ctx := t.Context()
-	providers, err := plugins.OpenHost(ctx, t.TempDir(), "")
+	providers, err := plugins.OpenHost(ctx, t.TempDir(), false)
 	if err != nil {
 		t.Fatal(err)
 	}

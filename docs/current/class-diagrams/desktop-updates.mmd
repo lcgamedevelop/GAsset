@@ -1,5 +1,5 @@
 classDiagram
-  accTitle: Signed Desktop Updates
+  accTitle: Desktop Update Status and Split Installation
   class Desktop {
     -initializeUpdates(executable)
     -softwareUpdateSettings(context)
@@ -23,7 +23,7 @@ classDiagram
     -bundle string
     +Executable() string
     +Install(replace) File
-    -withEmbeddedStart(start)
+    +WithCurrentRead(read) error
     -checkBundleStage()
   }
   class UpdaterModule {
@@ -47,8 +47,10 @@ classDiagram
   class Runtime {
     +Installation
   }
-  class ProviderHost {
-    +GuardEmbeddedWorkerStarts(guard)
+  class Layout {
+    +Installation
+    +Packages
+    +Protected
   }
   class DesktopUpdater {
     <<interface>>
@@ -71,7 +73,7 @@ classDiagram
   }
   class PackageScript {
     <<build>>
-    +packageApp(target, channel, signed)
+    +buildComponents(target, channel, component)
   }
   class ReleaseProfile {
     <<build>>
@@ -89,16 +91,15 @@ classDiagram
   Desktop *-- desktopUpdateState : owns candidate and operation
   desktopUpdateState *-- DesktopUpdateStatus : publishes change and progress
   Desktop --> Application : reads packaged identity and profile
-  Desktop --> UpdaterModule : checks the release feed
+  Desktop --> UpdaterModule : checks a configured legacy feed
   UpdaterModule --> Update : reads the candidate manifest
   Desktop --> Update : verifies and installs after approval
   Desktop --> Runtime : uses the shared installation
   Runtime *-- Installation : records the executable identity
   Desktop --> Installation : holds exclusive access through replacement
-  Runtime --> ProviderHost : registers a guarded embedded launch
-  ProviderHost --> Installation : shares access when starting embedded processes
+  Layout --> Installation : guards reads of installed components
   Desktop --> Application : relaunches after draining the host
   Automation --> DesktopUpdater : acknowledges install before starting it
   Desktop ..|> DesktopUpdater : shares the application commands
-  PackageScript --> ReleaseProfile : derives the fixed application and feed
-  PackageScript --> MyGoBuild : requests signed update assets
+  PackageScript --> ReleaseProfile : derives the channel identity
+  PackageScript --> MyGoBuild : builds the host component

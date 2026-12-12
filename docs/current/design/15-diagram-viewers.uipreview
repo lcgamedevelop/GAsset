@@ -298,7 +298,7 @@ screen mindmap-source "Mind Maps · Source Text" size=1920x1080 at=0,2304
   text diagram.source.7 rect=1537,202,370,24 value=" %% Index docs/README.md#feature-mind-map" fontSize=13 color=role:text
   text diagram.source.8 rect=1537,223,370,24 value=" root((GAsset))" fontSize=13 color=role:text
   text diagram.source.9 rect=1537,244,370,24 value="  workspaces_and_files[Workspaces and Files]" fontSize=13 color=role:text
-  text diagram.source.10 rect=1537,265,370,24 value="   %% Guide docs/current/filesystem.md#workspaces-a…" fontSize=13 color=role:text
+  text diagram.source.10 rect=1537,265,370,24 value="   %% Guide docs/current/documents/filesystem.md#…" fontSize=13 color=role:text
   text diagram.source.11 rect=1537,286,370,24 value="   Main Window" fontSize=13 color=role:text
   text diagram.source.12 rect=1537,307,370,24 value="    Files" fontSize=13 color=role:text
   text diagram.source.13 rect=1537,328,370,24 value="    Servers" fontSize=13 color=role:text

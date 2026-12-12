@@ -13,19 +13,19 @@ import (
 )
 
 func TestBuiltInResourceTypesProvideDistinctIcons(t *testing.T) {
-	host, err := OpenHost(t.Context(), t.TempDir(), "unused")
+	host, err := OpenHost(t.Context(), t.TempDir(), false)
 	if err != nil {
 		t.Fatal(err)
 	}
 	seen := make(map[[sha256.Size]byte]string)
-	for _, provider := range host.builtins {
+	for _, provider := range host.Packages() {
 		for _, kind := range provider.Types {
 			name := provider.ID + "/" + kind.ID
 			if _, ok := host.ResourceIcon(provider.ID, kind.ID); !ok {
 				t.Errorf("%s has no registered icon", name)
 				continue
 			}
-			data, err := bundledResourceIcons.ReadFile(kind.Icon)
+			data, err := os.ReadFile(filepath.Join(provider.Source, kind.Icon))
 			if err != nil {
 				t.Errorf("%s: %v", name, err)
 				continue

@@ -1,5 +1,5 @@
 preview 1
-# Guide docs/current/task-center.md
+# Guide docs/current/documents/task-center.md
 
 screen active "Task Center · Active Work" size=1060x400 at=0,0
   rect window rect=0,0,1060,400 fill=role:window

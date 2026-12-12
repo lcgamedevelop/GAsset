@@ -2,7 +2,6 @@ package plugins
 
 import (
 	"context"
-	"embed"
 	"errors"
 	"fmt"
 	"io"
@@ -16,14 +15,11 @@ import (
 	"github.com/lcgamedevelop/GAsset/src/sdk"
 )
 
-//go:embed resource-icons
-var bundledResourceIcons embed.FS
-
 func (h *Host) ResourceIcon(providerID, typeID string) (media.IconArtwork, bool) {
 	h.mu.RLock()
 	defer h.mu.RUnlock()
 	for _, provider := range h.packages {
-		if provider.ID == providerID && provider.Enabled {
+		if provider.ID == providerID && provider.Active() {
 			icon, found := provider.resourceIcons[typeID]
 			return icon, found
 		}

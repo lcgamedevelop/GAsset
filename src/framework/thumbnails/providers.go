@@ -4,6 +4,8 @@ import (
 	"errors"
 	"slices"
 	"strings"
+
+	"github.com/lcgamedevelop/GAsset/src/sdk"
 )
 
 type Provider struct {
@@ -27,7 +29,7 @@ func (s *Service) Providers(extension string) ([]Provider, error) {
 	providers := make([]Provider, 0)
 	common, _, _ := s.CommonSettings()
 	for _, pkg := range s.providers.Packages() {
-		if !pkg.Enabled {
+		if !pkg.Active() {
 			continue
 		}
 		for _, kind := range pkg.Types {
@@ -36,7 +38,7 @@ func (s *Service) Providers(extension string) ([]Provider, error) {
 			}
 			available := kind.Renderer != "" && slices.Contains(pkg.Actions, "inspect")
 			for _, capability := range pkg.Capabilities {
-				if capability.ID == "preview" && (len(capability.Types) == 0 || slices.Contains(capability.Types, kind.ID)) {
+				if (capability.ID == "preview" || capability.ID == sdk.ThumbnailCapability) && (len(capability.Types) == 0 || slices.Contains(capability.Types, kind.ID)) {
 					available = true
 					break
 				}

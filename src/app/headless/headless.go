@@ -11,6 +11,7 @@ import (
 	"github.com/lcgamedevelop/GAsset/src/framework/documents"
 	"github.com/lcgamedevelop/GAsset/src/framework/host"
 	"github.com/lcgamedevelop/GAsset/src/framework/library"
+	"github.com/lcgamedevelop/GAsset/src/framework/plugins"
 	"github.com/lcgamedevelop/GAsset/src/plugins/builtin"
 )
 
@@ -27,22 +28,30 @@ type Options struct {
 	Administration bool
 	AllowHTTP      bool
 	SFTPConfig     string
+	SafeMode       bool
+	Startup        *host.Startup
 }
 
 type Readiness struct {
-	Endpoint          string `json:"url"`
-	ServerID          string `json:"server_id"`
-	StartupID         string `json:"startup_id"`
-	WorkspaceID       string `json:"workspace_id,omitempty"`
-	WorkspaceEndpoint string `json:"workspace_url,omitempty"`
+	Endpoint          string                 `json:"url"`
+	ServerID          string                 `json:"server_id"`
+	StartupID         string                 `json:"startup_id"`
+	WorkspaceID       string                 `json:"workspace_id,omitempty"`
+	WorkspaceEndpoint string                 `json:"workspace_url,omitempty"`
+	PluginStartup     *plugins.StartupReport `json:"plugin_startup,omitempty"`
 }
 
 func Run(ctx context.Context, options Options, compilers documents.Compilers) (err error) {
-	executable, err := os.Executable()
-	if err != nil {
-		return err
+	var core *host.Runtime
+	if options.Startup != nil {
+		core, err = host.OpenPrepared(ctx, options.StateDir, compilers, *options.Startup)
+	} else {
+		var executable string
+		executable, err = os.Executable()
+		if err == nil {
+			core, err = host.Open(ctx, options.StateDir, executable, compilers, options.SafeMode)
+		}
 	}
-	core, err := host.Open(ctx, options.StateDir, executable, compilers)
 	if err != nil {
 		return err
 	}
@@ -134,6 +143,9 @@ func Run(ctx context.Context, options Options, compilers documents.Compilers) (e
 		err = errors.Join(err, server.Close())
 	}()
 	notice := Readiness{Endpoint: server.Grant.Endpoint, ServerID: serverID, StartupID: server.StartupID, WorkspaceID: id}
+	if startup := core.Providers.StartupReport(); startup.HasNotice() {
+		notice.PluginStartup = &startup
+	}
 	if id != "" {
 		notice.WorkspaceEndpoint = server.WorkspaceEndpoint(id)
 	}

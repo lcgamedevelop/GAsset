@@ -9,6 +9,8 @@ import (
 	"strings"
 	"time"
 	"unicode/utf8"
+
+	"github.com/lcgamedevelop/GAsset/src/sdk"
 )
 
 // The workspace endpoint has a 512 KiB response limit. The tool result is
@@ -42,6 +44,7 @@ func (p Projects) Discover(ctx context.Context, after *DiscoveryCursor) (Discove
 		return DiscoveryPage{}, err
 	}
 	defer done()
+	marker := p.driver().marker()
 
 	roots := p.Session.Workspace.Roots
 	var start int
@@ -98,7 +101,7 @@ func (p Projects) Discover(ctx context.Context, after *DiscoveryCursor) (Discove
 			}
 			if previous != "" && discoveryPathKey(relative) <= previousKey {
 				if walkErr == nil && entry.IsDir() && relative != "." &&
-					(entry.Name() == ".git" || relative != previous && !strings.HasPrefix(previous, relative+"/")) {
+					(repositoryMetadata(entry.Name()) || relative != previous && !strings.HasPrefix(previous, relative+"/")) {
 					return fs.SkipDir
 				}
 				return nil
@@ -121,10 +124,13 @@ func (p Projects) Discover(ctx context.Context, after *DiscoveryCursor) (Discove
 			if entry.IsDir() && relative != "." && mounts[absolute] {
 				return fs.SkipDir
 			}
-			if entry.Name() == ".git" && (entry.IsDir() || entry.Type().IsRegular()) {
+			if entry.Name() == marker && (entry.IsDir() || marker == ".git" && entry.Type().IsRegular()) {
 				folder, err := p.resolveMountedFolder(ctx, "", filepath.Dir(absolute))
 				if err == nil && folder.RootID == root.ID {
 					candidate, err := p.inspectWorktree(ctx, folder)
+					if err == sdk.SvnClientUnavailable {
+						return err
+					}
 					if err == nil && !seen[candidate.Identity] {
 						found := Discovered{Candidate: candidate, Registered: registered[candidate.Identity]}
 						data, err := json.Marshal(found)
@@ -145,7 +151,7 @@ func (p Projects) Discover(ctx context.Context, after *DiscoveryCursor) (Discove
 			last = DiscoveryCursor{
 				RootID: root.ID, Entry: relative, Generation: p.Generation, WorkspaceGeneration: p.Session.Generation,
 			}
-			if entry.IsDir() && entry.Name() == ".git" {
+			if entry.IsDir() && repositoryMetadata(entry.Name()) {
 				return fs.SkipDir
 			}
 			return nil
@@ -160,6 +166,8 @@ func (p Projects) Discover(ctx context.Context, after *DiscoveryCursor) (Discove
 	}
 	return result, p.ready(ctx)
 }
+
+func repositoryMetadata(name string) bool { return name == ".git" || name == ".svn" }
 
 // WalkDir visits one component at a time. A separator ordered before filename
 // characters keeps a directory's descendants ahead of later siblings.

@@ -62,14 +62,14 @@ func (value CommonSettings) normalize() (CommonSettings, error) {
 	return value, nil
 }
 
-func (value CommonSettings) bounds(requested int) int {
+func (value CommonSettings) bounds() int {
 	switch value.SizeMode {
 	case "Small":
 		return 128
 	case "Large":
 		return 256
 	default:
-		return requested
+		return 256
 	}
 }
 

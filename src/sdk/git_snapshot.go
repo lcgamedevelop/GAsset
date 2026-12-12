@@ -22,6 +22,7 @@ type GitCaptureRequest struct {
 type GitSnapshotVersion struct {
 	Kind     string `json:"kind"`
 	Revision string `json:"revision,omitempty"`
+	Scope    string `json:"scope,omitempty"`
 }
 
 type GitSnapshotSide struct {
@@ -31,8 +32,9 @@ type GitSnapshotSide struct {
 }
 
 type GitComparisonPair struct {
-	Before GitSnapshotSide `json:"before"`
-	After  GitSnapshotSide `json:"after"`
+	Before     GitSnapshotSide `json:"before"`
+	After      GitSnapshotSide `json:"after"`
+	Properties string          `json:"properties,omitempty"`
 }
 
 type GitComparisonAssetRequest struct {
@@ -43,6 +45,7 @@ type GitComparisonAssetRequest struct {
 	Destination    string             `json:"destination,omitempty"`
 	Limit          int                `json:"limit"`
 	ExpectedObject string             `json:"expected_object,omitempty"`
+	SVN            *SvnRequest        `json:"svn,omitempty"`
 }
 
 type GitComparisonAsset struct {

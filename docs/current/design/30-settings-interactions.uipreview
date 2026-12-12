@@ -5,7 +5,7 @@ screen settings-search-control "Settings Search · Jump to Control" size=1920x10
   rect background rect=0,0,1920,1080 fill=role:window
   rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
   icon settings.back.icon rect=19,14,15,15 name=back color=role:text
-  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=role:text
+  text settings.back.text rect=39,10,80,23 value="Back to files" fontSize=13 color=role:text
   rect settings.sidebar-top rect=7,47,192,1 fill=role:divider
   text settings.pane-heading rect=8,59,120,24 value="Settings" fontSize=13 color=role:text fontRole=medium
   rect settings.search.outline rect=8,78,191,28 fill=role:control_border radius=4
@@ -99,7 +99,7 @@ screen settings-draft-leave "Plugin Settings · Leave with Draft Changes" size=1
   rect background rect=0,0,1920,1080 fill=role:window
   rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
   icon settings.back.icon rect=19,14,15,15 name=back color=role:text
-  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=role:text
+  text settings.back.text rect=39,10,80,23 value="Back to files" fontSize=13 color=role:text
   rect settings.sidebar-top rect=7,47,192,1 fill=role:divider
   text settings.pane-heading rect=8,59,120,24 value="Settings" fontSize=13 color=role:text fontRole=medium
   rect settings.search.outline rect=8,78,191,28 fill=role:control_border radius=4
@@ -213,7 +213,7 @@ screen settings-draft-leave "Plugin Settings · Leave with Draft Changes" size=1
   text polish.draft.keep.value rect=868,591,92,24 value="Keep editing" color=role:text fontSize=13 alignment=center
   rect polish.draft.discard.outline rect=974,584,104,30 fill=role:control_border radius=4
   rect polish.draft.discard.inside rect=975,585,102,28 fill=role:surface radius=3
-  text polish.draft.discard.value rect=980,591,92,24 value="Discard changes" color=role:text fontSize=13 alignment=center
+  text polish.draft.discard.value rect=974,587,104,24 value="Discard changes" color=role:text fontSize=13 alignment=center
   rect polish.draft.save.outline rect=1086,584,136,30 fill=role:action radius=4
   text polish.draft.save.value rect=1092,591,124,24 value="Save and continue" color=role:action_text fontSize=13 alignment=center
 
@@ -221,7 +221,7 @@ screen workspace-mount-roots "Settings · Manage Mounted Folders" size=1920x1080
   rect background rect=0,0,1920,1080 fill=role:window
   rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
   icon settings.back.icon rect=19,14,15,15 name=back color=role:text
-  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=role:text
+  text settings.back.text rect=39,10,80,23 value="Back to files" fontSize=13 color=role:text
   rect settings.sidebar-top rect=7,47,192,1 fill=role:divider
   text settings.pane-heading rect=8,59,120,24 value="Settings" fontSize=13 color=role:text fontRole=medium
   rect settings.search.outline rect=8,78,191,28 fill=role:control_border radius=4
@@ -325,7 +325,7 @@ screen resource-task-target "Resource Tasks · Inspect a Mount" size=1920x1080 a
   rect background rect=0,0,1920,1080 fill=role:window
   rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
   icon settings.back.icon rect=19,14,15,15 name=back color=role:text
-  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=role:text
+  text settings.back.text rect=39,10,80,23 value="Back to files" fontSize=13 color=role:text
   rect settings.sidebar-top rect=7,47,192,1 fill=role:divider
   text settings.pane-heading rect=8,59,120,24 value="Settings" fontSize=13 color=role:text fontRole=medium
   rect settings.search.outline rect=8,78,191,28 fill=role:control_border radius=4

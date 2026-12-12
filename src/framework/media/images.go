@@ -69,7 +69,7 @@ func ThumbnailWithin(data []byte, bounds int, maxPixels int64) ([]byte, error) {
 		if err != nil {
 			return nil, err
 		}
-		return encodeThumbnail(icon, bounds)
+		return EncodeThumbnail(icon, bounds)
 	}
 	config, _, err := Dimensions(bytes.NewReader(data))
 	if err != nil {
@@ -82,10 +82,10 @@ func ThumbnailWithin(data []byte, bounds int, maxPixels int64) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	return encodeThumbnail(source, bounds)
+	return EncodeThumbnail(source, bounds)
 }
 
-func encodeThumbnail(source image.Image, bounds int) ([]byte, error) {
+func EncodeThumbnail(source image.Image, bounds int) ([]byte, error) {
 	width, height := source.Bounds().Dx(), source.Bounds().Dy()
 	scale := min(1, float64(bounds)/float64(max(width, height)))
 	pixels := image.NewNRGBA(image.Rect(0, 0, max(1, int(float64(width)*scale)), max(1, int(float64(height)*scale))))

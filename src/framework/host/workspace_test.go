@@ -10,13 +10,11 @@ import (
 )
 
 func TestCloseWorkspaceDrainsAndReopensRegisteredSession(t *testing.T) {
-	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
-	defer cancel()
 	executable, err := os.Executable()
 	if err != nil {
 		t.Fatal(err)
 	}
-	runtime, err := Open(ctx, t.TempDir(), executable, documents.Compilers{})
+	runtime, err := Open(t.Context(), t.TempDir(), executable, documents.Compilers{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -25,6 +23,8 @@ func TestCloseWorkspaceDrainsAndReopensRegisteredSession(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
+	defer cancel()
 	first, err := runtime.Session(ctx, workspace.ID, nil)
 	if err != nil {
 		t.Fatal(err)

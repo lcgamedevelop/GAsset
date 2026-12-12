@@ -2,7 +2,9 @@ package desktop
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"slices"
 	"time"
 
 	"github.com/egoist/mygo/ui"
@@ -29,6 +31,18 @@ type gitRegistrationDiscovery struct {
 	selected     map[string]bool
 	unreadable   int
 	list         ui.ListState
+	problems     map[gitproject.Backend]string
+}
+
+func versionControlBackendName(backend gitproject.Backend) string {
+	if backend == gitproject.SVN {
+		return "SVN"
+	}
+	return "Git"
+}
+
+func registrationKey(candidate gitproject.Candidate) string {
+	return string(candidate.Backend) + ":" + candidate.Identity
 }
 
 func (d *Desktop) gitWorkspaceName(scope gitScope) string {
@@ -56,17 +70,22 @@ func (d *Desktop) gitProjectsPage(c *ui.Context, width, headerHeight, gap float3
 			})
 			d.iconRow(c.Key("git-add"), gitLabel(c, "add_project"), "plus", false, false).
 				Height(28).Padding(0, 8).Radius(4).Border(1, colors.divider).Shrink(0).
-				Disabled(d.git.scope.ReadOnly).OnClick(d.addGitProject)
-			d.settingsActionIcon(c.Key("git-refresh"), "refresh", gitLabel(c, "refresh_page")).Shrink(0).OnClick(d.loadGitProjects)
+				Disabled(d.git.scope.ReadOnly && !d.git.scope.svn.register).OnClick(d.addGitProject)
 		})
+		if d.git.scope.ReadOnly && !d.git.scope.svn.register {
+			ui.Text(c, gitLabel(c, "readonly")).Padding(2, 8).TextColor(colors.muted)
+		}
 		workspaceFrame(c, ui.Column(c)).FillWidth().Grow(1).Children(func() {
 			if len(d.git.list.Repositories) == 0 {
 				ui.Column(c).Fill().MinHeight(0).Center().Padding(8).Gap(6).Children(func() {
 					message := gitLabel(c, "empty_projects")
 					if d.git.busy {
 						message = gitLabel(c, "reading")
-					} else if d.git.message != "" {
+					} else if d.git.message != "" || d.git.svn.problem != "" {
 						message = gitError(c, d.git.message, false)
+						if message == "" {
+							message = "SVN · " + gitError(c, d.git.svn.problem, false)
+						}
 						ui.Button(c, gitLabel(c, "retry")).OnClick(d.loadGitProjects)
 					}
 					ui.Text(c, message).Wrap().TextColor(colors.muted)
@@ -79,6 +98,7 @@ func (d *Desktop) gitProjectsPage(c *ui.Context, width, headerHeight, gap float3
 				Children(func() {
 					ui.Text(c, gitLabel(c, "project_name")).Width(nameWidth).Padding(0, 6).Shrink(0).SingleLine().
 						FontWeight(600).TextColor(colors.muted)
+					ui.Text(c, gitLabel(c, "backend")).Width(62).Shrink(0).SingleLine().FontWeight(600).TextColor(colors.muted)
 					ui.Text(c, gitLabel(c, "repository_root")).Grow(1).MinWidth(0).SingleLine().
 						FontWeight(600).TextColor(colors.muted)
 				})
@@ -89,6 +109,9 @@ func (d *Desktop) gitProjectsPage(c *ui.Context, width, headerHeight, gap float3
 			})
 			if d.git.message != "" {
 				ui.Text(c, gitError(c, d.git.message, false)).Padding(8).Wrap()
+			}
+			if d.git.svn.problem != "" {
+				ui.Text(c, "SVN · "+gitError(c, d.git.svn.problem, false)).Padding(8).Wrap()
 			}
 		})
 	})
@@ -110,18 +133,27 @@ func (d *Desktop) gitProjectRow(c *ui.Context, repository gitproject.Registered,
 		shellRowWithIcon(c.Key("git-open-project"), repository.Name, selected, nameInk, func() { d.applicationIcon(c, "git", 16) }).
 			Width(nameWidth).MinWidth(0).Shrink(1).Clip().Radius(4).Tooltip(repository.Name).
 			DimDisabled(false).Disabled(d.git.busy || !repository.Available).OnClick(func() { d.openGitRepository(repository) })
-		ui.Text(c, repository.RelativePath).SingleLine().Grow(1).MinWidth(0).TextColor(pathInk).Tooltip(repository.RelativePath)
+		ui.Text(c, versionControlBackendName(repository.Backend)).Width(62).Shrink(0).SingleLine().TextColor(pathInk)
+		location := repository.RootPath
+		if location == "" {
+			location = repository.RelativePath
+		}
+		ui.Text(c, location).SingleLine().Grow(1).MinWidth(0).TextColor(pathInk).Tooltip(location)
 		if !repository.Available {
 			message := gitError(c, repository.Error, false)
 			ui.Text(c, message).SingleLine().MinWidth(0).Shrink(1).TextColor(colors.muted).Tooltip(message)
 			diagramTextButton(c, "git-retry", gitLabel(c, "retry"), d.git.busy).OnClick(d.loadGitProjects)
 		}
 		actions := fmt.Sprintf(gitLabel(c, "project_actions"), repository.Name)
+		readOnly := d.git.scope.ReadOnly
+		if repository.Backend == gitproject.SVN {
+			readOnly = !d.git.scope.svn.remove
+		}
 		shellRow(c.Key("git-project-menu"), "…", nil, false).Size(28, 28).Shrink(0).Justify(ui.Center).
-			Label(actions).Tooltip(actions).Disabled(d.git.busy || d.git.scope.ReadOnly).
+			Label(actions).Tooltip(actions).Disabled(d.git.busy || readOnly).
 			PopoverMenuButton(func(menu *ui.Menu) {
 				if menu.Item(gitLabel(c, "remove_project")).ID("remove").Chosen() {
-					d.removeGitRepository(repository.ID)
+					d.removeGitRepository(repository)
 				}
 			})
 	})
@@ -147,10 +179,10 @@ func (d *Desktop) gitDirectoryCommand(pane *browser, root, relative string) func
 
 func (d *Desktop) addGitProject() {
 	scope := d.git.scope
-	if !d.git.show || !scope.assigned() || scope.ReadOnly || d.closing || d.git.registration != nil && d.git.registration.saving {
+	if !d.git.show || !scope.assigned() || scope.ReadOnly && !scope.svn.register || d.closing || d.git.registration != nil && d.git.registration.saving {
 		return
 	}
-	if scope.Session != nil || scope.BatchRegistration {
+	if scope.Session != nil || scope.BatchRegistration || scope.svn.batch {
 		d.closeGitRegistration()
 		draft := &gitRegistration{
 			scope: scope, workspace: d.gitWorkspaceName(scope), open: true,
@@ -174,11 +206,12 @@ func (d *Desktop) beginGitRegistration(session *library.Session, root, path stri
 	if workspace, ok := d.workspaceByID(session.Workspace.ID); ok {
 		name = workspace.Name
 	}
-	d.beginGitScopeRegistration(gitScope{mcpTarget: mcpTarget{Session: session}, Generation: owner.Generation}, name, root, path)
+	d.beginGitScopeRegistration(gitScope{mcpTarget: mcpTarget{Session: session}, Generation: owner.Generation,
+		svn: localSVNCapabilities(owner.Actions)}, name, root, path)
 }
 
 func (d *Desktop) beginGitScopeRegistration(scope gitScope, name, root, path string) {
-	if scope.ReadOnly || root == "" || d.git.registration != nil && d.git.registration.saving {
+	if scope.ReadOnly && !scope.svn.register || root == "" || d.git.registration != nil && d.git.registration.saving {
 		return
 	}
 	d.closeGitRegistration()
@@ -188,6 +221,9 @@ func (d *Desktop) beginGitScopeRegistration(scope gitScope, name, root, path str
 	draft := &gitRegistration{
 		scope:     scope,
 		workspace: name, root: root, path: path, open: true,
+	}
+	if scope.svn.register {
+		draft.discovery = &gitRegistrationDiscovery{selected: make(map[string]bool)}
 	}
 	d.git.registration = draft
 	d.loadGitRegistration(draft)
@@ -215,11 +251,12 @@ func (d *Desktop) loadGitRegistration(draft *gitRegistration) {
 		defer cancel()
 		var candidate gitproject.Candidate
 		var page gitproject.DiscoveryPage
+		var problems map[gitproject.Backend]string
 		client, closeClient, err := scope.connect(ctx, d.localMCP)
 		defer closeClient()
 		if err == nil {
 			if discovery != nil {
-				page, err = client.Discover(ctx)
+				page, problems = discoverVersionControl(ctx, client, scope, root, path)
 			} else {
 				inspectCtx, stop := context.WithTimeout(ctx, 10*time.Second)
 				candidate, err = client.Inspect(inspectCtx, root, path)
@@ -236,14 +273,55 @@ func (d *Desktop) loadGitRegistration(draft *gitRegistration) {
 			} else if discovery != nil {
 				selected := make(map[string]bool)
 				for _, repository := range page.Repositories {
-					if !repository.Registered && discovery.selected[repository.Identity] {
-						selected[repository.Identity] = true
+					key := registrationKey(repository.Candidate)
+					if !repository.Registered && (discovery.selected[key] || root != "" && len(page.Repositories) == 1) {
+						selected[key] = true
 					}
 				}
 				discovery.repositories, discovery.selected, discovery.unreadable = page.Repositories, selected, page.Unreadable
+				discovery.problems = problems
 			}
 		})
 	}()
+}
+
+func discoverVersionControl(ctx context.Context, client gitproject.Client, scope gitScope, root, path string) (gitproject.DiscoveryPage, map[gitproject.Backend]string) {
+	var result gitproject.DiscoveryPage
+	problems := make(map[gitproject.Backend]string)
+	for _, backend := range []gitproject.Backend{gitproject.Git, gitproject.SVN} {
+		if backend == gitproject.SVN && !(root != "" && scope.svn.register || root == "" && scope.svn.batch) ||
+			backend == gitproject.Git && (scope.ReadOnly || root == "" && scope.Session == nil && !scope.BatchRegistration) {
+			continue
+		}
+		client.Backend = backend
+		if root == "" {
+			page, err := client.Discover(ctx)
+			if err != nil {
+				problems[backend] = err.Error()
+				continue
+			}
+			result.Repositories = append(result.Repositories, page.Repositories...)
+			result.Unreadable += page.Unreadable
+			continue
+		}
+		candidate, err := client.Inspect(ctx, root, path)
+		if errors.Is(err, gitproject.ErrNotRepository) {
+			continue
+		}
+		if err != nil {
+			problems[backend] = err.Error()
+			continue
+		}
+		saved, err := client.List(ctx)
+		if err != nil {
+			problems[backend] = err.Error()
+		}
+		registered := slices.ContainsFunc(saved.Repositories, func(project gitproject.Registered) bool {
+			return project.Identity == candidate.Identity
+		})
+		result.Repositories = append(result.Repositories, gitproject.Discovered{Candidate: candidate, Registered: registered})
+	}
+	return result, problems
 }
 
 func (draft *gitRegistration) selectionCount() int {
@@ -257,7 +335,8 @@ func (draft *gitRegistration) selectionCount() int {
 }
 
 func (d *Desktop) saveGitRegistration(draft *gitRegistration) {
-	if draft.saving || draft.checking || draft.selectionCount() == 0 || draft.problem != "" {
+	if draft.saving || draft.checking || draft.selectionCount() == 0 ||
+		draft.discovery == nil && draft.problem != "" {
 		return
 	}
 	draft.saving = true
@@ -266,7 +345,7 @@ func (d *Desktop) saveGitRegistration(draft *gitRegistration) {
 	if discovery := draft.discovery; discovery != nil {
 		selected = make([]gitproject.Candidate, 0, len(discovery.selected))
 		for _, repository := range discovery.repositories {
-			if discovery.selected[repository.Identity] {
+			if discovery.selected[registrationKey(repository.Candidate)] {
 				selected = append(selected, repository.Candidate)
 			}
 		}
@@ -276,9 +355,35 @@ func (d *Desktop) saveGitRegistration(draft *gitRegistration) {
 		defer cancel()
 		client, closeClient, err := draft.scope.connect(ctx, d.localMCP)
 		defer closeClient()
+		added := make(map[string]bool)
 		if err == nil {
 			if selected != nil {
-				_, err = client.RegisterMany(ctx, selected)
+				for _, backend := range []gitproject.Backend{gitproject.Git, gitproject.SVN} {
+					client.Backend = backend
+					group := make([]gitproject.Candidate, 0, len(selected))
+					for _, candidate := range selected {
+						if candidate.Backend == backend {
+							group = append(group, candidate)
+						}
+					}
+					if len(group) == 0 {
+						continue
+					}
+					var failure error
+					if draft.root != "" && len(group) == 1 {
+						candidate := group[0]
+						_, failure = client.Register(ctx, candidate.RootID, candidate.RelativePath, candidate)
+					} else {
+						_, failure = client.RegisterMany(ctx, group)
+					}
+					if failure != nil {
+						err = errors.Join(err, failure)
+						continue
+					}
+					for _, candidate := range group {
+						added[registrationKey(candidate)] = true
+					}
+				}
 			} else {
 				_, err = client.Register(ctx, expected.RootID, expected.RelativePath, expected)
 			}
@@ -290,6 +395,19 @@ func (d *Desktop) saveGitRegistration(draft *gitRegistration) {
 			draft.saving = false
 			if err != nil {
 				draft.problem = err.Error()
+				if discovery := draft.discovery; discovery != nil {
+					for i := range discovery.repositories {
+						repository := &discovery.repositories[i]
+						key := registrationKey(repository.Candidate)
+						if added[key] {
+							repository.Registered = true
+							delete(discovery.selected, key)
+						}
+					}
+					if len(added) > 0 && d.git.show && d.git.scope == draft.scope {
+						d.loadGitProjects()
+					}
+				}
 				return
 			}
 			d.closeGitRegistration()
@@ -321,6 +439,14 @@ func (d *Desktop) gitRegistrationDialog(c *ui.Context) {
 			gitRegistrationValue(c, gitLabel(c, "workspace"), draft.workspace)
 			if draft.discovery != nil {
 				gitDiscoveryList(c, draft)
+				if len(draft.discovery.problems) != 0 {
+					label := "retry_discovery"
+					if draft.root != "" {
+						label = "retry_inspection"
+					}
+					ui.Button(c.Key("git-retry-scan"), gitLabel(c, label)).Disabled(draft.saving || draft.checking).
+						OnClick(func() { d.loadGitRegistration(draft) })
+				}
 			} else if draft.checking {
 				ui.Text(c, gitLabel(c, "inspecting")).TextColor(colors.muted)
 			} else if draft.candidate.Identity != "" {
@@ -350,7 +476,7 @@ func (d *Desktop) gitRegistrationDialog(c *ui.Context) {
 				ui.Spacer(c)
 				ui.Button(c.Key("git-cancel-registration"), gitLabel(c, "cancel")).Disabled(draft.saving).OnClick(d.closeGitRegistration)
 				ui.PrimaryButton(c.Key("git-confirm-add"), gitLabel(c, "add")).
-					Disabled(draft.saving || draft.checking || draft.selectionCount() == 0 || draft.problem != "").
+					Disabled(draft.saving || draft.checking || draft.selectionCount() == 0 || draft.discovery == nil && draft.problem != "").
 					OnClick(func() { d.saveGitRegistration(draft) })
 			})
 		})
@@ -386,24 +512,26 @@ func gitDiscoveryList(c *ui.Context, draft *gitRegistration) {
 		_, height := c.Size()
 		rowHeight := max(50, c.Theme().FontSize*2+18)
 		discovery.list.RowHeight = rowHeight
-		discovery.list.Key = func(index int) any { return discovery.repositories[index].Identity }
+		discovery.list.Key = func(index int) any { return registrationKey(discovery.repositories[index].Candidate) }
 		ui.List(c.Key("git-discovered-worktrees"), &discovery.list, len(discovery.repositories), func(index int) {
 			repository := discovery.repositories[index]
-			checked := repository.Registered || discovery.selected[repository.Identity]
-			ui.Column(c.Key(repository.Identity)).Height(rowHeight).FillWidth().Padding(3, 10).
+			key := registrationKey(repository.Candidate)
+			checked := repository.Registered || discovery.selected[key]
+			ui.Column(c.Key(key)).Height(rowHeight).FillWidth().Padding(3, 10).
 				Justify(ui.Center).BorderWidth(0, 0, 1, 0).BorderColor(colors.divider).Children(func() {
 				ui.Row(c).FillWidth().MinWidth(0).Gap(8).AlignItems(ui.Center).Children(func() {
 					ui.Checkbox(c.Key("git-pick-worktree"), &checked, repository.Name).Grow(1).MinWidth(0).
 						Tooltip(repository.Name).Disabled(repository.Registered || draft.saving).OnClick(func() {
 						if checked {
-							discovery.selected[repository.Identity] = true
+							discovery.selected[key] = true
 						} else {
-							delete(discovery.selected, repository.Identity)
+							delete(discovery.selected, key)
 						}
 						if draft.problem == string(gitproject.ErrSelectionTooLarge) {
 							draft.problem = ""
 						}
 					})
+					ui.Text(c, versionControlBackendName(repository.Backend)).SingleLine().TextColor(colors.muted)
 					if repository.Registered {
 						ui.Text(c, gitLabel(c, "registered_project")).SingleLine().TextColor(colors.muted)
 					}
@@ -416,6 +544,13 @@ func gitDiscoveryList(c *ui.Context, draft *gitRegistration) {
 	}
 	if discovery.unreadable > 0 {
 		ui.Text(c, fmt.Sprintf(gitLabel(c, "unreadable_directories"), discovery.unreadable)).Wrap().TextColor(colors.muted)
+	}
+	for _, backend := range []gitproject.Backend{gitproject.Git, gitproject.SVN} {
+		if problem := discovery.problems[backend]; problem != "" {
+			ui.Row(c.Key(string(backend))).Gap(6).AlignItems(ui.Center).Children(func() {
+				ui.Text(c, versionControlBackendName(backend)+" · "+gitError(c, problem, true)).Wrap().Grow(1)
+			})
+		}
 	}
 }
 

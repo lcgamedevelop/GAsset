@@ -2,40 +2,48 @@ import { createHash } from "node:crypto";
 import { execFile } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
-import { basename, dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { basename, dirname, join } from "node:path";
 import { promisify } from "node:util";
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const exec = promisify(execFile);
-const download = await exec("go", ["mod", "download", "-json", "github.com/egoist/mygo"], {
-    cwd: root, windowsHide: true
-});
-const { Dir: moduleDirectory } = JSON.parse(download.stdout);
-const goos = process.env.GOOS || ({ win32: "windows", darwin: "darwin", linux: "linux" })[process.platform];
-const goarch = process.env.GOARCH || ({ x64: "amd64", arm64: "arm64" })[process.arch];
-const target = goos + "-" + goarch;
 const userCache = process.platform === "win32" ? process.env.LOCALAPPDATA :
     process.platform === "darwin" ? join(homedir(), "Library/Caches") : process.env.XDG_CACHE_HOME || join(homedir(), ".cache");
-const directory = join(root, "src/app/runtimeassets/payload", target);
+export async function runtimeLibraries(root, target, env) {
+    const { stdout } = await exec("go", ["mod", "download", "-json", "github.com/egoist/mygo"], {
+        cwd: root, env, windowsHide: true,
+    });
+    const { Dir: moduleDirectory } = JSON.parse(stdout);
+    const manifests = {
+        sqlite: ["Sqlitecore", "plugins/sqlite/internal/sqlitecore/mygo-plugin.json"],
+        terminal: ["libghostty-vt", "plugins/terminal/mygo-plugin.json"],
+    };
+    const entries = await Promise.all(Object.entries(manifests).map(async ([id, [name, path]]) => {
+        const manifest = JSON.parse(await readFile(join(moduleDirectory, path), "utf8"));
+        const library = manifest.libraries.find(item => item.name === name)?.files[target];
+        if (!library) throw new Error(`The pinned ${name} runtime does not support ${target}`);
+        return [id, library];
+    }));
+    return Object.fromEntries(entries);
+}
 
-await Promise.all([
-    prepareRuntime("Sqlitecore", "plugins/sqlite/internal/sqlitecore/mygo-plugin.json", true),
-    prepareRuntime("libghostty-vt", "plugins/terminal/mygo-plugin.json", goos === "windows"),
-]);
+export async function prepareRuntime(root, target, channel, directory, env) {
+    await mkdir(directory, { recursive: true });
+    const libraries = await runtimeLibraries(root, target, env);
+    const files = await Promise.all(Object.entries(libraries).map(async ([id, library]) => {
+        await copyRuntime(library, directory);
+        return [id, { name: library.name, sha256: library.sha256 }];
+    }));
+    const metadata = { layout_version: 1, target, channel, files: Object.fromEntries(files) };
+    await writeFile(join(directory, "runtime.json"), JSON.stringify(metadata, null, 2) + "\n");
+}
 
-async function prepareRuntime(name, manifestPath, embed) {
-    const manifest = JSON.parse(await readFile(join(moduleDirectory, manifestPath), "utf8"));
-    const library = manifest.libraries.find(item => item.name === name)?.files[target];
-    if (!library) throw new Error("The pinned " + name + " runtime does not support " + target);
-    const destination = join(directory, library.name);
+async function copyRuntime(library, directory) {
     const cached = join(userCache, "mygo/natives", library.sha256, library.name);
-    const staged = embed ? await validRuntime(destination, library.sha256) : null;
     const shared = await validRuntime(cached, library.sha256);
-    const bytes = staged ?? shared ?? await downloadRuntime(library);
+    const bytes = shared ?? await downloadRuntime(library);
 
     if (!shared) await storeRuntime(cached, bytes);
-    if (embed && !staged) await storeRuntime(destination, bytes);
+    await writeFile(join(directory, library.name), bytes, { mode: 0o755 });
 }
 
 function matches(bytes, digest) {

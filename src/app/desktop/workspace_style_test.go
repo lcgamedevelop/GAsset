@@ -84,7 +84,7 @@ func TestGitWorkspaceKeepsBackAndProjectActionsAtTerminalMinimum(t *testing.T) {
 			t.Errorf("%q should fit before the terminal: control %+v, terminal %+v", label, control, dock)
 		}
 	}
-	for _, label := range []string{"Back to Git projects", "Review staged files and commit", "Stage"} {
+	for _, label := range []string{"Back to version control projects", "Stage"} {
 		beforeTerminal(label, false)
 	}
 	font, d.status = 22, "Workspace status"
@@ -98,20 +98,30 @@ func TestGitWorkspaceKeepsBackAndProjectActionsAtTerminalMinimum(t *testing.T) {
 	d.status = ""
 	d.terminal.position, d.terminal.rightShare = preferences.TerminalRight, 0.05
 	tester.Frame()
-	for _, label := range []string{"Back to Git projects", "Refresh Git data", "Review staged files and commit", "Commit history"} {
+	for _, label := range []string{"Back to version control projects", "Commit history"} {
 		beforeTerminal(label, true)
 	}
-	if !tester.HasText("Git projects") || !tester.HasText("Index → Worktree") {
+	for _, view := range []int{0, 1} {
+		d.git.view = view
+		tester.Frame()
+		if _, ok := tester.Access("Refresh Git data"); ok || hasExactGitCommitControl(tester) {
+			t.Fatalf("repository view %d exposes a toolbar refresh or commit", view)
+		}
+	}
+	d.git.view = 0
+	tester.Frame()
+
+	if !tester.HasText("Version Control") || !tester.HasText("Index → Worktree") {
 		t.Fatal("the repository must show the visible return label and diff comparison")
 	}
-	if err := tester.Click("Back to Git projects"); err != nil {
+	if err := tester.Click("Back to version control projects"); err != nil {
 		t.Fatal(err)
 	}
 	if d.git.repository.ID != "" {
 		t.Fatal("the Git Projects return button did not leave the repository")
 	}
 	actions := "Project actions for Unavailable project"
-	for _, label := range []string{"Add to Git projects", "Refresh Git data", "Retry", actions} {
+	for _, label := range []string{"Add projects", "Retry", actions} {
 		beforeTerminal(label, true)
 	}
 	if project, ok := tester.Access("Unavailable project"); !ok || !project.Disabled {
@@ -124,4 +134,9 @@ func TestGitWorkspaceKeepsBackAndProjectActionsAtTerminalMinimum(t *testing.T) {
 	if err := tester.Click(actions); err != nil || !tester.HasText("Remove registration") {
 		t.Fatalf("unavailable repository action menu did not open: %v", err)
 	}
+}
+
+func hasExactGitCommitControl(tester *ui.Tester) bool {
+	_, ok := tester.AccessByRole(ui.RoleButton, "Commit")
+	return ok
 }

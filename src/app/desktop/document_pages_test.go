@@ -12,7 +12,7 @@ import (
 )
 
 func TestFeatureSwitchRetainsFolderModeAndFilePane(t *testing.T) {
-	providers, err := plugins.OpenHost(t.Context(), t.TempDir(), "")
+	providers, err := plugins.OpenHost(t.Context(), t.TempDir(), false)
 	if err != nil {
 		t.Fatal(err)
 	}

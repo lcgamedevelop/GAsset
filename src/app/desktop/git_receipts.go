@@ -56,10 +56,13 @@ func readGitOutcome(ctx context.Context, client gitproject.Client, id string) (s
 	if len(outcome.Result) != 0 {
 		data, err := json.Marshal(outcome.Result)
 		if err == nil && json.Unmarshal(data, &receipt) == nil {
+			if receipt.Effects == "failed" && receipt.Diagnostic != "" {
+				return receipt, receipt.Diagnostic
+			}
 			return receipt, outcome.Problem
 		}
 	}
-	if outcome.State == "admitted" || outcome.State == "unknown" {
+	if outcome.State == "admitted" || outcome.State == "unknown" || outcome.State == "failed" {
 		receipt.Effects = outcome.State
 	}
 	return receipt, outcome.Problem
@@ -74,11 +77,16 @@ func (d *Desktop) checkGitReceipt() {
 		receipt, problem := readGitOutcome(ctx, client, id)
 		return func() {
 			state := &d.git.write
-			state.outcome, state.problem = receipt, problem
-			if receipt.Effects == "committed" || receipt.Effects == "partial" {
-				state.open = false
-				d.loadGit()
+			state.problem = problem
+			if problem == "receipt_missing" {
+				state.pending = false
+			}
+			if receipt.Effects == "failed" {
+				state.stale = problem == string(gitproject.ErrVersionConflict) || problem == string(sdk.GitStaleOwner)
+			}
+			if state.acceptCommitReceipt(receipt, true) {
+				d.refreshAfterGitCommit(receipt)
 			}
 		}
-	})
+	}, func(err error) { d.git.write.problem = err.Error() })
 }

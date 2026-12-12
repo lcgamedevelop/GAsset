@@ -7,6 +7,17 @@ import (
 )
 
 func (d *Desktop) pluginIcon(c *ui.Context, id string, builtin bool) ui.Element {
+	if id == "files" {
+		id = plugins.ExplorerID
+	}
+	for _, provider := range d.pluginUI.packages {
+		if provider.ID == id && provider.Builtin == builtin && !provider.Displaced {
+			if artwork, ok := provider.NavigationIcon(); ok {
+				return drawIconArtwork(c, artwork, 16, c.Theme().TextMuted)
+			}
+			break
+		}
+	}
 	role := "settings.plugins"
 	if builtin {
 		if document, ok := documents.HistoryProvider(id); ok {
@@ -17,7 +28,7 @@ func (d *Desktop) pluginIcon(c *ui.Context, id string, builtin bool) ui.Element 
 			role = "file"
 		case "git":
 			role = "git"
-		case "image-thumbnails":
+		case "image-thumbnails", "production-media":
 			role = "image"
 		case "dcc":
 			role = "box"

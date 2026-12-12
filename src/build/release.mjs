@@ -3,10 +3,11 @@ import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
 import { copyFile, mkdir, mkdtemp, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
 import { basename, dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { parseArgs, promisify } from "node:util";
 import { gitAt, releaseNotes } from "./release-git.mjs";
-import { desktopTargets, downloadName, isNewerStableTag, normalizeReleaseNotes, publishedAssetsComplete, releaseProfile, repository, updateAssets, updateTag } from "./release-profile.mjs";
+import { desktopTargets, isNewerStableTag, publishedAssetsComplete, releaseComponents, releaseProfile, repository, updateTag } from "./release-profile.mjs";
+import { hostEntries, toolEnvironment } from "./component-build.mjs";
+import { officialRoster } from "./prepare-providers.mjs";
 
 const exec = promisify(execFile);
 const { positionals: [operation], values } = parseArgs({
@@ -16,7 +17,6 @@ const { positionals: [operation], values } = parseArgs({
         channel: { type: "string" },
         revision: { type: "string" },
         output: { type: "string" },
-        "signed-updates": { type: "boolean", default: false },
         "previous-release": { type: "string", default: "" },
         "published-tags": { type: "string" },
     },
@@ -33,12 +33,14 @@ const development = values.channel === "development";
 const devBuild = development ? process.env.GITHUB_RUN_NUMBER : undefined;
 const profile = releaseProfile(config, values.channel, devBuild);
 const tag = updateTag(profile);
-const receipt = { channel: profile.channel, version: profile.version, tag, revision, signed: values["signed-updates"] };
+const receipt = { channel: profile.channel, version: profile.version, tag, revision, layout_version: 1 };
 const notesName = "release-notes.md";
 const checksumsName = "SHA256SUMS";
 const receiptName = "release.json";
-const manualDownloads = ["LICENSE", "THIRD_PARTY_NOTICES.md", notesName, "install.sh",
-    ...desktopTargets.map(target => downloadName(profile, target))];
+const env = toolEnvironment();
+const roster = await officialRoster(root, desktopTargets[0], profile.channel, env);
+const components = releaseComponents(profile, roster.packages.map(entry => entry.id));
+const manualDownloads = ["LICENSE", "THIRD_PARTY_NOTICES.md", notesName, "install.sh", ...components.map(entry => entry.name)];
 
 if (operation === "assemble") {
     await assemble();
@@ -49,6 +51,7 @@ if (operation === "assemble") {
 
 async function assemble() {
     if (await git("rev-parse", "HEAD") !== revision) throw new Error("The source checkout does not match the candidate");
+    if (await git("status", "--porcelain", "--untracked-files=all")) throw new Error("Release source must match the selected revision without local edits");
     const publishedTags = values["published-tags"] === undefined ? undefined :
         (await readFile(values["published-tags"], "utf8")).trim().split(/\r?\n/);
     const notes = await releaseNotes(git, profile, revision, values["previous-release"], publishedTags);
@@ -63,12 +66,11 @@ async function assemble() {
         for (const file of ["LICENSE", "THIRD_PARTY_NOTICES.md"]) {
             await copyFile(join(root, file), join(downloads, file));
         }
-        for (const target of desktopTargets) {
-            await buildTarget(target, packages, downloads, notesPath);
-        }
-        const { sums } = await assetChecksums(downloads, notes);
+        await copyFile(join(root, "src/build/install-linux.sh"), join(downloads, "install.sh"));
+        for (const target of desktopTargets) await buildTarget(target, packages, downloads);
+        const { assets, sums } = await assetChecksums(downloads);
         await writeFile(join(downloads, checksumsName), sums);
-        await writeFile(join(downloads, receiptName), `${JSON.stringify(receipt, null, 2)}\n`);
+        await writeFile(join(downloads, receiptName), `${JSON.stringify({ ...receipt, artifacts: componentReceipts(assets) }, null, 2)}\n`);
         await rename(downloads, output);
         console.log(`Assembled ${desktopTargets.length} packages for ${tag} at ${revision}`);
     } finally {
@@ -76,12 +78,11 @@ async function assemble() {
     }
 }
 
-async function buildTarget(target, packages, downloads, notesPath) {
-    const args = [fileURLToPath(new URL("package.mjs", import.meta.url)), "--project", root, "--output", packages,
+async function buildTarget(target, packages, downloads) {
+    const args = [join(root, "src/build/package.mjs"), "--project", root, "--output", packages,
         "--channel", profile.channel, "--target", target];
     if (development) args.push("--dev-build", devBuild);
-    if (receipt.signed) args.push("--signed-updates", "--release-notes", notesPath);
-    const { stdout } = await exec(process.execPath, args, { cwd: root, maxBuffer: 16 << 20 });
+    const { stdout } = await exec(process.execPath, args, { cwd: root, env, maxBuffer: 16 << 20 });
     process.stdout.write(stdout);
 
     const directory = join(packages, target);
@@ -93,22 +94,21 @@ async function buildTarget(target, packages, downloads, notesPath) {
         if (!metadata.includes(`\tbuild\t${value}`)) throw new Error(`Unexpected ${target} binary: expected ${value}`);
     }
 
-    const download = downloadName(profile, target);
-    const destination = join(downloads, download);
-    if (platform === "windows") {
-        const folder = join(directory, profile.name);
-        await mkdir(folder);
-        await copyFile(join(directory, app), join(folder, app));
-        await exec("zip", ["-q", destination, `${profile.name}/${app}`], { cwd: directory });
-    } else if (platform === "darwin" && !receipt.signed) {
-        await exec("tar", ["-czf", destination, app], { cwd: directory });
-    } else {
-        await copyFile(join(directory, download), destination);
-        if (target === "linux-amd64") await copyFile(join(directory, "install.sh"), join(downloads, "install.sh"));
-    }
-    if (receipt.signed) {
-        for (const file of await updateAssets(directory, target, profile)) {
-            if (file !== download) await copyFile(join(directory, file), join(downloads, file));
+    for (const asset of components.filter(entry => entry.target === target)) {
+        const destination = join(downloads, asset.name);
+        switch (asset.component) {
+        case "host":
+            if (platform === "windows") {
+                await copyFile(join(directory, executable), destination);
+            } else {
+                await exec("tar", ["-czf", destination, ...hostEntries(profile, target)], { cwd: directory });
+            }
+            break;
+        case "plugin":
+            await copyFile(join(directory, "plugins", asset.name), destination);
+            break;
+        default:
+            await exec("zip", ["-q", "-r", destination, asset.component], { cwd: directory });
         }
     }
 }
@@ -121,17 +121,16 @@ async function fileIdentity(file) {
     return { name: basename(file), size, digest: `sha256:${digest.digest("hex")}` };
 }
 
-async function assetChecksums(directory, notes) {
-    const names = new Set(manualDownloads);
-    if (receipt.signed) {
-        for (const target of desktopTargets) {
-            for (const name of await updateAssets(directory, target, profile, notes)) names.add(name);
-        }
-    }
+async function assetChecksums(directory) {
     const assets = [];
-    for (const name of [...names].sort()) assets.push(await fileIdentity(join(directory, name)));
+    for (const name of [...manualDownloads].sort()) assets.push(await fileIdentity(join(directory, name)));
     const sums = assets.map(({ name, digest }) => `${digest.slice("sha256:".length)}  ${name}\n`).join("");
     return { assets, sums };
+}
+
+function componentReceipts(assets) {
+    const identities = new Map(assets.map(asset => [asset.name, asset]));
+    return components.map(entry => ({ ...entry, ...identities.get(entry.name) }));
 }
 
 async function verify() {
@@ -139,9 +138,11 @@ async function verify() {
     if (Object.entries(receipt).some(([key, value]) => actual[key] !== value)) {
         throw new Error("Local package provenance does not match the selected release");
     }
-    const notes = normalizeReleaseNotes(await readFile(join(output, notesName), "utf8"));
-    const { assets, sums } = await assetChecksums(output, notes);
+    const { assets, sums } = await assetChecksums(output);
     if (await readFile(join(output, checksumsName), "utf8") !== sums) throw new Error("Release checksums do not match the assets");
+    if (JSON.stringify(actual.artifacts) !== JSON.stringify(componentReceipts(assets))) {
+        throw new Error("Release component inventory does not match the selected targets and assets");
+    }
     assets.push(await fileIdentity(join(output, checksumsName)));
     const entries = await readdir(output);
     if (entries.length !== assets.length + 1) throw new Error("The release directory contains unexpected files");
@@ -177,7 +178,7 @@ async function publish(assets) {
     };
     const matches = (actual, expected) => actual.state === "uploaded" && actual.name === expected.name &&
         actual.size === expected.size && actual.digest === expected.digest;
-    const releaseAssets = async (id) => api(`releases/${id}/assets?per_page=100`);
+    const releaseAssets = async (id) => (await api(`releases/${id}/assets?per_page=100`, "--paginate", "--slurp")).flat();
     const requireAssets = async (id) => {
         const actual = await releaseAssets(id);
         if (actual.length !== assets.length || !assets.every(expected => actual.some(asset => matches(asset, expected)))) {
@@ -200,7 +201,7 @@ async function publish(assets) {
     }
     const uploaded = await releaseAssets(release.id);
     if (!release.isDraft) {
-        if (!existingTag || !publishedAssetsComplete(profile, uploaded, [...manualDownloads, checksumsName])) {
+        if (!existingTag || !publishedAssetsComplete(uploaded, [...manualDownloads, checksumsName])) {
             throw new Error(`Published release ${tag} does not have its expected tag and package set`);
         }
         console.log(release.url);

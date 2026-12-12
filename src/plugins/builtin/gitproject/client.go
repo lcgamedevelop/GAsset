@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/base64"
 	"errors"
+	"sync"
 
 	"github.com/lcgamedevelop/GAsset/src/framework/comparison"
 	"github.com/lcgamedevelop/GAsset/src/framework/library"
@@ -17,10 +18,12 @@ type Client struct {
 	Workspace  remote.Workspace
 	ViewID     string
 	Generation string
+	Backend    Backend
+	Scope      string
 }
 
 func (c Client) call(ctx context.Context, action string, args, result any) error {
-	err := c.Connection.CallOwnedTool(ctx, toolPrefix+action, c.Workspace, c.Generation, args, result)
+	err := c.Connection.CallOwnedTool(ctx, c.Backend.prefix()+action, c.Workspace, c.Generation, args, result)
 	if err == nil {
 		return nil
 	}
@@ -28,7 +31,7 @@ func (c Client) call(ctx context.Context, action string, args, result any) error
 		return ErrPermission
 	}
 	switch sdk.GitError(err.Error()) {
-	case ErrInvalidPath, ErrPathTooLong, ErrMissing, ErrNotRepository, ErrVersionConflict, ErrProviderClosed, ErrStorage, sdk.GitStaleOwner, ErrSelectionTooLarge:
+	case ErrInvalidPath, ErrPathTooLong, ErrMissing, ErrNotRepository, ErrVersionConflict, ErrProviderClosed, ErrStorage, sdk.GitStaleOwner, ErrSelectionTooLarge, sdk.GitHistoryLimit, sdk.GitBranchMissing:
 		return sdk.GitError(err.Error())
 	default:
 		return err
@@ -38,12 +41,16 @@ func (c Client) call(ctx context.Context, action string, args, result any) error
 func (c Client) List(ctx context.Context) (List, error) {
 	var result List
 	err := c.call(ctx, "list_repositories", viewInput{c.ViewID}, &result)
+	for i := range result.Repositories {
+		result.Repositories[i].Backend = c.Backend.name()
+	}
 	return result, err
 }
 
 func (c Client) Inspect(ctx context.Context, root, directory string) (Candidate, error) {
 	var result Candidate
 	err := c.call(ctx, "inspect_directory", directoryInput{root, directory}, &result)
+	result.Backend = c.Backend.name()
 	return result, err
 }
 
@@ -51,6 +58,7 @@ func (c Client) Register(ctx context.Context, root, directory string, expected C
 	var result Registered
 	args := registerInput{directoryInput: directoryInput{root, directory}, Expected: expected.review()}
 	err := c.call(ctx, "register_repository", args, &result)
+	result.Backend = c.Backend.name()
 	return result, err
 }
 
@@ -65,6 +73,7 @@ func (c Client) Discover(ctx context.Context) (DiscoveryPage, error) {
 		}
 		for _, candidate := range page.Repositories {
 			if !seen[candidate.Identity] {
+				candidate.Backend = c.Backend.name()
 				result.Repositories = append(result.Repositories, candidate)
 				seen[candidate.Identity] = true
 			}
@@ -113,20 +122,48 @@ func (c Client) Status(ctx context.Context, id, revision string) (sdk.Repository
 		err := c.call(ctx, "status", repositoryInput{id}, &result)
 		return result, err
 	}
+	if c.Backend == SVN {
+		err := c.call(ctx, "commit_files", svnRevisionInput{c.svnScope(id), revision}, &result)
+		return result, err
+	}
 	err := c.call(ctx, "commit_files", commitInput{repositoryInput{id}, revision}, &result)
 	return result, err
 }
 
-func (c Client) History(ctx context.Context, id, cursor string, limit *int) (sdk.History, error) {
+func (c Client) History(ctx context.Context, id, cursor string, limit *int, ref ...string) (sdk.History, error) {
 	var result sdk.History
-	err := c.call(ctx, "history", historyInput{repositoryInput{id}, cursor, limit}, &result)
+	args := historyInput{repositoryInput: repositoryInput{id}, Cursor: cursor, Limit: limit}
+	if len(ref) > 0 {
+		args.Ref = ref[0]
+	}
+	if c.Backend == SVN {
+		if args.Ref != "" {
+			c.Scope = args.Ref
+		}
+		err := c.call(ctx, "history", svnHistoryInput{c.svnScope(id), cursor, limit}, &result)
+		return result, err
+	}
+	err := c.call(ctx, "history", args, &result)
+	return result, err
+}
+
+func (c Client) Branches(ctx context.Context, id, cursor string, limit *int) (sdk.GitBranches, error) {
+	var result sdk.GitBranches
+	err := c.call(ctx, sdk.GitBranchesAction, branchesInput{repositoryInput{id}, cursor, limit}, &result)
 	return result, err
 }
 
 func (c Client) Diff(ctx context.Context, id, revision, file string, staged bool) (sdk.Difference, error) {
 	var result sdk.Difference
-	err := c.call(ctx, "diff", gitComparisonInput(id, revision, file, staged), &result)
+	err := c.call(ctx, "diff", c.comparisonInput(id, revision, file, staged), &result)
 	return result, err
+}
+
+func (c Client) comparisonInput(id, revision, file string, staged bool) any {
+	if c.Backend == SVN {
+		return svnDiffInput{c.svnScope(id), file, revision}
+	}
+	return gitComparisonInput(id, revision, file, staged)
 }
 
 func gitComparisonInput(id, revision, file string, staged bool) diffInput {
@@ -143,10 +180,15 @@ func gitComparisonInput(id, revision, file string, staged bool) diffInput {
 func (c Client) Compare(ctx context.Context, id, revision, file string, staged, dark bool) (sdk.ComparisonResult, [2][]byte, error) {
 	var result sdk.ComparisonResult
 	var pictures [2][]byte
-	err := c.call(ctx, "compare", compareInput{gitComparisonInput(id, revision, file, staged), dark}, &result)
+	var args any = compareInput{gitComparisonInput(id, revision, file, staged), dark}
+	if c.Backend == SVN {
+		args = svnCompareInput{svnDiffInput{c.svnScope(id), file, revision}, dark}
+	}
+	err := c.call(ctx, "compare", args, &result)
 	if err != nil || !result.Visual || result.PreviewID == "" {
 		return result, pictures, err
 	}
+	var downloads sync.WaitGroup
 	for index, part := range []struct {
 		name string
 		side *sdk.ComparisonSide
@@ -154,13 +196,16 @@ func (c Client) Compare(ctx context.Context, id, revision, file string, staged, 
 		if part.side.PreviewBytes == 0 {
 			continue
 		}
-		data, err := c.comparisonPixels(ctx, id, result.PreviewID, part.name, part.side.PreviewBytes)
-		if err != nil {
-			part.side.Diagnostic, part.side.PreviewBytes = err.Error(), 0
-			continue
-		}
-		pictures[index] = data
+		downloads.Go(func() {
+			data, err := c.comparisonPixels(ctx, id, result.PreviewID, part.name, part.side.PreviewBytes)
+			if err != nil {
+				part.side.Diagnostic, part.side.PreviewBytes = err.Error(), 0
+				return
+			}
+			pictures[index] = data
+		})
 	}
+	downloads.Wait()
 	return result, pictures, ctx.Err()
 }
 
@@ -204,5 +249,45 @@ func (c Client) PrepareCommit(ctx context.Context, id string) (sdk.CommitReview,
 func (c Client) Commit(ctx context.Context, requestID, id, revision, message string) (sdk.CommitReceipt, error) {
 	var result sdk.CommitReceipt
 	err := c.call(ctx, "commit", commitMessageInput{repositoryInput{id}, revision, message, requestID}, &result)
+	return result, err
+}
+
+func (c Client) svnScope(id string) svnScopeInput {
+	return svnScopeInput{repositoryInput{id}, c.Scope}
+}
+
+func (c Client) SVNScopes(ctx context.Context, id string) (sdk.SvnScopes, error) {
+	var result sdk.SvnScopes
+	err := c.call(ctx, "scopes", repositoryInput{id}, &result)
+	return result, err
+}
+
+func (c Client) PrepareSVNCommit(ctx context.Context, id string, targets []sdk.SvnTarget) (sdk.CommitReview, error) {
+	var result sdk.CommitReview
+	err := c.call(ctx, "prepare_commit", svnReviewInput{repositoryInput{id}, targets}, &result)
+	return result, err
+}
+
+func (c Client) CommitSVN(ctx context.Context, requestID, id, revision, message string, targets []sdk.SvnTarget) (sdk.CommitReceipt, error) {
+	var result sdk.CommitReceipt
+	err := c.call(ctx, "commit", svnCommitInput{svnReviewInput{repositoryInput{id}, targets}, revision, requestID, message}, &result)
+	return result, err
+}
+
+func (c Client) AddSVN(ctx context.Context, id, requestID, revision, path string) (sdk.CommitReceipt, error) {
+	var result sdk.CommitReceipt
+	err := c.call(ctx, "add", svnAddInput{svnUpdateInput{repositoryInput{id}, revision, requestID}, path}, &result)
+	return result, err
+}
+
+func (c Client) UpdateSVN(ctx context.Context, id, requestID, revision string) (sdk.CommitReceipt, error) {
+	var result sdk.CommitReceipt
+	err := c.call(ctx, "update", svnUpdateInput{repositoryInput{id}, revision, requestID}, &result)
+	return result, err
+}
+
+func (c Client) SwitchSVN(ctx context.Context, id, requestID, revision, scope string) (sdk.CommitReceipt, error) {
+	var result sdk.CommitReceipt
+	err := c.call(ctx, "switch", svnSwitchInput{svnUpdateInput{repositoryInput{id}, revision, requestID}, scope}, &result)
 	return result, err
 }

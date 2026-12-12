@@ -7,6 +7,7 @@ import { mermaidDiagnostic } from "./mermaid-diagnostics.js";
 import diagramFontData from "./fonts/diagram-latin.woff";
 import cjkBuckets from "./fonts/cjk-buckets.json";
 
+const svgNamespace = "http://www.w3.org/2000/svg";
 const diagramFontFamily = "GAsset Diagram";
 const latinFont = { format: "woff", data: diagramFontData, range: "U+0000-052F,U+1E00-1EFF,U+2000-22FF" };
 const fontBucketSize = 512;
@@ -116,20 +117,24 @@ export async function validateMermaid(kind, body) {
 }
 
 function sanitizeSVG(body, mermaidSource) {
-    const safe = DOMPurify.sanitize(body, {
+    const rasterHref = /^data:image\/(png|jpeg|gif|webp);base64,/i;
+    const fragment = DOMPurify.sanitize(body, {
+        RETURN_DOM_FRAGMENT: true,
         USE_PROFILES: { svg: true, svgFilters: true },
+        ADD_TAGS: ["use"],
         FORBID_TAGS: ["foreignObject", "script", "a", "animate", "set", ...(mermaidSource ? [] : ["style"])],
         FORBID_ATTR: mermaidSource ? [] : ["style"]
     });
-    const parsed = new DOMParser().parseFromString(safe, "image/svg+xml");
-    if (parsed.documentElement.localName !== "svg" || parsed.querySelector("parsererror")) {
+    const graphic = fragment.firstElementChild;
+    if (graphic?.localName !== "svg" || graphic.namespaceURI !== svgNamespace || graphic.nextElementSibling ||
+        [...fragment.childNodes].some(node => node.nodeType === Node.TEXT_NODE && node.data.trim())) {
         throw new Error("The document has no valid SVG root.");
     }
-    for (const element of parsed.querySelectorAll("*")) {
+    for (const element of fragment.querySelectorAll("*")) {
         for (const attribute of [...element.attributes]) {
             if (attribute.localName === "href") {
                 const value = attribute.value;
-                if (!value.startsWith("#") && !/^data:image\/(png|jpeg|gif|webp);base64,/i.test(value)) {
+                if (!value.startsWith("#") && !rasterHref.test(value)) {
                     element.removeAttribute(attribute.name);
                 }
             } else {
@@ -140,7 +145,15 @@ function sanitizeSVG(body, mermaidSource) {
             }
         }
     }
-    return document.importNode(parsed.documentElement, true);
+    for (const use of fragment.querySelectorAll("use")) {
+        const href = use.getAttribute("href");
+        const target = href?.startsWith("#") && fragment.getElementById(href.slice(1));
+        if (use.hasAttributeNS("http://www.w3.org/1999/xlink", "href") ||
+            target?.localName !== "image" || !rasterHref.test(target.getAttribute("href") || "")) {
+            use.remove();
+        }
+    }
+    return document.adoptNode(graphic);
 }
 
 function prepareMermaidGraphic(result, source) {
@@ -171,7 +184,7 @@ export async function renderSource(kind, body, id) {
         const bitmap = new Image();
         bitmap.src = body;
         await bitmap.decode();
-        const node = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        const node = document.createElementNS(svgNamespace, "svg");
         node.setAttribute("viewBox", "0 0 " + bitmap.naturalWidth + " " + bitmap.naturalHeight);
         const image = document.createElementNS(node.namespaceURI, "image");
         image.setAttribute("width", String(bitmap.naturalWidth));

@@ -284,7 +284,7 @@ func TestSidebarWidthFollowsWindowAcrossWorkspaceChanges(t *testing.T) {
 }
 
 func TestCompactSidebarPlacesPluginsWorkspacesAndSettings(t *testing.T) {
-	providers, err := plugins.OpenHost(t.Context(), t.TempDir(), "")
+	providers, err := plugins.OpenHost(t.Context(), t.TempDir(), false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -314,7 +314,7 @@ func TestCompactSidebarPlacesPluginsWorkspacesAndSettings(t *testing.T) {
 		return button
 	}
 	expand := findButton("Expand Sidebar")
-	git := findButton("Git")
+	git := findButton("Version Control")
 	current := findButton(active.Name)
 	settings := findButton("Settings")
 	color := nativePalette(preferences.DefaultPalette(false)).selected
@@ -389,7 +389,7 @@ func TestWorkspaceSidebarAnimatesWidthAtFixedNavigationAnchors(t *testing.T) {
 	}
 	tester.Frame()
 	anchors := make(map[string]ui.Rect)
-	for _, label := range []string{"Files", "UI Preview", "Class Diagrams", "Mind Maps", "Git", d.settings.Workspaces[0].Name, "Settings"} {
+	for _, label := range []string{"Files", "UI Preview", "Class Diagrams", "Mind Maps", "Version Control", d.settings.Workspaces[0].Name, "Settings"} {
 		anchors[label] = sidebarButtonBounds(t, tester, label)
 	}
 	expanded := tester.Image()
@@ -539,7 +539,7 @@ func TestWorkspaceSidebarSharesSectionDividerScrollAndMenus(t *testing.T) {
 
 func sidebarLayoutTester(t *testing.T, width float32, fontSize int) (*Desktop, *ui.Tester) {
 	t.Helper()
-	providers, err := plugins.OpenHost(t.Context(), t.TempDir(), "")
+	providers, err := plugins.OpenHost(t.Context(), t.TempDir(), false)
 	if err != nil {
 		t.Fatal(err)
 	}

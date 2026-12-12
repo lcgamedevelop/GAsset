@@ -185,7 +185,7 @@ func folderSizeTableTester(mode string) (*ui.Tester, *browser) {
 }
 
 func TestFolderSizeLabelsInOffscreenInspector(t *testing.T) {
-	desktop := &Desktop{inspections: make(map[assetKey]assetInspection)}
+	desktop := &Desktop{}
 	pane := &browser{
 		selected: 0, place: library.ViewState{Mode: "Details"},
 		rows:    []library.Reference{{ID: 1, Name: "Empty", Directory: true}},

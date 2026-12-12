@@ -7,6 +7,7 @@ import (
 
 	"github.com/lcgamedevelop/GAsset/src/framework/library"
 	"github.com/lcgamedevelop/GAsset/src/framework/plugins"
+	"github.com/lcgamedevelop/GAsset/src/sdk"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
@@ -19,7 +20,7 @@ func RegisterTools(server *mcp.Server, session *library.Session, host *plugins.H
 	refresh := func() {
 		mu.Lock()
 		defer mu.Unlock()
-		provider, enabled := host.Find("unity")
+		provider, enabled := host.Binding(sdk.BindingUnity)
 		if !enabled || !provider.Builtin {
 			if generation != "" {
 				server.RemoveTools(listTool, applyTool)
@@ -32,7 +33,7 @@ func RegisterTools(server *mcp.Server, session *library.Session, host *plugins.H
 		}
 		generation = provider.Generation
 		current := func() bool {
-			active, ok := host.Find("unity")
+			active, ok := host.Binding(sdk.BindingUnity)
 			return ok && active.Builtin && provider.Generation == active.Generation
 		}
 		mcp.AddTool(server, &mcp.Tool{Name: listTool, Description: "List Unity projects in the selected workspace."},

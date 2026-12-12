@@ -1,5 +1,5 @@
 preview 1
-# Guide docs/current/workspace-terminal.md
+# Guide docs/current/documents/workspace-terminal.md
 
 screen terminal-below "Terminal Below" size=1200x720 at=0,0
   rect shell rect=0,0,1200,720 fill=role:surface

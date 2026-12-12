@@ -1,12 +1,13 @@
 classDiagram
     accTitle: Provider Host and Workers
     class Host {
+        +OpenHost(ctx, stateDir, safeMode)
         +Install(path, expected)
         +SetEnabledExpected(id, generation, enabled)
         +RemoveExpected(id, generation)
-        +RestoreBundled(id)
         +RetryCleanup(id, installation)
         +Snapshot()
+        +StartupReport()
         +ResourceIcon(providerID, typeID)
         +CallOwned(ctx, owner, action, args, out, publishing)
         +CloseScope(scope)
@@ -14,6 +15,7 @@ classDiagram
     class Package {
         bool Builtin
         bool Enabled
+        +Active()
         string Generation
         string InstallationID
     }
@@ -36,6 +38,7 @@ classDiagram
         +Contributions()
     }
     class CleanupRecord
+    class StartupReport
     class Removal
     class worker
     class ClientSession
@@ -44,6 +47,7 @@ classDiagram
     Host --> Snapshot : published registry revision
     Host o-- CleanupRecord : retired installations
     Host --> Removal : committed uninstall status
+    Host --> StartupReport : confirmed startup results
     Snapshot o-- Package : installed packages
     Package *-- Manifest
     Manifest o-- ResourceType

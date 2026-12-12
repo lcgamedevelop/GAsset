@@ -22,7 +22,10 @@ const RegisterRepositoriesTool = toolPrefix + "register_repositories"
 const registrationBatchBytes = 192 << 10
 const ErrSelectionTooLarge = sdk.GitError("selection_too_large")
 
+const BranchesTool = toolPrefix + sdk.GitBranchesAction
+
 var tools = []string{
+	BranchesTool,
 	toolPrefix + "inspect_directory", toolPrefix + "list_repositories", toolPrefix + "locate_repository",
 	toolPrefix + "register_repository", toolPrefix + "unregister_repository", toolPrefix + "select_repository",
 	DiscoverRepositoriesTool, RegisterRepositoriesTool,
@@ -73,8 +76,15 @@ type repositoryInput struct {
 }
 
 type historyInput struct {
+	Ref string `json:"ref,omitempty" jsonschema:"HEAD, all, or an exact ref from gasset.git.branches"`
 	repositoryInput
 	Cursor string `json:"cursor,omitempty" jsonschema:"continuation from the previous history response"`
+	Limit  *int   `json:"limit,omitempty" jsonschema:"page size from 1 to 100, defaults to 40"`
+}
+
+type branchesInput struct {
+	repositoryInput
+	Cursor string `json:"cursor,omitempty" jsonschema:"continuation from the previous branch page"`
 	Limit  *int   `json:"limit,omitempty" jsonschema:"page size from 1 to 100, defaults to 40"`
 }
 
@@ -120,7 +130,7 @@ type repositoryViewInput struct {
 func RegisterTools(server *mcp.Server, session *library.Session, files *library.Files, providers *plugins.Host, writes bool, comparing comparison.Service) func() {
 	server.AddReceivingMiddleware(func(next mcp.MethodHandler) mcp.MethodHandler {
 		return func(ctx context.Context, method string, req mcp.Request) (mcp.Result, error) {
-			if call, ok := req.(*mcp.CallToolRequest); ok && strings.HasPrefix(call.Params.Name, toolPrefix) {
+			if call, ok := req.(*mcp.CallToolRequest); ok && (strings.HasPrefix(call.Params.Name, toolPrefix) || strings.HasPrefix(call.Params.Name, svnToolPrefix)) {
 				generation, _ := call.Params.GetMeta()[sdk.ProviderGenerationMeta].(string)
 				if generation != "" {
 					ctx = context.WithValue(ctx, expectedGenerationKey{}, generation)
@@ -134,12 +144,13 @@ func RegisterTools(server *mcp.Server, session *library.Session, files *library.
 	refresh := func() {
 		lock.Lock()
 		defer lock.Unlock()
-		provider, enabled := providers.Find(ProviderID)
+		provider, enabled := providers.Binding(sdk.BindingVersionControl)
 		if !enabled || !slices.ContainsFunc(provider.Views, func(view sdk.UIContribution) bool {
 			return view.Kind == "repository"
 		}) {
 			if generation != "" {
 				server.RemoveTools(tools...)
+				server.RemoveTools(svnTools...)
 				generation = ""
 			}
 			return
@@ -148,11 +159,30 @@ func RegisterTools(server *mcp.Server, session *library.Session, files *library.
 			generation = provider.Generation
 			projects := Projects{Session: session, Providers: providers, Generation: generation, Files: files}
 			register(server, projects, writes)
+			if slices.Contains(provider.Actions, sdk.GitBranchesAction) {
+				mcp.AddTool(server, &mcp.Tool{Name: BranchesTool, Description: "Read local and remote-tracking branch references and the worktree HEAD state."},
+					func(ctx context.Context, _ *mcp.CallToolRequest, in branchesInput) (*mcp.CallToolResult, sdk.GitBranches, error) {
+						value, err := projects.Branches(ctx, in.RepositoryID, in.Cursor, in.Limit)
+						return nil, value, err
+					})
+			} else {
+				server.RemoveTools(BranchesTool)
+			}
 			if comparing.Renderer != nil && sdk.SupportsGitComparison(provider.Actions) {
 				projects.comparisons = &gitComparisons{service: comparing, slots: make(chan struct{}, 2)}
 				registerComparisonTools(server, projects)
 			} else {
 				server.RemoveTools(CompareTool, ReadComparisonTool)
+			}
+			if sdk.SupportsSVN(provider.Actions) {
+				svn := projects
+				svn.backend = SVN
+				if svn.comparisons == nil && comparing.Renderer != nil {
+					svn.comparisons = &gitComparisons{service: comparing, slots: make(chan struct{}, 2)}
+				}
+				registerSVN(server, svn, writes)
+			} else {
+				server.RemoveTools(svnTools...)
 			}
 		}
 	}
@@ -161,49 +191,18 @@ func RegisterTools(server *mcp.Server, session *library.Session, files *library.
 }
 
 func register(server *mcp.Server, p Projects, writes bool) {
-	mcp.AddTool(server, &mcp.Tool{Name: DiscoverRepositoriesTool, Description: "Scan mounted workspace directories for Git worktrees. Follow next to continue."},
-		func(ctx context.Context, _ *mcp.CallToolRequest, in discoverInput) (*mcp.CallToolResult, DiscoveryPage, error) {
-			page, err := p.Discover(ctx, in.After)
-			return nil, page, err
-		})
-	mcp.AddTool(server, &mcp.Tool{Name: toolPrefix + "inspect_directory", Description: "Identify the Git worktree containing a mounted folder."},
-		func(ctx context.Context, _ *mcp.CallToolRequest, in directoryInput) (*mcp.CallToolResult, Candidate, error) {
-			if in.RootID == "" {
-				return nil, Candidate{}, ErrInvalidPath
-			}
-			value, err := p.Inspect(ctx, in.RootID, in.RelativePath)
-			return nil, value, err
-		})
-	mcp.AddTool(server, &mcp.Tool{Name: toolPrefix + "list_repositories", Description: "List registered Git worktrees and their availability."},
-		func(ctx context.Context, _ *mcp.CallToolRequest, in viewInput) (*mcp.CallToolResult, List, error) {
-			value, err := p.List(ctx)
-			if err == nil && in.ViewID != "" {
-				view, viewErr := library.ViewSessionsFrom(ctx).Read(in.ViewID)
-				if viewErr != nil {
-					return nil, List{}, viewErr
-				}
-				if slices.ContainsFunc(value.Repositories, func(repository Registered) bool { return repository.ID == view.RepositoryID }) {
-					value.Selected = view.RepositoryID
-				}
-			}
-			return nil, value, err
-		})
-	mcp.AddTool(server, &mcp.Tool{Name: toolPrefix + "locate_repository", Description: "Resolve a registered worktree to a path on this host."},
-		func(ctx context.Context, _ *mcp.CallToolRequest, in repositoryInput) (*mcp.CallToolResult, Registered, error) {
-			value, err := p.Locate(ctx, in.RepositoryID)
-			return nil, value, err
-		})
+	registerProjectTools(server, p, writes, "Git")
 	mcp.AddTool(server, &mcp.Tool{Name: toolPrefix + "status", Description: "Read the branch and staged and unstaged changes of a registered worktree."},
 		func(ctx context.Context, _ *mcp.CallToolRequest, in repositoryInput) (*mcp.CallToolResult, sdk.RepositoryStatus, error) {
 			value, err := p.Status(ctx, in.RepositoryID, "")
 			return nil, value, err
 		})
-	mcp.AddTool(server, &mcp.Tool{Name: toolPrefix + "history", Description: "Read a page of commits from a registered worktree. Start again if HEAD changes."},
+	mcp.AddTool(server, &mcp.Tool{Name: toolPrefix + "history", Description: "Read a page of commits from a registered worktree. Choose a branch with ref on a host that exposes gasset.git.branches. Restart on version_conflict."},
 		func(ctx context.Context, _ *mcp.CallToolRequest, in historyInput) (*mcp.CallToolResult, sdk.History, error) {
-			value, err := p.History(ctx, in.RepositoryID, in.Cursor, in.Limit)
+			value, err := p.History(ctx, in.RepositoryID, in.Cursor, in.Limit, in.Ref)
 			return nil, value, err
 		})
-	mcp.AddTool(server, &mcp.Tool{Name: toolPrefix + "commit_files", Description: "Read the files changed by a commit."},
+	mcp.AddTool(server, &mcp.Tool{Name: toolPrefix + "commit_files", Description: "Read changed Git paths against a commit's first parent, including rename sources."},
 		func(ctx context.Context, _ *mcp.CallToolRequest, in commitInput) (*mcp.CallToolResult, sdk.RepositoryStatus, error) {
 			if in.OID == "" {
 				return nil, sdk.RepositoryStatus{}, ErrInvalidPath
@@ -224,19 +223,11 @@ func register(server *mcp.Server, p Projects, writes bool) {
 			value, err := p.PrepareCommit(ctx, in.RepositoryID)
 			return nil, value, err
 		})
-	mcp.AddTool(server, &mcp.Tool{Name: toolPrefix + "select_repository", Description: "Select a repository in this logical view session."},
-		func(ctx context.Context, _ *mcp.CallToolRequest, in repositoryViewInput) (*mcp.CallToolResult, library.LogicalView, error) {
-			if _, err := p.Locate(ctx, in.RepositoryID); err != nil {
-				return nil, library.LogicalView{}, err
-			}
-			view, err := library.ViewSessionsFrom(ctx).SelectRepository(in.ViewID, in.RepositoryID, p.owner())
-			return nil, view, err
-		})
 	if !writes {
 		return
 	}
 	for _, action := range []string{"stage", "unstage"} {
-		mcp.AddTool(server, &mcp.Tool{Name: toolPrefix + action, Description: "Change whether the selected local file is staged."},
+		mcp.AddTool(server, &mcp.Tool{Name: toolPrefix + action, Description: "Change whether the selected local file is staged and report any separate status read failure."},
 			func(ctx context.Context, _ *mcp.CallToolRequest, in stageInput) (*mcp.CallToolResult, sdk.RepositoryStatus, error) {
 				value, err := p.SetStaged(ctx, in.RepositoryID, in.Path, action == "stage")
 				return nil, value, err
@@ -247,7 +238,54 @@ func register(server *mcp.Server, p Projects, writes bool) {
 			value, err := p.CommitCommand(ctx, in.RequestID, in.RepositoryID, in.Revision, in.Message)
 			return nil, value, err
 		})
-	mcp.AddTool(server, &mcp.Tool{Name: toolPrefix + "register_repository", Description: "Save an inspected repository in this workspace."},
+}
+
+func registerProjectTools(server *mcp.Server, p Projects, writes bool, label string) {
+	prefix := p.backend.prefix()
+	mcp.AddTool(server, &mcp.Tool{Name: prefix + "discover_repositories", Description: "Scan mounted workspace directories for " + label + " projects. Follow next to continue."},
+		func(ctx context.Context, _ *mcp.CallToolRequest, in discoverInput) (*mcp.CallToolResult, DiscoveryPage, error) {
+			page, err := p.Discover(ctx, in.After)
+			return nil, page, err
+		})
+	mcp.AddTool(server, &mcp.Tool{Name: prefix + "inspect_directory", Description: "Identify the " + label + " working copy containing a mounted folder."},
+		func(ctx context.Context, _ *mcp.CallToolRequest, in directoryInput) (*mcp.CallToolResult, Candidate, error) {
+			if in.RootID == "" {
+				return nil, Candidate{}, ErrInvalidPath
+			}
+			value, err := p.Inspect(ctx, in.RootID, in.RelativePath)
+			return nil, value, err
+		})
+	mcp.AddTool(server, &mcp.Tool{Name: prefix + "list_repositories", Description: "List registered " + label + " projects and their availability."},
+		func(ctx context.Context, _ *mcp.CallToolRequest, in viewInput) (*mcp.CallToolResult, List, error) {
+			value, err := p.List(ctx)
+			if err == nil && in.ViewID != "" {
+				view, viewErr := library.ViewSessionsFrom(ctx).Read(in.ViewID)
+				if viewErr != nil {
+					return nil, List{}, viewErr
+				}
+				if slices.ContainsFunc(value.Repositories, func(repository Registered) bool { return repository.ID == view.RepositoryID }) {
+					value.Selected = view.RepositoryID
+				}
+			}
+			return nil, value, err
+		})
+	mcp.AddTool(server, &mcp.Tool{Name: prefix + "locate_repository", Description: "Resolve a registered worktree to a path on this host."},
+		func(ctx context.Context, _ *mcp.CallToolRequest, in repositoryInput) (*mcp.CallToolResult, Registered, error) {
+			value, err := p.Locate(ctx, in.RepositoryID)
+			return nil, value, err
+		})
+	mcp.AddTool(server, &mcp.Tool{Name: prefix + "select_repository", Description: "Select a repository in this logical view session."},
+		func(ctx context.Context, _ *mcp.CallToolRequest, in repositoryViewInput) (*mcp.CallToolResult, library.LogicalView, error) {
+			if _, err := p.Locate(ctx, in.RepositoryID); err != nil {
+				return nil, library.LogicalView{}, err
+			}
+			view, err := library.ViewSessionsFrom(ctx).SelectRepository(in.ViewID, in.RepositoryID, p.owner())
+			return nil, view, err
+		})
+	if !writes {
+		return
+	}
+	mcp.AddTool(server, &mcp.Tool{Name: prefix + "register_repository", Description: "Save an inspected repository in this workspace."},
 		func(ctx context.Context, _ *mcp.CallToolRequest, in registerInput) (*mcp.CallToolResult, Registered, error) {
 			if in.RootID == "" {
 				return nil, Registered{}, ErrInvalidPath
@@ -259,7 +297,7 @@ func register(server *mcp.Server, p Projects, writes bool) {
 			located, err := p.resolve(ctx, value)
 			return nil, located, err
 		})
-	mcp.AddTool(server, &mcp.Tool{Name: RegisterRepositoriesTool, Description: "Validate and add the selected Git worktrees in one workspace registration update."},
+	mcp.AddTool(server, &mcp.Tool{Name: prefix + "register_repositories", Description: "Validate and add the selected " + label + " projects in one workspace registration update."},
 		func(ctx context.Context, _ *mcp.CallToolRequest, in registerBatchInput) (*mcp.CallToolResult, RegistrationBatch, error) {
 			if err := in.validateSize(); err != nil {
 				return nil, RegistrationBatch{}, err
@@ -271,7 +309,7 @@ func register(server *mcp.Server, p Projects, writes bool) {
 			result, err := p.RegisterMany(ctx, candidates)
 			return nil, result, err
 		})
-	mcp.AddTool(server, &mcp.Tool{Name: toolPrefix + "unregister_repository", Description: "Remove a registration from this workspace while preserving the repository."},
+	mcp.AddTool(server, &mcp.Tool{Name: prefix + "unregister_repository", Description: "Remove a registration from this workspace while preserving the repository."},
 		func(ctx context.Context, _ *mcp.CallToolRequest, in repositoryInput) (*mcp.CallToolResult, map[string]any, error) {
 			value, err := p.Remove(ctx, in.RepositoryID)
 			return nil, map[string]any{"repo_id": in.RepositoryID, "removed": value}, err

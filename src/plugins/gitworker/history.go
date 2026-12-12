@@ -18,6 +18,9 @@ const defaultHistoryPage = 40
 
 // ReadHistory returns a page pinned to the worktree's current HEAD.
 func ReadHistory(ctx context.Context, request sdk.RepositoryRequest) (sdk.History, error) {
+	if request.Ref != "" {
+		return readRefHistory(ctx, request)
+	}
 	result := sdk.History{Commits: []sdk.Commit{}}
 	limit := defaultHistoryPage
 	if request.Limit != nil {

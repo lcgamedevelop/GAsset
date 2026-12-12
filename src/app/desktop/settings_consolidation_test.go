@@ -55,7 +55,7 @@ func TestConsolidatedSettingsInventoryAndNativePages(t *testing.T) {
 			seen[page.id], pages = true, pages+1
 		}
 	}
-	if len(settingsGroups) != 6 || pages != 18 || seen["localization"] || seen["plugin:git"] || seen["preview"] {
+	if len(settingsGroups) != 6 || pages != 19 || seen["localization"] || seen["plugin:git"] || seen["preview"] {
 		t.Fatalf("unexpected Settings inventory: %v", seen)
 	}
 	for _, locale := range []string{"en", "zh-Hans"} {
@@ -69,7 +69,7 @@ func TestConsolidatedSettingsInventoryAndNativePages(t *testing.T) {
 					if !tester.HasText(settingsLabelFor(locale, "settings.summary."+page.id)) {
 						t.Fatal("page has no localized introduction")
 					}
-					if _, ok := tester.AccessByRole(ui.RoleHeading, settingsPath(locale, page.id)); !ok {
+					if _, ok := tester.AccessByRole(ui.RoleHeading, d.currentSettingsPath(locale, page.id)); !ok {
 						t.Fatal("page does not use its category path")
 					}
 					if page.id == "general" {
@@ -241,17 +241,17 @@ func TestRemotePackageSettingsRespectAvailabilityAndRestoreBusy(t *testing.T) {
 	d := &Desktop{pluginUI: pluginState{settings: settingsState{busy: true}}, remote: remoteState{
 		active: "server", views: map[string]remoteBrowser{"server": {profile: profile}}, connections: map[string]remoteConnection{profile.ID: {client: client}},
 		plugins: remotePluginState{connection: client, loaded: true, admin: true, details: automation.ProviderDetails{
-			Providers:  []automation.ProviderInfo{{Manifest: sdk.Manifest{ID: "git", Name: "Git"}, Bundled: true, Enabled: false, InstallationID: "bundled"}},
-			Restorable: []sdk.Manifest{{ID: "unity", Name: "Unity"}},
+			Providers: []automation.ProviderInfo{{Manifest: sdk.Manifest{ID: "git", Name: "Git"}, Bundled: true, Enabled: false, InstallationID: "bundled"}},
 		}},
 	}}
 	tester := ui.NewTester(d.remotePluginList, 980, 620)
 	tester.SetLocale("en")
-	for _, label := range []string{surfaceLabel("en", "gasset.app.plugins.enable"), settingsLabelFor("en", "settings.uninstall_plugin")} {
-		action, ok := tester.AccessByRole(ui.RoleButton, label)
-		if !ok || !action.Disabled {
-			t.Fatalf("remote action can overlap Settings restore: %q %+v", label, action)
-		}
+	action, ok := tester.AccessByRole(ui.RoleButton, surfaceLabel("en", "gasset.app.plugins.enable"))
+	if !ok || !action.Disabled {
+		t.Fatalf("remote enable can overlap a settings change: %+v", action)
+	}
+	if _, found := tester.AccessByRole(ui.RoleButton, settingsLabelFor("en", "settings.uninstall_plugin")); found {
+		t.Fatal("built-in package offered uninstall")
 	}
 	for _, entry := range d.searchEntries(settingsPage{id: "plugin_overview"}) {
 		if entry.field == "install_plugin" {

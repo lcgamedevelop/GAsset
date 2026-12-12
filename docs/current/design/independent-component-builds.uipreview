@@ -1,0 +1,29 @@
+preview 1
+# Issue 98 design v1. Native startup and existing plugin notice.
+
+screen missing-runtime "Required runtime unavailable" size=600x252 at=0,0
+  rect surface rect=0,0,600,252 fill=role:window
+  text title rect=24,18,552,32 value="GAsset could not start" fontSize=18 fontRole=medium color=role:text
+  text reason rect=24,59,552,26 value="A required runtime file is missing." fontSize=14 fontRole=body color=role:text
+  rect path rect=24,96,552,36 fill=role:raised radius=5
+  text path.label rect=36,96,528,36 value="C:\\Apps\\GAsset\\runtime\\Sqlitecore.dll" fontSize=13 fontRole=mono color=role:text
+  text action rect=24,143,552,24 value="Restore the matching installation files and reopen GAsset." fontSize=13 fontRole=body color=role:text_muted
+  rect close rect=474,192,102,36 fill=role:selected radius=6
+  text close.label rect=474,192,102,36 value="OK" fontSize=13 fontRole=medium color=role:text alignment=center
+
+screen prior-kept "Plugin refresh rejected" size=700x275 at=648,0
+  rect surface rect=0,0,700,275 fill=role:window
+  text title rect=24,18,652,32 value="Plugin startup notice" fontSize=18 fontRole=medium color=role:text
+  text plugin.head rect=36,69,124,30 value="Plugin" fontSize=12 fontRole=medium color=role:text_muted
+  text origin.head rect=169,69,97,30 value="Origin" fontSize=12 fontRole=medium color=role:text_muted
+  text reason.head rect=276,69,174,30 value="Reason" fontSize=12 fontRole=medium color=role:text_muted
+  text result.head rect=463,69,201,30 value="Result" fontSize=12 fontRole=medium color=role:text_muted
+  text plugin rect=36,99,124,54 value="Unity" fontSize=13 fontRole=body color=role:text
+  text origin rect=169,99,97,54 value="Built-in plugin" fontSize=13 fontRole=body color=role:text
+  text reason rect=276,99,174,54 value="Target does not match" fontSize=13 fontRole=body color=role:text
+  text result rect=463,99,201,54 value="Previous installation kept" fontSize=13 fontRole=body color=role:text
+  text action rect=24,168,652,24 value="Place the matching plugin ZIP in the installation and reopen GAsset." fontSize=13 fontRole=body color=role:text_muted
+  rect manage rect=382,214,174,36 fill=role:raised radius=6
+  text manage.label rect=382,214,174,36 value="Manage Plugins" fontSize=13 fontRole=medium color=role:text alignment=center
+  rect dismiss rect=566,214,110,36 fill=role:action radius=6
+  text dismiss.label rect=566,214,110,36 value="Continue" fontSize=13 fontRole=medium color=role:text alignment=center

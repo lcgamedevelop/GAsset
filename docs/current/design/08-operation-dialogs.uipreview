@@ -104,9 +104,9 @@ screen file-create-folder "New Folder" size=1920x1080 at=0,0
   rect modal.filename.border rect=782,507,356,28 fill=role:control_border radius=4
   rect modal.filename.surface rect=783,508,354,26 fill=role:raised radius=3
   text modal.filename.value rect=792,512,340,23 value="New Folder" fontSize=13 color=role:text
-  text modal.cancel.label rect=1037,591,49,24 value="Cancel" fontSize=13 color=role:text alignment=center
+  text modal.cancel.label rect=1037,589,49,24 value="Cancel" fontSize=13 color=role:text alignment=center
   rect modal.save.surface rect=1092,587,46,28 fill=role:action radius=4
-  text modal.save.label rect=1092,591,46,24 value="Save" fontSize=13 color=role:action_text alignment=center
+  text modal.save.label rect=1092,589,46,24 value="Save" fontSize=13 color=role:action_text alignment=center
 
 screen file-rename "Rename" size=1920x1080 at=1984,0
   rect background rect=0,0,1920,1080 fill=role:window
@@ -211,9 +211,9 @@ screen file-rename "Rename" size=1920x1080 at=1984,0
   rect modal.filename.border rect=782,507,356,28 fill=role:control_border radius=4
   rect modal.filename.surface rect=783,508,354,26 fill=role:raised radius=3
   text modal.filename.value rect=792,512,340,23 value="README.md" fontSize=13 color=role:text
-  text modal.cancel.label rect=1037,591,49,24 value="Cancel" fontSize=13 color=role:text alignment=center
+  text modal.cancel.label rect=1037,589,49,24 value="Cancel" fontSize=13 color=role:text alignment=center
   rect modal.save.surface rect=1092,587,46,28 fill=role:action radius=4
-  text modal.save.label rect=1092,591,46,24 value="Save" fontSize=13 color=role:action_text alignment=center
+  text modal.save.label rect=1092,589,46,24 value="Save" fontSize=13 color=role:action_text alignment=center
 
 screen file-delete "Confirm File Deletion" size=1920x1080 at=0,1152
   rect background rect=0,0,1920,1080 fill=role:window
@@ -317,9 +317,9 @@ screen file-delete "Confirm File Deletion" size=1920x1080 at=0,1152
   icon modal.close rect=1135,468,15,15 name=close color=role:text
   text modal.filename rect=772,507,372,24 value="README.md" fontSize=13 color=role:text
   text modal.hint rect=772,538,372,24 value="Move to GAsset recovery storage. This deletion can be undone." fontSize=12 color=role:text_muted
-  text modal.cancel.label rect=1042,594,50,24 value="Cancel" fontSize=13 color=role:text alignment=center
+  text modal.cancel.label rect=1042,592,50,24 value="Cancel" fontSize=13 color=role:text alignment=center
   rect modal.delete.surface rect=1098,590,50,28 fill=role:selected radius=4
-  text modal.delete.label rect=1098,594,50,24 value="Delete" fontSize=13 color=role:action_text alignment=center
+  text modal.delete.label rect=1098,592,50,24 value="Delete" fontSize=13 color=role:action_text alignment=center
 
 screen file-conflict "File Name Conflict" size=1920x1080 at=1984,1152
   rect background rect=0,0,1920,1080 fill=role:window
@@ -425,19 +425,19 @@ screen file-conflict "File Name Conflict" size=1920x1080 at=1984,1152
   text modal.hint rect=762,533,396,24 value="Choose how to handle this transfer." fontSize=12 color=role:text_muted
   rect modal.choice.0.outline rect=762,584,54,28 fill=role:control_border radius=4
   rect modal.choice.0.surface rect=763,585,52,26 fill=role:raised radius=3
-  text modal.choice.0.label rect=762,588,54,24 value="Skip" fontSize=13 color=role:text alignment=center
+  text modal.choice.0.label rect=762,586,54,24 value="Skip" fontSize=13 color=role:text alignment=center
   rect modal.choice.1.outline rect=825,584,82,28 fill=role:control_border radius=4
   rect modal.choice.1.surface rect=826,585,80,26 fill=role:raised radius=3
-  text modal.choice.1.label rect=825,588,82,24 value="Keep both" fontSize=13 color=role:text alignment=center
+  text modal.choice.1.label rect=825,586,82,24 value="Keep both" fontSize=13 color=role:text alignment=center
   rect modal.choice.2.outline rect=917,584,52,28 fill=role:control_border radius=4
   rect modal.choice.2.surface rect=918,585,50,26 fill=role:raised radius=3
-  text modal.choice.2.label rect=917,588,52,24 value="Cancel" fontSize=13 color=role:text alignment=center
+  text modal.choice.2.label rect=917,586,52,24 value="Cancel" fontSize=13 color=role:text alignment=center
 
 screen settings-reset "Confirm Reset All Settings" size=1920x1080 at=0,2304
   rect background rect=0,0,1920,1080 fill=role:window
   rect theme.sidebar rect=0,0,202,1080 fill=role:sidebar
   icon settings.back.icon rect=19,14,15,15 name=back color=role:text
-  text settings.back.text rect=39,13,68,23 value="Back to files" fontSize=13 color=role:text
+  text settings.back.text rect=39,10,80,23 value="Back to files" fontSize=13 color=role:text
   rect settings.sidebar-top rect=7,47,192,1 fill=role:divider
   text settings.pane-heading rect=8,55,120,24 value="Settings" fontSize=13 color=role:text fontRole=medium
   rect settings.search.outline rect=8,78,191,28 fill=role:control_border radius=4
@@ -539,6 +539,6 @@ screen settings-reset "Confirm Reset All Settings" size=1920x1080 at=0,2304
   text modal.title rect=753,474,394,24 value="Restore defaults" fontSize=15 color=role:text fontRole=medium
   icon modal.close rect=1155,479,15,15 name=close color=role:text
   text modal.description rect=751,515,418,43 value="Restore language, appearance, browsing, threads,\ncache policy, and plugin switches to defaults." fontSize=12 color=role:text_muted
-  text modal.cancel.label rect=1016,581,49,24 value="Cancel" fontSize=13 color=role:text alignment=center
+  text modal.cancel.label rect=1016,579,49,24 value="Cancel" fontSize=13 color=role:text alignment=center
   rect modal.reset.surface rect=1073,577,96,28 fill=role:action radius=4
-  text modal.reset.label rect=1073,581,96,24 value="Restore defaults" fontSize=13 color=role:action_text alignment=center
+  text modal.reset.label rect=1073,579,96,24 value="Restore defaults" fontSize=13 color=role:action_text alignment=center

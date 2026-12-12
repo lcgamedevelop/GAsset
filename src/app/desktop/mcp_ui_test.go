@@ -20,9 +20,7 @@ import (
 func TestDesktopLoopbackAccountSurvivesRestart(t *testing.T) {
 	state := t.TempDir()
 	connect := func() remote.Identity {
-		ctx, cancel := context.WithTimeout(t.Context(), 8*time.Second)
-		defer cancel()
-		runtime, err := host.Open(ctx, state, "unused", nil)
+		runtime, err := host.Open(t.Context(), state, "unused", nil)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -32,6 +30,8 @@ func TestDesktopLoopbackAccountSurvivesRestart(t *testing.T) {
 			t.Fatal(err)
 		}
 		defer server.Close()
+		ctx, cancel := context.WithTimeout(t.Context(), 8*time.Second)
+		defer cancel()
 		client, _, err := remote.ConnectLocal(ctx, server.Grant.Endpoint, server.Grant.Token, remote.Identity{})
 		if err != nil {
 			t.Fatal(err)
@@ -51,7 +51,7 @@ func TestRemoteGitAndMCPTerminalUseTheSelectedSite(t *testing.T) {
 	key := remoteViewKey(profile, workspace)
 	conn := &remote.Client{}
 	view := remoteBrowser{profile: profile, workspace: workspace, feature: "git",
-		git: remoteGitCapability{generation: "git-v1"}}
+		git: remoteGitCapability{files: true, generation: "git-v1"}}
 	d := &Desktop{
 		localMCP: &automation.Server{},
 		remote: remoteState{active: key, views: map[string]remoteBrowser{key: view},
@@ -67,8 +67,8 @@ func TestRemoteGitAndMCPTerminalUseTheSelectedSite(t *testing.T) {
 		d.remote.views[key] = view
 		tester := ui.NewTester(d.view, 980, 650)
 		tester.SetLocale(locale)
-		commit, exists := tester.Access(surfaceLabel(locale, "gasset.git.commit_dialog"))
-		if !exists || !commit.Disabled {
+		commit, exists := tester.Access(surfaceLabel(locale, "gasset.git.commit_review"))
+		if exists {
 			t.Fatalf("%s remote read-only writable action: %+v", locale, commit)
 		}
 		mcp, exists := tester.Access(surfaceLabel(locale, "gasset.app.terminal.new_mcp"))
@@ -88,30 +88,24 @@ func TestRemoteGitAndMCPTerminalUseTheSelectedSite(t *testing.T) {
 	view.git = remoteGitCapability{}
 	d.remote.views[key] = view
 	tester.Frame()
-	if _, found := tester.Access("Git"); found {
+	if _, found := tester.Access("Version Control"); found {
 		t.Fatal("the sidebar kept a withdrawn Git contribution")
 	}
 }
 
-func TestDefaultGitPackageOffersUninstall(t *testing.T) {
-	host, err := plugins.OpenHost(t.Context(), t.TempDir(), "unused")
+func TestDefaultGitPackageKeepsOnlyActivationControl(t *testing.T) {
+	host, err := plugins.OpenHost(t.Context(), t.TempDir(), false)
 	if err != nil {
 		t.Fatal(err)
 	}
 	d := &Desktop{providers: host, pluginUI: pluginState{packages: host.Packages()}}
 	tester := ui.NewTester(d.pluginList, 980, 620)
 	tester.SetLocale("en")
-	if err := tester.Click("Uninstall"); err != nil {
-		t.Fatal(err)
+	if _, found := tester.AccessByRole(ui.RoleButton, "Uninstall"); found {
+		t.Fatal("a built-in package offered uninstall")
 	}
-	if d.pluginUI.removeID != "git" || !tester.HasText("Uninstall Git from This device?") {
-		t.Fatalf("uninstall targeted %q", d.pluginUI.removeID)
-	}
-	if err := tester.Click("Cancel"); err != nil {
-		t.Fatal(err)
-	}
-	if _, found := host.Find("git"); !found {
-		t.Fatal("cancel removed Git")
+	if _, found := tester.AccessByRole(ui.RoleButton, "Disable"); !found {
+		t.Fatal("an enabled built-in lacked its disable control")
 	}
 }
 
@@ -123,7 +117,7 @@ func TestRemoteFilesFolderCreationFollowsWorkspaceCapability(t *testing.T) {
 		page: remote.Page{Complete: true, Sortable: true}}
 	key := remoteViewKey(profile, workspace)
 	d := &Desktop{remote: remoteState{active: key, views: map[string]remoteBrowser{key: view}}}
-	tester := ui.NewTester(d.remoteFiles, 1000, 650)
+	tester := ui.NewTester(func(c *ui.Context) { d.remoteFiles(c, 1000) }, 1000, 650)
 	tester.SetLocale("en")
 	if _, found := tester.Access("New folder"); found {
 		t.Fatal("a read-only remote workspace offered folder creation")

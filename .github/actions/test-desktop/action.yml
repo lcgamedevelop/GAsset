@@ -25,26 +25,27 @@ runs:
       shell: bash
       run: |
         export DEBIAN_FRONTEND=noninteractive
-        apt-get install -y --no-install-recommends chromium libpangocairo-1.0-0 fonts-dejavu-core
-    - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        apt-get install -y --no-install-recommends chromium libpangocairo-1.0-0 fonts-dejavu-core subversion xz-utils unzip
+    - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
       with:
         go-version-file: ${{ inputs.project }}/go.mod
         cache: false
-    - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
-        node-version: '24'
+        node-version: '26.15.0'
         package-manager-cache: false
-    - name: Test the release contract
+    - name: Test release and viewer behavior
       shell: bash
-      run: node --test src/build/release.test.mjs src/build/release-flow.test.mjs
+      run: node --test src/build/release.test.mjs src/build/release-flow.test.mjs src/viewer/artboard-decorations.test.js
     - name: Build the viewer and run the consolidated Go checks
       shell: bash
       working-directory: ${{ inputs.project }}
       env:
         CGO_ENABLED: '0'
+        GASSET_REQUIRE_SVN: '1'
       run: |
         export GASSET_RENDER_BROWSER="$(command -v chromium)"
         npm --prefix src/viewer ci
         npm --prefix src/viewer run build
-        go test -count=1 ./...
+        go test -p 2 -count=1 ./...
         go tool mygo vet .

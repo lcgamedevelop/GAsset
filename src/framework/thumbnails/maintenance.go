@@ -19,6 +19,8 @@ const CacheType = "thumbnail"
 
 type Stats struct {
 	LogicalBytes        int64       `json:"logical_bytes,string"`
+	GeneratedBytes      int64       `json:"generated_bytes,string"`
+	DownloadedBytes     int64       `json:"downloaded_bytes,string"`
 	StoredBytes         int64       `json:"stored_bytes,string"`
 	Objects             int         `json:"objects,string"`
 	Stages              int         `json:"stages,string"`
@@ -64,6 +66,10 @@ func (s *Service) openWorkspaceCache(id string, create bool) (*os.Root, error) {
 	if err != nil {
 		return nil, err
 	}
+	return s.openCacheDirectory(path, create)
+}
+
+func (s *Service) openCacheDirectory(path string, create bool) (*os.Root, error) {
 	root, err := os.OpenRoot(s.stateDir)
 	if err != nil {
 		return nil, err
@@ -151,7 +157,37 @@ func (s *Service) Stats(ctx context.Context, session *library.Session) (Stats, e
 	if err := ctx.Err(); err != nil {
 		return Stats{}, err
 	}
-	stats := Stats{Types: []TypeStats{{Type: CacheType, FormatVersion: 1, SoftwareVersion: "recipe-1", Enabled: true}}}
+	stats := Stats{Stages: s.stageCount(session.Workspace.ID), Types: []TypeStats{{Type: CacheType, FormatVersion: 2, SoftwareVersion: "thumbnail-recipe-2", Enabled: true}}}
+	for _, space := range []string{generatedStore, downloadedStore} {
+		store, dir, err := s.openStore(ctx, space)
+		if err != nil {
+			return stats, err
+		}
+		scope := session.Workspace.ID
+		if space == downloadedStore {
+			scope = ""
+		}
+		rows, err := store.records(ctx, scope)
+		dir.Close()
+		if err != nil {
+			return stats, err
+		}
+		for _, row := range rows.Values {
+			size := row[1].(int64)
+			if space == generatedStore {
+				stats.GeneratedBytes += size
+				stats.StoredBytes += size
+				stats.Objects++
+				if store.pins[row[0].(string)] > 0 {
+					stats.Leased++
+					stats.RetainedBytes += size
+				}
+			} else {
+				stats.DownloadedBytes += size
+			}
+		}
+	}
+	stats.LogicalBytes = stats.StoredBytes
 	directory, err := s.openWorkspaceCache(session.Workspace.ID, false)
 	if errors.Is(err, fs.ErrNotExist) {
 		return stats, nil
@@ -171,7 +207,8 @@ func (s *Service) Stats(ctx context.Context, session *library.Session) (Stats, e
 			stats.RetainedBytes += file.Size()
 		}
 	}
-	stats.LogicalBytes, stats.Objects = stats.StoredBytes, len(files)
+	stats.GeneratedBytes = stats.StoredBytes
+	stats.LogicalBytes, stats.Objects = stats.StoredBytes, stats.Objects+len(files)
 	return stats, nil
 }
 
@@ -223,13 +260,13 @@ func (s *Service) removeCache(ctx context.Context, session *library.Session, enf
 	if rebuild {
 		s.cacheGenerations[id]++
 	}
-	if directory == nil {
-		return Cleanup{}, ctx.Err()
-	}
-	defer directory.Close()
-	files, err := cacheFiles(ctx, directory)
-	if err != nil {
-		return Cleanup{}, err
+	var files []fs.FileInfo
+	if directory != nil {
+		defer directory.Close()
+		files, err = cacheFiles(ctx, directory)
+		if err != nil {
+			return Cleanup{}, err
+		}
 	}
 	slices.SortStableFunc(files, func(a, b fs.FileInfo) int { return a.ModTime().Compare(b.ModTime()) })
 	var total int64
@@ -237,6 +274,20 @@ func (s *Service) removeCache(ctx context.Context, session *library.Session, enf
 		total += file.Size()
 	}
 	var cleanup Cleanup
+	store, dir, err := s.openStore(ctx, generatedStore)
+	if err != nil {
+		return cleanup, err
+	}
+	defer dir.Close()
+	cleanup, err = store.prune(ctx, dir, id, "", max(0, quota-total), cacheItemCount, 0, !enforceQuota)
+	if err != nil {
+		return cleanup, err
+	}
+	if rebuild {
+		if _, err := store.db.Execute(ctx, "DELETE FROM refs WHERE scope=?", id); err != nil {
+			return cleanup, err
+		}
+	}
 	for index, file := range files {
 		task.Update("cleaning", int64(index), int64(len(files)))
 		if err := ctx.Err(); err != nil {

@@ -68,7 +68,8 @@ func gitCommit(ctx context.Context, _ *mcp.CallToolRequest, req sdk.RepositoryRe
 		if after.review.Revision != before.review.Revision {
 			receipt.Effects = "partial"
 		} else if writeErr != nil {
-			return nil, sdk.CommitReceipt{}, writeErr
+			receipt.Effects = "failed"
+			return nil, receipt, nil
 		}
 		return nil, receipt, nil
 	}
@@ -77,8 +78,11 @@ func gitCommit(ctx context.Context, _ *mcp.CallToolRequest, req sdk.RepositoryRe
 	if after.head == "" {
 		return nil, receipt, nil
 	}
-	paths, err := localGit(observe, req.Root, "diff-tree", "--root", "-r", "--no-commit-id",
-		"--raw", "-z", "--no-abbrev", "--no-renames", after.head)
+	diffArgs := []string{"diff-tree", "--root", "-r", "--no-commit-id", "--raw", "-z", "--no-abbrev", "--no-renames"}
+	if before.head != "" {
+		diffArgs = append(diffArgs, before.head)
+	}
+	paths, err := localGit(observe, req.Root, append(diffArgs, after.head)...)
 	if err != nil {
 		return nil, receipt, nil
 	}
@@ -89,7 +93,7 @@ func gitCommit(ctx context.Context, _ *mcp.CallToolRequest, req sdk.RepositoryRe
 	parents := strings.Fields(ancestry)
 	receipt.Effects = "partial"
 	directChild := before.head == "" && len(parents) == 1 ||
-		before.head != "" && len(parents) == 2 && parents[1] == before.head
+		before.head != "" && len(parents) >= 2 && parents[1] == before.head
 	if writeErr == nil && after.ref == before.ref && directChild && paths == before.staged {
 		receipt.Effects = "committed"
 	}
@@ -223,7 +227,11 @@ func gitChangeIndex(ctx context.Context, req sdk.RepositoryRequest, stage bool) 
 	if _, err := localGit(ctx, req.Root, args...); err != nil {
 		return nil, sdk.RepositoryStatus{}, err
 	}
-	return gitStatus(ctx, nil, req)
+	_, refreshed, err := gitStatus(ctx, nil, req)
+	if err != nil {
+		refreshed.StatusProblem = err.Error()
+	}
+	return nil, refreshed, nil
 }
 
 func checkGitEntry(directory, file string) error {

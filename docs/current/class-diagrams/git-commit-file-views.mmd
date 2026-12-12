@@ -1,0 +1,52 @@
+classDiagram
+    accTitle: Git Changed Files List and Tree
+    class Desktop {
+        +gitCommitFilesPane(context)
+        +loadCommitFiles()
+        +loadGitDiff(change)
+        +setGitCommitFilesMode(mode)
+    }
+    class gitState {
+        +repository
+        +selectedCommit()
+        +file
+        +comparison
+        +changes
+    }
+    class gitCommitFilesView {
+        +mode
+        +commitOID
+        +loadState
+        +setChanges(changes)
+        +reveal(path)
+        +selectFile(key)
+    }
+    class gitFileTree {
+        +roots
+        +children(key)
+        +change(key)
+    }
+    class gitFileKey {
+        +path
+        +directory
+    }
+    class ListState
+    class OutlineState
+    class Change {
+        +path
+        +status
+    }
+    class Client {
+        +Status(context, repo, commit)
+        +Diff(context, repo, commit, path, staged)
+    }
+
+    Desktop *-- gitState : window and active repository
+    gitState *-- gitCommitFilesView : commit file controls
+    gitCommitFilesView *-- gitFileTree : shares file tree with File changes
+    gitCommitFilesView *-- ListState : flat rows
+    gitFileTree *-- OutlineState : disclosed folders
+    gitFileTree --> gitFileKey : stable exact path and kind
+    gitFileTree --> Change : original status and path
+    Desktop --> Client : existing MCP and cancellation
+    Client --> Change : authorized commit files

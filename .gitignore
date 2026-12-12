@@ -23,7 +23,10 @@ Thumbs.db
 /src/viewer/mygo.ts
 /src/app/runtimeassets/payload/*
 !/src/app/runtimeassets/payload/README
-/src/framework/plugins/bundles/payload/*
-!/src/framework/plugins/bundles/payload/README
+/src/framework/plugins/bundles/payload/*/*
+!/src/framework/plugins/bundles/payload/*/README
 /src/framework/rendering/assets/thumbnail.js
 /src/framework/rendering/assets/diagram-cjk/
+
+/src/plugins/builtin/previewmedia/payload/*/*
+!/src/plugins/builtin/previewmedia/payload/*/README

@@ -102,6 +102,7 @@ func StartHost(ctx context.Context, files *library.Files, providers *plugins.Hos
 		}
 		registerRemoteHostStatus(commands, identity, options)
 		registerDesktopSettings(commands, options)
+		registerCachePolicy(commands, options)
 		registerDesktopUpdates(commands, options)
 		registerProviderCatalog(commands, providers)
 		changed := options.ProvidersChanged

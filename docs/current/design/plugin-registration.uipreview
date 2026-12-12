@@ -1,0 +1,980 @@
+preview 1
+# Issue 95 design v2
+# Use the current workspace shell and Settings controls.
+
+screen files-active "Files · Registered folder browser" size=1100x620 at=0,0
+  rect window rect=0,0,1100,620 fill=role:window
+  rect nav rect=0,0,188,620 fill=role:sidebar
+  rect nav.rule rect=187,0,1,620 fill=role:divider
+  rect nav.host rect=10,9,168,30 fill=role:raised radius=4
+  text nav.host.label rect=14,9,160,30 value="This computer" fontSize=13 fontRole=body color=role:text alignment=center
+  text nav.plugins rect=14,52,158,24 value="Plugins" fontSize=13 fontRole=body color=role:text_muted
+  rect nav.files rect=8,80,172,32 fill=role:selected radius=5
+  icon nav.files.icon rect=16,88,16,16 name=folder color=#88BFF1
+  text nav.files.label rect=40,80,124,32 value="Files" fontSize=13 fontRole=body color=role:text
+  text nav.workspaces rect=14,144,158,24 value="Workspaces" fontSize=13 fontRole=body color=role:text_muted
+  rect nav.workspace rect=8,174,172,32 fill=role:selected radius=5
+  icon nav.workspace.icon rect=16,182,16,16 name=folder color=#90C7AA
+  text nav.workspace.label rect=40,174,128,32 value="Art Library" fontSize=13 fontRole=body color=role:text
+  rect nav.footer.rule rect=8,572,172,1 fill=role:divider
+  icon nav.settings.icon rect=16,589,16,16 name=settings color=role:text_muted
+  text nav.settings rect=40,582,132,30 value="Settings" fontSize=13 fontRole=body color=role:text_muted
+  rect toolbar rect=188,0,912,53 fill=role:surface
+  rect toolbar.rule rect=188,52,912,1 fill=role:divider
+  rect back rect=201,10,58,30 fill=role:raised radius=4
+  text back.label rect=205,10,50,30 value="Back" fontSize=13 fontRole=body color=role:text alignment=center
+  text path rect=270,8,518,34 value="Art Library / Assets / Characters" fontSize=13 fontRole=medium color=role:text
+  rect details rect=887,10,84,30 fill=role:selected radius=4
+  text details.label rect=891,10,76,30 value="Details" fontSize=13 fontRole=body color=role:text alignment=center
+  rect thumbnails rect=978,10,106,30 fill=role:raised radius=4
+  text thumbnails.label rect=982,10,98,30 value="Thumbnails" fontSize=13 fontRole=body color=role:text alignment=center
+  rect tree.rule rect=392,53,1,567 fill=role:divider
+  icon tree.0.icon rect=204,72,16,16 name=folder color=role:text_muted
+  text tree.0 rect=231,65,148,30 value="Assets" fontSize=13 fontRole=body color=role:text
+  rect tree.selected rect=198,97,184,30 fill=role:selected radius=4
+  icon tree.1.icon rect=221,104,16,16 name=folder color=role:text_muted
+  text tree.1 rect=248,97,131,30 value="Characters" fontSize=13 fontRole=body color=role:text
+  icon tree.2.icon rect=221,136,16,16 name=folder color=role:text_muted
+  text tree.2 rect=248,129,131,30 value="Environments" fontSize=13 fontRole=body color=role:text
+  icon tree.3.icon rect=204,168,16,16 name=folder color=role:text_muted
+  text tree.3 rect=231,161,148,30 value="Reference" fontSize=13 fontRole=body color=role:text
+  rect table.head rect=393,53,707,35 fill=role:surface
+  text col.name rect=421,53,279,35 value="Name" fontSize=12 fontRole=body color=role:text_muted
+  text col.type rect=714,53,215,35 value="Type" fontSize=12 fontRole=body color=role:text_muted
+  text col.size rect=952,53,125,35 value="Size" fontSize=12 fontRole=body color=role:text_muted
+  icon file.0.icon rect=413,98,16,16 name=folder color=#88BFF1
+  text file.0.name rect=440,89,263,34 value="Concepts" fontSize=13 fontRole=body color=role:text
+  text file.0.type rect=714,89,217,34 value="Folder" fontSize=13 fontRole=body color=role:text_muted
+  text file.0.size rect=952,89,122,34 value="—" fontSize=13 fontRole=body color=role:text_muted
+  rect file.selected rect=401,124,687,34 fill=role:selected radius=3
+  icon file.1.icon rect=413,133,16,16 name=CUI_ICON_FILE color=#88BFF1
+  text file.1.name rect=440,124,263,34 value="helmet.psd" fontSize=13 fontRole=body color=role:text
+  text file.1.type rect=714,124,217,34 value="Photoshop artwork" fontSize=13 fontRole=body color=role:text_muted
+  text file.1.size rect=952,124,122,34 value="36.2 MB" fontSize=13 fontRole=body color=role:text_muted
+  icon file.2.icon rect=413,168,16,16 name=CUI_ICON_FILE color=#88BFF1
+  text file.2.name rect=440,159,263,34 value="turntable.webm" fontSize=13 fontRole=body color=role:text
+  text file.2.type rect=714,159,217,34 value="Video" fontSize=13 fontRole=body color=role:text_muted
+  text file.2.size rect=952,159,122,34 value="12.8 MB" fontSize=13 fontRole=body color=role:text_muted
+  rect status rect=393,579,707,41 fill=role:surface
+  text status.label rect=408,581,640,37 value="3 items · 1 selected" fontSize=13 fontRole=body color=role:text_muted
+
+screen core-overview "Core workspace · Files unavailable" size=1100x620 at=1156,0
+  rect window rect=0,0,1100,620 fill=role:window
+  rect nav rect=0,0,188,620 fill=role:sidebar
+  rect nav.rule rect=187,0,1,620 fill=role:divider
+  rect nav.host rect=10,9,168,30 fill=role:raised radius=4
+  text nav.host.label rect=14,9,160,30 value="This computer" fontSize=13 fontRole=body color=role:text alignment=center
+  text nav.workspaces rect=14,54,158,24 value="Workspaces" fontSize=13 fontRole=body color=role:text_muted
+  rect nav.workspace rect=8,84,172,32 fill=role:selected radius=5
+  icon nav.workspace.icon rect=16,92,16,16 name=folder color=#90C7AA
+  text nav.workspace.label rect=40,84,128,32 value="Art Library" fontSize=13 fontRole=body color=role:text
+  rect nav.footer.rule rect=8,572,172,1 fill=role:divider
+  icon nav.settings.icon rect=16,589,16,16 name=settings color=role:text_muted
+  text nav.settings rect=40,582,132,30 value="Settings" fontSize=13 fontRole=body color=role:text_muted
+  text title rect=208,12,490,36 value="Art Library" fontSize=18 fontRole=medium color=role:text
+  rect workspace-settings rect=804,15,144,30 fill=role:raised radius=4
+  text workspace-settings.label rect=808,15,136,30 value="Workspace settings" fontSize=13 fontRole=body color=role:text alignment=center
+  rect manage-plugins rect=956,15,128,30 fill=role:raised radius=4
+  text manage-plugins.label rect=960,15,120,30 value="Manage plugins" fontSize=13 fontRole=body color=role:text alignment=center
+  rect header.rule rect=188,58,912,1 fill=role:divider
+  text mounts rect=210,76,850,30 value="Mounted folders" fontSize=14 fontRole=medium color=role:text
+  rect mount.0 rect=208,114,874,44 fill=role:surface radius=3
+  icon mount.0.icon rect=222,128,16,16 name=folder color=role:text_muted
+  text mount.0.name rect=250,114,310,44 value="Assets" fontSize=13 fontRole=body color=role:text
+  text mount.0.path rect=562,114,507,44 value="Art Library / Assets" fontSize=13 fontRole=body color=role:text_muted
+  rect mount.1 rect=208,159,874,44 fill=role:surface radius=3
+  icon mount.1.icon rect=222,173,16,16 name=folder color=role:text_muted
+  text mount.1.name rect=250,159,310,44 value="Reference" fontSize=13 fontRole=body color=role:text
+  text mount.1.path rect=562,159,507,44 value="Art Library / Reference" fontSize=13 fontRole=body color=role:text_muted
+
+screen remote-overview "Remote workspace · Files unavailable" size=1100x620 at=2312,0
+  rect window rect=0,0,1100,620 fill=role:window
+  rect nav rect=0,0,188,620 fill=role:sidebar
+  rect nav.rule rect=187,0,1,620 fill=role:divider
+  rect nav.host rect=10,9,168,30 fill=role:raised radius=4
+  text nav.host.label rect=14,9,160,30 value="Studio server" fontSize=13 fontRole=body color=role:text alignment=center
+  text nav.workspaces rect=14,54,158,24 value="Workspaces" fontSize=13 fontRole=body color=role:text_muted
+  rect nav.workspace rect=8,84,172,32 fill=role:selected radius=5
+  icon nav.workspace.icon rect=16,92,16,16 name=folder color=#90C7AA
+  text nav.workspace.label rect=40,84,128,32 value="Art Library" fontSize=13 fontRole=body color=role:text
+  rect nav.footer.rule rect=8,572,172,1 fill=role:divider
+  icon nav.settings.icon rect=16,589,16,16 name=settings color=role:text_muted
+  text nav.settings rect=40,582,132,30 value="Settings" fontSize=13 fontRole=body color=role:text_muted
+  text title rect=208,12,490,36 value="Art Library" fontSize=18 fontRole=medium color=role:text
+  text grant rect=848,16,235,28 value="Studio server · Read-only access" fontSize=13 fontRole=body color=role:text_muted
+  rect header.rule rect=188,58,912,1 fill=role:divider
+  text mounts rect=210,76,850,30 value="Mounted folders" fontSize=14 fontRole=medium color=role:text
+  rect mount.0 rect=208,114,874,44 fill=role:surface radius=3
+  icon mount.0.icon rect=222,128,16,16 name=folder color=role:text_muted
+  text mount.0.name rect=250,114,310,44 value="Assets" fontSize=13 fontRole=body color=role:text
+  text mount.0.path rect=562,114,507,44 value="Art Library / Assets" fontSize=13 fontRole=body color=role:text_muted
+  rect mount.1 rect=208,159,874,44 fill=role:surface radius=3
+  icon mount.1.icon rect=222,173,16,16 name=folder color=role:text_muted
+  text mount.1.name rect=250,159,310,44 value="Reference" fontSize=13 fontRole=body color=role:text
+  text mount.1.path rect=562,159,507,44 value="Art Library / Reference" fontSize=13 fontRole=body color=role:text_muted
+
+screen installed-plugins "Installed plugins · Built-in and external" size=1100x620 at=0,676
+  rect window rect=0,0,1100,620 fill=role:window
+  rect nav rect=0,0,188,620 fill=role:sidebar
+  rect nav.rule rect=187,0,1,620 fill=role:divider
+  rect nav.back rect=10,10,168,30 fill=role:raised radius=4
+  text nav.back.label rect=14,10,160,30 value="Back to workspace" fontSize=13 fontRole=body color=role:text alignment=center
+  rect nav.search rect=8,55,172,28 fill=role:raised radius=4
+  text nav.search.label rect=16,55,152,28 value="Search menus" fontSize=13 fontRole=body color=role:text_muted
+  text nav.group.0 rect=14,94,171,32 value="Application preferences" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.1 rect=14,126,171,32 value="Files and workspaces" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.2 rect=14,158,171,32 value="Documents and thumbnails" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.3 rect=14,190,171,32 value="Tools and connections" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.4 rect=14,222,171,32 value="Performance and maintenance" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.5 rect=14,254,171,32 value="Plugins" fontSize=11 fontRole=body color=role:text_muted
+  rect nav.active rect=17,286,163,31 fill=role:selected radius=4
+  text nav.plugins rect=30,286,146,31 value="Installed plugins" fontSize=13 fontRole=body color=role:text
+  text nav.media rect=30,318,146,31 value="Production Media" fontSize=13 fontRole=body color=role:text
+  text title rect=208,10,620,35 value="Plugins / Installed plugins" fontSize=16 fontRole=medium color=role:text
+  rect settings.search rect=836,13,244,29 fill=role:raised radius=4
+  text settings.search.label rect=846,13,224,29 value="Search settings" fontSize=13 fontRole=body color=role:text_muted
+  rect header.rule rect=208,51,872,1 fill=role:divider
+  text scope rect=208,66,606,30 value="This computer" fontSize=13 fontRole=body color=role:text_muted
+  rect install rect=947,66,133,30 fill=role:raised radius=4
+  text install.label rect=951,66,125,30 value="Install Plugin…" fontSize=13 fontRole=body color=role:text alignment=center
+  text bundled.heading rect=208,113,872,29 value="Built-in" fontSize=13 fontRole=medium color=role:text
+  rect files rect=208,146,872,61 fill=role:surface radius=4
+  icon files.icon rect=222,168,16,16 name=folder color=#88BFF1
+  text files.name rect=251,152,356,26 value="Files" fontSize=13 fontRole=medium color=role:text
+  text files.version rect=251,177,360,22 value="gasset.explorer · 0.2.0" fontSize=12 fontRole=body color=role:text_muted
+  text files.state rect=620,146,206,61 value="Enabled" fontSize=13 fontRole=body color=role:text_muted
+  rect files.toggle rect=836,161,104,30 fill=role:raised radius=4
+  text files.toggle.label rect=840,161,96,30 value="Disable" fontSize=13 fontRole=body color=role:text alignment=center
+  rect media rect=208,215,872,61 fill=role:surface radius=4
+  icon media.icon rect=222,237,16,16 name=folder color=#A8B2DC
+  text media.name rect=251,221,356,26 value="Production Media" fontSize=13 fontRole=medium color=role:text
+  text media.version rect=251,246,360,22 value="production-media · 1.0.0" fontSize=12 fontRole=body color=role:text_muted
+  text media.state rect=620,215,206,61 value="Enabled" fontSize=13 fontRole=body color=role:text_muted
+  rect media.toggle rect=836,230,104,30 fill=role:raised radius=4
+  text media.toggle.label rect=840,230,96,30 value="Disable" fontSize=13 fontRole=body color=role:text alignment=center
+  text external.heading rect=208,295,872,29 value="External" fontSize=13 fontRole=medium color=role:text
+  rect external rect=208,328,872,61 fill=role:surface radius=4
+  icon external.icon rect=222,350,16,16 name=folder color=#A8B2DC
+  text external.name rect=251,334,356,26 value="External Preview Test" fontSize=13 fontRole=medium color=role:text
+  text external.version rect=251,359,360,22 value="external-preview-test · 0.1.0" fontSize=12 fontRole=body color=role:text_muted
+  text external.state rect=620,328,206,61 value="Enabled" fontSize=13 fontRole=body color=role:text_muted
+  rect external.toggle rect=836,343,104,30 fill=role:raised radius=4
+  text external.toggle.label rect=840,343,96,30 value="Disable" fontSize=13 fontRole=body color=role:text alignment=center
+  rect external.uninstall rect=949,343,118,30 fill=role:raised radius=4
+  text external.uninstall.label rect=953,343,110,30 value="Uninstall" fontSize=13 fontRole=body color=role:text alignment=center
+
+screen empty-plugins "Installed plugins · Empty test registry" size=1100x620 at=1156,676
+  rect window rect=0,0,1100,620 fill=role:window
+  rect nav rect=0,0,188,620 fill=role:sidebar
+  rect nav.rule rect=187,0,1,620 fill=role:divider
+  rect nav.back rect=10,10,168,30 fill=role:raised radius=4
+  text nav.back.label rect=14,10,160,30 value="Back to workspace" fontSize=13 fontRole=body color=role:text alignment=center
+  rect nav.search rect=8,55,172,28 fill=role:raised radius=4
+  text nav.search.label rect=16,55,152,28 value="Search menus" fontSize=13 fontRole=body color=role:text_muted
+  text nav.group.0 rect=14,94,171,32 value="Application preferences" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.1 rect=14,126,171,32 value="Files and workspaces" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.2 rect=14,158,171,32 value="Documents and thumbnails" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.3 rect=14,190,171,32 value="Tools and connections" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.4 rect=14,222,171,32 value="Performance and maintenance" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.5 rect=14,254,171,32 value="Plugins" fontSize=11 fontRole=body color=role:text_muted
+  rect nav.active rect=17,286,163,31 fill=role:selected radius=4
+  text nav.plugins rect=30,286,146,31 value="Installed plugins" fontSize=13 fontRole=body color=role:text
+  text title rect=208,10,620,35 value="Plugins / Installed plugins" fontSize=16 fontRole=medium color=role:text
+  rect settings.search rect=836,13,244,29 fill=role:raised radius=4
+  text settings.search.label rect=846,13,224,29 value="Search settings" fontSize=13 fontRole=body color=role:text_muted
+  rect header.rule rect=208,51,872,1 fill=role:divider
+  text scope rect=208,66,606,30 value="This computer" fontSize=13 fontRole=body color=role:text_muted
+  rect install rect=947,66,133,30 fill=role:raised radius=4
+  text install.label rect=951,66,125,30 value="Install Plugin…" fontSize=13 fontRole=body color=role:text alignment=center
+  rect empty rect=208,120,872,105 fill=role:surface radius=4
+  text empty.title rect=228,134,814,30 value="No plugins installed" fontSize=13 fontRole=medium color=role:text
+  text empty.hint rect=228,164,814,30 value="Choose Install Plugin to add an external ZIP." fontSize=13 fontRole=body color=role:text_muted
+
+screen replace-package "Installed plugins · Review replacement" size=1100x620 at=2312,676
+  rect window rect=0,0,1100,620 fill=role:window
+  rect nav rect=0,0,188,620 fill=role:sidebar
+  rect nav.rule rect=187,0,1,620 fill=role:divider
+  rect nav.back rect=10,10,168,30 fill=role:raised radius=4
+  text nav.back.label rect=14,10,160,30 value="Back to workspace" fontSize=13 fontRole=body color=role:text alignment=center
+  rect nav.search rect=8,55,172,28 fill=role:raised radius=4
+  text nav.search.label rect=16,55,152,28 value="Search menus" fontSize=13 fontRole=body color=role:text_muted
+  text nav.group.0 rect=14,94,171,32 value="Application preferences" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.1 rect=14,126,171,32 value="Files and workspaces" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.2 rect=14,158,171,32 value="Documents and thumbnails" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.3 rect=14,190,171,32 value="Tools and connections" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.4 rect=14,222,171,32 value="Performance and maintenance" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.5 rect=14,254,171,32 value="Plugins" fontSize=11 fontRole=body color=role:text_muted
+  rect nav.active rect=17,286,163,31 fill=role:selected radius=4
+  text nav.plugins rect=30,286,146,31 value="Installed plugins" fontSize=13 fontRole=body color=role:text
+  text nav.media rect=30,318,146,31 value="Production Media" fontSize=13 fontRole=body color=role:text
+  text title rect=208,10,620,35 value="Plugins / Installed plugins" fontSize=16 fontRole=medium color=role:text
+  rect settings.search rect=836,13,244,29 fill=role:raised radius=4
+  text settings.search.label rect=846,13,224,29 value="Search settings" fontSize=13 fontRole=body color=role:text_muted
+  rect header.rule rect=208,51,872,1 fill=role:divider
+  text scope rect=208,66,606,30 value="This computer" fontSize=13 fontRole=body color=role:text_muted
+  rect install rect=947,66,133,30 fill=role:raised radius=4
+  text install.label rect=951,66,125,30 value="Install Plugin…" fontSize=13 fontRole=body color=role:text alignment=center
+  text bundled.heading rect=208,113,872,29 value="Built-in" fontSize=13 fontRole=medium color=role:text
+  rect files rect=208,146,872,61 fill=role:surface radius=4
+  icon files.icon rect=222,168,16,16 name=folder color=#88BFF1
+  text files.name rect=251,152,356,26 value="Files" fontSize=13 fontRole=medium color=role:text
+  text files.version rect=251,177,360,22 value="gasset.explorer · 0.2.0" fontSize=12 fontRole=body color=role:text_muted
+  text files.state rect=620,146,206,61 value="Enabled" fontSize=13 fontRole=body color=role:text_muted
+  rect files.toggle rect=836,161,104,30 fill=role:raised radius=4
+  text files.toggle.label rect=840,161,96,30 value="Disable" fontSize=13 fontRole=body color=role:text alignment=center
+  rect media rect=208,215,872,61 fill=role:surface radius=4
+  icon media.icon rect=222,237,16,16 name=folder color=#A8B2DC
+  text media.name rect=251,221,356,26 value="Production Media" fontSize=13 fontRole=medium color=role:text
+  text media.version rect=251,246,360,22 value="production-media · 1.0.0" fontSize=12 fontRole=body color=role:text_muted
+  text media.state rect=620,215,206,61 value="Enabled" fontSize=13 fontRole=body color=role:text_muted
+  rect media.toggle rect=836,230,104,30 fill=role:raised radius=4
+  text media.toggle.label rect=840,230,96,30 value="Disable" fontSize=13 fontRole=body color=role:text alignment=center
+  text external.heading rect=208,295,872,29 value="External" fontSize=13 fontRole=medium color=role:text
+  rect external rect=208,328,872,61 fill=role:surface radius=4
+  icon external.icon rect=222,350,16,16 name=folder color=#A8B2DC
+  text external.name rect=251,334,356,26 value="External Preview Test" fontSize=13 fontRole=medium color=role:text
+  text external.version rect=251,359,360,22 value="external-preview-test · 0.1.0" fontSize=12 fontRole=body color=role:text_muted
+  text external.state rect=620,328,206,61 value="Enabled" fontSize=13 fontRole=body color=role:text_muted
+  rect external.toggle rect=836,343,104,30 fill=role:raised radius=4
+  text external.toggle.label rect=840,343,96,30 value="Disable" fontSize=13 fontRole=body color=role:text alignment=center
+  rect external.uninstall rect=949,343,118,30 fill=role:raised radius=4
+  text external.uninstall.label rect=953,343,110,30 value="Uninstall" fontSize=13 fontRole=body color=role:text alignment=center
+  rect replace.shade rect=0,0,1100,620 fill=#00000070
+  rect replace.border rect=299,199,502,230 fill=role:control_border radius=9
+  rect replace.body rect=300,200,500,228 fill=role:raised radius=8
+  text replace.title rect=320,214,458,32 value="Replace External Preview Test?" fontSize=17 fontRole=medium color=role:text
+  text replace.line1 rect=320,256,458,27 value="This computer · external-preview-test" fontSize=13 fontRole=body color=role:text
+  text replace.line2 rect=320,283,458,28 value="Installed 0.1.0 · Selected ZIP 0.1.1" fontSize=13 fontRole=body color=role:text_muted
+  text replace.notice rect=320,314,458,34 value="The plugin runs with your operating system permissions." fontSize=12 fontRole=body color=role:text_muted
+  rect replace.rule rect=320,357,459,1 fill=role:divider
+  rect replace.cancel rect=564,374,100,30 fill=role:raised radius=4
+  text replace.cancel.label rect=568,374,92,30 value="Cancel" fontSize=13 fontRole=body color=role:text alignment=center
+  rect replace.confirm rect=675,374,104,30 fill=role:action radius=4
+  text replace.confirm.label rect=679,374,96,30 value="Replace" fontSize=13 fontRole=body color=role:action_text alignment=center
+
+screen validating-package "Installed plugins · Validate replacement" size=1100x620 at=0,1352
+  rect window rect=0,0,1100,620 fill=role:window
+  rect nav rect=0,0,188,620 fill=role:sidebar
+  rect nav.rule rect=187,0,1,620 fill=role:divider
+  rect nav.back rect=10,10,168,30 fill=role:raised radius=4
+  text nav.back.label rect=14,10,160,30 value="Back to workspace" fontSize=13 fontRole=body color=role:text alignment=center
+  rect nav.search rect=8,55,172,28 fill=role:raised radius=4
+  text nav.search.label rect=16,55,152,28 value="Search menus" fontSize=13 fontRole=body color=role:text_muted
+  text nav.group.0 rect=14,94,171,32 value="Application preferences" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.1 rect=14,126,171,32 value="Files and workspaces" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.2 rect=14,158,171,32 value="Documents and thumbnails" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.3 rect=14,190,171,32 value="Tools and connections" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.4 rect=14,222,171,32 value="Performance and maintenance" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.5 rect=14,254,171,32 value="Plugins" fontSize=11 fontRole=body color=role:text_muted
+  rect nav.active rect=17,286,163,31 fill=role:selected radius=4
+  text nav.plugins rect=30,286,146,31 value="Installed plugins" fontSize=13 fontRole=body color=role:text
+  text nav.media rect=30,318,146,31 value="Production Media" fontSize=13 fontRole=body color=role:text
+  text title rect=208,10,620,35 value="Plugins / Installed plugins" fontSize=16 fontRole=medium color=role:text
+  rect settings.search rect=836,13,244,29 fill=role:raised radius=4
+  text settings.search.label rect=846,13,224,29 value="Search settings" fontSize=13 fontRole=body color=role:text_muted
+  rect header.rule rect=208,51,872,1 fill=role:divider
+  text scope rect=208,66,606,30 value="This computer" fontSize=13 fontRole=body color=role:text_muted
+  rect install rect=947,66,133,30 fill=role:track radius=4
+  text install.label rect=951,66,125,30 value="Install Plugin…" fontSize=13 fontRole=body color=role:text_disabled alignment=center
+  rect feedback rect=208,110,872,62 fill=role:raised radius=4
+  text feedback.heading rect=222,116,742,25 value="Validating External Preview Test 0.1.1…" fontSize=13 fontRole=medium color=role:text
+  text feedback.body rect=222,138,744,26 value="Version 0.1.0 is still active." fontSize=12 fontRole=body color=role:text_muted
+  text bundled.heading rect=208,182,872,29 value="Built-in" fontSize=13 fontRole=medium color=role:text
+  rect files rect=208,215,872,61 fill=role:surface radius=4
+  icon files.icon rect=222,237,16,16 name=folder color=#88BFF1
+  text files.name rect=251,221,356,26 value="Files" fontSize=13 fontRole=medium color=role:text
+  text files.version rect=251,246,360,22 value="gasset.explorer · 0.2.0" fontSize=12 fontRole=body color=role:text_muted
+  text files.state rect=620,215,206,61 value="Enabled" fontSize=13 fontRole=body color=role:text_muted
+  rect files.toggle rect=836,230,104,30 fill=role:track radius=4
+  text files.toggle.label rect=840,230,96,30 value="Disable" fontSize=13 fontRole=body color=role:text_disabled alignment=center
+  rect media rect=208,284,872,61 fill=role:surface radius=4
+  icon media.icon rect=222,306,16,16 name=folder color=#A8B2DC
+  text media.name rect=251,290,356,26 value="Production Media" fontSize=13 fontRole=medium color=role:text
+  text media.version rect=251,315,360,22 value="production-media · 1.0.0" fontSize=12 fontRole=body color=role:text_muted
+  text media.state rect=620,284,206,61 value="Enabled" fontSize=13 fontRole=body color=role:text_muted
+  rect media.toggle rect=836,299,104,30 fill=role:track radius=4
+  text media.toggle.label rect=840,299,96,30 value="Disable" fontSize=13 fontRole=body color=role:text_disabled alignment=center
+  text external.heading rect=208,364,872,29 value="External" fontSize=13 fontRole=medium color=role:text
+  rect external rect=208,397,872,61 fill=role:surface radius=4
+  icon external.icon rect=222,419,16,16 name=folder color=#A8B2DC
+  text external.name rect=251,403,356,26 value="External Preview Test" fontSize=13 fontRole=medium color=role:text
+  text external.version rect=251,428,360,22 value="external-preview-test · 0.1.0" fontSize=12 fontRole=body color=role:text_muted
+  text external.state rect=620,397,206,61 value="Enabled" fontSize=13 fontRole=body color=role:text_muted
+  rect external.toggle rect=836,412,104,30 fill=role:track radius=4
+  text external.toggle.label rect=840,412,96,30 value="Disable" fontSize=13 fontRole=body color=role:text_disabled alignment=center
+  rect external.uninstall rect=949,412,118,30 fill=role:track radius=4
+  text external.uninstall.label rect=953,412,110,30 value="Uninstall" fontSize=13 fontRole=body color=role:text_disabled alignment=center
+
+screen rejected-package "Installed plugins · Reject replacement" size=1100x620 at=1156,1352
+  rect window rect=0,0,1100,620 fill=role:window
+  rect nav rect=0,0,188,620 fill=role:sidebar
+  rect nav.rule rect=187,0,1,620 fill=role:divider
+  rect nav.back rect=10,10,168,30 fill=role:raised radius=4
+  text nav.back.label rect=14,10,160,30 value="Back to workspace" fontSize=13 fontRole=body color=role:text alignment=center
+  rect nav.search rect=8,55,172,28 fill=role:raised radius=4
+  text nav.search.label rect=16,55,152,28 value="Search menus" fontSize=13 fontRole=body color=role:text_muted
+  text nav.group.0 rect=14,94,171,32 value="Application preferences" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.1 rect=14,126,171,32 value="Files and workspaces" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.2 rect=14,158,171,32 value="Documents and thumbnails" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.3 rect=14,190,171,32 value="Tools and connections" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.4 rect=14,222,171,32 value="Performance and maintenance" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.5 rect=14,254,171,32 value="Plugins" fontSize=11 fontRole=body color=role:text_muted
+  rect nav.active rect=17,286,163,31 fill=role:selected radius=4
+  text nav.plugins rect=30,286,146,31 value="Installed plugins" fontSize=13 fontRole=body color=role:text
+  text nav.media rect=30,318,146,31 value="Production Media" fontSize=13 fontRole=body color=role:text
+  text title rect=208,10,620,35 value="Plugins / Installed plugins" fontSize=16 fontRole=medium color=role:text
+  rect settings.search rect=836,13,244,29 fill=role:raised radius=4
+  text settings.search.label rect=846,13,224,29 value="Search settings" fontSize=13 fontRole=body color=role:text_muted
+  rect header.rule rect=208,51,872,1 fill=role:divider
+  text scope rect=208,66,606,30 value="This computer" fontSize=13 fontRole=body color=role:text_muted
+  rect install rect=947,66,133,30 fill=role:raised radius=4
+  text install.label rect=951,66,125,30 value="Install Plugin…" fontSize=13 fontRole=body color=role:text alignment=center
+  rect feedback rect=208,110,872,62 fill=role:raised radius=4
+  text feedback.heading rect=222,116,742,25 value="Could not install External Preview Test 0.1.1" fontSize=13 fontRole=medium color=role:text
+  text feedback.body rect=222,138,744,26 value="The candidate worker failed its startup check. Version 0.1.0 is still active." fontSize=12 fontRole=body color=role:text_muted
+  rect feedback.dismiss rect=971,126,96,30 fill=role:raised radius=4
+  text feedback.dismiss.label rect=975,126,88,30 value="Dismiss" fontSize=13 fontRole=body color=role:text alignment=center
+  text bundled.heading rect=208,182,872,29 value="Built-in" fontSize=13 fontRole=medium color=role:text
+  rect files rect=208,215,872,61 fill=role:surface radius=4
+  icon files.icon rect=222,237,16,16 name=folder color=#88BFF1
+  text files.name rect=251,221,356,26 value="Files" fontSize=13 fontRole=medium color=role:text
+  text files.version rect=251,246,360,22 value="gasset.explorer · 0.2.0" fontSize=12 fontRole=body color=role:text_muted
+  text files.state rect=620,215,206,61 value="Enabled" fontSize=13 fontRole=body color=role:text_muted
+  rect files.toggle rect=836,230,104,30 fill=role:raised radius=4
+  text files.toggle.label rect=840,230,96,30 value="Disable" fontSize=13 fontRole=body color=role:text alignment=center
+  rect media rect=208,284,872,61 fill=role:surface radius=4
+  icon media.icon rect=222,306,16,16 name=folder color=#A8B2DC
+  text media.name rect=251,290,356,26 value="Production Media" fontSize=13 fontRole=medium color=role:text
+  text media.version rect=251,315,360,22 value="production-media · 1.0.0" fontSize=12 fontRole=body color=role:text_muted
+  text media.state rect=620,284,206,61 value="Enabled" fontSize=13 fontRole=body color=role:text_muted
+  rect media.toggle rect=836,299,104,30 fill=role:raised radius=4
+  text media.toggle.label rect=840,299,96,30 value="Disable" fontSize=13 fontRole=body color=role:text alignment=center
+  text external.heading rect=208,364,872,29 value="External" fontSize=13 fontRole=medium color=role:text
+  rect external rect=208,397,872,61 fill=role:surface radius=4
+  icon external.icon rect=222,419,16,16 name=folder color=#A8B2DC
+  text external.name rect=251,403,356,26 value="External Preview Test" fontSize=13 fontRole=medium color=role:text
+  text external.version rect=251,428,360,22 value="external-preview-test · 0.1.0" fontSize=12 fontRole=body color=role:text_muted
+  text external.state rect=620,397,206,61 value="Enabled" fontSize=13 fontRole=body color=role:text_muted
+  rect external.toggle rect=836,412,104,30 fill=role:raised radius=4
+  text external.toggle.label rect=840,412,96,30 value="Disable" fontSize=13 fontRole=body color=role:text alignment=center
+  rect external.uninstall rect=949,412,118,30 fill=role:raised radius=4
+  text external.uninstall.label rect=953,412,110,30 value="Uninstall" fontSize=13 fontRole=body color=role:text alignment=center
+
+screen remove-external "Installed plugins · Confirm external uninstall" size=1100x620 at=2312,1352
+  rect window rect=0,0,1100,620 fill=role:window
+  rect nav rect=0,0,188,620 fill=role:sidebar
+  rect nav.rule rect=187,0,1,620 fill=role:divider
+  rect nav.back rect=10,10,168,30 fill=role:raised radius=4
+  text nav.back.label rect=14,10,160,30 value="Back to workspace" fontSize=13 fontRole=body color=role:text alignment=center
+  rect nav.search rect=8,55,172,28 fill=role:raised radius=4
+  text nav.search.label rect=16,55,152,28 value="Search menus" fontSize=13 fontRole=body color=role:text_muted
+  text nav.group.0 rect=14,94,171,32 value="Application preferences" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.1 rect=14,126,171,32 value="Files and workspaces" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.2 rect=14,158,171,32 value="Documents and thumbnails" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.3 rect=14,190,171,32 value="Tools and connections" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.4 rect=14,222,171,32 value="Performance and maintenance" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.5 rect=14,254,171,32 value="Plugins" fontSize=11 fontRole=body color=role:text_muted
+  rect nav.active rect=17,286,163,31 fill=role:selected radius=4
+  text nav.plugins rect=30,286,146,31 value="Installed plugins" fontSize=13 fontRole=body color=role:text
+  text nav.media rect=30,318,146,31 value="Production Media" fontSize=13 fontRole=body color=role:text
+  text title rect=208,10,620,35 value="Plugins / Installed plugins" fontSize=16 fontRole=medium color=role:text
+  rect settings.search rect=836,13,244,29 fill=role:raised radius=4
+  text settings.search.label rect=846,13,224,29 value="Search settings" fontSize=13 fontRole=body color=role:text_muted
+  rect header.rule rect=208,51,872,1 fill=role:divider
+  text scope rect=208,66,606,30 value="This computer" fontSize=13 fontRole=body color=role:text_muted
+  rect install rect=947,66,133,30 fill=role:raised radius=4
+  text install.label rect=951,66,125,30 value="Install Plugin…" fontSize=13 fontRole=body color=role:text alignment=center
+  text bundled.heading rect=208,113,872,29 value="Built-in" fontSize=13 fontRole=medium color=role:text
+  rect files rect=208,146,872,61 fill=role:surface radius=4
+  icon files.icon rect=222,168,16,16 name=folder color=#88BFF1
+  text files.name rect=251,152,356,26 value="Files" fontSize=13 fontRole=medium color=role:text
+  text files.version rect=251,177,360,22 value="gasset.explorer · 0.2.0" fontSize=12 fontRole=body color=role:text_muted
+  text files.state rect=620,146,206,61 value="Enabled" fontSize=13 fontRole=body color=role:text_muted
+  rect files.toggle rect=836,161,104,30 fill=role:raised radius=4
+  text files.toggle.label rect=840,161,96,30 value="Disable" fontSize=13 fontRole=body color=role:text alignment=center
+  rect media rect=208,215,872,61 fill=role:surface radius=4
+  icon media.icon rect=222,237,16,16 name=folder color=#A8B2DC
+  text media.name rect=251,221,356,26 value="Production Media" fontSize=13 fontRole=medium color=role:text
+  text media.version rect=251,246,360,22 value="production-media · 1.0.0" fontSize=12 fontRole=body color=role:text_muted
+  text media.state rect=620,215,206,61 value="Enabled" fontSize=13 fontRole=body color=role:text_muted
+  rect media.toggle rect=836,230,104,30 fill=role:raised radius=4
+  text media.toggle.label rect=840,230,96,30 value="Disable" fontSize=13 fontRole=body color=role:text alignment=center
+  text external.heading rect=208,295,872,29 value="External" fontSize=13 fontRole=medium color=role:text
+  rect external rect=208,328,872,61 fill=role:surface radius=4
+  icon external.icon rect=222,350,16,16 name=folder color=#A8B2DC
+  text external.name rect=251,334,356,26 value="External Preview Test" fontSize=13 fontRole=medium color=role:text
+  text external.version rect=251,359,360,22 value="external-preview-test · 0.1.0" fontSize=12 fontRole=body color=role:text_muted
+  text external.state rect=620,328,206,61 value="Enabled" fontSize=13 fontRole=body color=role:text_muted
+  rect external.toggle rect=836,343,104,30 fill=role:raised radius=4
+  text external.toggle.label rect=840,343,96,30 value="Disable" fontSize=13 fontRole=body color=role:text alignment=center
+  rect external.uninstall rect=949,343,118,30 fill=role:raised radius=4
+  text external.uninstall.label rect=953,343,110,30 value="Uninstall" fontSize=13 fontRole=body color=role:text alignment=center
+  rect uninstall.shade rect=0,0,1100,620 fill=#00000070
+  rect uninstall.border rect=299,199,502,230 fill=role:control_border radius=9
+  rect uninstall.body rect=300,200,500,228 fill=role:raised radius=8
+  text uninstall.title rect=320,214,458,32 value="Uninstall External Preview Test?" fontSize=17 fontRole=medium color=role:text
+  text uninstall.line1 rect=320,256,458,27 value="This computer · external-preview-test" fontSize=13 fontRole=body color=role:text
+  text uninstall.line2 rect=320,283,458,28 value="Remove this installation from the selected host." fontSize=13 fontRole=body color=role:text_muted
+  rect uninstall.rule rect=320,357,459,1 fill=role:divider
+  rect uninstall.cancel rect=564,374,100,30 fill=role:raised radius=4
+  text uninstall.cancel.label rect=568,374,92,30 value="Cancel" fontSize=13 fontRole=body color=role:text alignment=center
+  rect uninstall.confirm rect=675,374,104,30 fill=role:action radius=4
+  text uninstall.confirm.label rect=679,374,96,30 value="Uninstall" fontSize=13 fontRole=body color=role:action_text alignment=center
+
+screen media-settings "Production Media · Registered settings panel" size=1100x620 at=0,2028
+  rect window rect=0,0,1100,620 fill=role:window
+  rect nav rect=0,0,188,620 fill=role:sidebar
+  rect nav.rule rect=187,0,1,620 fill=role:divider
+  rect nav.back rect=10,10,168,30 fill=role:raised radius=4
+  text nav.back.label rect=14,10,160,30 value="Back to workspace" fontSize=13 fontRole=body color=role:text alignment=center
+  rect nav.search rect=8,55,172,28 fill=role:raised radius=4
+  text nav.search.label rect=16,55,152,28 value="Search menus" fontSize=13 fontRole=body color=role:text_muted
+  text nav.group.0 rect=14,94,171,32 value="Application preferences" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.1 rect=14,126,171,32 value="Files and workspaces" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.2 rect=14,158,171,32 value="Documents and thumbnails" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.3 rect=14,190,171,32 value="Tools and connections" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.4 rect=14,222,171,32 value="Performance and maintenance" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.5 rect=14,254,171,32 value="Plugins" fontSize=11 fontRole=body color=role:text_muted
+  rect nav.active rect=17,318,163,31 fill=role:selected radius=4
+  text nav.plugins rect=30,286,146,31 value="Installed plugins" fontSize=13 fontRole=body color=role:text
+  text nav.media rect=30,318,146,31 value="Production Media" fontSize=13 fontRole=body color=role:text
+  text title rect=208,10,620,35 value="Plugins / Production Media" fontSize=16 fontRole=medium color=role:text
+  rect settings.search rect=836,13,244,29 fill=role:raised radius=4
+  text settings.search.label rect=846,13,224,29 value="Search settings" fontSize=13 fontRole=body color=role:text_muted
+  rect header.rule rect=208,51,872,1 fill=role:divider
+  text section rect=208,68,870,34 value="Thumbnail formats" fontSize=15 fontRole=medium color=role:text
+  rect section.rule rect=208,108,872,1 fill=role:divider
+  rect format.0 rect=208,119,872,36 fill=role:surface radius=3
+  text format.0.label rect=221,119,845,36 value="Photoshop artwork" fontSize=13 fontRole=body color=role:text
+  rect format.1 rect=208,157,872,36 fill=role:surface radius=3
+  text format.1.label rect=221,157,845,36 value="Textures" fontSize=13 fontRole=body color=role:text
+  rect format.2 rect=208,195,872,36 fill=role:surface radius=3
+  text format.2.label rect=221,195,845,36 value="HDR images" fontSize=13 fontRole=body color=role:text
+  rect format.3 rect=208,233,872,36 fill=role:surface radius=3
+  text format.3.label rect=221,233,845,36 value="Audio waveforms" fontSize=13 fontRole=body color=role:text
+  rect format.4 rect=208,271,872,36 fill=role:surface radius=3
+  text format.4.label rect=221,271,845,36 value="Video frames" fontSize=13 fontRole=body color=role:text
+  text decoder rect=208,320,870,32 value="Decoder included in this package" fontSize=13 fontRole=body color=role:text_muted
+
+screen files-disabled "Installed plugins · Enable Files" size=1100x620 at=1156,2028
+  rect window rect=0,0,1100,620 fill=role:window
+  rect nav rect=0,0,188,620 fill=role:sidebar
+  rect nav.rule rect=187,0,1,620 fill=role:divider
+  rect nav.back rect=10,10,168,30 fill=role:raised radius=4
+  text nav.back.label rect=14,10,160,30 value="Back to workspace" fontSize=13 fontRole=body color=role:text alignment=center
+  rect nav.search rect=8,55,172,28 fill=role:raised radius=4
+  text nav.search.label rect=16,55,152,28 value="Search menus" fontSize=13 fontRole=body color=role:text_muted
+  text nav.group.0 rect=14,94,171,32 value="Application preferences" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.1 rect=14,126,171,32 value="Files and workspaces" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.2 rect=14,158,171,32 value="Documents and thumbnails" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.3 rect=14,190,171,32 value="Tools and connections" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.4 rect=14,222,171,32 value="Performance and maintenance" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.5 rect=14,254,171,32 value="Plugins" fontSize=11 fontRole=body color=role:text_muted
+  rect nav.active rect=17,286,163,31 fill=role:selected radius=4
+  text nav.plugins rect=30,286,146,31 value="Installed plugins" fontSize=13 fontRole=body color=role:text
+  text nav.media rect=30,318,146,31 value="Production Media" fontSize=13 fontRole=body color=role:text
+  text title rect=208,10,620,35 value="Plugins / Installed plugins" fontSize=16 fontRole=medium color=role:text
+  rect settings.search rect=836,13,244,29 fill=role:raised radius=4
+  text settings.search.label rect=846,13,224,29 value="Search settings" fontSize=13 fontRole=body color=role:text_muted
+  rect header.rule rect=208,51,872,1 fill=role:divider
+  text scope rect=208,66,606,30 value="This computer" fontSize=13 fontRole=body color=role:text_muted
+  rect install rect=947,66,133,30 fill=role:raised radius=4
+  text install.label rect=951,66,125,30 value="Install Plugin…" fontSize=13 fontRole=body color=role:text alignment=center
+  text bundled.heading rect=208,113,872,29 value="Built-in" fontSize=13 fontRole=medium color=role:text
+  rect files rect=208,146,872,61 fill=role:surface radius=4
+  icon files.icon rect=222,168,16,16 name=folder color=#88BFF1
+  text files.name rect=251,152,356,26 value="Files" fontSize=13 fontRole=medium color=role:text
+  text files.version rect=251,177,360,22 value="gasset.explorer · 0.2.0" fontSize=12 fontRole=body color=role:text_muted
+  text files.state rect=620,146,206,61 value="Disabled" fontSize=13 fontRole=body color=role:text_muted
+  rect files.toggle rect=836,161,104,30 fill=role:raised radius=4
+  text files.toggle.label rect=840,161,96,30 value="Enable" fontSize=13 fontRole=body color=role:text alignment=center
+  rect media rect=208,215,872,61 fill=role:surface radius=4
+  icon media.icon rect=222,237,16,16 name=folder color=#A8B2DC
+  text media.name rect=251,221,356,26 value="Production Media" fontSize=13 fontRole=medium color=role:text
+  text media.version rect=251,246,360,22 value="production-media · 1.0.0" fontSize=12 fontRole=body color=role:text_muted
+  text media.state rect=620,215,206,61 value="Enabled" fontSize=13 fontRole=body color=role:text_muted
+  rect media.toggle rect=836,230,104,30 fill=role:raised radius=4
+  text media.toggle.label rect=840,230,96,30 value="Disable" fontSize=13 fontRole=body color=role:text alignment=center
+  text external.heading rect=208,295,872,29 value="External" fontSize=13 fontRole=medium color=role:text
+  text external.empty rect=221,328,834,36 value="No external plugins installed." fontSize=13 fontRole=body color=role:text_muted
+
+screen default-plugins "Installed plugins · Default built-in packages" size=1100x620 at=2312,2028
+  rect window rect=0,0,1100,620 fill=role:window
+  rect nav rect=0,0,188,620 fill=role:sidebar
+  rect nav.rule rect=187,0,1,620 fill=role:divider
+  rect nav.back rect=10,10,168,30 fill=role:raised radius=4
+  text nav.back.label rect=14,10,160,30 value="Back to workspace" fontSize=13 fontRole=body color=role:text alignment=center
+  rect nav.search rect=8,55,172,28 fill=role:raised radius=4
+  text nav.search.label rect=16,55,152,28 value="Search menus" fontSize=13 fontRole=body color=role:text_muted
+  text nav.group.0 rect=14,94,171,32 value="Application preferences" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.1 rect=14,126,171,32 value="Files and workspaces" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.2 rect=14,158,171,32 value="Documents and thumbnails" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.3 rect=14,190,171,32 value="Tools and connections" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.4 rect=14,222,171,32 value="Performance and maintenance" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.5 rect=14,254,171,32 value="Plugins" fontSize=11 fontRole=body color=role:text_muted
+  rect nav.active rect=17,286,163,31 fill=role:selected radius=4
+  text nav.plugins rect=30,286,146,31 value="Installed plugins" fontSize=13 fontRole=body color=role:text
+  text nav.media rect=30,318,146,31 value="Production Media" fontSize=13 fontRole=body color=role:text
+  text title rect=208,10,620,35 value="Plugins / Installed plugins" fontSize=16 fontRole=medium color=role:text
+  rect settings.search rect=836,13,244,29 fill=role:raised radius=4
+  text settings.search.label rect=846,13,224,29 value="Search settings" fontSize=13 fontRole=body color=role:text_muted
+  rect header.rule rect=208,51,872,1 fill=role:divider
+  text scope rect=208,66,606,30 value="This computer" fontSize=13 fontRole=body color=role:text_muted
+  rect install rect=947,66,133,30 fill=role:raised radius=4
+  text install.label rect=951,66,125,30 value="Install Plugin…" fontSize=13 fontRole=body color=role:text alignment=center
+  text bundled.heading rect=208,113,872,29 value="Built-in" fontSize=13 fontRole=medium color=role:text
+  rect files rect=208,146,872,61 fill=role:surface radius=4
+  icon files.icon rect=222,168,16,16 name=folder color=#88BFF1
+  text files.name rect=251,152,356,26 value="Files" fontSize=13 fontRole=medium color=role:text
+  text files.version rect=251,177,360,22 value="gasset.explorer · 0.2.0" fontSize=12 fontRole=body color=role:text_muted
+  text files.state rect=620,146,206,61 value="Enabled" fontSize=13 fontRole=body color=role:text_muted
+  rect files.toggle rect=836,161,104,30 fill=role:raised radius=4
+  text files.toggle.label rect=840,161,96,30 value="Disable" fontSize=13 fontRole=body color=role:text alignment=center
+  rect media rect=208,215,872,61 fill=role:surface radius=4
+  icon media.icon rect=222,237,16,16 name=folder color=#A8B2DC
+  text media.name rect=251,221,356,26 value="Production Media" fontSize=13 fontRole=medium color=role:text
+  text media.version rect=251,246,360,22 value="production-media · 1.0.0" fontSize=12 fontRole=body color=role:text_muted
+  text media.state rect=620,215,206,61 value="Enabled" fontSize=13 fontRole=body color=role:text_muted
+  rect media.toggle rect=836,230,104,30 fill=role:raised radius=4
+  text media.toggle.label rect=840,230,96,30 value="Disable" fontSize=13 fontRole=body color=role:text alignment=center
+  text external.heading rect=208,295,872,29 value="External" fontSize=13 fontRole=medium color=role:text
+  text external.empty rect=221,328,834,36 value="No external plugins installed." fontSize=13 fontRole=body color=role:text_muted
+
+screen package-replaced "Installed plugins · Replacement complete" size=1100x620 at=0,2704
+  rect window rect=0,0,1100,620 fill=role:window
+  rect nav rect=0,0,188,620 fill=role:sidebar
+  rect nav.rule rect=187,0,1,620 fill=role:divider
+  rect nav.back rect=10,10,168,30 fill=role:raised radius=4
+  text nav.back.label rect=14,10,160,30 value="Back to workspace" fontSize=13 fontRole=body color=role:text alignment=center
+  rect nav.search rect=8,55,172,28 fill=role:raised radius=4
+  text nav.search.label rect=16,55,152,28 value="Search menus" fontSize=13 fontRole=body color=role:text_muted
+  text nav.group.0 rect=14,94,171,32 value="Application preferences" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.1 rect=14,126,171,32 value="Files and workspaces" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.2 rect=14,158,171,32 value="Documents and thumbnails" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.3 rect=14,190,171,32 value="Tools and connections" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.4 rect=14,222,171,32 value="Performance and maintenance" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.5 rect=14,254,171,32 value="Plugins" fontSize=11 fontRole=body color=role:text_muted
+  rect nav.active rect=17,286,163,31 fill=role:selected radius=4
+  text nav.plugins rect=30,286,146,31 value="Installed plugins" fontSize=13 fontRole=body color=role:text
+  text nav.media rect=30,318,146,31 value="Production Media" fontSize=13 fontRole=body color=role:text
+  text title rect=208,10,620,35 value="Plugins / Installed plugins" fontSize=16 fontRole=medium color=role:text
+  rect settings.search rect=836,13,244,29 fill=role:raised radius=4
+  text settings.search.label rect=846,13,224,29 value="Search settings" fontSize=13 fontRole=body color=role:text_muted
+  rect header.rule rect=208,51,872,1 fill=role:divider
+  text scope rect=208,66,606,30 value="This computer" fontSize=13 fontRole=body color=role:text_muted
+  rect install rect=947,66,133,30 fill=role:raised radius=4
+  text install.label rect=951,66,125,30 value="Install Plugin…" fontSize=13 fontRole=body color=role:text alignment=center
+  text bundled.heading rect=208,113,872,29 value="Built-in" fontSize=13 fontRole=medium color=role:text
+  rect files rect=208,146,872,61 fill=role:surface radius=4
+  icon files.icon rect=222,168,16,16 name=folder color=#88BFF1
+  text files.name rect=251,152,356,26 value="Files" fontSize=13 fontRole=medium color=role:text
+  text files.version rect=251,177,360,22 value="gasset.explorer · 0.2.0" fontSize=12 fontRole=body color=role:text_muted
+  text files.state rect=620,146,206,61 value="Enabled" fontSize=13 fontRole=body color=role:text_muted
+  rect files.toggle rect=836,161,104,30 fill=role:raised radius=4
+  text files.toggle.label rect=840,161,96,30 value="Disable" fontSize=13 fontRole=body color=role:text alignment=center
+  rect media rect=208,215,872,61 fill=role:surface radius=4
+  icon media.icon rect=222,237,16,16 name=folder color=#A8B2DC
+  text media.name rect=251,221,356,26 value="Production Media" fontSize=13 fontRole=medium color=role:text
+  text media.version rect=251,246,360,22 value="production-media · 1.0.0" fontSize=12 fontRole=body color=role:text_muted
+  text media.state rect=620,215,206,61 value="Enabled" fontSize=13 fontRole=body color=role:text_muted
+  rect media.toggle rect=836,230,104,30 fill=role:raised radius=4
+  text media.toggle.label rect=840,230,96,30 value="Disable" fontSize=13 fontRole=body color=role:text alignment=center
+  text external.heading rect=208,295,872,29 value="External" fontSize=13 fontRole=medium color=role:text
+  rect external rect=208,328,872,61 fill=role:surface radius=4
+  icon external.icon rect=222,350,16,16 name=folder color=#A8B2DC
+  text external.name rect=251,334,356,26 value="External Preview Test" fontSize=13 fontRole=medium color=role:text
+  text external.version rect=251,359,360,22 value="external-preview-test · 0.2.0" fontSize=12 fontRole=body color=role:text_muted
+  text external.state rect=620,328,206,61 value="Enabled" fontSize=13 fontRole=body color=role:text_muted
+  rect external.toggle rect=836,343,104,30 fill=role:raised radius=4
+  text external.toggle.label rect=840,343,96,30 value="Disable" fontSize=13 fontRole=body color=role:text alignment=center
+  rect external.uninstall rect=949,343,118,30 fill=role:raised radius=4
+  text external.uninstall.label rect=953,343,110,30 value="Uninstall" fontSize=13 fontRole=body color=role:text alignment=center
+
+screen remote-plugins "Installed plugins · Remote read-only access" size=1100x620 at=1156,2704
+  rect window rect=0,0,1100,620 fill=role:window
+  rect nav rect=0,0,188,620 fill=role:sidebar
+  rect nav.rule rect=187,0,1,620 fill=role:divider
+  rect nav.back rect=10,10,168,30 fill=role:raised radius=4
+  text nav.back.label rect=14,10,160,30 value="Back to workspace" fontSize=13 fontRole=body color=role:text alignment=center
+  rect nav.search rect=8,55,172,28 fill=role:raised radius=4
+  text nav.search.label rect=16,55,152,28 value="Search menus" fontSize=13 fontRole=body color=role:text_muted
+  text nav.group.0 rect=14,94,171,32 value="Application preferences" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.1 rect=14,126,171,32 value="Files and workspaces" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.2 rect=14,158,171,32 value="Documents and thumbnails" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.3 rect=14,190,171,32 value="Tools and connections" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.4 rect=14,222,171,32 value="Performance and maintenance" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.5 rect=14,254,171,32 value="Plugins" fontSize=11 fontRole=body color=role:text_muted
+  rect nav.active rect=17,286,163,31 fill=role:selected radius=4
+  text nav.plugins rect=30,286,146,31 value="Installed plugins" fontSize=13 fontRole=body color=role:text
+  text nav.media rect=30,318,146,31 value="Production Media" fontSize=13 fontRole=body color=role:text
+  text title rect=208,10,620,35 value="Plugins / Installed plugins" fontSize=16 fontRole=medium color=role:text
+  rect settings.search rect=836,13,244,29 fill=role:raised radius=4
+  text settings.search.label rect=846,13,224,29 value="Search settings" fontSize=13 fontRole=body color=role:text_muted
+  rect header.rule rect=208,51,872,1 fill=role:divider
+  text scope rect=208,66,606,30 value="Studio server · Read-only access" fontSize=13 fontRole=body color=role:text_muted
+  text bundled.heading rect=208,113,872,29 value="Built-in" fontSize=13 fontRole=medium color=role:text
+  rect files rect=208,146,872,61 fill=role:surface radius=4
+  icon files.icon rect=222,168,16,16 name=folder color=#88BFF1
+  text files.name rect=251,152,356,26 value="Files" fontSize=13 fontRole=medium color=role:text
+  text files.version rect=251,177,360,22 value="gasset.explorer · 0.2.0" fontSize=12 fontRole=body color=role:text_muted
+  text files.state rect=620,146,206,61 value="Enabled" fontSize=13 fontRole=body color=role:text_muted
+  rect files.toggle rect=836,161,104,30 fill=role:track radius=4
+  text files.toggle.label rect=840,161,96,30 value="Disable" fontSize=13 fontRole=body color=role:text_disabled alignment=center
+  rect media rect=208,215,872,61 fill=role:surface radius=4
+  icon media.icon rect=222,237,16,16 name=folder color=#A8B2DC
+  text media.name rect=251,221,356,26 value="Production Media" fontSize=13 fontRole=medium color=role:text
+  text media.version rect=251,246,360,22 value="production-media · 1.0.0" fontSize=12 fontRole=body color=role:text_muted
+  text media.state rect=620,215,206,61 value="Enabled" fontSize=13 fontRole=body color=role:text_muted
+  rect media.toggle rect=836,230,104,30 fill=role:track radius=4
+  text media.toggle.label rect=840,230,96,30 value="Disable" fontSize=13 fontRole=body color=role:text_disabled alignment=center
+  text external.heading rect=208,295,872,29 value="External" fontSize=13 fontRole=medium color=role:text
+  rect external rect=208,328,872,61 fill=role:surface radius=4
+  icon external.icon rect=222,350,16,16 name=folder color=#A8B2DC
+  text external.name rect=251,334,356,26 value="External Preview Test" fontSize=13 fontRole=medium color=role:text
+  text external.version rect=251,359,360,22 value="external-preview-test · 0.1.0" fontSize=12 fontRole=body color=role:text_muted
+  text external.state rect=620,328,206,61 value="Enabled" fontSize=13 fontRole=body color=role:text_muted
+  rect external.toggle rect=836,343,104,30 fill=role:track radius=4
+  text external.toggle.label rect=840,343,96,30 value="Disable" fontSize=13 fontRole=body color=role:text_disabled alignment=center
+  rect external.uninstall rect=949,343,118,30 fill=role:track radius=4
+  text external.uninstall.label rect=953,343,110,30 value="Uninstall" fontSize=13 fontRole=body color=role:text_disabled alignment=center
+
+screen core-no-mounts "Core workspace · No mounted folders" size=1100x620 at=2312,2704
+  rect window rect=0,0,1100,620 fill=role:window
+  rect nav rect=0,0,188,620 fill=role:sidebar
+  rect nav.rule rect=187,0,1,620 fill=role:divider
+  rect nav.host rect=10,9,168,30 fill=role:raised radius=4
+  text nav.host.label rect=14,9,160,30 value="This computer" fontSize=13 fontRole=body color=role:text alignment=center
+  text nav.workspaces rect=14,54,158,24 value="Workspaces" fontSize=13 fontRole=body color=role:text_muted
+  rect nav.workspace rect=8,84,172,32 fill=role:selected radius=5
+  icon nav.workspace.icon rect=16,92,16,16 name=folder color=#90C7AA
+  text nav.workspace.label rect=40,84,128,32 value="Art Library" fontSize=13 fontRole=body color=role:text
+  rect nav.footer.rule rect=8,572,172,1 fill=role:divider
+  icon nav.settings.icon rect=16,589,16,16 name=settings color=role:text_muted
+  text nav.settings rect=40,582,132,30 value="Settings" fontSize=13 fontRole=body color=role:text_muted
+  text title rect=208,12,490,36 value="Art Library" fontSize=18 fontRole=medium color=role:text
+  rect workspace-settings rect=804,15,144,30 fill=role:raised radius=4
+  text workspace-settings.label rect=808,15,136,30 value="Workspace settings" fontSize=13 fontRole=body color=role:text alignment=center
+  rect manage-plugins rect=956,15,128,30 fill=role:raised radius=4
+  text manage-plugins.label rect=960,15,120,30 value="Manage plugins" fontSize=13 fontRole=body color=role:text alignment=center
+  rect header.rule rect=188,58,912,1 fill=role:divider
+  text mounts rect=210,76,850,30 value="Mounted folders" fontSize=14 fontRole=medium color=role:text
+  text mounts.empty rect=222,114,608,42 value="No folders mounted." fontSize=13 fontRole=body color=role:text_muted
+  rect mount rect=947,120,133,30 fill=role:raised radius=4
+  text mount.label rect=951,120,125,30 value="Mount Folder…" fontSize=13 fontRole=body color=role:text alignment=center
+
+screen startup-failures "Startup recovery · All failed plugins" size=1100x620 at=0,3380
+  rect window rect=0,0,1100,620 fill=role:window
+  rect nav rect=0,0,188,620 fill=role:sidebar
+  rect nav.rule rect=187,0,1,620 fill=role:divider
+  rect nav.host rect=10,9,168,30 fill=role:raised radius=4
+  text nav.host.label rect=14,9,160,30 value="This computer" fontSize=13 fontRole=body color=role:text alignment=center
+  text nav.plugins rect=14,52,158,24 value="Plugins" fontSize=13 fontRole=body color=role:text_muted
+  icon nav.files.icon rect=16,88,16,16 name=folder color=#88BFF1
+  text nav.files.label rect=40,80,124,32 value="Files" fontSize=13 fontRole=body color=role:text
+  text nav.workspaces rect=14,144,158,24 value="Workspaces" fontSize=13 fontRole=body color=role:text_muted
+  rect nav.workspace rect=8,174,172,32 fill=role:selected radius=5
+  icon nav.workspace.icon rect=16,182,16,16 name=folder color=#90C7AA
+  text nav.workspace.label rect=40,174,128,32 value="Art Library" fontSize=13 fontRole=body color=role:text
+  rect nav.footer.rule rect=8,572,172,1 fill=role:divider
+  icon nav.settings.icon rect=16,589,16,16 name=settings color=role:text_muted
+  text nav.settings rect=40,582,132,30 value="Settings" fontSize=13 fontRole=body color=role:text_muted
+  text title rect=208,12,490,36 value="Art Library" fontSize=18 fontRole=medium color=role:text
+  rect workspace-settings rect=804,15,144,30 fill=role:raised radius=4
+  text workspace-settings.label rect=808,15,136,30 value="Workspace settings" fontSize=13 fontRole=body color=role:text alignment=center
+  rect manage-plugins rect=956,15,128,30 fill=role:raised radius=4
+  text manage-plugins.label rect=960,15,120,30 value="Manage plugins" fontSize=13 fontRole=body color=role:text alignment=center
+  rect header.rule rect=188,58,912,1 fill=role:divider
+  text mounts rect=210,76,850,30 value="Mounted folders" fontSize=14 fontRole=medium color=role:text
+  rect mount.0 rect=208,114,874,44 fill=role:surface radius=3
+  icon mount.0.icon rect=222,128,16,16 name=folder color=role:text_muted
+  text mount.0.name rect=250,114,310,44 value="Assets" fontSize=13 fontRole=body color=role:text
+  text mount.0.path rect=562,114,507,44 value="Art Library / Assets" fontSize=13 fontRole=body color=role:text_muted
+  rect mount.1 rect=208,159,874,44 fill=role:surface radius=3
+  icon mount.1.icon rect=222,173,16,16 name=folder color=role:text_muted
+  text mount.1.name rect=250,159,310,44 value="Reference" fontSize=13 fontRole=body color=role:text
+  text mount.1.path rect=562,159,507,44 value="Art Library / Reference" fontSize=13 fontRole=body color=role:text_muted
+  rect startup.shade rect=0,0,1100,620 fill=#00000070
+  rect startup.border rect=167,124,766,350 fill=role:control_border radius=9
+  rect startup.dialog rect=168,125,764,348 fill=role:raised radius=8
+  text startup.title rect=191,142,716,32 value="Plugin startup failures" fontSize=19 fontRole=medium color=role:text
+  text startup.summary rect=191,179,716,27 value="2 plugins were disabled. The workspace is ready." fontSize=13 fontRole=body color=role:text_muted
+  rect startup.headers rect=191,223,718,32 fill=role:surface radius=3
+  text startup.column.0 rect=202,223,179,32 value="Plugin" fontSize=12 fontRole=body color=role:text_muted
+  text startup.column.1 rect=388,223,79,32 value="Origin" fontSize=12 fontRole=body color=role:text_muted
+  text startup.column.2 rect=471,223,277,32 value="Startup error" fontSize=12 fontRole=body color=role:text_muted
+  text startup.column.3 rect=756,223,142,32 value="Result" fontSize=12 fontRole=body color=role:text_muted
+  rect startup.row.0 rect=191,258,718,44 fill=role:surface radius=3
+  text startup.row.0.0 rect=202,258,179,44 value="Production Media" fontSize=13 fontRole=body color=role:text
+  text startup.row.0.1 rect=388,258,79,44 value="Built-in" fontSize=13 fontRole=body color=role:text
+  text startup.row.0.2 rect=471,258,277,44 value="Decoder worker exited during startup" fontSize=13 fontRole=body color=role:text
+  text startup.row.0.3 rect=756,258,142,44 value="Disabled" fontSize=13 fontRole=body color=role:text
+  rect startup.row.1 rect=191,303,718,44 fill=role:surface radius=3
+  text startup.row.1.0 rect=202,303,179,44 value="External Preview Test" fontSize=13 fontRole=body color=role:text
+  text startup.row.1.1 rect=388,303,79,44 value="External" fontSize=13 fontRole=body color=role:text
+  text startup.row.1.2 rect=471,303,277,44 value="Worker did not complete its handshake" fontSize=13 fontRole=body color=role:text
+  text startup.row.1.3 rect=756,303,142,44 value="Disabled" fontSize=13 fontRole=body color=role:text
+  rect startup.footer.rule rect=191,399,718,1 fill=role:divider
+  rect startup.manage rect=647,422,151,30 fill=role:raised radius=4
+  text startup.manage.label rect=651,422,143,30 value="Manage Plugins" fontSize=13 fontRole=body color=role:text alignment=center
+  rect startup.continue rect=809,422,100,30 fill=role:action radius=4
+  text startup.continue.label rect=813,422,92,30 value="Continue" fontSize=13 fontRole=body color=role:action_text alignment=center
+
+screen outdated-package "Installed plugins · Upgrade requires a matching ZIP" size=1100x620 at=1156,3380
+  rect window rect=0,0,1100,620 fill=role:window
+  rect nav rect=0,0,188,620 fill=role:sidebar
+  rect nav.rule rect=187,0,1,620 fill=role:divider
+  rect nav.back rect=10,10,168,30 fill=role:raised radius=4
+  text nav.back.label rect=14,10,160,30 value="Back to workspace" fontSize=13 fontRole=body color=role:text alignment=center
+  rect nav.search rect=8,55,172,28 fill=role:raised radius=4
+  text nav.search.label rect=16,55,152,28 value="Search menus" fontSize=13 fontRole=body color=role:text_muted
+  text nav.group.0 rect=14,94,171,32 value="Application preferences" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.1 rect=14,126,171,32 value="Files and workspaces" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.2 rect=14,158,171,32 value="Documents and thumbnails" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.3 rect=14,190,171,32 value="Tools and connections" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.4 rect=14,222,171,32 value="Performance and maintenance" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.5 rect=14,254,171,32 value="Plugins" fontSize=11 fontRole=body color=role:text_muted
+  rect nav.active rect=17,286,163,31 fill=role:selected radius=4
+  text nav.plugins rect=30,286,146,31 value="Installed plugins" fontSize=13 fontRole=body color=role:text
+  text nav.media rect=30,318,146,31 value="Production Media" fontSize=13 fontRole=body color=role:text
+  text title rect=208,10,620,35 value="Plugins / Installed plugins" fontSize=16 fontRole=medium color=role:text
+  rect settings.search rect=836,13,244,29 fill=role:raised radius=4
+  text settings.search.label rect=846,13,224,29 value="Search settings" fontSize=13 fontRole=body color=role:text_muted
+  rect header.rule rect=208,51,872,1 fill=role:divider
+  text scope rect=208,66,606,30 value="This computer" fontSize=13 fontRole=body color=role:text_muted
+  rect install rect=947,66,133,30 fill=role:raised radius=4
+  text install.label rect=951,66,125,30 value="Install Plugin…" fontSize=13 fontRole=body color=role:text alignment=center
+  rect feedback rect=208,110,872,62 fill=role:raised radius=4
+  text feedback.heading rect=222,116,742,25 value="External Preview Test is inactive" fontSize=13 fontRole=medium color=role:text
+  text feedback.body rect=222,138,744,26 value="Use Install Plugin to choose a ZIP for this host's SDK." fontSize=12 fontRole=body color=role:text_muted
+  rect feedback.dismiss rect=971,126,96,30 fill=role:raised radius=4
+  text feedback.dismiss.label rect=975,126,88,30 value="Dismiss" fontSize=13 fontRole=body color=role:text alignment=center
+  text bundled.heading rect=208,182,872,29 value="Built-in" fontSize=13 fontRole=medium color=role:text
+  rect files rect=208,215,872,61 fill=role:surface radius=4
+  icon files.icon rect=222,237,16,16 name=folder color=#88BFF1
+  text files.name rect=251,221,356,26 value="Files" fontSize=13 fontRole=medium color=role:text
+  text files.version rect=251,246,360,22 value="gasset.explorer · 0.2.0" fontSize=12 fontRole=body color=role:text_muted
+  text files.state rect=620,215,206,61 value="Enabled" fontSize=13 fontRole=body color=role:text_muted
+  rect files.toggle rect=836,230,104,30 fill=role:raised radius=4
+  text files.toggle.label rect=840,230,96,30 value="Disable" fontSize=13 fontRole=body color=role:text alignment=center
+  rect media rect=208,284,872,61 fill=role:surface radius=4
+  icon media.icon rect=222,306,16,16 name=folder color=#A8B2DC
+  text media.name rect=251,290,356,26 value="Production Media" fontSize=13 fontRole=medium color=role:text
+  text media.version rect=251,315,360,22 value="production-media · 1.0.0" fontSize=12 fontRole=body color=role:text_muted
+  text media.state rect=620,284,206,61 value="Enabled" fontSize=13 fontRole=body color=role:text_muted
+  rect media.toggle rect=836,299,104,30 fill=role:raised radius=4
+  text media.toggle.label rect=840,299,96,30 value="Disable" fontSize=13 fontRole=body color=role:text alignment=center
+  text external.heading rect=208,364,872,29 value="External" fontSize=13 fontRole=medium color=role:text
+  rect external rect=208,397,872,61 fill=role:surface radius=4
+  icon external.icon rect=222,419,16,16 name=folder color=#A8B2DC
+  text external.name rect=251,403,356,26 value="External Preview Test" fontSize=13 fontRole=medium color=role:text
+  text external.version rect=251,428,360,22 value="external-preview-test · 0.1.0" fontSize=12 fontRole=body color=role:text_muted
+  text external.state rect=620,397,206,61 value="Inactive" fontSize=13 fontRole=body color=role:text_muted
+  rect external.toggle rect=836,412,104,30 fill=role:track radius=4
+  text external.toggle.label rect=840,412,96,30 value="Enable" fontSize=13 fontRole=body color=role:text_disabled alignment=center
+  rect external.uninstall rect=949,412,118,30 fill=role:raised radius=4
+  text external.uninstall.label rect=953,412,110,30 value="Uninstall" fontSize=13 fontRole=body color=role:text alignment=center
+
+screen startup-disabled "Installed plugins · Packages disabled at startup" size=1100x620 at=2312,3380
+  rect window rect=0,0,1100,620 fill=role:window
+  rect nav rect=0,0,188,620 fill=role:sidebar
+  rect nav.rule rect=187,0,1,620 fill=role:divider
+  rect nav.back rect=10,10,168,30 fill=role:raised radius=4
+  text nav.back.label rect=14,10,160,30 value="Back to workspace" fontSize=13 fontRole=body color=role:text alignment=center
+  rect nav.search rect=8,55,172,28 fill=role:raised radius=4
+  text nav.search.label rect=16,55,152,28 value="Search menus" fontSize=13 fontRole=body color=role:text_muted
+  text nav.group.0 rect=14,94,171,32 value="Application preferences" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.1 rect=14,126,171,32 value="Files and workspaces" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.2 rect=14,158,171,32 value="Documents and thumbnails" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.3 rect=14,190,171,32 value="Tools and connections" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.4 rect=14,222,171,32 value="Performance and maintenance" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.5 rect=14,254,171,32 value="Plugins" fontSize=11 fontRole=body color=role:text_muted
+  rect nav.active rect=17,286,163,31 fill=role:selected radius=4
+  text nav.plugins rect=30,286,146,31 value="Installed plugins" fontSize=13 fontRole=body color=role:text
+  text title rect=208,10,620,35 value="Plugins / Installed plugins" fontSize=16 fontRole=medium color=role:text
+  rect settings.search rect=836,13,244,29 fill=role:raised radius=4
+  text settings.search.label rect=846,13,224,29 value="Search settings" fontSize=13 fontRole=body color=role:text_muted
+  rect header.rule rect=208,51,872,1 fill=role:divider
+  text scope rect=208,66,606,30 value="This computer" fontSize=13 fontRole=body color=role:text_muted
+  rect install rect=947,66,133,30 fill=role:raised radius=4
+  text install.label rect=951,66,125,30 value="Install Plugin…" fontSize=13 fontRole=body color=role:text alignment=center
+  rect feedback rect=208,110,872,62 fill=role:raised radius=4
+  text feedback.heading rect=222,116,742,25 value="2 plugins were disabled at startup" fontSize=13 fontRole=medium color=role:text
+  text feedback.body rect=222,138,744,26 value="Enable a plugin to run its startup check again." fontSize=12 fontRole=body color=role:text_muted
+  rect feedback.dismiss rect=971,126,96,30 fill=role:raised radius=4
+  text feedback.dismiss.label rect=975,126,88,30 value="Dismiss" fontSize=13 fontRole=body color=role:text alignment=center
+  text bundled.heading rect=208,182,872,29 value="Built-in" fontSize=13 fontRole=medium color=role:text
+  rect files rect=208,215,872,61 fill=role:surface radius=4
+  icon files.icon rect=222,237,16,16 name=folder color=#88BFF1
+  text files.name rect=251,221,356,26 value="Files" fontSize=13 fontRole=medium color=role:text
+  text files.version rect=251,246,360,22 value="gasset.explorer · 0.2.0" fontSize=12 fontRole=body color=role:text_muted
+  text files.state rect=620,215,206,61 value="Enabled" fontSize=13 fontRole=body color=role:text_muted
+  rect files.toggle rect=836,230,104,30 fill=role:raised radius=4
+  text files.toggle.label rect=840,230,96,30 value="Disable" fontSize=13 fontRole=body color=role:text alignment=center
+  rect media rect=208,284,872,61 fill=role:surface radius=4
+  icon media.icon rect=222,306,16,16 name=folder color=#A8B2DC
+  text media.name rect=251,290,356,26 value="Production Media" fontSize=13 fontRole=medium color=role:text
+  text media.version rect=251,315,360,22 value="production-media · 1.0.0" fontSize=12 fontRole=body color=role:text_muted
+  text media.state rect=620,284,206,61 value="Disabled" fontSize=13 fontRole=body color=role:text_muted
+  rect media.toggle rect=836,299,104,30 fill=role:raised radius=4
+  text media.toggle.label rect=840,299,96,30 value="Enable" fontSize=13 fontRole=body color=role:text alignment=center
+  text external.heading rect=208,364,872,29 value="External" fontSize=13 fontRole=medium color=role:text
+  rect external rect=208,397,872,61 fill=role:surface radius=4
+  icon external.icon rect=222,419,16,16 name=folder color=#A8B2DC
+  text external.name rect=251,403,356,26 value="External Preview Test" fontSize=13 fontRole=medium color=role:text
+  text external.version rect=251,428,360,22 value="external-preview-test · 0.1.0" fontSize=12 fontRole=body color=role:text_muted
+  text external.state rect=620,397,206,61 value="Disabled" fontSize=13 fontRole=body color=role:text_muted
+  rect external.toggle rect=836,412,104,30 fill=role:raised radius=4
+  text external.toggle.label rect=840,412,96,30 value="Enable" fontSize=13 fontRole=body color=role:text alignment=center
+  rect external.uninstall rect=949,412,118,30 fill=role:raised radius=4
+  text external.uninstall.label rect=953,412,110,30 value="Uninstall" fontSize=13 fontRole=body color=role:text alignment=center
+
+screen safe-mode-interrupted "Safe Mode · Interrupted startup" size=1100x620 at=0,4056
+  rect window rect=0,0,1100,620 fill=role:window
+  rect nav rect=0,0,188,620 fill=role:sidebar
+  rect nav.rule rect=187,0,1,620 fill=role:divider
+  rect nav.host rect=10,9,168,30 fill=role:raised radius=4
+  text nav.host.label rect=14,9,160,30 value="This computer" fontSize=13 fontRole=body color=role:text alignment=center
+  text nav.workspaces rect=14,54,158,24 value="Workspaces" fontSize=13 fontRole=body color=role:text_muted
+  rect nav.workspace rect=8,84,172,32 fill=role:selected radius=5
+  icon nav.workspace.icon rect=16,92,16,16 name=folder color=#90C7AA
+  text nav.workspace.label rect=40,84,128,32 value="Art Library" fontSize=13 fontRole=body color=role:text
+  rect nav.footer.rule rect=8,572,172,1 fill=role:divider
+  icon nav.settings.icon rect=16,589,16,16 name=settings color=role:text_muted
+  text nav.settings rect=40,582,132,30 value="Settings" fontSize=13 fontRole=body color=role:text_muted
+  text title rect=208,12,490,36 value="Art Library" fontSize=18 fontRole=medium color=role:text
+  rect workspace-settings rect=804,15,144,30 fill=role:raised radius=4
+  text workspace-settings.label rect=808,15,136,30 value="Workspace settings" fontSize=13 fontRole=body color=role:text alignment=center
+  rect manage-plugins rect=956,15,128,30 fill=role:raised radius=4
+  text manage-plugins.label rect=960,15,120,30 value="Manage plugins" fontSize=13 fontRole=body color=role:text alignment=center
+  rect header.rule rect=188,58,912,1 fill=role:divider
+  text mounts rect=210,76,850,30 value="Mounted folders" fontSize=14 fontRole=medium color=role:text
+  rect mount.0 rect=208,114,874,44 fill=role:surface radius=3
+  icon mount.0.icon rect=222,128,16,16 name=folder color=role:text_muted
+  text mount.0.name rect=250,114,310,44 value="Assets" fontSize=13 fontRole=body color=role:text
+  text mount.0.path rect=562,114,507,44 value="Art Library / Assets" fontSize=13 fontRole=body color=role:text_muted
+  rect mount.1 rect=208,159,874,44 fill=role:surface radius=3
+  icon mount.1.icon rect=222,173,16,16 name=folder color=role:text_muted
+  text mount.1.name rect=250,159,310,44 value="Reference" fontSize=13 fontRole=body color=role:text
+  text mount.1.path rect=562,159,507,44 value="Art Library / Reference" fontSize=13 fontRole=body color=role:text_muted
+  rect safe.shade rect=0,0,1100,620 fill=#00000070
+  rect safe.border rect=299,199,502,230 fill=role:control_border radius=9
+  rect safe.body rect=300,200,500,228 fill=role:raised radius=8
+  text safe.title rect=320,214,458,32 value="Safe Mode" fontSize=17 fontRole=medium color=role:text
+  text safe.line1 rect=320,256,458,27 value="Startup was interrupted during plugin checks." fontSize=13 fontRole=body color=role:text
+  text safe.line2 rect=320,283,458,28 value="Restart normally to resume plugin checks." fontSize=13 fontRole=body color=role:text_muted
+  text safe.notice rect=320,314,458,34 value="Plugin activation is paused for this launch." fontSize=12 fontRole=body color=role:text_muted
+  rect safe.rule rect=320,357,459,1 fill=role:divider
+  rect safe.confirm rect=675,374,104,30 fill=role:action radius=4
+  text safe.confirm.label rect=679,374,96,30 value="Continue" fontSize=13 fontRole=body color=role:action_text alignment=center
+
+screen startup-save-failure "Startup recovery · Disablement could not be saved" size=1100x620 at=1156,4056
+  rect window rect=0,0,1100,620 fill=role:window
+  rect nav rect=0,0,188,620 fill=role:sidebar
+  rect nav.rule rect=187,0,1,620 fill=role:divider
+  rect nav.host rect=10,9,168,30 fill=role:raised radius=4
+  text nav.host.label rect=14,9,160,30 value="This computer" fontSize=13 fontRole=body color=role:text alignment=center
+  text nav.plugins rect=14,52,158,24 value="Plugins" fontSize=13 fontRole=body color=role:text_muted
+  icon nav.files.icon rect=16,88,16,16 name=folder color=#88BFF1
+  text nav.files.label rect=40,80,124,32 value="Files" fontSize=13 fontRole=body color=role:text
+  text nav.workspaces rect=14,144,158,24 value="Workspaces" fontSize=13 fontRole=body color=role:text_muted
+  rect nav.workspace rect=8,174,172,32 fill=role:selected radius=5
+  icon nav.workspace.icon rect=16,182,16,16 name=folder color=#90C7AA
+  text nav.workspace.label rect=40,174,128,32 value="Art Library" fontSize=13 fontRole=body color=role:text
+  rect nav.footer.rule rect=8,572,172,1 fill=role:divider
+  icon nav.settings.icon rect=16,589,16,16 name=settings color=role:text_muted
+  text nav.settings rect=40,582,132,30 value="Settings" fontSize=13 fontRole=body color=role:text_muted
+  text title rect=208,12,490,36 value="Art Library" fontSize=18 fontRole=medium color=role:text
+  rect workspace-settings rect=804,15,144,30 fill=role:raised radius=4
+  text workspace-settings.label rect=808,15,136,30 value="Workspace settings" fontSize=13 fontRole=body color=role:text alignment=center
+  rect manage-plugins rect=956,15,128,30 fill=role:raised radius=4
+  text manage-plugins.label rect=960,15,120,30 value="Manage plugins" fontSize=13 fontRole=body color=role:text alignment=center
+  rect header.rule rect=188,58,912,1 fill=role:divider
+  text mounts rect=210,76,850,30 value="Mounted folders" fontSize=14 fontRole=medium color=role:text
+  rect mount.0 rect=208,114,874,44 fill=role:surface radius=3
+  icon mount.0.icon rect=222,128,16,16 name=folder color=role:text_muted
+  text mount.0.name rect=250,114,310,44 value="Assets" fontSize=13 fontRole=body color=role:text
+  text mount.0.path rect=562,114,507,44 value="Art Library / Assets" fontSize=13 fontRole=body color=role:text_muted
+  rect mount.1 rect=208,159,874,44 fill=role:surface radius=3
+  icon mount.1.icon rect=222,173,16,16 name=folder color=role:text_muted
+  text mount.1.name rect=250,159,310,44 value="Reference" fontSize=13 fontRole=body color=role:text
+  text mount.1.path rect=562,159,507,44 value="Art Library / Reference" fontSize=13 fontRole=body color=role:text_muted
+  rect startup.shade rect=0,0,1100,620 fill=#00000070
+  rect startup.border rect=167,124,766,350 fill=role:control_border radius=9
+  rect startup.dialog rect=168,125,764,348 fill=role:raised radius=8
+  text startup.title rect=191,142,716,32 value="Plugin startup failures" fontSize=19 fontRole=medium color=role:text
+  text startup.summary rect=191,179,716,27 value="1 plugin was disabled. 1 is paused for this launch." fontSize=13 fontRole=body color=role:text_muted
+  rect startup.headers rect=191,223,718,32 fill=role:surface radius=3
+  text startup.column.0 rect=202,223,179,32 value="Plugin" fontSize=12 fontRole=body color=role:text_muted
+  text startup.column.1 rect=388,223,79,32 value="Origin" fontSize=12 fontRole=body color=role:text_muted
+  text startup.column.2 rect=471,223,277,32 value="Startup error" fontSize=12 fontRole=body color=role:text_muted
+  text startup.column.3 rect=756,223,142,32 value="Result" fontSize=12 fontRole=body color=role:text_muted
+  rect startup.row.0 rect=191,258,718,44 fill=role:surface radius=3
+  text startup.row.0.0 rect=202,258,179,44 value="Production Media" fontSize=13 fontRole=body color=role:text
+  text startup.row.0.1 rect=388,258,79,44 value="Built-in" fontSize=13 fontRole=body color=role:text
+  text startup.row.0.2 rect=471,258,277,44 value="Decoder worker exited during startup" fontSize=13 fontRole=body color=role:text
+  text startup.row.0.3 rect=756,258,142,44 value="Disabled" fontSize=13 fontRole=body color=role:text
+  rect startup.row.1 rect=191,303,718,44 fill=role:surface radius=3
+  text startup.row.1.0 rect=202,303,179,44 value="External Preview Test" fontSize=13 fontRole=body color=role:text
+  text startup.row.1.1 rect=388,303,79,44 value="External" fontSize=13 fontRole=body color=role:text
+  text startup.row.1.2 rect=471,303,277,44 value="Worker did not complete its handshake" fontSize=13 fontRole=body color=role:text
+  text startup.row.1.3 rect=756,303,142,44 value="Paused this launch" fontSize=13 fontRole=body color=role:text
+  text startup.save-error rect=202,355,696,29 value="The host could not save the disablement for External Preview Test." fontSize=13 fontRole=body color=role:text_muted
+  rect startup.footer.rule rect=191,399,718,1 fill=role:divider
+  rect startup.manage rect=647,422,151,30 fill=role:raised radius=4
+  text startup.manage.label rect=651,422,143,30 value="Manage Plugins" fontSize=13 fontRole=body color=role:text alignment=center
+  rect startup.continue rect=809,422,100,30 fill=role:action radius=4
+  text startup.continue.label rect=813,422,92,30 value="Continue" fontSize=13 fontRole=body color=role:action_text alignment=center
+
+screen safe-mode-installed "Installed plugins · Safe Mode session" size=1100x620 at=2312,4056
+  rect window rect=0,0,1100,620 fill=role:window
+  rect nav rect=0,0,188,620 fill=role:sidebar
+  rect nav.rule rect=187,0,1,620 fill=role:divider
+  rect nav.back rect=10,10,168,30 fill=role:raised radius=4
+  text nav.back.label rect=14,10,160,30 value="Back to workspace" fontSize=13 fontRole=body color=role:text alignment=center
+  rect nav.search rect=8,55,172,28 fill=role:raised radius=4
+  text nav.search.label rect=16,55,152,28 value="Search menus" fontSize=13 fontRole=body color=role:text_muted
+  text nav.group.0 rect=14,94,171,32 value="Application preferences" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.1 rect=14,126,171,32 value="Files and workspaces" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.2 rect=14,158,171,32 value="Documents and thumbnails" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.3 rect=14,190,171,32 value="Tools and connections" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.4 rect=14,222,171,32 value="Performance and maintenance" fontSize=11 fontRole=body color=role:text_muted
+  text nav.group.5 rect=14,254,171,32 value="Plugins" fontSize=11 fontRole=body color=role:text_muted
+  rect nav.active rect=17,286,163,31 fill=role:selected radius=4
+  text nav.plugins rect=30,286,146,31 value="Installed plugins" fontSize=13 fontRole=body color=role:text
+  text title rect=208,10,620,35 value="Plugins / Installed plugins" fontSize=16 fontRole=medium color=role:text
+  rect settings.search rect=836,13,244,29 fill=role:raised radius=4
+  text settings.search.label rect=846,13,224,29 value="Search settings" fontSize=13 fontRole=body color=role:text_muted
+  rect header.rule rect=208,51,872,1 fill=role:divider
+  text scope rect=208,66,606,30 value="This computer" fontSize=13 fontRole=body color=role:text_muted
+  rect install rect=947,66,133,30 fill=role:track radius=4
+  text install.label rect=951,66,125,30 value="Install Plugin…" fontSize=13 fontRole=body color=role:text_disabled alignment=center
+  rect feedback rect=208,110,872,62 fill=role:raised radius=4
+  text feedback.heading rect=222,116,742,25 value="Safe Mode" fontSize=13 fontRole=medium color=role:text
+  text feedback.body rect=222,138,744,26 value="Saved enabled packages are paused until the next normal start." fontSize=12 fontRole=body color=role:text_muted
+  rect feedback.dismiss rect=971,126,96,30 fill=role:raised radius=4
+  text feedback.dismiss.label rect=975,126,88,30 value="Dismiss" fontSize=13 fontRole=body color=role:text alignment=center
+  text bundled.heading rect=208,182,872,29 value="Built-in" fontSize=13 fontRole=medium color=role:text
+  rect files rect=208,215,872,61 fill=role:surface radius=4
+  icon files.icon rect=222,237,16,16 name=folder color=#88BFF1
+  text files.name rect=251,221,356,26 value="Files" fontSize=13 fontRole=medium color=role:text
+  text files.version rect=251,246,360,22 value="gasset.explorer · 0.2.0" fontSize=12 fontRole=body color=role:text_muted
+  text files.state rect=620,215,206,61 value="Paused this launch" fontSize=13 fontRole=body color=role:text_muted
+  rect files.toggle rect=836,230,104,30 fill=role:raised radius=4
+  text files.toggle.label rect=840,230,96,30 value="Disable" fontSize=13 fontRole=body color=role:text alignment=center
+  rect media rect=208,284,872,61 fill=role:surface radius=4
+  icon media.icon rect=222,306,16,16 name=folder color=#A8B2DC
+  text media.name rect=251,290,356,26 value="Production Media" fontSize=13 fontRole=medium color=role:text
+  text media.version rect=251,315,360,22 value="production-media · 1.0.0" fontSize=12 fontRole=body color=role:text_muted
+  text media.state rect=620,284,206,61 value="Paused this launch" fontSize=13 fontRole=body color=role:text_muted
+  rect media.toggle rect=836,299,104,30 fill=role:raised radius=4
+  text media.toggle.label rect=840,299,96,30 value="Disable" fontSize=13 fontRole=body color=role:text alignment=center
+  text external.heading rect=208,364,872,29 value="External" fontSize=13 fontRole=medium color=role:text
+  rect external rect=208,397,872,61 fill=role:surface radius=4
+  icon external.icon rect=222,419,16,16 name=folder color=#A8B2DC
+  text external.name rect=251,403,356,26 value="External Preview Test" fontSize=13 fontRole=medium color=role:text
+  text external.version rect=251,428,360,22 value="external-preview-test · 0.1.0" fontSize=12 fontRole=body color=role:text_muted
+  text external.state rect=620,397,206,61 value="Paused this launch" fontSize=13 fontRole=body color=role:text_muted
+  rect external.toggle rect=836,412,104,30 fill=role:raised radius=4
+  text external.toggle.label rect=840,412,96,30 value="Disable" fontSize=13 fontRole=body color=role:text alignment=center
+  rect external.uninstall rect=949,412,118,30 fill=role:raised radius=4
+  text external.uninstall.label rect=953,412,110,30 value="Uninstall" fontSize=13 fontRole=body color=role:text alignment=center

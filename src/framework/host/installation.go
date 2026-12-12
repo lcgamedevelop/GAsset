@@ -62,13 +62,22 @@ func (i *Installation) Executable() string {
 	return i.executable
 }
 
-func (i *Installation) withEmbeddedStart(start func() error) error {
+func IdentifyInstallation(executable string) (*Installation, error) {
+	cache, err := os.UserCacheDir()
+	if err != nil {
+		return nil, err
+	}
+	return inspectInstallation(executable, cache)
+}
+
+// WithCurrentRead prevents serving files from a replacement installation.
+func (i *Installation) WithCurrentRead(read func() error) error {
 	lock, err := i.lock(false)
 	if err != nil {
 		return err
 	}
 	defer lock.Close()
-	return start()
+	return read()
 }
 
 // Install holds the exclusive replacement lock until failure or the caller's exit.

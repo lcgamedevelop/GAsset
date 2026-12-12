@@ -1,29 +1,27 @@
 package desktop
 
 import (
-	"embed"
 	"encoding/json"
 	"fmt"
 	"math"
 	"slices"
 	"strconv"
 	"strings"
+	"sync"
 
 	"github.com/egoist/mygo"
 	_ "github.com/egoist/mygo/locales/zh-Hans"
 	"github.com/egoist/mygo/ui"
+	"github.com/lcgamedevelop/GAsset/src/framework/assets"
 	"github.com/lcgamedevelop/GAsset/src/framework/preferences"
 )
 
-//go:embed locales/settings-*.json
-var settingsLocaleFiles embed.FS
-
-var settingsLabels = loadSettingsLabels()
+var settingsLabels = sync.OnceValue(loadSettingsLabels)
 
 func loadSettingsLabels() map[string]map[string]string {
 	catalogs := make(map[string]map[string]string)
 	for _, tag := range []string{"en", "zh-Hans"} {
-		data, err := settingsLocaleFiles.ReadFile("locales/settings-" + tag + ".json")
+		data, err := assets.Read("locales/settings-" + tag + ".json")
 		if err != nil {
 			panic(err)
 		}
@@ -45,7 +43,7 @@ func settingsLabelFor(locale, key string) string {
 	if strings.HasPrefix(locale, "zh") {
 		tag = "zh-Hans"
 	}
-	if label := settingsLabels[tag][key]; label != "" {
+	if label := settingsLabels()[tag][key]; label != "" {
 		return label
 	}
 	if strings.HasPrefix(key, "drag.") || strings.HasPrefix(key, "setting.internalDrop") {
@@ -60,7 +58,7 @@ func settingsLabelFor(locale, key string) string {
 	if value := surfaceLabel(tag, "gasset.app."+key); value != "gasset.app."+key {
 		return value
 	}
-	return settingsLabels["en"][key]
+	return settingsLabels()["en"][key]
 }
 
 type settingsState struct {
@@ -99,7 +97,7 @@ var settingsGroups = []settingsGroup{
 	{"documents", "settings.group.documents", []string{"history", "thumbnails"}},
 	{"connections", "settings.group.connections", []string{"remote_client", "remote_host", "automation", "terminal"}},
 	{"maintenance", "settings.group.maintenance", []string{"cache", "tasks"}},
-	{"plugins", "settings.plugins", []string{"plugin_overview", "unity"}},
+	{"plugins", "settings.plugins", []string{"plugin_overview"}},
 }
 
 var (
@@ -303,7 +301,12 @@ func (d *Desktop) settingsSidebar(c *ui.Context, headerHeight float32) {
 	state := &d.pluginUI.settings
 	var rows []ui.Element
 	ui.Column(c).Width(settingsNavigationWidth(c)).Shrink(0).FillHeight().Padding(0, 8).Clip().Background(paletteColors(c).sidebar).Children(func() {
-		back := d.iconRow(c.Key("settings-back"), settingsLabel(c, "settings.back"), "back", false, true).
+		backLabel := "settings.back"
+		if !d.featureAvailable("files") || d.shellPage == workspaceOverviewPage ||
+			d.remote.views[d.remote.active].feature == workspaceOverviewPage {
+			backLabel = "settings.back_to_workspace"
+		}
+		back := d.iconRow(c.Key("settings-back"), settingsLabel(c, backLabel), "back", false, true).
 			FillWidth().MinWidth(0).Clip().Height(headerHeight).Shrink(0).OnClick(d.closeSettings)
 		if state.focusNavigation {
 			back.Focus()
@@ -534,8 +537,8 @@ func (d *Desktop) generalSettingsFields(c *ui.Context) []settingField {
 	return []settingField{
 		{"defaultFeature", func() {
 			features := []string{"app"}
-			for _, feature := range shellFeatures {
-				if d.featureAvailable(feature.id) || feature.id == value.StartupPage {
+			for _, feature := range d.shellFeatures() {
+				if preferences.WorkspaceFeatureForPage(feature.id) != "" {
 					features = append(features, feature.id)
 				}
 			}

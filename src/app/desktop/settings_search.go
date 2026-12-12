@@ -42,7 +42,10 @@ func settingsPath(locale, page string) string {
 }
 
 func (d *Desktop) currentSettingsPath(locale, page string) string {
-
+	if provider, contribution, found := d.registeredSettingsPage(page); found {
+		return settingsLabelFor(locale, "settings.plugins") + " / " +
+			provider.Localized(locale, "title."+contribution.ID, contribution.Label)
+	}
 	return settingsPath(locale, page)
 }
 
@@ -88,6 +91,8 @@ var settingsSearchEntries = map[string][]settingsSearchEntry{
 		{"cacheLimit", "setting.cacheLimit"},
 		{"auto_cleanup", "setting.auto_cleanup"},
 		{"cache_cleanup_interval", "setting.cache_cleanup_interval"},
+		{"generated_retention_days", "setting.generated_retention_days"},
+		{"downloaded_retention_days", "setting.downloaded_retention_days"},
 		{"cache.actions", "cache.clean_unused"},
 		{"cache.actions", "cache.rebuild"},
 	},

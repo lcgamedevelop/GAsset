@@ -15,7 +15,7 @@ import (
 )
 
 func TestInstalledSettingsPluginIconsKeepTheirColors(t *testing.T) {
-	providers, err := plugins.OpenHost(t.Context(), t.TempDir(), "")
+	providers, err := plugins.OpenHost(t.Context(), t.TempDir(), false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -27,6 +27,7 @@ func TestInstalledSettingsPluginIconsKeepTheirColors(t *testing.T) {
 		"artboards":        {0x925331, 0xe7aa82},
 		"git":              {0xa84631, 0xef9b87},
 		"image-thumbnails": {0x275f72, 0x87ced8},
+		"production-media": {0x275f72, 0x87ced8},
 		"dcc":              {0x79521a, 0xe6b76b},
 		"unity":            {0x574187, 0xbdadf2},
 	}
@@ -66,9 +67,9 @@ func TestInstalledSettingsPluginIconsKeepTheirColors(t *testing.T) {
 	}
 }
 
-func TestSidebarUsesPackageIconForExternalReplacement(t *testing.T) {
+func TestSidebarKeepsBuiltInIconAfterLegacyExternalCollision(t *testing.T) {
 	stateDir := t.TempDir()
-	providers, err := plugins.OpenHost(t.Context(), stateDir, "")
+	providers, err := plugins.OpenHost(t.Context(), stateDir, false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -88,7 +89,7 @@ func TestSidebarUsesPackageIconForExternalReplacement(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(stateDir, "providers", "packages.json"), registry, 0o600); err != nil {
 		t.Fatal(err)
 	}
-	providers, err = plugins.OpenHost(t.Context(), stateDir, "")
+	providers, err = plugins.OpenHost(t.Context(), stateDir, false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -97,8 +98,8 @@ func TestSidebarUsesPackageIconForExternalReplacement(t *testing.T) {
 	tester.SetLocale("en")
 	row, ok := tester.Find("UI Preview")
 	if !ok || !hasPluginIconInk(tester.Image(),
-		image.Rect(int(row.X), int(row.Y), int(row.X+row.W), int(row.Y+row.H)), paletteColor(0xbdadf2)) {
-		t.Fatal("the sidebar did not use the package accent for an external UI Preview replacement")
+		image.Rect(int(row.X), int(row.Y), int(row.X+row.W), int(row.Y+row.H)), paletteColor(0xe7aa82)) {
+		t.Fatal("the built-in UI Preview accent was lost during migration")
 	}
 }
 

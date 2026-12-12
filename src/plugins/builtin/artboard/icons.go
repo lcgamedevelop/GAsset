@@ -1,24 +1,19 @@
 package artboard
 
 import (
-	_ "embed"
 	"encoding/json"
 	"fmt"
 	"strings"
+	"sync"
 
+	"github.com/lcgamedevelop/GAsset/src/framework/assets"
 	"github.com/lcgamedevelop/GAsset/src/framework/rendering"
 	"golang.org/x/image/font"
 	"golang.org/x/image/font/sfnt"
 	"golang.org/x/image/math/fixed"
 )
 
-//go:embed resources/Lucide-CUI.ttf
-var iconFont []byte
-
-//go:embed resources/icon-glyphs.json
-var iconGlyphs []byte
-
-var lucide = loadLucide()
+var lucideIcons = sync.OnceValue(loadLucide)
 
 type iconSet struct {
 	font   *sfnt.Font
@@ -26,13 +21,21 @@ type iconSet struct {
 }
 
 func loadLucide() iconSet {
+	iconFont, err := assets.Read("rendering/artboard/Lucide-CUI.ttf")
+	if err != nil {
+		return iconSet{}
+	}
 	face, err := sfnt.Parse(iconFont)
 	if err != nil {
-		panic(err)
+		return iconSet{}
+	}
+	iconGlyphs, err := assets.Read("rendering/artboard/icon-glyphs.json")
+	if err != nil {
+		return iconSet{}
 	}
 	var glyphs map[string]string
 	if err := json.Unmarshal(iconGlyphs, &glyphs); err != nil {
-		panic(err)
+		return iconSet{}
 	}
 	return iconSet{font: face, glyphs: glyphs}
 }
@@ -65,6 +68,7 @@ func drawIcon(body *strings.Builder, layer Layer) bool {
 		body.WriteString("</g>")
 		return true
 	}
+	lucide := lucideIcons()
 	glyph := lucide.glyphs[layer.Icon]
 	if glyph == "" {
 		return false
