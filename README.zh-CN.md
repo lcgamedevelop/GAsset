@@ -13,7 +13,7 @@ GAsset 是面向本地和远程工作区的游戏资产管理工具，使用 Go�
 
 GAsset 发行版支持 Windows、macOS 和 Linux 的 x64 与 ARM64。请下载对应目标的宿主、运行库、资源和插件文件。Windows 的 EXE 和 macOS 的 `.app` 与配套目录放在一起，Linux 用 `install.sh` 安装下载目录中的文件。正式版和 `GAsset Dev` 可以同时安装。[版本下载](https://github.com/lcgamedevelop/GAsset/releases) · [构建目标](docs/current/documents/building.md#build-targets)
 
-从源码构建 Windows x64 包需要 Node.js 24 和 [go.mod](go.mod) 指定的 Go 版本。在仓库根目录运行以下命令。
+从源码构建 Windows x64 包需要 Node.js 26 和 [go.mod](go.mod) 指定的 Go 版本。在 macOS 或 Linux 上还需要 `unzip` 来解压随包交付的媒体解码器。在仓库根目录运行以下命令。
 
 ```sh
 npm --prefix src/viewer ci

@@ -2,7 +2,7 @@
 
 ## Go Desktop and Headless
 
-Install Node.js 24 and the Go version pinned in `go.mod`. Put `xz` and `tar` on the build host's PATH when preparing the Linux Production Media decoder. On Linux use `xz-utils` and install `unzip` to prepare the Windows ARM64 decoder. Run these commands from the repository root.
+Install Node.js 26 and the Go version pinned in `go.mod`. Preparing Linux Production Media decoders requires `xz` and `tar`. On Debian, install `xz-utils` for `xz`. Preparing Windows decoders from macOS or Linux requires `unzip`. Run these commands from the repository root.
 
 ```sh
 npm --prefix src/viewer ci
@@ -38,7 +38,7 @@ Use a new build when a required input or target changes, or when the matching ar
 
 Find local stable packages under `build/go-port-packages/<target>/`. A local preview uses `--channel development --dev-build <number>` and writes to `build/go-port-packages/dev/<target>/`. For a release download, extract the matching runtime and assets ZIPs into the host folder, then place each desired plugin ZIP in `plugins/`. Close programs sharing the installation before replacing the host or its companion files. Confirm downloads with `SHA256SUMS`. [Release inventory](releasing.md#split-downloads)
 
-The host reads companion files from its resolved install folder. Windows loads a digest-checked cache copy of each required installed DLL. The source files remain required even with a warm cache. Workspace catalogs live under `<state-dir>/catalogs/`. The host installs validated workers under `<state-dir>/providers/`. Keep the stable and preview installations and profiles separate. Use `--state-dir` for isolated runs and `--safe-mode` to pause plugin activation. Linux desktop use requires GTK 3 and WebKitGTK 4.1 or 4.0. [Workspace terminal](workspace-terminal.md) · [Startup recovery](plugin-boundaries.md#startup-recovery) · [MyGo platform requirements](https://github.com/egoist/mygo/tree/v0.10.0#supported-platforms)
+The host reads companion files from its resolved install folder. Windows loads a digest-checked cache copy of each required installed DLL. The source files remain required even with a warm cache. Workspace catalogs live under `<state-dir>/catalogs/`. The host installs validated workers under `<state-dir>/providers/`. Keep the stable and preview installations and profiles separate. Use `--state-dir` for isolated runs and `--safe-mode` to pause plugin activation. Linux desktop use requires GTK 3 and WebKitGTK 4.1 or 4.0. [Workspace terminal](workspace-terminal.md) · [Startup recovery](plugin-boundaries.md#startup-recovery) · [MyGo platform requirements](https://github.com/egoist/mygo/tree/v0.11.1#supported-platforms)
 
 **GAsset Development Release** builds previews on demand from `dev`. **GAsset Stable Release** runs after a verified `dev` promotion into `main` and accepts a manual dispatch from `main` for a retry or hotfix. Both build six targets on the team's Linux self-hosted runner. The Debian job container supplies Pango/Cairo for native tests and Chromium for document rendering. The runner requires Docker. Developer ID signing and notarization for macOS bundles require their own credentials and tooling. [Headless document thumbnails](#headless-document-thumbnails) · [Release workflows](releasing.md#build-and-publish)
 
