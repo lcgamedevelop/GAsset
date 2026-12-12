@@ -17,9 +17,17 @@ classDiagram
         +generation
     }
     class gitFileChangesView {
-        +unstaged
-        +staged
-        +restoreSelection()
+        +mode
+        +sections
+    }
+    class gitChangeSectionState {
+        +selectedPath
+        +selectPath(file)
+    }
+    class gitFileTree {
+        +changes
+        +setChanges(changes)
+        +revealPath(path)
     }
     class gitWriteState {
         +message
@@ -31,6 +39,7 @@ classDiagram
         +outcome
     }
     class ListState
+    class OutlineState
     class Client {
         +SetStaged(context, repo, path, stage)
         +PrepareCommit(context, repo)
@@ -66,7 +75,10 @@ classDiagram
     Desktop *-- gitState : active repository and window
     gitState *-- gitFileChangesView : row and form presentation
     gitState *-- gitWriteState : draft and confirmed snapshot
-    gitFileChangesView *-- ListState : scroll and selection
+    gitFileChangesView *-- "2" gitChangeSectionState : Staged and Unstaged
+    gitChangeSectionState *-- ListState : flat list scroll and selection
+    gitChangeSectionState *-- gitFileTree : shared file tree implementation
+    gitFileTree *-- OutlineState : independent folder disclosure
     gitWriteState --> CommitReview : captures checkout and index
     gitWriteState --> CommitReceipt : report outcome and recover
     Desktop --> Client : cancellable local or remote MCP and receipt lookup

@@ -544,7 +544,8 @@ func (d *Desktop) loadGitDiff(change sdk.Change) {
 	repo, commit := d.git.repository.ID, d.git.selectedCommit()
 	d.git.file, d.git.staged, d.git.message = change.Path, change.Staged, ""
 	d.clearGitDiff()
-	comparing, dark := d.git.canCompare(), mygo.Theme.IsDark()
+	comparing := d.git.canCompare()
+	dark := comparing && mygo.Theme.IsDark()
 	timeout := 10 * time.Second
 	if comparing {
 		timeout = 55 * time.Second
@@ -691,6 +692,9 @@ func (d *Desktop) gitRepositoryHeader(c *ui.Context, compact bool) {
 		}
 		if compact {
 			d.gitRepositoryTabs(c).Basis(0).Grow(1).MinWidth(0).MaxWidth(18 * c.Theme().FontSize)
+			if !d.git.isSVN() && d.git.view == 0 {
+				d.gitWorktreeModeTabs(c)
+			}
 			if change := d.gitStageSelection(); !d.git.isSVN() && change.Path != "" {
 				d.gitStageButton(c, change, d.git.busy || d.git.write.open || d.git.write.pending, false)
 			}

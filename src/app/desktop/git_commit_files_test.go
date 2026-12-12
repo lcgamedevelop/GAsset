@@ -36,16 +36,16 @@ func TestGitCommitFileModeKeepsComparisonAndRevealsPath(t *testing.T) {
 	if err := tester.Click("Tree"); err != nil {
 		t.Fatal(err)
 	}
-	if view.mode != gitCommitFilesTree || view.treeCursor < 0 || view.tree.Item(view.treeCursor).path != d.git.file ||
-		!slices.Contains(view.roots, gitCommitFileKey{path: "old/name => new/name"}) || d.git.diff != diff {
+	if view.mode != gitFileModeTree || view.treeCursor < 0 || view.tree.Item(view.treeCursor).path != d.git.file ||
+		!slices.Contains(view.roots, gitFileKey{path: "old/name => new/name"}) || d.git.diff != diff {
 		t.Fatalf("tree selection or comparison changed: %+v", view)
 	}
-	view.tree.Open.Remove(gitCommitFileKey{path: "src/app", directory: true})
+	view.tree.Open.Remove(gitFileKey{path: "src/app", directory: true})
 	tester.Frame()
 	if d.git.diff != diff || view.fileVisible {
 		t.Fatal("collapsing the file's ancestor changed its comparison")
 	}
-	view.tree.Open.Add(gitCommitFileKey{path: "src/app", directory: true})
+	view.tree.Open.Add(gitFileKey{path: "src/app", directory: true})
 	tester.Frame()
 	if view.treeCursor < 0 || view.tree.Item(view.treeCursor).path != d.git.file || d.git.diff != diff {
 		t.Fatal("reopening the folder did not restore the selected file")

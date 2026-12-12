@@ -13,12 +13,32 @@ import (
 type gitFileChangesView struct {
 	indexPath     string
 	indexStaged   bool
-	lists         [2]ui.ListState
-	cursors       [2]int
+	mode          int
+	sections      [2]gitChangeSectionState
 	stagedProblem string
 	indexNotice   string
 	indexProblem  string
 	truncated     bool
+}
+
+type gitChangeSectionState struct {
+	gitFileTree
+	list         ui.ListState
+	listCursor   int
+	selectedPath string
+	reveal       bool
+}
+
+func (v *gitChangeSectionState) selectPath(file string) {
+	if v.selectedPath == file {
+		return
+	}
+	v.selectedPath = file
+	v.reveal = file != ""
+	if file == "" {
+		v.tree.List.Choose(-1)
+		v.fileVisible = false
+	}
 }
 
 const gitStatusLimit = 500
@@ -83,6 +103,12 @@ func (d *Desktop) gitFileChangesPane(c *ui.Context, headerHeight float32, compac
 				d.svnChangeSection(c, headerHeight)
 				d.gitWriteStatus(c)
 			} else {
+				if !compact {
+					ui.Row(c.Key("git-file-mode-header")).FillWidth().MinHeight(28).Shrink(0).
+						AlignItems(ui.Center).Justify(ui.End).Padding(0, 6).Children(func() {
+						d.gitWorktreeModeTabs(c)
+					})
+				}
 				d.gitChangeSection(c, headerHeight, false, compactRows)
 				d.gitChangeSection(c, headerHeight, true, compactRows)
 			}
@@ -93,67 +119,57 @@ func (d *Desktop) gitFileChangesPane(c *ui.Context, headerHeight float32, compac
 	})
 }
 
+func (d *Desktop) gitWorktreeModeTabs(c *ui.Context) {
+	view := &d.git.fileChanges
+	gitFileModeTabs(c.Key("git-file-mode"), gitLabel(c, "changes"), &view.mode, func() {
+		for i := range view.sections {
+			view.sections[i].reveal = true
+		}
+	})
+}
+
 func (d *Desktop) gitChangeSection(c *ui.Context, headerHeight float32, staged, compact bool) {
 	section, index := "unstaged", 0
 	if staged {
 		section, index = "staged", 1
 	}
-	view := &d.git.fileChanges
-	state := &view.lists[index]
-	state.Selected = &view.cursors[index]
+	changes := &d.git.fileChanges
+	view := &changes.sections[index]
+	tree := changes.mode == gitFileModeTree
 	items := make([]sdk.Change, 0)
 	for _, change := range d.git.changes {
 		if change.Staged == staged && change.Path != "" {
 			items = append(items, change)
 		}
 	}
-	selected := -1
+	file := ""
 	if d.git.staged == staged {
-		selected = slices.IndexFunc(items, func(change sdk.Change) bool { return change.Path == d.git.file })
+		file = d.git.file
 	}
-	if selected != view.cursors[index] {
-		state.Choose(selected)
+	view.selectPath(file)
+	if tree {
+		view.setChanges(items)
 	}
-	state.Key = func(row int) any { return items[row].Path }
-	state.RowHeight = max(29, c.Theme().FontSize+12)
 	colors := paletteColors(c)
 	stageDisabled := d.git.busy || d.git.write.open || d.git.write.pending
-	onChange := func() {
-		i := view.cursors[index]
-		if i >= 0 && i < len(items) && !d.git.write.running {
-			file := items[i]
-			if file.Path != d.git.file || file.Staged != d.git.staged {
-				d.git.selected = slices.Index(d.git.changes, file)
-				d.loadGitDiff(file)
-			}
+	selectChange := func(change sdk.Change) {
+		if !d.git.write.running && (change.Path != d.git.file || change.Staged != d.git.staged) {
+			d.git.selected = gitChangeIndex(d.git.changes, change.Path, change.Staged)
+			d.loadGitDiff(change)
 		}
 	}
 	heading := gitLabel(c, section)
 	workspaceFrame(c, ui.Column(c.Key("git-change-section-"+section))).FillWidth().Grow(1).
 		Children(func() {
-			if !compact || len(items) == 0 {
+			if !compact || tree || len(items) == 0 {
 				ui.Text(c, heading).FillWidth().Height(24).Shrink(0).Padding(2, 8).
 					SingleLine().Background(colors.raised).TextColor(colors.muted)
 			}
-			if staged && view.stagedProblem != "" {
-				message := gitError(c, view.stagedProblem, false)
+			if staged && changes.stagedProblem != "" {
+				message := gitError(c, changes.stagedProblem, false)
 				ui.Text(c, message).SingleLine().Padding(2, 8).Tooltip(message)
 			}
 			if len(items) == 0 {
-				return
-			}
-			if compact {
-				state.RowHeight = max(29, c.Theme().FontSize+8)
-				ui.List(c.Key("git-file-rows-compact"), state, len(items), func(row int) {
-					change := items[row]
-					ui.Row(c).Fill().AlignItems(ui.Center).Padding(0, 4).Gap(5).Children(func() {
-						if row == 0 {
-							ui.Text(c, heading).SingleLine().Shrink(0).TextColor(colors.muted)
-						}
-						ui.Text(c, change.Path).SingleLine().MinWidth(0).Grow(1).Tooltip(change.Path)
-						d.gitStageButton(c, change, stageDisabled, true)
-					})
-				}).FillWidth().Grow(1).MinHeight(0).Label(heading).OnChange(onChange)
 				return
 			}
 			columns := []ui.TableColumn{
@@ -161,22 +177,131 @@ func (d *Desktop) gitChangeSection(c *ui.Context, headerHeight float32, staged, 
 				{Title: gitLabel(c, "state"), ID: "state", Width: 85},
 				{ID: "stage", Width: 108, Fixed: true},
 			}
+			rows := func() {
+				if tree {
+					d.gitChangeTree(c.Key("git-file-tree-"+section), view, heading, columns, compact, stageDisabled, selectChange)
+				} else {
+					d.gitChangeList(c.Key("git-file-rows-"+section), view, items, heading, columns, compact, stageDisabled, selectChange)
+				}
+			}
+			if compact {
+				rows()
+				return
+			}
 			theme := *c.Theme()
 			theme.Spacing = headerHeight / 8
 			theme.Border, theme.Accent, theme.InactiveAccent, theme.AccentText = colors.divider, colors.selected, colors.selected, colors.text
-			ui.Themed(c, &theme).FillWidth().Grow(1).MinHeight(0).Children(func() {
-				ui.Table(c.Key("git-file-rows-"+section), state, columns, len(items), func(row, col int) {
-					change := items[row]
-					if col < 2 {
-						d.gitCommitFileCell(c, change, change.Path, false, col)
-					} else {
-						ui.Row(c).Fill().Center().Children(func() {
-							d.gitStageButton(c, change, stageDisabled, true)
-						})
-					}
-				}).FillWidth().Grow(1).MinHeight(0).OnChange(onChange)
+			ui.Themed(c, &theme).FillWidth().Grow(1).MinHeight(0).Children(rows)
+		})
+}
+
+func (d *Desktop) gitChangeList(c *ui.Context, view *gitChangeSectionState, items []sdk.Change, heading string, columns []ui.TableColumn, compact, stageDisabled bool, selectChange func(sdk.Change)) {
+	state := &view.list
+	state.Selected = &view.listCursor
+	state.Key = func(row int) any { return items[row].Path }
+	selected := slices.IndexFunc(items, func(change sdk.Change) bool { return change.Path == view.selectedPath })
+	if selected != view.listCursor {
+		state.Choose(selected)
+	}
+	if view.reveal && selected >= 0 {
+		state.ScrollIntoView(selected)
+	}
+	view.reveal = false
+	onChange := func() {
+		if i := view.listCursor; i >= 0 && i < len(items) {
+			selectChange(items[i])
+		}
+	}
+	if compact {
+		state.RowHeight = max(29, c.Theme().FontSize+8)
+		ui.List(c, state, len(items), func(row int) {
+			change := items[row]
+			ui.Row(c).Fill().AlignItems(ui.Center).Padding(0, 4).Gap(5).Children(func() {
+				if row == 0 {
+					ui.Text(c, heading).SingleLine().Shrink(0).TextColor(c.Theme().TextMuted)
+				}
+				ui.Text(c, change.Path).NoWrap().MaxLines(1).MinWidth(0).Grow(1).
+					Tooltip(change.Path + "\n" + gitChangeLabel(c, change.Status))
+				d.gitStageButton(c, change, stageDisabled, true)
+			})
+		}).FillWidth().Grow(1).MinHeight(0).Label(heading).OnChange(onChange)
+		return
+	}
+	state.RowHeight = max(29, c.Theme().FontSize+12)
+	ui.Table(c, state, columns, len(items), func(row, col int) {
+		change := items[row]
+		d.gitChangeCell(c, change, change.Path, false, col, stageDisabled)
+	}).FillWidth().Grow(1).MinHeight(0).Label(heading).OnChange(onChange)
+}
+
+func (d *Desktop) gitChangeTree(c *ui.Context, view *gitChangeSectionState, heading string, columns []ui.TableColumn, compact, stageDisabled bool, selectChange func(sdk.Change)) {
+	state := view.bindTree()
+	state.List.RowHeight = max(29, c.Theme().FontSize+12)
+	state.List.Label = func(row int) string { return view.fileName(state.Item(row)) }
+	if view.reveal {
+		view.revealPath(view.selectedPath)
+	}
+	state.Prefix = func(row ui.OutlineRow) {
+		width := d.git.split - columns[1].Width - columns[2].Width - 24
+		if compact {
+			width = d.git.split - 94
+		} else if measured := state.List.Columns.Widths[columns[0].ID]; measured > 0 {
+			width = measured
+		}
+		d.gitFileTreePrefix(c, width, row)
+	}
+	children := func(key gitFileKey) []gitFileKey { return view.children[key] }
+	var outline ui.Element
+	if compact {
+		state.List.RowHeight = max(29, c.Theme().FontSize+8)
+		outline = ui.Outline(c, state, view.roots, children, func(key gitFileKey) {
+			change := view.records[key]
+			tooltip := key.path
+			if !key.directory {
+				tooltip += "\n" + gitChangeLabel(c, change.Status)
+			}
+			ui.Row(c).FillWidth().MinWidth(0).MinHeight(state.List.RowHeight).Grow(1).
+				AlignItems(ui.Center).Padding(0, 4).Gap(5).Children(func() {
+				icon := "file"
+				if key.directory {
+					icon = "folder"
+				}
+				d.applicationIcon(c, icon, 14)
+				ui.Text(c, view.fileName(key)).NoWrap().MaxLines(1).MinWidth(0).Grow(1).Tooltip(tooltip)
+				if !key.directory {
+					d.gitStageButton(c, change, stageDisabled, true)
+				}
 			})
 		})
+	} else {
+		outline = ui.OutlineTable(c, state, columns, view.roots, children, func(key gitFileKey, col int) {
+			change := view.records[key]
+			if key.directory {
+				change.Path = key.path
+			}
+			d.gitChangeCell(c, change, view.fileName(key), key.directory, col, stageDisabled)
+		})
+	}
+	outline.FillWidth().Grow(1).MinHeight(0).Label(heading).OnChange(func() {
+		if row := view.treeCursor; row >= 0 && row < state.Rows() {
+			if key := state.Item(row); !key.directory {
+				selectChange(view.records[key])
+			}
+		}
+	})
+	state.Prefix = nil
+	view.showSelection(c, view.selectedPath, view.reveal)
+	view.reveal = false
+}
+
+func (d *Desktop) gitChangeCell(c *ui.Context, change sdk.Change, label string, directory bool, col int, stageDisabled bool) {
+	if col < 2 {
+		d.gitFileChangeCell(c, change, label, directory, col)
+	} else if !directory {
+		ui.Row(c).Fill().Center().Children(func() {
+			d.gitStageButton(c, change, stageDisabled, true)
+		})
+	}
 }
 
 func (d *Desktop) gitStageButton(c *ui.Context, change sdk.Change, disabled, row bool) {
