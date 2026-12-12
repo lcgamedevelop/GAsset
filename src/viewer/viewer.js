@@ -1,6 +1,6 @@
 import { renderSource, renderDiagramDetail } from "./render-source.js";
 import { diagramDetailVisible } from "./diagram-detail.js";
-import { colorArtboards, outlineArtboard, prepareArtboards, scaleArtboardCaptions } from "./artboard-decorations.js";
+import { artboardCaptionOffset, colorArtboards, layoutArtboards, outlineArtboard, placeArtboards, prepareArtboards } from "./artboard-decorations.js";
 import { mermaidDiagnostic } from "./mermaid-diagnostics.js";
 import { select } from "d3-selection";
 import { zoom, zoomIdentity } from "d3-zoom";
@@ -52,7 +52,7 @@ const navigation = zoom()
             const frame = currentFrame();
             diagram?.setAttribute("viewBox", [frame.x, frame.y, frame.width, frame.height].join(" "));
             if (artboards.length && transform.k !== captionScale) {
-                scaleArtboardCaptions(artboards, transform.k);
+                placeArtboards(artboards, transform.k);
                 captionScale = transform.k;
             }
             updateDiagramDetail(frame);
@@ -190,12 +190,10 @@ function fit() {
         const [width, height] = artboardSize;
         needsFit = !width || !height;
         if (needsFit) return;
-        const target = artboardFocus || natural;
-        const titleHeight = 20, padding = 28;
-        fitScale = Math.max(artboardScaleExtent[0], Math.min(1, Math.max(1, width - 2 * padding) / target.width,
-            Math.max(1, height - 2 * padding - titleHeight) / target.height));
+        const { target, scale } = fitArtboards(width, height);
+        fitScale = scale;
         const view = zoomIdentity.translate(width / 2 - (target.x + target.width / 2) * fitScale,
-            (height + titleHeight) / 2 - (target.y + target.height / 2) * fitScale).scale(fitScale);
+            (height + artboardCaptionOffset) / 2 - (target.y + target.height / 2) * fitScale).scale(fitScale);
         setViewTransform(view);
         return;
     }
@@ -204,6 +202,33 @@ function fit() {
     if (needsFit) return;
     fitScale = scale;
     motion(fitScale, natural.x + natural.width / 2, natural.y + natural.height / 2);
+}
+
+function fitArtboards(width, height) {
+    const padding = 28;
+    const availableWidth = Math.max(1, width - 2 * padding);
+    const availableHeight = Math.max(1, height - 2 * padding - artboardCaptionOffset);
+    const target = artboardFocus || natural;
+    const minimum = artboardScaleExtent[0];
+    let scale = Math.max(minimum, Math.min(1, availableWidth / target.width, availableHeight / target.height));
+    let layout = layoutArtboards(artboards, scale);
+    if (artboardFocus) {
+        return { target: { ...target, y: layout.tops.get(target.id) ?? target.y }, scale };
+    }
+    if (artboards.length === 0) return { target, scale };
+    if ((layout.bottom - target.y) * scale > availableHeight) {
+        let low = minimum;
+        let high = scale;
+        for (let iteration = 0; iteration < 16; ++iteration) {
+            const middle = (low + high) / 2;
+            const { bottom } = layoutArtboards(artboards, middle);
+            if ((bottom - target.y) * middle <= availableHeight) low = middle;
+            else high = middle;
+        }
+        scale = low;
+        layout = layoutArtboards(artboards, scale);
+    }
+    return { target: { ...target, height: layout.bottom - target.y }, scale };
 }
 
 function sendDiagramInput(action, state = {}) {
@@ -236,11 +261,13 @@ function applyArtboardViewport(action, motion = {}, scale, requestId) {
     switch (action) {
     case "click": {
         const worldX = transform.invertX(x), worldY = transform.invertY(y);
+        const { tops } = layoutArtboards(artboards, transform.k);
         artboardFocus = undefined;
         for (let index = artboards.length - 1; index >= 0; --index) {
             const { screen } = artboards[index];
-            if (worldX >= screen.x && worldY >= screen.y && worldX < screen.x + screen.width &&
-                worldY < screen.y + screen.height) {
+            const top = tops.get(screen.id);
+            if (worldX >= screen.x && worldY >= top && worldX < screen.x + screen.width &&
+                worldY < top + screen.height) {
                 artboardFocus = screen;
                 break;
             }
@@ -403,7 +430,7 @@ async function render(source) {
         fullDiagram = Boolean(source.diagramCanvasColor);
         artboards = source.artboardStyle ? prepareArtboards(graphic, source.screens ?? [], source.artboardStyle) : [];
         captionScale = 0;
-        scaleArtboardCaptions(artboards, transform.k);
+        placeArtboards(artboards, transform.k);
         outlineArtboard(artboards, source.artboardScreenId ?? "");
         canvas.style.backgroundColor = source.diagramCanvasColor || source.artboardStyle?.background || "";
         canvas.replaceChildren(graphic);

@@ -1,6 +1,7 @@
 const svgNamespace = "http://www.w3.org/2000/svg";
 const captionSize = 12;
-const captionOffset = 19;
+export const artboardCaptionOffset = 19;
+const captionClearance = artboardCaptionOffset + 4;
 
 function element(name, attributes) {
     const node = document.createElementNS(svgNamespace, name);
@@ -27,14 +28,47 @@ export function prepareArtboards(graphic, screens, colors) {
         });
         board.before(caption, surface);
         board.after(outline);
-        return { screen, caption, surface, outline };
+        return { screen, board, caption, surface, outline };
     });
 }
 
-export function scaleArtboardCaptions(artboards, scale) {
-    for (const { screen, caption } of artboards) {
+export function layoutArtboards(artboards, scale) {
+    const rows = new Map();
+    for (const { screen } of artboards) {
+        const row = rows.get(screen.y) ?? [];
+        row.push(screen);
+        rows.set(screen.y, row);
+    }
+    const tops = new Map();
+    const placed = [];
+    const gap = captionClearance / scale;
+    let bottom = -Infinity;
+    for (const [sourceY, row] of [...rows].sort(([a], [b]) => a - b)) {
+        let top = sourceY;
+        for (const screen of row) {
+            for (const other of placed) {
+                if (other.y + other.height <= sourceY &&
+                    other.x + other.width > screen.x && screen.x + screen.width > other.x) {
+                    top = Math.max(top, tops.get(other.id) + other.height + gap);
+                }
+            }
+        }
+        for (const screen of row) {
+            tops.set(screen.id, top);
+            bottom = Math.max(bottom, top + screen.height);
+            placed.push(screen);
+        }
+    }
+    return { tops, bottom };
+}
+
+export function placeArtboards(artboards, scale) {
+    const { tops } = layoutArtboards(artboards, scale);
+    for (const { screen, board, caption, surface, outline } of artboards) {
+        const top = tops.get(screen.id);
+        for (const node of [board, surface, outline]) node.setAttribute("y", String(top));
         caption.setAttribute("font-size", String(captionSize / scale));
-        caption.setAttribute("y", String(screen.y - captionOffset / scale));
+        caption.setAttribute("y", String(top - artboardCaptionOffset / scale));
     }
 }
 
