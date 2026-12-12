@@ -21,6 +21,6 @@ Validation
 
 ## Verification
 
-Use Node.js 24 and the Go version pinned in [go.mod](go.mod). Build the viewer before Go tests. Run the relevant tests, the consolidated suite, and MyGo vet for application changes. Check local links, documented entry points, Mermaid sources, and affected artboards for documentation changes. [Build and run](docs/current/documents/building.md) · [Testing and acceptance](docs/current/documents/testing.md)
+Use Node.js 26 and the Go version pinned in [go.mod](go.mod). Build the viewer before Go tests. Run the relevant tests, the consolidated suite, and MyGo vet for application changes. Check local links, documented entry points, Mermaid sources, and affected artboards for documentation changes. [Build and run](docs/current/documents/building.md) · [Testing and acceptance](docs/current/documents/testing.md)
 
 Update both language editions when changing the project README. Write other documents and diagram labels in English. Keep application UI translations in locale resources. Prepare the stable version and changelog for a `dev` promotion or production hotfix. [Documentation index](docs/README.md) · [Version rules](docs/current/documents/releasing.md#version-number)
