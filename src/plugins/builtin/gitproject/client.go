@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/base64"
 	"errors"
+	"sync"
 
 	"github.com/lcgamedevelop/GAsset/src/framework/comparison"
 	"github.com/lcgamedevelop/GAsset/src/framework/library"
@@ -187,6 +188,7 @@ func (c Client) Compare(ctx context.Context, id, revision, file string, staged, 
 	if err != nil || !result.Visual || result.PreviewID == "" {
 		return result, pictures, err
 	}
+	var downloads sync.WaitGroup
 	for index, part := range []struct {
 		name string
 		side *sdk.ComparisonSide
@@ -194,13 +196,16 @@ func (c Client) Compare(ctx context.Context, id, revision, file string, staged, 
 		if part.side.PreviewBytes == 0 {
 			continue
 		}
-		data, err := c.comparisonPixels(ctx, id, result.PreviewID, part.name, part.side.PreviewBytes)
-		if err != nil {
-			part.side.Diagnostic, part.side.PreviewBytes = err.Error(), 0
-			continue
-		}
-		pictures[index] = data
+		downloads.Go(func() {
+			data, err := c.comparisonPixels(ctx, id, result.PreviewID, part.name, part.side.PreviewBytes)
+			if err != nil {
+				part.side.Diagnostic, part.side.PreviewBytes = err.Error(), 0
+				return
+			}
+			pictures[index] = data
+		})
 	}
+	downloads.Wait()
 	return result, pictures, ctx.Err()
 }
 
