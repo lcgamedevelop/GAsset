@@ -82,7 +82,7 @@ func gitStatus(ctx context.Context, _ *mcp.CallToolRequest, req sdk.RepositoryRe
 	}
 	// Both status comparisons and placeholder checks use one index snapshot.
 	repo.Storer = statusStore{Storer: repo.Storer, staged: staged}
-	status, err := worktree.Status()
+	status, err := statusWorktree(ctx, worktree, staged)
 	if err != nil {
 		return nil, result, err
 	}
