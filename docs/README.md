@@ -62,3 +62,4 @@ Proposals enter this index during review. [Planning workflow](../.agents/skills/
 [Documents](plans/documents/) · [Mind maps](plans/mindmaps/) · [Class diagrams](plans/class-diagrams/) · [UI artboards](plans/design/)
 
 - [Dev and main release workflow live acceptance](plans/documents/dev-main-release-rollout.md)
+- [List and tree views for Git File changes](plans/documents/git-worktree-file-views.md) · [#101](https://github.com/lcgamedevelop/GAsset/issues/101)
