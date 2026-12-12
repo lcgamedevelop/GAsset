@@ -1,17 +1,79 @@
 package gitworker
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"slices"
 	"testing"
 	"time"
 
+	"github.com/go-git/go-billy/v5"
 	git "github.com/go-git/go-git/v5"
 	"github.com/go-git/go-git/v5/plumbing/filemode"
 	"github.com/go-git/go-git/v5/plumbing/object"
 	"github.com/lcgamedevelop/GAsset/src/sdk"
 )
+
+type ignoredDirectoryGuard struct{ billy.Filesystem }
+
+func (fs ignoredDirectoryGuard) ReadDir(name string) ([]os.FileInfo, error) {
+	if filepath.Clean(name) == "generated" {
+		return nil, fmt.Errorf("status entered the ignored directory %q", name)
+	}
+	return fs.Filesystem.ReadDir(name)
+}
+
+func TestGitStatusPrunesIgnoredDirectoriesAndKeepsTrackedFiles(t *testing.T) {
+	root := t.TempDir()
+	repo, err := git.PlainInit(root, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	worktree, err := repo.Worktree()
+	if err != nil {
+		t.Fatal(err)
+	}
+	write := func(name, contents string) {
+		t.Helper()
+		file := filepath.Join(root, name)
+		if err := os.MkdirAll(filepath.Dir(file), 0o700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(file, []byte(contents), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	const tracked = "tracked/retained.bin"
+	write(tracked, "original")
+	if _, err := worktree.Add(tracked); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := worktree.Commit("Track one file", &git.CommitOptions{
+		Author: &object.Signature{Name: "Fixture", Email: "fixture@example.test", When: time.Now()},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	write(".gitignore", "/generated/\n/tracked/\n/cache/*\n!/cache/keep/\n")
+	write("generated/old/deep/file", "ignored")
+	write("tracked/local.bin", "ignored")
+	write("cache/drop/item", "ignored")
+	write("cache/keep/item", "visible")
+	write(tracked, "modified file")
+	staged, err := repo.Storer.Index()
+	if err != nil {
+		t.Fatal(err)
+	}
+	worktree.Filesystem = ignoredDirectoryGuard{worktree.Filesystem}
+	status, err := statusWorktree(t.Context(), worktree, staged)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(status) != 3 || status[tracked] == nil || status[tracked].Worktree != git.Modified ||
+		status["cache/keep/item"] == nil || status["cache/keep/item"].Worktree != git.Untracked {
+		t.Fatalf("expected the ignore file, tracked edit and exception: %+v", status)
+	}
+}
 
 func TestGitStatusAndDiffUseSeparateIndexAndWorktree(t *testing.T) {
 	ctx := t.Context()
