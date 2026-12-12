@@ -8,21 +8,21 @@ import { gunzipSync } from "node:zlib";
 import { pipeline } from "node:stream/promises";
 
 const mograph = "https://github.com/mt-mograph/ffmpeg-lgpl/releases/download/8.1.2";
-const btbn = "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-11-30-12-45";
-const btbnPrefix = "ffmpeg-n9.1-7-gb19b76de55-";
+const btbn = "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-11-12-45";
+const btbnPrefix = "ffmpeg-n9.1-34-g0cad0744d7-";
 const mographSource = "FFmpeg 8.1.2, LGPL-2.1-or-later.\n" +
     "Corresponding source: " + mograph + "/ffmpeg-8.1.2.tar.xz\n" +
     "Build recipe: https://github.com/mt-mograph/ffmpeg-lgpl/tree/296ef9dbdbc150c863886d8f3669c02a396a9946\n";
-const btbnSource = "FFmpeg 9.1-7-gb19b76de55, LGPL build.\n" +
-    "Corresponding source: https://github.com/FFmpeg/FFmpeg/tree/b19b76de55\n" +
-    "Build recipe: https://github.com/FFmpeg-Builds/FFmpeg-Builds/tree/c749f2e6531ef8ff4b83c5babe7af739d5243aa6\n";
+const btbnSource = "FFmpeg 9.1-34-g0cad0744d7, LGPL build.\n" +
+    "Corresponding source: https://github.com/FFmpeg/FFmpeg/tree/0cad0744d7\n" +
+    "Build recipe: https://github.com/FFmpeg-Builds/FFmpeg-Builds/tree/572b5a81cf03f3b5cee8763e21d8bac1201edf0b\n";
 const releases = {
     "darwin-arm64": [mograph + "/ffmpeg-darwin-arm64.gz", "0c6dd6d1d0197048be12263ad34afc7f99464ea18679abca7aa111a94107b3c4", mographSource],
     "darwin-amd64": [mograph + "/ffmpeg-darwin-x64.gz", "6e03487ac953e64a39d9372fbfa883cbdf756be14dd88aeb85a37b6562e25196", mographSource],
-    "windows-amd64": [mograph + "/ffmpeg-win32-x64.gz", "3b54a9c2107cc1e4044c48ff3ea534b59e44869650a9326835c36fde5e8444cd", mographSource],
-    "windows-arm64": [btbn + "/" + btbnPrefix + "winarm64-lgpl-9.1.zip", "9567d114632dff266a5a28af73f2a75aed3f363543f40c67b3286c37c436deb3", btbnSource],
-    "linux-amd64": [btbn + "/" + btbnPrefix + "linux64-lgpl-9.1.tar.xz", "bf268ec74d429d326b1aabcce78012d463f383ada0a2d1c438f9343a753cb1d6", btbnSource],
-    "linux-arm64": [btbn + "/" + btbnPrefix + "linuxarm64-lgpl-9.1.tar.xz", "73e935cda863b75a3b6d7ff9e4ce69c6a07620de345f6bca4d4a1052ae011f34", btbnSource],
+    "windows-amd64": [btbn + "/" + btbnPrefix + "win64-lgpl-9.1.zip", "e2879516fa23fc6d5c5bfdc08d7f7eb674f49bf0d969b7adcb47379efa2024d8", btbnSource],
+    "windows-arm64": [btbn + "/" + btbnPrefix + "winarm64-lgpl-9.1.zip", "0377e67037f1b86e270cb05232942d64412fffab526b4274a0670e23c801b9b5", btbnSource],
+    "linux-amd64": [btbn + "/" + btbnPrefix + "linux64-lgpl-9.1.tar.xz", "9ac785b116c57b614691d9a5ee35191004bbe6cdc7a4d1fd6c555dbb4847de0a", btbnSource],
+    "linux-arm64": [btbn + "/" + btbnPrefix + "linuxarm64-lgpl-9.1.tar.xz", "a752a60f1c1334f31ea3c025e72352e8390212ab5b7e3458a9fecd4c8fe5b70b", btbnSource],
 };
 
 const exec = promisify(execFile);
