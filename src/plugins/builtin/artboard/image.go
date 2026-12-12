@@ -13,43 +13,64 @@ import (
 )
 
 type imageSource struct {
-	url           string
-	width, height float64
 	definition    string
+	width, height float64
 }
 
-func (drawing *screenDrawing) image(ctx context.Context, input documents.CompileInput, asset Asset) imageSource {
-	if source, ok := drawing.images[asset]; ok {
-		return source
+func (drawing *screenDrawing) defineImage(ctx context.Context, input documents.CompileInput, svg *strings.Builder,
+	index int, asset Asset) (imageSource, error) {
+	if input.ReadAsset == nil || drawing.assetBytes >= documents.SourceLimit {
+		return imageSource{}, nil
 	}
-	var source imageSource
-	if input.ReadAsset != nil && drawing.assetBytes < documents.SourceLimit {
-		data, err := input.ReadAsset(ctx, asset.Root, asset.Path, min(assetLimit, documents.SourceLimit-drawing.assetBytes))
-		if err == nil {
-			drawing.assetBytes += len(data)
-			if config, _, err := media.Dimensions(bytes.NewReader(data)); err == nil &&
-				int64(config.Width)*int64(config.Height) <= assetPixelLimit {
-				source.url, _ = media.DataURL(data)
-				source.width, source.height = float64(config.Width), float64(config.Height)
-			}
-		}
+	data, err := input.ReadAsset(ctx, asset.Root, asset.Path, min(assetLimit, documents.SourceLimit-drawing.assetBytes))
+	if err != nil {
+		return imageSource{}, nil
 	}
-	drawing.images[asset] = source
-	return source
+	drawing.assetBytes += len(data)
+	config, _, err := media.Dimensions(bytes.NewReader(data))
+	if err != nil || int64(config.Width)*int64(config.Height) > assetPixelLimit {
+		return imageSource{}, nil
+	}
+	url, err := media.DataURL(data)
+	if err != nil {
+		return imageSource{}, nil
+	}
+	if svg.Len()+len(url)+256 > documents.SourceLimit {
+		return imageSource{}, errors.New("the compiled artboard exceeds the SVG size limit")
+	}
+	source := imageSource{definition: fmt.Sprintf("bitmap-%d", index), width: float64(config.Width), height: float64(config.Height)}
+	fmt.Fprintf(svg, `<defs><image id="%s" width="%g" height="%g" preserveAspectRatio="none" href="`,
+		source.definition, source.width, source.height)
+	svg.WriteString(url)
+	svg.WriteString(`"/></defs>`)
+	return source, nil
 }
 
 func (drawing *screenDrawing) drawImage(ctx context.Context, input documents.CompileInput, svg *strings.Builder,
 	index int, layer Layer) error {
-	source := drawing.image(ctx, input, layer.Asset)
-	if source.url == "" {
+	source, known := drawing.images[layer.Asset]
+	if !known {
+		var err error
+		source, err = drawing.defineImage(ctx, input, svg, index, layer.Asset)
+		if err != nil {
+			return err
+		}
+		drawing.images[layer.Asset] = source
+	}
+	if source.definition == "" {
 		missingAsset(svg, index, layer, layer.Asset.Path)
 		return nil
+	}
+	if slice := layer.Slice; slice != nil && (slice.Left+slice.Right >= source.width || slice.Top+slice.Bottom >= source.height) {
+		return fmt.Errorf("slice borders for image %q leave no source center", layer.ID)
 	}
 	tinted := layer.Tint != "" && layer.Tint != "#FFFFFF" && layer.Tint != "#FFFFFFFF"
 	if tinted {
 		writeImageFilter(svg, index, layer.Tint)
 	}
-	if layer.Slice == nil {
+	if layer.Slice != nil {
+		drawNineSlice(svg, layer, source)
+	} else {
 		fit := "xMidYMid meet"
 		switch layer.Fit {
 		case "cover":
@@ -57,30 +78,22 @@ func (drawing *screenDrawing) drawImage(ctx context.Context, input documents.Com
 		case "stretch":
 			fit = "none"
 		}
-		if svg.Len()+len(source.url)+256 > documents.SourceLimit {
-			return errors.New("the compiled artboard exceeds the SVG size limit")
-		}
-		fmt.Fprintf(svg, `<image x="%g" y="%g" width="%g" height="%g" preserveAspectRatio="%s" href="%s"/>`,
-			layer.X, layer.Y, layer.Width, layer.Height, fit, source.url)
-	} else {
-		if layer.Slice.Left+layer.Slice.Right >= source.width || layer.Slice.Top+layer.Slice.Bottom >= source.height {
-			return fmt.Errorf("slice borders for image %q leave no source center", layer.ID)
-		}
-		if source.definition == "" {
-			if svg.Len()+len(source.url)+256 > documents.SourceLimit {
-				return errors.New("the compiled artboard exceeds the SVG size limit")
-			}
-			source.definition = fmt.Sprintf("bitmap-%d", index)
-			fmt.Fprintf(svg, `<defs><image id="%s" width="%g" height="%g" preserveAspectRatio="none" href="%s"/></defs>`,
-				source.definition, source.width, source.height, source.url)
-			drawing.images[layer.Asset] = source
-		}
-		drawNineSlice(svg, layer, source)
+		source.drawRegion(svg, imageRect{layer.X, layer.Y, layer.Width, layer.Height},
+			imageRect{width: source.width, height: source.height}, fit)
 	}
 	if tinted {
 		svg.WriteString("</g>")
 	}
 	return nil
+}
+
+type imageRect struct {
+	x, y, width, height float64
+}
+
+func (source imageSource) drawRegion(svg *strings.Builder, target, crop imageRect, fit string) {
+	fmt.Fprintf(svg, `<svg x="%g" y="%g" width="%g" height="%g" viewBox="%g %g %g %g" preserveAspectRatio="%s" overflow="hidden"><use href="#%s"/></svg>`,
+		target.x, target.y, target.width, target.height, crop.x, crop.y, crop.width, crop.height, fit, source.definition)
 }
 
 func writeImageFilter(svg *strings.Builder, index int, tint string) {
@@ -120,8 +133,9 @@ func drawNineSlice(svg *strings.Builder, layer Layer, source imageSource) {
 			if sw <= 0 || dw <= 0 {
 				continue
 			}
-			fmt.Fprintf(svg, `<svg x="%g" y="%g" width="%g" height="%g" viewBox="%g %g %g %g" preserveAspectRatio="none" overflow="hidden"><use href="#%s"/></svg>`,
-				layer.X+targetX[column], layer.Y+targetY[row], dw, dh, sourceX[column], sourceY[row], sw, sh, source.definition)
+			target := imageRect{layer.X + targetX[column], layer.Y + targetY[row], dw, dh}
+			crop := imageRect{sourceX[column], sourceY[row], sw, sh}
+			source.drawRegion(svg, target, crop, "none")
 		}
 	}
 }
