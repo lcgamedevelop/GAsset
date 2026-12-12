@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"sync"
 	"unicode/utf8"
 
 	"github.com/lcgamedevelop/GAsset/src/framework/documents"
@@ -58,6 +59,7 @@ func (s Service) Compare(ctx context.Context, providers *plugins.Host, scope str
 	if binding.Renderer == "image" {
 		result.Difference, result.Text = sdk.Difference{Binary: true}, false
 	}
+	var renders sync.WaitGroup
 	for i, part := range []struct {
 		input Snapshot
 		side  *sdk.ComparisonSide
@@ -65,14 +67,17 @@ func (s Service) Compare(ctx context.Context, providers *plugins.Host, scope str
 		if part.input.State != "present" {
 			continue
 		}
-		png, warning, err := s.preview(ctx, binding.Renderer, part.input, dark)
-		if err != nil {
-			part.side.Diagnostic = diagnostic(err)
-			continue
-		}
-		part.side.Diagnostic = warning
-		previews[i], part.side.PreviewBytes = png, len(png)
+		renders.Go(func() {
+			png, warning, err := s.preview(ctx, binding.Renderer, part.input, dark)
+			if err != nil {
+				part.side.Diagnostic = diagnostic(err)
+				return
+			}
+			part.side.Diagnostic = warning
+			previews[i], part.side.PreviewBytes = png, len(png)
+		})
 	}
+	renders.Wait()
 	if !OwnerCurrent(providers, binding.Owner) {
 		result.Diagnostic = ErrProviderUnavailable
 		result.Visual = false
